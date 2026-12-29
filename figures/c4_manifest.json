@@ -1,0 +1,352 @@
+[
+  {
+    "file": "p130_b01.png",
+    "pdf_page": 130,
+    "w_px": 1061,
+    "h_px": 435,
+    "ctx": "shown as ports on the left of the box, and the resources required by the part are shown as ports on its right."
+  },
+  {
+    "file": "p132_b01.png",
+    "pdf_page": 132,
+    "w_px": 913,
+    "h_px": 195,
+    "ctx": "re y is available given y′, then x′ can also be obtained given y′. Exercise 4.4. Suppose we have the preorders"
+  },
+  {
+    "file": "p133_b01.png",
+    "pdf_page": 133,
+    "w_px": 341,
+    "h_px": 265,
+    "ctx": "4.2. ENRICHED PROFUNCTORS 121 The operation ⇒is given by the following table:"
+  },
+  {
+    "file": "p134_b01.png",
+    "pdf_page": 134,
+    "w_px": 836,
+    "h_px": 396,
+    "ctx": " in one city to points in another. Let’s see a speciﬁc example. Here is a picture of a Bool-profunctor Φ: X Y:"
+  },
+  {
+    "file": "p134_b02.png",
+    "pdf_page": 134,
+    "w_px": 453,
+    "h_px": 235,
+    "ctx": "2. We can express Φ as a matrix where the (m, n)th entry is the value of Φ(m, n) ∈B. Fill out the Bool-matrix:"
+  },
+  {
+    "file": "p135_b01.png",
+    "pdf_page": 135,
+    "w_px": 817,
+    "h_px": 302,
+    "ctx": "Cost-profunctor by building a few bridges between the cities. Here is a depiction of a Cost-profunctor Φ: X Y:"
+  },
+  {
+    "file": "p135_b02.png",
+    "pdf_page": 135,
+    "w_px": 245,
+    "h_px": 235,
+    "ctx": "Φ(B, x) \u0003 11, Φ(A, z) \u0003 20, Φ(C, y) \u0003 17. Exercise 4.15. Fill out the Cost-matrix:"
+  },
+  {
+    "file": "p135_b03.png",
+    "pdf_page": 135,
+    "w_px": 1055,
+    "h_px": 234,
+    "ctx": ", we can begin with the labelled graphs in Eq. (4.14) and read oﬀthe matrices of arrow labels for X, Y, and Φ:"
+  },
+  {
+    "file": "p136_b01.png",
+    "pdf_page": 136,
+    "w_px": 333,
+    "h_px": 182,
+    "ctx": "of a collection of ports, which in turn are labeled by preorders. For example, consider the chassis box below:"
+  },
+  {
+    "file": "p136_b02.png",
+    "pdf_page": 136,
+    "w_px": 697,
+    "h_px": 172,
+    "ctx": "n be obtained at each cost; as such, it is described by a feasibility relation $. We represent this by the box"
+  },
+  {
+    "file": "p136_b03.png",
+    "pdf_page": 136,
+    "w_px": 793,
+    "h_px": 302,
+    "ctx": "Φ E where T, E, and $ are the preorders drawn below:"
+  },
+  {
+    "file": "p137_b01.png",
+    "pdf_page": 137,
+    "w_px": 800,
+    "h_px": 350,
+    "ctx": "4.3. CATEGORIES OF PROFUNCTORS A possible feasibility relation is then described by the profunctor"
+  },
+  {
+    "file": "p138_b01.png",
+    "pdf_page": 138,
+    "w_px": 975,
+    "h_px": 370,
+    "ctx": "hence feasibility matrices—connecting these cities, say Φ: P Q and Ψ: Q R."
+  },
+  {
+    "file": "p138_b02.png",
+    "pdf_page": 138,
+    "w_px": 1045,
+    "h_px": 303,
+    "ctx": "• S • a y The feasibility matrices for Φ (in blue) and Ψ (in red) are:"
+  },
+  {
+    "file": "p138_b03.png",
+    "pdf_page": 138,
+    "w_px": 739,
+    "h_px": 265,
+    "ctx": "(p, q) ∧Ψ(q, r). (4.20) But as we said in Eq. (2.101), this can be thought of as matrix multiplication. In our"
+  },
+  {
+    "file": "p139_b01.png",
+    "pdf_page": 139,
+    "w_px": 1100,
+    "h_px": 112,
+    "ctx": "4.3. CATEGORIES OF PROFUNCTORS 127"
+  },
+  {
+    "file": "p139_b02.png",
+    "pdf_page": 139,
+    "w_px": 901,
+    "h_px": 287,
+    "ctx": "Exercise 4.22. Consider the Cost-profunctors Φ: X Y and Ψ: Y Z shown below:"
+  },
+  {
+    "file": "p139_b03.png",
+    "pdf_page": 139,
+    "w_px": 307,
+    "h_px": 266,
+    "ctx": "4 1 9 0 Fill in the matrix for the composite profunctor:"
+  },
+  {
+    "file": "p140_b01.png",
+    "pdf_page": 140,
+    "w_px": 1056,
+    "h_px": 309,
+    "ctx": " pair (x, y) that same object. In the Bool case the unit profunctor on some preorder X can be drawn like this:"
+  },
+  {
+    "file": "p141_b01.png",
+    "pdf_page": 141,
+    "w_px": 951,
+    "h_px": 151,
+    "ctx": "so Section 4.4.2), which are very simple. Indeed, each box can only have one input and one output, and they’re"
+  },
+  {
+    "file": "p141_b02.png",
+    "pdf_page": 141,
+    "w_px": 1061,
+    "h_px": 402,
+    "ctx": " problems, and we know that co-design problems can be depicted with a much richer wiring diagram, for example:"
+  },
+  {
+    "file": "p142_b01.png",
+    "pdf_page": 142,
+    "w_px": 651,
+    "h_px": 99,
+    "ctx": "how so? In fact, every V-functor gives rise to two V-profunctors, called the companion and the conjoint."
+  },
+  {
+    "file": "p142_b02.png",
+    "pdf_page": 142,
+    "w_px": 930,
+    "h_px": 329,
+    "ctx": "tone map F : P →Q as a bunch of arrows, one coming out of each vertex p ∈P and landing at some vertex F(p) ∈Q."
+  },
+  {
+    "file": "p144_b01.png",
+    "pdf_page": 144,
+    "w_px": 614,
+    "h_px": 259,
+    "ctx": "ome pictures will help clarify this. Example 4.43. Consider the following picture of a Cost-profunctor Φ: X Y:"
+  },
+  {
+    "file": "p144_b02.png",
+    "pdf_page": 144,
+    "w_px": 673,
+    "h_px": 179,
+    "ctx": "• B • y It corresponds to the following matrices"
+  },
+  {
+    "file": "p144_b03.png",
+    "pdf_page": 144,
+    "w_px": 911,
+    "h_px": 255,
+    "ctx": "diagram for Col(Φ) below left, and the Cost-matrix representation of the resulting Cost-category on the right:"
+  },
+  {
+    "file": "p144_b04.png",
+    "pdf_page": 144,
+    "w_px": 817,
+    "h_px": 302,
+    "ctx": "y 0 0 4 0 Exercise 4.44. Draw a Hasse diagram for the collage of the profunctor shown here:"
+  },
+  {
+    "file": "p145_b01.png",
+    "pdf_page": 145,
+    "w_px": 782,
+    "h_px": 593,
+    "ctx": " good categoriﬁcation is that, having made these replacements, the analogue of 5+3 \u0003 8 is still true: 5⊔3 \u001b 8."
+  },
+  {
+    "file": "p146_b01.png",
+    "pdf_page": 146,
+    "w_px": 125,
+    "h_px": 83,
+    "ctx": " preorder. We introduced a very simple sort of wiring diagram in Section 2.2.2. These allowed us to draw a box"
+  },
+  {
+    "file": "p146_b02.png",
+    "pdf_page": 146,
+    "w_px": 737,
+    "h_px": 113,
+    "ctx": "≤ whenever x0 ≤x1. Chaining these together, we could prove facts in our preorder. For"
+  },
+  {
+    "file": "p146_b03.png",
+    "pdf_page": 146,
+    "w_px": 334,
+    "h_px": 121,
+    "ctx": "at x0 ≤x1 with the structure of a set of morphisms, we need to be able to label our boxes with morphism names:"
+  },
+  {
+    "file": "p146_b04.png",
+    "pdf_page": 146,
+    "w_px": 736,
+    "h_px": 119,
+    "ctx": " →D. Representing these each as boxes like we did for f , we might be tempted to stick them together to form a"
+  },
+  {
+    "file": "p147_b01.png",
+    "pdf_page": 147,
+    "w_px": 673,
+    "h_px": 94,
+    "ctx": " property. The unitality says that idx # f \u0003 f \u0003 f # idy for any f : x →y. In terms of diagrams this would say"
+  },
+  {
+    "file": "p147_b02.png",
+    "pdf_page": 147,
+    "w_px": 334,
+    "h_px": 212,
+    "ctx": "llowed to draw boxes which can have multiple typed inputs and outputs, but with no choice of label (always ≤):"
+  },
+  {
+    "file": "p147_b03.png",
+    "pdf_page": 147,
+    "w_px": 748,
+    "h_px": 212,
+    "ctx": "ric monoidal category is an algebraic structure in which we have labelled boxes with multiple typed inputs and"
+  },
+  {
+    "file": "p147_b04.png",
+    "pdf_page": 147,
+    "w_px": 657,
+    "h_px": 325,
+    "ctx": "mposition rule and a monoidal product, which permit us to combine these boxes to interpret diagrams like this:"
+  },
+  {
+    "file": "p150_b01.png",
+    "pdf_page": 150,
+    "w_px": 657,
+    "h_px": 294,
+    "ctx": " such things bookkeeping. Exercise 4.50. Consider the monoidal category (Set, 1, ×), together with the diagram"
+  },
+  {
+    "file": "p152_b01.png",
+    "pdf_page": 152,
+    "w_px": 807,
+    "h_px": 335,
+    "ctx": "S AND MONOIDAL CATEGORIES categories whose wiring diagrams allow feedback. The wiring diagrams look like this:"
+  },
+  {
+    "file": "p152_b02.png",
+    "pdf_page": 152,
+    "w_px": 680,
+    "h_px": 181,
+    "ctx": "wever, we draw arrows on our wire, which can either point forwards or backwards. For example, we can draw this"
+  },
+  {
+    "file": "p152_b03.png",
+    "pdf_page": 152,
+    "w_px": 332,
+    "h_px": 153,
+    "ctx": "ap and a cup—allowing any wire to reverse direction from forwards to backwards and from backwards to forwards."
+  },
+  {
+    "file": "p152_b04.png",
+    "pdf_page": 152,
+    "w_px": 680,
+    "h_px": 222,
+    "ctx": "sound sound Thus we can draw the following"
+  },
+  {
+    "file": "p153_b01.png",
+    "pdf_page": 153,
+    "w_px": 923,
+    "h_px": 134,
+    "ctx": " for c. These are required to satisfy two equations for every c ∈Ob(C), which we draw as commutative diagrams:"
+  },
+  {
+    "file": "p153_b02.png",
+    "pdf_page": 153,
+    "w_px": 1006,
+    "h_px": 149,
+    "ctx": "c c \u001b \u001b c∗ c∗ \u001b \u001b"
+  },
+  {
+    "file": "p153_b03.png",
+    "pdf_page": 153,
+    "w_px": 563,
+    "h_px": 147,
+    "ctx": "s c∗ ←−. The cup and cap discussed above are in fact the unit and counit morphisms; they are drawn as follows."
+  },
+  {
+    "file": "p153_b04.png",
+    "pdf_page": 153,
+    "w_px": 1005,
+    "h_px": 307,
+    "ctx": "c c In wiring diagrams, the snake equations (4.59) are then drawn as follows:"
+  },
+  {
+    "file": "p154_b01.png",
+    "pdf_page": 154,
+    "w_px": 779,
+    "h_px": 272,
+    "ctx": "ing ﬁve elements to a set B having six elements; two elements are equivalent if they are encircled by the same"
+  },
+  {
+    "file": "p154_b02.png",
+    "pdf_page": 154,
+    "w_px": 389,
+    "h_px": 241,
+    "ctx": "han to write down formally.2 If in addition to the corelation α: A →B above we have another corelation β: B →C"
+  },
+  {
+    "file": "p155_b01.png",
+    "pdf_page": 155,
+    "w_px": 947,
+    "h_px": 271,
+    "ctx": "4.5. PROFUNCTORS FORM A COMPACT CLOSED CATEGORY 143"
+  },
+  {
+    "file": "p156_b01.png",
+    "pdf_page": 156,
+    "w_px": 703,
+    "h_px": 299,
+    "ctx": "erms of wiring diagrams, the monoidal structure looks like stacking wires or boxes on top of one another, with"
+  },
+  {
+    "file": "p156_b02.png",
+    "pdf_page": 156,
+    "w_px": 1100,
+    "h_px": 101,
+    "ctx": "(x′, y′)) B X(x, x′) ⊗Y(y, y′). But monoidal products need to be given on morphisms also, and the morphisms in"
+  }
+]

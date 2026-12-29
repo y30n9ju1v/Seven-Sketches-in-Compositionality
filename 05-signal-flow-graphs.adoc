@@ -1,0 +1,940 @@
+== 신호 흐름 그래프: 프롭, 표시, 그리고 증명
+
+=== 상호작용하는 신호 처리기로 시스템 비교하기
+
+사이버-물리 시스템(cyber-physical system)은 물리적 구성 요소와 계산적 구성 요소가 긴밀하게 상호작용하는 시스템입니다. 대표적인 예로 자율주행 자동차를 들 수 있습니다. 센서가 제어 판단 시스템에 정보를 전달하고, 판단 시스템은 조향 장치를 제어하여 자동차를 움직이며, 자동차의 움직임은 다시 센서 입력을 바꿉니다. 이러한 시스템은 모터가 바퀴를 굴리거나 도선에 전압이 걸리는 것과 같은 물리적 하위 시스템과, 측정된 속도를 입력받아 목표 가속도를 반환하는 프로그램과 같은 계산적 하위 시스템의 복잡한 상호작용을 포함합니다. 하지만 많은 경우 시스템의 동작을 단순히 **신호(signal)**를 주고받고 처리하는 과정으로 모델링하는 것이 유용합니다. 이 장의 스케치에서는 신호를 실수처럼 더하고 곱할 수 있는 대상으로 간단히 생각하겠습니다.
+
+사이버-물리 시스템에서의 상호작용은 흔히 **변수 공유(variable sharing)**로 이해할 수 있습니다. 즉, 두 시스템이 연결되면 특정 변수들이 서로 공유됩니다. 예를 들어 두 기차 객차를 물리적 연결 장치로 이으면 두 객차의 속도는 같아야 하고 위치는 상수만큼만 차이가 납니다. 마찬가지로 두 전기 포트를 연결하면 두 포트의 전위는 같아야 하며, 한쪽으로 흘러 들어가는 전류는 다른 쪽에서 흘러 나오는 전류와 같아야 합니다. 물론 공유된 변수가 각 하위 시스템에서 실제로 쓰이는 방식은 매우 다를 수 있지만, 변수를 공유함으로써 두 시스템이 서로 결합된다는 본질은 같습니다.
+
+앞의 두 예는 모두 두 시스템이 물리적으로 결합되는 상황을 다룹니다. 이를 좀 더 비유적으로 표현하면, 시스템을 나타내는 상자들을 선으로 이어 상호작용을 그릴 수 있습니다. 가장 단순한 형태에서 이 아이디어는 1940년대 클로드 섀넌(Claude Shannon)이 고안한 **신호 흐름 그래프(signal flow graph)** 형식으로 포착됩니다. 다음은 신호 흐름 그래프의 한 예입니다.
+
+image::p160_b01.png[신호 흐름 그래프 예시,width=70%,align=center]
+
+왼쪽에 매달린 선을 입력(input), 오른쪽에 매달린 선을 출력(output)으로 간주합니다. 위 신호 흐름 그래프에는 세 종류의 신호 처리 장치가 있으며, 다음과 같이 해석합니다.
+
+* 숫자 latexmath:[a]가 적힌 각 장치는 입력을 받아 latexmath:[a]를 곱합니다.
+* 각 검은 점은 입력을 받아 동일한 복사본 두 개를 만듭니다.
+* 각 흰 점은 두 개의 입력을 받아 두 입력의 합을 만듭니다.
+
+따라서 위 신호 흐름 그래프는 두 개의 입력 신호, 즉 위쪽 왼쪽 선의 latexmath:[x]와 아래쪽 왼쪽 선의 latexmath:[y]를 받아 왼쪽에서 오른쪽으로 처리하면서 두 개의 출력 신호 latexmath:[u = 15x](위쪽 오른쪽)와 latexmath:[v = 3x + 21y](아래쪽 오른쪽)를 만들어 냅니다. 복잡해지지 않도록 일부 단계만 표시해 계산 과정을 살펴보면 다음과 같습니다.
+
+image::p160_b02.png[신호 흐름 그래프의 계산 단계 예시,width=70%,align=center]
+
+말로 풀어 쓰면, 이 신호 흐름 그래프는 먼저 latexmath:[y]에 latexmath:[7]을 곱하고, latexmath:[x]를 두 복사본으로 나눈 뒤, 두 번째 latexmath:[x] 복사본을 아래쪽 신호에 더해 latexmath:[x+7y]를 얻는 식으로 진행됩니다.
+
+신호 흐름 그래프는 이미 존재하는 시스템을 기술할 수도 있고, 앞으로 구현할 시스템을 명세할 수도 있습니다. 어느 경우든 합성된 시스템이 입력을 출력으로 어떻게 변환하는지 이해하려면 이러한 다이어그램을 분석할 수 있어야 합니다. 이는 앞선 공동 설계(co-design) 문제에서 단순한 타당성 관계들의 다이어그램으로부터 전체 합성 타당성 관계를 평가하던 작업과 닮아 있습니다. 이러한 평가 과정을 이용하면 서로 다른 두 신호 흐름 그래프가 실제로 동일한 합성 시스템을 명세하는지 판별할 수 있고, 따라서 어떤 시스템이 주어진 명세를 만족하는지 검증할 수 있습니다.
+
+그러나 이 장에서는 다이어그램을 더 직접적으로 추론하기 위해 **프롭(prop)**과 그 **표시(presentation)**라는 범주론적 도구를 도입합니다. 자원 이론 장에서 살펴본 대칭 모노이드 선순서(symmetric monoidal preorder)는 대칭 모노이드 범주(symmetric monoidal category)에서 **사상(morphism)**을 극히 단순하게 제한한 형태(임의의 두 대상 사이에 사상이 최대 하나뿐)였습니다. 여기서는 신호 흐름 그래프가 대칭 모노이드 범주의 또 다른 상보적인 단순화 개념인 프롭의 사상을 나타낸다는 것을 보게 됩니다.footnote:[역사적으로 'prop'은 'products and permutations category'의 약자로 모두 대문자 'PROP'로 표기했습니다. 다만 대문자는 다소 요란하게 느껴지므로 최근의 많은 저자들과 마찬가지로 소문자 'prop'으로 씁니다.] 프롭은 **대상(object)**을 극히 단순하게 제한한 대칭 모노이드 범주로, 단 하나의 대상에서 모노이드 곱으로 모든 대상을 생성합니다. 대칭 모노이드 선순서의 배선 다이어그램에서 상자에 라벨을 붙일 필요가 없었던 것과 마찬가지로, 프롭의 배선 다이어그램에서는 선에 라벨을 붙일 필요가 없습니다. 이 때문에 프롭은 단일 유형의 선만 가지는 신호 흐름 그래프 같은 다이어그램 형식을 기술하는 데 특히 잘 맞습니다.
+
+마지막으로 많은 시스템은 **선형(linear)** 방식으로 동작하며, 선형 시스템은 사이버-물리 시스템을 다루는 공학 분야인 제어 이론(control theory)의 기초를 이룹니다. 마찬가지로 선형대수학은 제어 이론뿐 아니라 컴퓨팅 실무, 물리학, 통계학 등 순수·응용 수학 전반의 기초입니다. 신호 흐름 그래프를 분석해 보면, 이것이 사실상 선형대수학—더 구체적으로는 행렬 연산—을 그래픽 형태로 다시 쓴 것임을 알게 됩니다. 더 형식적으로 말해, 신호 흐름 그래프는 행렬을 대상으로 하는 **함자적 의미론(functorial semantics)**을 가집니다.
+
+=== 프롭과 표시
+
+앞의 신호 흐름 그래프는 어떤 종류의 배선 다이어그램으로 쉽게 볼 수 있습니다. 하지만 모노이드 선순서나 모노이드 범주의 경우와 달리 선에 라벨을 붙일 필요가 없다는 특징이 있습니다. 이는 매우 특별한 대상 집합을 가진 대칭 모노이드 범주의 한 형태인 프롭에 대응합니다.
+
+==== 프롭: 정의와 첫 예제들
+
+대칭 엄격 모노이드 범주(symmetric strict monoidal category)의 정의를 떠올려 봅시다.
+
+**정의 (프롭).**
+**프롭(prop)**은 대칭 엄격 모노이드 범주 latexmath:[(\mathcal{C}, 0, +)]로서 latexmath:[\mathrm{Ob}(\mathcal{C}) = \mathbb{N}]이고, 모노이드 단위원이 latexmath:[0 \in \mathbb{N}]이며, 대상에 대한 모노이드 곱이 덧셈으로 주어지는 범주입니다.
+
+각 대상 latexmath:[n]은 대상 latexmath:[1]의 latexmath:[n]중 모노이드 곱이며, latexmath:[1]을 **생성 대상(generating object)**이라 부릅니다. 프롭의 대상은 항상 자연수이므로 프롭을 지정하려면 다음 다섯 가지만 명세하면 충분합니다.
+
+. 모든 latexmath:[m, n \in \mathbb{N}]에 대해 latexmath:[m \to n] 사상의 집합 latexmath:[\mathcal{C}(m,n)].
+. 모든 latexmath:[n \in \mathbb{N}]에 대해 항등 사상 latexmath:[\mathrm{id}_n \colon n \to n].
+. 모든 latexmath:[m, n \in \mathbb{N}]에 대해 대칭 사상 latexmath:[\sigma_{m,n} \colon m + n \to n + m].
+. 합성 규칙: latexmath:[f \colon m \to n]과 latexmath:[g \colon n \to p]가 주어졌을 때 사상 latexmath:[(f \,;\, g) \colon m \to p].
+. 사상의 모노이드 곱: latexmath:[f \colon m \to m']과 latexmath:[g \colon n \to n']이 주어졌을 때 사상 latexmath:[(f + g) \colon m + n \to m' + n'].
+
+위 데이터를 명세한 뒤에는 대칭 모노이드 범주의 공리들을 만족하는지 확인해야 합니다.footnote:[원서의 각주 유머를 그대로 옮기지 않고 문맥에 맞게 간결하게 다듬었습니다. 원문에는 이 정의만 '그(his)'로 쓰고 나머지 책은 '그녀(her)'로 쓴다는 농담이 붙어 있습니다.]
+
+**예제 (유한 집합의 프롭).**
+사상 latexmath:[f \colon m \to n]이 집합 latexmath:[\underline{m} = \{1, \dots, m\}]에서 latexmath:[\underline{n} = \{1, \dots, n\}]으로 가는 함수인 프롭 latexmath:[\mathbf{FinSet}]이 있습니다. (항등 사상, 대칭 사상, 합성 규칙은 자명합니다.) 함수의 모노이드 곱은 함수의 서로소 합집합으로 주어집니다. 즉, latexmath:[f \colon m \to m']과 latexmath:[g \colon n \to n']이 주어졌을 때 latexmath:[f + g \colon m + n \longrightarrow m' + n']을 다음과 같이 정의합니다.
+
+[stem]
+++++
+i \longmapsto
+\begin{cases}
+  f(i) & \text{if } 1 \leq i \leq m; \\
+  m' + g(i) & \text{if } m + 1 \leq i \leq m + n.
+\end{cases}
+++++
+
+[NOTE]
+====
+원서 식에서는 latexmath:[m+1 \le i \le m+n]일 때 latexmath:[m'+g(i)]로 표기되어 있으나, latexmath:[g]의 정의역이 latexmath:[\{1,\dots,n\}]이므로 의미상으로는 latexmath:[m'+g(i-m)]을 뜻합니다.
+====
+
+**연습문제.**
+앞의 latexmath:[\mathbf{FinSet}] 예제에서 우리는 항등 사상, 대칭 사상, 합성 규칙이 "자명하다"고 말했습니다. 수학적 관용어로 이 말은 단순히 "독자가 정의를 찾아 차근차근 맞춰 보면 스스로 알아낼 수 있을 것이라 믿는다"는 뜻입니다.
+
+. latexmath:[\mathbf{FinSet}]에서 사상 latexmath:[f \colon 3 \to 2]와 latexmath:[g \colon 2 \to 4]를 그려 보세요.
+. latexmath:[f + g]를 그려 보세요.
+. latexmath:[\mathbf{FinSet}]에서 사상 latexmath:[f \colon m \to n]과 latexmath:[g \colon n \to p]의 합성 규칙은 무엇인가요?
+. latexmath:[\mathbf{FinSet}]의 항등 사상은 무엇인가요? 몇 개를 그려 보세요.
+. latexmath:[m, n \in \mathbb{N}]을 선택하고 latexmath:[\mathbf{FinSet}]에서의 대칭 사상 latexmath:[\sigma_{m,n}]을 그려 보세요.
+
+**예제 (전단사 함수의 프롭).**
+전단사 함수(bijection)는 단사(injective)이면서 전사(surjective)인 함수였습니다. 사상 latexmath:[f \colon m \to n]이 전단사 함수 latexmath:[\underline{m} \to \underline{n}]인 프롭 latexmath:[\mathbf{Bij}]가 있습니다. 이때 사상 latexmath:[m \to n]은 latexmath:[m = n]일 때만 존재하며, latexmath:[m \neq n]이면 홈 집합 latexmath:[\mathbf{Bij}(m,n)]은 공집합입니다. latexmath:[\mathbf{Bij}]는 latexmath:[\mathbf{FinSet}]의 부분범주(subcategory)이므로 모노이드 곱은 앞선 latexmath:[\mathbf{FinSet}]의 모노이드 곱과 동일하게 정의할 수 있습니다.
+
+**예제 (코관계의 프롭).**
+사상 latexmath:[f \colon m \to n]이 latexmath:[\underline{m} \sqcup \underline{n}]의 분할(partition)인 콤팩트 닫힌 범주(compact closed category) latexmath:[\mathbf{Corel}]은 하나의 프롭입니다.
+
+**예제 (관계의 프롭).**
+사상 latexmath:[m \to n]이 관계(relation) latexmath:[R \subseteq \underline{m} \times \underline{n}]인 프롭 latexmath:[\mathbf{Rel}]이 있습니다. latexmath:[R]과 latexmath:[S \subseteq \underline{n} \times \underline{p}]의 합성은 다음과 같습니다.
+
+[stem]
+++++
+R \,;\, S := \{(i,k) \in \underline{m} \times \underline{p} \mid \exists (j \in \underline{n}).\, (i,j) \in R \text{ and } (j,k) \in S\}.
+++++
+
+모노이드 곱은 보편 성질(universal property)을 써서 비교적 쉽게 형식화할 수 있지만,footnote:[관계 latexmath:[R_1 \subseteq \underline{m_1} \times \underline{n_1}]과 latexmath:[R_2 \subseteq \underline{m_2} \times \underline{n_2}]의 모노이드 곱 latexmath:[R_1 + R_2]는 latexmath:[R_1 \sqcup R_2 \subseteq (\underline{m_1} \times \underline{n_1}) \sqcup (\underline{m_2} \times \underline{n_2}) \subseteq (\underline{m_1} \sqcup \underline{m_2}) \times (\underline{n_1} \sqcup \underline{n_2})]로 주어집니다.] 그림으로 보면 훨씬 직관적입니다.
+
+image::p162_b01.png[관계의 모노이드 곱 그림,width=70%,align=center]
+
+**연습문제.**
+포셋 프롭(posetal prop)은 포셋(부분순서 집합)이기도 한 프롭입니다. 즉, 자연수 집합 latexmath:[\mathbb{N}] 위의 어떤 부분순서 관계 latexmath:[\preceq]에 대해 대상의 모노이드 곱이 덧셈인 대칭 모노이드 선순서 latexmath:[(\mathbb{N}, \preceq)]입니다. 우리는 지금까지 자연수 위의 순서 구조를 여러 번 다루었습니다. 포셋 프롭의 예를 세 가지 제시해 보세요.
+
+**연습문제.**
+앞의 latexmath:[\mathbf{Bij}], latexmath:[\mathbf{Corel}], latexmath:[\mathbf{Rel}] 예제 중 하나를 골라, 프롭 정의 아래에서 설명한 다섯 가지 요소를 명시적으로 작성해 보세요.
+
+**정의 (프롭 함자).**
+latexmath:[\mathcal{C}]와 latexmath:[\mathcal{D}]가 프롭이라 합시다. 함자(functor) latexmath:[F \colon \mathcal{C} \to \mathcal{D}]가 다음 두 조건을 만족하면 **프롭 함자(prop functor)**라고 합니다.
+
+* (a) latexmath:[F]는 대상 위에서 항등입니다. 즉, 모든 latexmath:[n \in \mathrm{Ob}(\mathcal{C}) = \mathrm{Ob}(\mathcal{D}) = \mathbb{N}]에 대해 latexmath:[F(n) = n]입니다.
+* (b) latexmath:[\mathcal{C}]의 모든 latexmath:[f \colon m_1 \to m_2]와 latexmath:[g \colon n_1 \to n_2]에 대해 latexmath:[\mathcal{D}]에서 latexmath:[F(f) + F(g) = F(f + g)]가 성립합니다.
+
+**예제.**
+포함 사상 latexmath:[i \colon \mathbf{Bij} \to \mathbf{FinSet}]은 프롭 함자입니다. 더 흥미로운 예로 프롭 함자 latexmath:[F \colon \mathbf{FinSet} \to \mathbf{Rel}_{\mathbf{Fin}}]이 있습니다. 이 함자는 함수 latexmath:[f \colon \underline{m} \to \underline{n}]을 관계 latexmath:[F(f) := \{(i,j) \mid f(i) = j\} \subseteq \underline{m} \times \underline{n}]으로 보냅니다.
+
+==== 포트 그래프의 프롭
+
+프롭의 중요한 예 중 하나는 곧 정의할 열린 유향 비순환 포트 그래프(open, directed, acyclic port graph)를 사상으로 갖는 프롭입니다. 줄여서 그냥 **포트 그래프(port graph)**라 부르겠습니다.
+
+**정의 (포트 그래프).**
+latexmath:[m, n \in \mathbb{N}]에 대해 latexmath:[(m,n)]-**포트 그래프** latexmath:[(V, \mathrm{in}, \mathrm{out}, \iota)]는 다음으로 명세됩니다.
+
+* (i) 집합 latexmath:[V]. 그 원소를 **꼭짓점(vertex)**이라 합니다.
+* (ii) 함수 latexmath:[\mathrm{in}, \mathrm{out} \colon V \to \mathbb{N}]. 각 latexmath:[v \in V]에 대해 latexmath:[\mathrm{in}(v)]와 latexmath:[\mathrm{out}(v)]를 각각 **입력 차수(in degree)**와 **출력 차수(out degree)**라 합니다.
+* (iii) 전단사 함수 latexmath:[\iota \colon \underline{m} \sqcup O \xrightarrow{\cong} I \sqcup \underline{n}]. 여기서 latexmath:[I = \{(v,i) \mid v \in V,\, 1 \le i \le \mathrm{in}(v)\}]는 **꼭짓점 입력(vertex input)**의 집합이고, latexmath:[O = \{(v,i) \mid v \in V,\, 1 \le i \le \mathrm{out}(v)\}]는 **꼭짓점 출력(vertex output)**의 집합입니다.
+
+이 데이터는 다음의 비순환성(acyclicity) 조건을 따라야 합니다. 먼저 전단사 함수 latexmath:[\iota]를 사용하여 꼭짓점 집합이 latexmath:[V]이고 latexmath:[\iota(u,i) = (v,j)]인 모든 latexmath:[i, j \in \mathbb{N}]에 대해 화살표 latexmath:[e^{u,i}_{v,j} \colon u \to v]를 가지는 그래프를 만듭니다. 이를 **내부 흐름 그래프(internal flow graph)**라 부릅니다. 내부 흐름 그래프가 비순환적이라면—즉, 임의의 꼭짓점 latexmath:[v]에서 자기 자신으로 가는 경로가 자명한 경로(trivial path)뿐이라면—latexmath:[(V, \mathrm{in}, \mathrm{out}, \iota)]를 포트 그래프라고 합니다.
+
+꽤 기술적인 구성처럼 보이지만, 한 번 풀어 보면 무척 직관적입니다. 예제를 통해 확인해 봅시다.
+
+**예제 (2,3-포트 그래프).**
+다음은 latexmath:[m=2], latexmath:[n=3]인 latexmath:[(2,3)]-포트 그래프의 예입니다.
+
+image::p164_b01.png[(2,3)-포트 그래프 예시,width=70%,align=center]
+
+포트 그래프의 타입이 latexmath:[(2,3)]이므로 바깥 상자의 왼쪽에 포트 2개, 오른쪽에 포트 3개를 그립니다. 꼭짓점 집합은 latexmath:[V = \{a, b, c\}]이고, 예를 들어 latexmath:[\mathrm{in}(a) = 1], latexmath:[\mathrm{out}(a) = 3]이므로 latexmath:[a] 라벨이 붙은 상자의 왼쪽에 포트 1개, 오른쪽에 포트 3개를 그립니다. 전단사 함수 latexmath:[\iota]는 포트들이 선으로 어떻게 연결되는지를 알려 줍니다.
+
+image::p164_b02.png[전단사 함수 ι에 의한 포트 연결 다이어그램,width=80%,align=center]
+
+내부 흐름 그래프는 다음과 같으며, 한눈에 비순환적임을 알 수 있습니다.
+
+image::p164_b03.png[내부 흐름 그래프,width=50%,align=center]
+
+짐작하시겠지만 포트 그래프는 모노이드 범주의 배선 다이어그램과 밀접한 관련이 있으며, 특히 프롭의 배선 다이어그램과 더욱 밀접합니다.
+
+**포트 그래프를 사상으로 하는 범주 latexmath:[\mathbf{PG}].**
+latexmath:[(m,n)]-포트 그래프 latexmath:[(V, \mathrm{in}, \mathrm{out}, \iota)]와 latexmath:[(n,p)]-포트 그래프 latexmath:[(V', \mathrm{in}', \mathrm{out}', \iota')]가 주어지면, 이를 합성하여 latexmath:[(m,p)]-포트 그래프 latexmath:[(V \sqcup V', [\mathrm{in}, \mathrm{in}'\], [\mathrm{out}, \mathrm{out}'\], \iota'')]를 만들 수 있습니다. 여기서 latexmath:[[\mathrm{in}, \mathrm{in}'\]]는 latexmath:[V]의 원소는 latexmath:[\mathrm{in}]으로, latexmath:[V']의 원소는 latexmath:[\mathrm{in}']으로 보내는 함수 latexmath:[V \sqcup V' \to \mathbb{N}]를 뜻하며 latexmath:[[\mathrm{out}, \mathrm{out}'\]]도 마찬가지입니다. 전단사 함수 latexmath:[\iota'' \colon \underline{m} \sqcup O \sqcup O' \to I \sqcup I' \sqcup \underline{p}]는 다음과 같이 정의합니다.
+
+[stem]
+++++
+\iota''(x) =
+\begin{cases}
+  \iota(x) & \text{if } \iota(x) \in I, \\
+  \iota'(\iota(x)) & \text{if } \iota(x) \in \underline{n}, \\
+  \iota'(x) & \text{if } x \in O'.
+\end{cases}
+++++
+
+**연습문제.**
+앞의 포트 그래프 예제의 시각적 표현을 기준으로 포트 그래프 합성이 어떻게 보이는지 설명하고, 자명하지 않은 예를 하나 들어 보세요.
+
+이렇게 해서 대상이 자연수 latexmath:[\mathrm{Ob}(\mathbf{PG}) = \mathbb{N}]이고, 사상 집합이 포트 그래프들 latexmath:[\mathbf{PG}(m,n) = \{(V, \mathrm{in}, \mathrm{out}, \iota) \mid \text{port graph}\}]인 범주 latexmath:[\mathbf{PG}]를 얻습니다. 합성은 위에서 정의한 대로이고, 대상 latexmath:[n] 위의 항등 포트 그래프는 latexmath:[(n,n)]-포트 그래프 latexmath:[(\varnothing, !, !, \mathrm{id}_{\underline{n}})]입니다(여기서 latexmath:[! \colon \varnothing \to \mathbb{N}]은 유일한 함수입니다). 예를 들어 대상 latexmath:[3] 위의 항등 사상은 다음과 같이 그립니다.
+
+image::p165_b01.png[대상 3 위의 항등 포트 그래프,width=35%,align=center]
+
+**latexmath:[\mathbf{PG}] 위의 모노이드 구조.**
+범주 latexmath:[\mathbf{PG}]는 실제로 하나의 프롭입니다. 두 포트 그래프 latexmath:[G := (V, \mathrm{in}, \mathrm{out}, \iota)]와 latexmath:[G' := (V', \mathrm{in}', \mathrm{out}', \iota')]의 모노이드 곱은 latexmath:[\iota]와 latexmath:[\iota']의 서로소 합집합으로 주어집니다.
+
+[stem]
+++++
+G + G' := \bigl((V \sqcup V'),\, [\mathrm{in}, \mathrm{in}'],\, [\mathrm{out}, \mathrm{out}'],\, (\iota \sqcup \iota')\bigr).
+++++
+
+모노이드 단위원은 latexmath:[(\varnothing, !, !, !)]입니다.
+
+**연습문제.**
+앞의 latexmath:[(2,3)]-포트 그래프 예제에서 보인 사상과 자기 자신의 모노이드 곱을 그려 보세요. 이는 latexmath:[(4,6)]-포트 그래프, 즉 latexmath:[\mathbf{PG}]에서의 사상 latexmath:[4 \to 6]이 됩니다.
+
+==== 자유 구성과 보편 성질
+
+선순서, 범주, 프롭 같은 범주론적 구조가 주어졌을 때, 원하는 명세에 따라 구조를 직접 구성할 수 있으면 매우 유용합니다. (이는 당연한 일입니다.) 사용자가 지정한 모든 데이터를 포함하면서도 **최소한의 제약만 가진(minimally-constrained)** 구조를 해당 명세 위의 **자유 구조(free structure)**라 부릅니다. 불필요한 제약으로부터 자유롭다는 뜻입니다! 우리는 이미 몇 가지 자유 구조의 예를 본 적이 있습니다. 그것들을 떠올리며 더 깊이 탐구해 봅시다.
+
+**예제 (관계 위의 자유 선순서).**
+선순서의 경우, 어떤 관계의 반사적·추이적 폐포(reflexive, transitive closure)를 취하는 구성을 보았습니다. 즉 관계 latexmath:[R \subseteq P \times P]가 주어졌을 때 latexmath:[R]의 반사적·추이적 폐포를 latexmath:[R] 위의 **자유 선순서(free preorder)**라 부릅니다. 선순서 latexmath:[(P, \leq)]의 모든 부등식을 일일이 적는 대신 몇 개의 부등식 latexmath:[p \le q]만 지정하고, "폐포 기계"에 넣어 latexmath:[P]를 선순서로 만드는 데 필요한 최소한의 나머지 부등식들을 자동으로 채워 넣을 수 있습니다. 그래프나 하세 다이어그램(Hasse diagram)에서 선순서를 얻으려면 그래프 latexmath:[(V, A, s, t)]를 관계 latexmath:[\{(s(a), t(a)) \mid a \in A\} \subseteq V \times V]로 보고 이 폐포 기계를 적용합니다.
+
+그런데 어떤 의미에서 관계 latexmath:[R \subseteq P \times P]의 반사적·추이적 폐포가 정말로 latexmath:[R]을 포함하는 **최소한으로 제약된** 선순서일까요? 이를 이해하는 한 가지 방법은, 추가로 들어온 부등식들이 latexmath:[P]에서 **바깥으로 나가는(out)** 단조 사상(monotone map)을 정의할 때 아무런 추가 제약도 부과하지 않는다는 점입니다. 즉 자유성(freeness)은 바깥으로 나가는 사상과 관련이 있다고 주장하는 것입니다! 이러한 비대칭성이 낯설게 느껴질 수 있지만("왜 들어오는 사상은 안 될까?"), 이어지는 두 연습문제를 통해 직접 탐구해 볼 수 있습니다.
+
+더 높은 수준의 정당화는 자유성을 왼쪽 수반 함자(left adjoint)로 이해하는 것이지만, 여기서는 다루지 않겠습니다.
+
+**연습문제.**
+latexmath:[P]를 집합, latexmath:[R \subseteq P \times P]를 관계, latexmath:[(P, \leq_P)]를 latexmath:[R]의 반사적·추이적 폐포로 얻은 선순서, latexmath:[(Q, \leq_Q)]를 임의의 선순서라 합시다. 마지막으로 latexmath:[f \colon P \to Q]를 단조라고 가정하지 않은 함수라 합시다.
+
+. 모든 latexmath:[x, y \in P]에 대해 latexmath:[R(x,y)]이면 latexmath:[f(x) \leq_Q f(y)]라고 가정합시다. 그러면 latexmath:[f]가 단조 사상 latexmath:[f \colon (P, \leq_P) \to (Q, \leq_Q)]를 정의함을 보이세요.
+. latexmath:[f]가 단조 사상 latexmath:[f \colon (P, \leq_P) \to (Q, \leq_Q)]를 정의한다고 가정합시다. 그러면 모든 latexmath:[x, y \in P]에 대해 latexmath:[R(x,y)]이면 latexmath:[f(x) \leq_Q f(y)]임을 보이세요.
+
+이를 자유 선순서 latexmath:[(P, \leq_P)]의 **보편 성질(universal property)**이라고 부릅니다.
+
+**연습문제.**
+latexmath:[P, Q, R] 등을 앞선 연습문제와 같다고 합시다. 이제 보편 성질이 정말로 반사적·추이적 폐포 latexmath:[(P, \leq_P)]에서 **나가는** 사상에 관한 것이지 **들어오는** 사상에 관한 것이 아님을 확인해 봅시다. 함수 latexmath:[g \colon Q \to P]를 하나 생각합시다.
+
+. 모든 latexmath:[a, b \in Q]에 대해 latexmath:[a \leq_Q b]이면 latexmath:[(g(a), g(b)) \in R]이라고 가정합시다. 그러면 latexmath:[g]가 자동으로 단조 사상 latexmath:[g \colon (Q, \leq_Q) \to (P, \leq_P)]를 정의하나요?
+. latexmath:[g]가 단조 사상 latexmath:[g \colon (Q, \leq_Q) \to (P, \leq_P)]를 정의한다고 가정합시다. 그러면 모든 latexmath:[a, b \in Q]에 대해 latexmath:[a \leq_Q b]이면 latexmath:[(g(a), g(b)) \in R]임이 자동으로 성립하나요?
+
+여기서 얻을 수 있는 교훈은 구조화된 대상 사이의 사상이 제약을 **보존**하도록 정의된다는 점입니다. 이는 사상의 정의역이 공역보다 어떤 의미에서 더 많이 제약되어 있어야 함을 뜻합니다. 따라서 추가 제약이 가장 적다는 것은 나가는 사상이 가장 많다는 것과 일치합니다. 즉, 생성 제약을 존중하는 모든 함수가 사상을 정의해야 합니다.
+
+**예제 (그래프 위의 자유 범주).**
+범주에도 비슷한 이야기가 있습니다. 그래프 latexmath:[G] 위의 자유 범주(free category) latexmath:[\mathbf{Free}(G)]의 구성을 이미 보았습니다. latexmath:[\mathbf{Free}(G)]의 대상과 latexmath:[G]의 꼭짓점은 완전히 같아서 새로울 것이 없지만, latexmath:[\mathbf{Free}(G)]의 사상은 단순히 latexmath:[G]의 화살표만은 아닙니다. 범주의 사상에는 더 엄격한 요구 조건, 즉 합성 가능해야 하고 항등 사상이 있어야 한다는 조건이 있기 때문입니다. 따라서 latexmath:[\mathbf{Free}(G)]의 사상은 이러한 연산에 대한 latexmath:[G]의 화살표 집합의 **폐포(closure)**입니다. 다행히도(범주론에서는 이런 일이 자주 일어납니다) 그 결과는 이미 익숙한 그래프 개념, 즉 latexmath:[G]에서의 **경로(path)**와 정확히 일치합니다. 그러므로 latexmath:[\mathbf{Free}(G)]는 어떤 의미에서 latexmath:[G]를 포함하면서도 범주가 반드시 따라야 하는 등식 외에는 아무런 등식도 따르지 않는 범주입니다.
+
+**연습문제.**
+latexmath:[G = (V, A, s, t)]를 그래프, latexmath:[\mathcal{G}]를 latexmath:[G] 위의 자유 범주라 합시다. 또 latexmath:[\mathcal{C}]를 사상 집합이 latexmath:[\mathrm{Mor}(\mathcal{C})]인 다른 범주라 합시다.
+
+. 누군가 "정의역 및 공역 함수 latexmath:[\mathrm{dom}, \mathrm{cod} \colon \mathrm{Mor}(\mathcal{C}) \to \mathrm{Ob}(\mathcal{C})]가 있다"고 말했다면, 이 진술을 해석해 보세요.
+. 함자 latexmath:[\mathcal{G} \to \mathcal{C}]의 집합이 모든 latexmath:[a \in A]에 대해 latexmath:[\mathrm{dom}(g(a)) = f(s(a))]와 latexmath:[\mathrm{cod}(g(a)) = f(t(a))]를 만족하는 함수 쌍 latexmath:[(f, g)] (여기서 latexmath:[f \colon V \to \mathrm{Ob}(\mathcal{C})], latexmath:[g \colon A \to \mathrm{Mor}(\mathcal{C})])의 집합과 일대일 대응됨을 보이세요.
+. latexmath:[(\mathrm{Mor}(\mathcal{C}), \mathrm{Ob}(\mathcal{C}), \mathrm{dom}, \mathrm{cod})]는 그래프인가요? 그렇다면 "수반(adjunction)"이라는 단어를 사용하여 2번의 진술을 설명하는 문장을 만들어 보세요. 아니라면 그 이유를 설명하세요.
+
+**연습문제 (집합 위의 자유 모노이드).**
+모노이드는 대상이 하나뿐인 범주였습니다. 임의의 집합 latexmath:[A]에 대해, 꼭짓점이 하나이고 각 latexmath:[a \in A]마다 그 꼭짓점에서 자기 자신으로 가는 화살표가 하나씩 있는 그래프 latexmath:[\mathbf{Loop}(A)]가 있습니다. 따라서 latexmath:[A = \{a, b\}]이면 latexmath:[\mathbf{Loop}(A)]는 다음과 같이 보입니다.
+
+image::p167_b01.png[Loop(A) 그래프 예시,width=45%,align=center]
+
+이 그래프 위의 자유 범주는 대상이 하나뿐인 범주이므로 모노이드이며, 이를 latexmath:[A] 위의 **자유 모노이드(free monoid)**라 부릅니다.
+
+. 집합 latexmath:[A = \{a\}] 위의 자유 모노이드의 원소는 무엇인가요?
+. latexmath:[\{a\}] 위의 자유 모노이드와 동형인 잘 알려진 모노이드를 찾을 수 있나요?
+. 집합 latexmath:[A = \{a, b\}] 위의 자유 모노이드의 원소는 무엇인가요?
+
+==== 시그니처 위의 자유 프롭
+
+지금까지 선순서와 범주에 대한 자유 구성을 살펴보았습니다. 프롭에도 비슷한 구성이 존재합니다. 프롭의 대상이 자연수라는 것은 이미 알고 있으므로, 우리가 지정해야 할 것은 프롭에 넣고 싶은 **생성 사상(generating morphism)**의 집합 latexmath:[G]와 각 사상의 항수(arity)footnote:[프롭 사상의 항수(arity)는 쌍 latexmath:[(m,n) \in \mathbb{N} \times \mathbb{N}]이며, 여기서 latexmath:[m]은 입력 개수이고 latexmath:[n]은 출력 개수입니다.]뿐입니다. 이 정보를 **시그니처(signature)**라 부릅니다. 그래프에서 자유 범주를 생성할 수 있듯이, 시그니처에서 자유 프롭을 생성할 수 있습니다.
+
+이제 포트 그래프를 사용하여 자유 프롭의 명시적인 구성을 제시하겠습니다.
+
+**정의 (프롭 시그니처와 자유 프롭).**
+**프롭 시그니처(prop signature)**는 튜플 latexmath:[(G, s, t)]로서, latexmath:[G]는 집합이고 latexmath:[s, t \colon G \to \mathbb{N}]은 함수입니다. 각 원소 latexmath:[g \in G]를 **생성원(generator)**이라 하고, latexmath:[s(g), t(g) \in \mathbb{N}]을 각각 **입력 항수(in-arity)**와 **출력 항수(out-arity)**라 합니다. 보통 latexmath:[s, t]를 암묵적으로 두고 latexmath:[(G, s, t)]를 간단히 latexmath:[G]로 씁니다.
+
+포트 그래프 latexmath:[\Gamma = (V, \mathrm{in}, \mathrm{out}, \iota)]의 **latexmath:[G]-라벨링**은 각 latexmath:[v \in V]에 대해 항수가 일치하도록 즉 latexmath:[s(\ell(v)) = \mathrm{in}(v)], latexmath:[t(\ell(v)) = \mathrm{out}(v)]를 만족하는 함수 latexmath:[\ell \colon V \to G]입니다.
+
+**latexmath:[G] 위의 자유 프롭(free prop)** latexmath:[\mathbf{Free}(G)]는 사상 latexmath:[m \to n]으로서 모든 latexmath:[G]-라벨이 붙은 latexmath:[(m,n)]-포트 그래프를 가지는 프롭으로 정의합니다. 합성과 모노이드 구조는 포트 그래프 프롭 latexmath:[\mathbf{PG}]의 것과 같으며, 라벨링(latexmath:[\ell]들)은 그대로 함께 따라갑니다.
+
+latexmath:[\mathbf{Free}(G)]의 사상은 latexmath:[G]-라벨링이 갖춰진 포트 그래프 latexmath:[(V, \mathrm{in}, \mathrm{out}, \iota)]입니다. 포트 그래프를 그릴 때는 앞의 포트 그래프 예제와 마찬가지로 각 꼭짓점 latexmath:[v \in V]를 왼쪽에 latexmath:[\mathrm{in}(v)]개의 포트, 오른쪽에 latexmath:[\mathrm{out}(v)]개의 포트가 있는 상자로 그립니다. 배선 다이어그램에서는 라벨링 함수 latexmath:[\ell \colon V \to G]를 사용하여 상자에 (통상적인 의미의) 라벨을 붙입니다. 여러 상자에 같은 생성원 라벨이 붙을 수 있습니다. 예를 들어 latexmath:[G = \{f \colon 1 \to 1,\, g \colon 2 \to 2,\, h \colon 2 \to 1\}]이면 다음은 latexmath:[\mathbf{Free}(G)]의 사상 latexmath:[3 \to 2]입니다.
+
+image::p168_b01.png[Free(G)의 사상 3 -> 2 예시,width=70%,align=center]
+
+이 다이어그램에서 생성원 latexmath:[g]는 두 번 쓰였고, 생성원 latexmath:[f]는 전혀 쓰이지 않았습니다. 이는 전혀 문제없습니다.
+
+**예제.**
+공집합 latexmath:[\varnothing] 위의 자유 프롭은 latexmath:[\mathbf{Bij}]입니다. 각 사상은 latexmath:[V \to \varnothing] 꼴의 라벨링 함수를 가져야 하므로 반드시 latexmath:[V = \varnothing]이어야 하기 때문입니다. 따라서 유일한 latexmath:[(m,n)]-사상들은 latexmath:[(\varnothing, !, !, \sigma)]로 주어지는 포트 그래프들, 즉 latexmath:[\sigma \colon m \to n]이 전단사 함수인 경우들뿐입니다.
+
+**연습문제.**
+다음 프롭 시그니처를 생각해 봅시다.
+
+[stem]
+++++
+G := \{\rho_{m,n} \mid m, n \in \mathbb{N}\}, \qquad s(\rho_{m,n}) := m, \quad t(\rho_{m,n}) := n.
+++++
+
+즉 각 latexmath:[(m,n) \in \mathbb{N}^2]마다 생성 사상을 하나씩 가집니다. latexmath:[\mathbf{Free}(G)]가 앞서 정의한 포트 그래프의 프롭 latexmath:[\mathbf{PG}]임을 보이세요.
+
+자유 선순서 및 자유 범주와 마찬가지로, 자유 프롭 역시 바깥으로 나가는 사상에 관한 보편 성질로 특징지어집니다. 다음 명제는 앞선 자유 범주 연습문제와 비슷한 방식으로 증명할 수 있습니다.
+
+**명제.**
+시그니처 latexmath:[(G, s, t)] 위의 자유 프롭 latexmath:[\mathbf{Free}(G)]는 다음과 같은 성질을 가집니다. 임의의 프롭 latexmath:[\mathcal{C}]에 대해 프롭 함자 latexmath:[\mathbf{Free}(G) \to \mathcal{C}]들은 각 latexmath:[g \in G]를 latexmath:[\mathcal{C}]의 사상 latexmath:[s(g) \to t(g)]로 보내는 함수 latexmath:[G \to \mathcal{C}]들과 일대일 대응됩니다.
+
+**latexmath:[\mathbf{Free}(G)]의 사상을 기술하는 다른 방법.**
+포트 그래프는 시그니처 latexmath:[G] 위의 자유 프롭 사상을 생각하는 편리한 형식을 제공하지만, 유용한 또 다른 접근 방식이 있습니다. 이는 **구문론적(syntactic)** 접근으로, latexmath:[G]의 원소들을 포함한 몇 개의 기본 사상에서 출발하여 프롭의 기본 연산인 합성과 모노이드 곱으로 새 사상들을 귀납적으로 만들어 나갑니다. 때로는 모노이드 범주의 조건—예를 들어 결합법칙, 항등법칙, 함자성—때문에 두 사상이 반드시 같아야 하는 경우가 생기며, 그때는 충실하게 그 둘을 같다고 둡니다. 이 과정을 마치면 결과는 다시 자유 프롭 latexmath:[\mathbf{Free}(G)]가 됩니다. 이를 좀 더 형식적으로 만들어 봅시다.
+
+먼저 프롭 식(prop expression)의 개념이 필요합니다. 프롭 시그니처가 범주를 표시하는 데 쓰는 그래프에 대응한다면, 프롭 식은 그 그래프 안의 경로에 대응합니다.
+
+**정의 (프롭 식).**
+집합 latexmath:[G]와 함수 latexmath:[s, t \colon G \to \mathbb{N}]이 주어졌다고 합시다. latexmath:[m, n \in \mathbb{N}]에 대해 **latexmath:[G]-생성 프롭 식**, 또는 간단히 **식(expression)** latexmath:[e \colon m \to n]을 다음과 같이 귀납적으로 정의합니다.
+
+* 빈 사상 latexmath:[\mathrm{id}_0 \colon 0 \to 0], 항등 사상 latexmath:[\mathrm{id}_1 \colon 1 \to 1], 대칭 사상 latexmath:[\sigma \colon 2 \to 2]는 식입니다.footnote:[latexmath:[\sigma]는 두 선을 서로 교차시켜 바꾸는 "스왑(swap)" 기호로 생각할 수 있습니다.]
+* 생성원 latexmath:[g \in G]는 식 latexmath:[g \colon s(g) \to t(g)]입니다.
+* latexmath:[\alpha \colon m \to n]과 latexmath:[\beta \colon p \to q]가 식이면 latexmath:[\alpha + \beta \colon m + p \to n + q]도 식입니다.
+* latexmath:[\alpha \colon m \to n]과 latexmath:[\beta \colon n \to p]가 식이면 latexmath:[\alpha \,;\, \beta \colon m \to p]도 식입니다.
+
+latexmath:[G]에서의 식 전체 집합을 latexmath:[\mathrm{Expr}(G)]라 씁니다. latexmath:[e \colon m \to n]이 식이면 latexmath:[(m,n)]을 그 **항수(arity)**라 부릅니다.
+
+**예제.**
+latexmath:[G = \{f \colon 1 \to 1,\, g \colon 2 \to 2,\, h \colon 2 \to 1\}]이라 합시다. 그러면 다음은 모두 latexmath:[G]-생성 프롭 식입니다.
+
+* latexmath:[\mathrm{id}_1 \colon 1 \to 1],
+* latexmath:[f \colon 1 \to 1],
+* latexmath:[f \,;\, \mathrm{id}_1 \colon 1 \to 1],
+* latexmath:[h + \mathrm{id}_1 \colon 3 \to 2],
+* latexmath:[(h + \mathrm{id}_1) \,;\, \sigma \,;\, g \,;\, \sigma \colon 3 \to 2].
+
+latexmath:[G]-라벨 포트 그래프와 latexmath:[G]-생성 프롭 식은 모두 자유 프롭 latexmath:[\mathbf{Free}(G)]의 사상을 기술하는 방법입니다. 다만 latexmath:[G]-라벨 포트 그래프와 달리 서로 다른 두 latexmath:[G]-생성 프롭 식이 같은 사상을 나타낼 수 있다는 점에 유의해야 합니다. 예를 들어 범주의 항등 공리가 latexmath:[f \,;\, \mathrm{id}_1 = f]를 요구하므로 우리는 latexmath:[f \,;\, \mathrm{id}_1]과 latexmath:[f]를 같은 사상으로 간주하고자 합니다. 그럼에도 프롭의 정의에 포함된 어떤 공리가 두 식이 같아야 한다고 요구할 때에만 둘을 같다고 간주합니다. 다시 말해 자유 프롭은 latexmath:[G]로부터 프롭을 얻는 **최소한으로 제약된** 방법입니다.
+
+포트 그래프와 프롭 식이 모두 latexmath:[\mathbf{Free}(G)]의 사상을 기술하므로 둘 사이를 어떻게 변환하는지 궁금하실 것입니다. 포트 그래프를 프롭 식으로 바꾸는 방법은 다음과 같습니다. 수직선을 하나 상상하고 포트 그래프 위를 왼쪽에서 오른쪽으로 지나가게 합니다. 상자나 선의 교차 같은 "동작(action)"이 보일 때마다, 그 열에 있는 모든 상자 latexmath:[g], 모든 대칭 latexmath:[\sigma], 모든 직선 latexmath:[\mathrm{id}_1]의 합(latexmath:[+] 사용)을 적습니다. 마지막으로 이 동작 열들을 모두 순서대로 합성합니다. 예를 들어 아래 그림에는 네 개의 동작 열이 있습니다.
+
+image::p170_b01.png[네 개의 동작 열로 분해한 포트 그래프,width=70%,align=center]
+
+결과는 latexmath:[(g + \mathrm{id}_1) \,;\, (\mathrm{id}_1 + \sigma) \,;\, (\mathrm{id}_1 + g) \,;\, (h + \mathrm{id}_1)]입니다.
+
+**연습문제.**
+다시 생성원 latexmath:[G = \{f \colon 1 \to 1,\, g \colon 2 \to 2,\, h \colon 2 \to 1\}] 위의 자유 프롭을 생각해 봅시다. latexmath:[(f + \mathrm{id}_1 + \mathrm{id}_1) \,;\, (\sigma + \mathrm{id}_1) \,;\, (\mathrm{id}_1 + h) \,;\, \sigma \,;\, g]의 그림을 그려 보세요. 여기서 latexmath:[\sigma \colon 2 \to 2]는 대칭 사상입니다.
+
+두 프롭 식을 언제 같다고 간주해야 하는지 설명하는 또 다른 방법은, 둘이 같은 포트 그래프를 나타낼 때에만 같다고 말하는 것입니다. 어느 경우든 이러한 관점은 프롭 식 집합 위에 동치관계를 유도합니다. 특정 프롭 식들을 같다고 간주한다는 것은 곧 latexmath:[G] 위의 자유 프롭 사상들이 이 동치관계로 latexmath:[G]-생성 프롭 식 집합을 **상(quotient)**한 것임을 뜻합니다.
+
+==== 표시를 통한 프롭
+
+앞서 범주나 데이터베이스 스키마의 표시(presentation)가 그래프와 경로들 사이에 부과된 등식들로 이루어진다는 것을 보았습니다. 여기서도 마찬가지로, 사상들이 특정 등식을 따르는 프롭을 구성하고 싶을 때가 있습니다. 다만 단순한 경로가 아니라 우리가 같다고 두고 싶은 대상은 방금 정의한 프롭 식들입니다.
+
+**대략적 정의 (프롭의 표시).**
+프롭의 **표시(presentation)** latexmath:[(G, s, t, E)]는 집합 latexmath:[G], 함수 latexmath:[s, t \colon G \to \mathbb{N}], 그리고 각 latexmath:[(e_1, e_2) \in E]마다 latexmath:[e_1]과 latexmath:[e_2]가 같은 항수를 가지는 latexmath:[G]-생성 프롭 식 쌍들의 집합 latexmath:[E \subseteq \mathrm{Expr}(G) \times \mathrm{Expr}(G)]입니다. latexmath:[G]를 생성원 집합이라 하고, latexmath:[E]를 표시의 **등식(equation)** 집합이라 합니다.footnote:[우리가 등식이라 부르는 latexmath:[E]의 원소들은 전통적으로 "관계(relation)"라 불립니다. 곧 강제될 등식 latexmath:[e_1 = e_2]를 나타내는 것으로 latexmath:[(e_1, e_2) \in E]를 생각합니다.]
+
+표시 latexmath:[(G, s, t, E)]로 **표시되는(presented)** 프롭 latexmath:[\mathcal{G}]는 사상이 latexmath:[\mathrm{Expr}(G)]의 원소이되, latexmath:[(e_1, e_2) \in E]인 등식 latexmath:[e_1 = e_2]들과 대칭 엄격 모노이드 범주의 공리들로 상(quotient)한 프롭입니다.
+
+**참고.**
+표시 latexmath:[(G, s, t, E)]가 주어졌을 때, 프롭 latexmath:[\mathcal{G}]가 "바깥으로 나가는 사상"에 관한 보편 성질을 가진다는 것을 보일 수 있습니다. 즉, latexmath:[\mathcal{G}]에서 다른 임의의 프롭 latexmath:[\mathcal{C}]로 가는 프롭 함자들은 다음 두 조건을 만족하면서 latexmath:[G]를 latexmath:[\mathcal{C}]의 사상 집합으로 보내는 함수 latexmath:[f]들과 일대일 대응됩니다.
+
+* 모든 latexmath:[g \in G]에 대해 latexmath:[f(g)]는 사상 latexmath:[s(g) \to t(g)]입니다.
+* 모든 latexmath:[(e_1, e_2) \in E]에 대해 latexmath:[\mathcal{C}]에서 latexmath:[f(e_1) = f(e_2)]가 성립합니다. 여기서 latexmath:[f(e)]는 식 latexmath:[e]의 각 생성원에 latexmath:[f]를 적용한 뒤 latexmath:[\mathcal{C}]에서 합성하여 얻는 사상을 뜻합니다.
+
+**연습문제.**
+앞선 자유 프롭 정의에서 정의한 생성원 latexmath:[(G, s, t)] 위의 자유 프롭은, 방금 대략적 정의에서 정의한 관계가 없는 표시 latexmath:[(G, s, t, \varnothing)]로 표시되는 프롭과 완전히 같은 것일까요? 아니면 어딘가 미묘한 차이가 있을까요?
+
+=== 단순화된 신호 흐름 그래프
+
+이제 다시 신호 흐름 그래프(signal flow graph)로 돌아와 프롭(prop)의 언어로 표현해 봅시다. 먼저 피드백이 없는 단순화된 형태(지금까지 다룬 유일한 형태)를 살펴본 뒤, 이후 소절에서 통상적인 신호 흐름 그래프로 확장하겠습니다. 다만 그러기 전에 신호(signal)가 무엇을 뜻하는지 먼저 말해야 하며, 이 과정에서 "리그(rig)"라는 대수(algebra) 구조로 들어가게 됩니다. 신호 흐름 그래프 자체는 그다음 소절에서 다룹니다.
+
+==== 리그
+
+신호는 증폭될 수 있고, 서로 더해질 수 있습니다. 덧셈과 증폭은 다음과 같은 분배법칙으로 상호작용합니다. 즉, 두 신호를 더한 다음 어떤 양 latexmath:[a]만큼 증폭하는 것은 두 신호를 각각 latexmath:[a]만큼 증폭한 뒤 결과를 더하는 것과 같아야 합니다.
+
+가능한 모든 증폭의 모음은 다음과 같이 정의되는 **리그(rig)**footnote:[리그는 **반환(semi-ring)**이라고도 알려져 있습니다.]라는 구조를 이룬다고 생각할 수 있습니다.
+
+**정의 5.37.**
+**리그(rig)**는 튜플 latexmath:[(R, 0, +, 1, *)]로서, 여기서 latexmath:[R]은 집합, latexmath:[0, 1 \in R]은 원소, latexmath:[+, * \colon R \times R \to R]은 함수이며, 다음 조건을 만족합니다.
+
+. latexmath:[(R, +, 0)]은 가환 모노이드(commutative monoid)입니다.
+. latexmath:[(R, *, 1)]은 모노이드(monoid)입니다.footnote:[여기서 latexmath:[(R, *, 1)]이 가환일 필요는 요구하지 않았다는 점에 유의하십시오. 가환이 아닌 자연스러운 예는 아래 행렬 리그 예제에서 보게 됩니다.]
+. 모든 latexmath:[a, b, c \in R]에 대하여 latexmath:[a * (b + c) = a * b + a * c]이고 latexmath:[(a + b) * c = a * c + b * c]입니다.
+. 모든 latexmath:[a \in R]에 대하여 latexmath:[a * 0 = 0 = 0 * a]입니다.
+
+우리는 이미 리그의 예를 많이 만나 보았습니다.
+
+**예제 5.38.**
+자연수는 리그 latexmath:[(\mathbb{N}, 0, +, 1, *)]를 이룹니다.
+
+**예제 5.39.**
+불리언(Booleans)은 리그 latexmath:[(\mathbb{B}, \mathrm{false}, \vee, \mathrm{true}, \wedge)]를 이룹니다.
+
+**예제 5.40.**
+임의의 퀀탈(quantale) latexmath:[\mathcal{V} = (V, \leq, I, \otimes)]은 리그 latexmath:[(V, 0, \vee, I, \otimes)]을 결정합니다. 여기서 latexmath:[0 = \bigvee \varnothing]는 빈 이음(empty join)입니다.
+
+**예제 5.41.**
+latexmath:[R]이 리그이고 latexmath:[n \in \mathbb{N}]이 임의의 자연수라면, latexmath:[R]의 원소로 이루어진 latexmath:[(n \times n)] 행렬의 집합 latexmath:[\mathbf{Mat}_n(R)]은 리그를 이룹니다. 행렬 latexmath:[M \in \mathbf{Mat}_n(R)]은 함수 latexmath:[M \colon \underline{n} \times \underline{n} \to R]입니다. 행렬의 덧셈 latexmath:[M + N]은 latexmath:[(M + N)(i, j) := M(i, j) + N(i, j)]로 정의되며, 곱셈 latexmath:[M * N]은 latexmath:[(M * N)(i, j) := \sum_{k \in \underline{n}} M(i, k) * N(k, j)]로 정의됩니다. 영행렬(0-matrix)은 모든 latexmath:[i, j \in \underline{n}]에 대하여 latexmath:[0(i, j) := 0]입니다. 일반적으로 latexmath:[\mathbf{Mat}_n(R)]은 가환이 아님에 유의하십시오.
+
+**연습문제 5.42.**
+
+. 앞선 예제에서 임의의 리그 latexmath:[R]에 대해 집합 latexmath:[\mathbf{Mat}_n(R)]이 리그를 이룬다고 말했습니다. 이 리그의 곱셈 항등원 latexmath:[1 \in \mathbf{Mat}_n(R)]은 무엇입니까?
+. 또한 latexmath:[\mathbf{Mat}_n(R)]이 일반적으로 가환이 아니라고 했습니다. latexmath:[n]을 하나 골라 자연수 리그 latexmath:[\mathbb{N}]에 대해 latexmath:[\mathbf{Mat}_n(\mathbb{N})]이 가환이 아님을 보이십시오.
+
+다음은 "환(ring)"이라는 대수 구조에 익숙한 독자를 위한 예제입니다.
+
+**예제.**
+모든 환(ring)은 리그를 이룹니다. 특히 실수 latexmath:[(\mathbb{R}, 0, +, 1, *)]는 리그입니다. 환과 리그의 차이는, 환은 리그의 모든 성질에 더해 덧셈 역원 즉 **음수(negatives)**를 가져야 한다는 점입니다. 리그(rig)는 **음수(n)**가 없는 환(ri**n**g)이라고 기억하는 경우가 많습니다.
+
+==== 신호 흐름 그래프의 도상학
+
+신호 흐름 그래프는 신호가 리그 latexmath:[R]의 원소들에 의해 얼마나 증폭되는지 추적하는 도구입니다. 반드시 그래야만 하는 것은 아니지만,footnote:[아래 내용이 성립하기 위한 필수 조건은 신호가 latexmath:[R]-가군(latexmath:[R]-module) latexmath:[M]의 값을 갖는 것입니다. 여기서는 이를 다루지 않고 latexmath:[M = R]이라는 더 단순한 조건을 유지하겠습니다.] 당분간 신호 자체도 같은 리그 latexmath:[R]의 원소라고 가정하고, latexmath:[R]의 원소를 **신호(signal)**라고 부르겠습니다.
+
+어떤 값 latexmath:[a \in R]에 의한 신호의 증폭은 간단히 왼쪽 선으로 들어온 신호가 latexmath:[a]가 적힌 흰색 상자 아이콘을 통과해 latexmath:[a]배가 되어 오른쪽 선으로 출력되는 **스칼라 곱셈(scalar multiplication)** 도상으로 표현합니다.
+
+하지만 단일 신호의 증폭보다 더 흥미로운 것은 신호들 사이의 상호작용입니다. 신호 흐름 그래프에는 다음과 같은 네 가지 중요한 아이콘이 더 있습니다.
+
+* **복사(copy)**: 왼쪽에서 하나의 입력 신호를 받아 오른쪽의 두 선 모두에 같은 값을 출력하는 검은색 점(입력 1, 출력 2)입니다. 이는 정보 이론 소절의 "복사" 연산과 본질적으로 같습니다.
+* **폐기(discard)**: 어떤 신호든 입력으로 받아 아무것도 출력하지 않는 검은색 점(입력 1, 출력 0)입니다. 이는 제조 소절의 "폐기" 연산과 본질적으로 같습니다.
+* **덧셈(add, +)**: 두 개의 입력 신호를 받아 이를 더해 하나의 출력 신호를 내놓는 흰색 점(입력 2, 출력 1)입니다.
+* **영 신호(zero, 0)**: 입력은 없지만 항상 리그의 latexmath:[0] 원소를 출력하는 흰색 점(입력 0, 출력 1)입니다.
+
+이러한 아이콘을 사용하면 더 복잡한 신호 흐름 그래프를 구성할 수 있습니다. 어떤 신호 흐름 그래프가 수행하는 연산을 계산하려면, 앞선 아이콘의 출력을 다음 아이콘의 입력에 꽂으면서 위 해석에 따라 경로를 그대로 추적하면 됩니다.
+
+예를 들어, 스칼라가 자연수인 리그 latexmath:[R = \mathbb{N}]을 생각해 봅시다. 서론의 식 (5.1)에서 보았던 신호 흐름 그래프를 떠올려 보십시오.
+
+image::p173_b01.png[서론의 신호 흐름 그래프,width=70%,align=center]
+
+앞서 설명했듯이, 이 그래프는 두 개의 입력 신호 latexmath:[x]와 latexmath:[y]를 받아 두 개의 출력 신호 latexmath:[a = 15x]와 latexmath:[b = 3x + 21y]를 반환합니다.
+
+값이 그래프를 따라 앞으로 흐르며 처리되는 과정을 직접 추적하는 것 외에도, 경로에 대해 합을 취함으로써 이 값들을 계산할 수 있습니다. 더 명시적으로 말하면, 주어진 입력 선이 주어진 출력 선에 기여하는 정도를 얻으려면, 두 선을 잇는 **모든 경로 latexmath:[p]에 대하여** 그 경로를 따른 총 증폭량을 모두 더하면 됩니다.
+
+예를 들어, 위쪽 입력에서 위쪽 출력으로 가는 경로는 하나뿐입니다. 이 경로에서 신호는 먼저 복사되어(이는 값에 영향을 주지 않습니다), 다음으로 5만큼 증폭되고, 마지막으로 3만큼 증폭됩니다. 따라서 첫 번째 입력 신호가 latexmath:[x]라면, 이는 첫 번째 출력에 latexmath:[15x]를 기여합니다. 아래쪽 입력에서 위쪽 출력으로 가는 경로는 없으므로(경로를 거꾸로 거슬러 가는 것은 허용되지 않습니다), 첫 번째 출력의 신호는 정확히 latexmath:[15x]입니다. 반면 두 입력 모두 아래쪽 출력에 기여합니다. 실제로 각 입력에서 아래쪽 출력으로 가는 경로가 두 개씩 있으므로 각 입력은 두 가지 방식으로 기여합니다. 따라서 위쪽 입력은 latexmath:[3x = x + 2x]를 기여하고, 아래쪽 입력은 추가로 latexmath:[*7] 증폭을 거치므로 latexmath:[21y]를 기여합니다.
+
+**연습문제 5.43.**
+다음 신호 흐름 그래프는 두 자연수 latexmath:[x]와 latexmath:[y]를 입력으로 받아 두 개의 출력 신호를 생성합니다. 두 출력 신호는 무엇입니까?
+
+image::p174_b01.png[연습문제 5.43의 신호 흐름 그래프,width=70%,align=center]
+
+**예제.**
+이 예제는 미분방정식에 어느 정도 익숙한 독자를 위한 것입니다. 선형 미분방정식 계는 입자의 움직임을 지정하는 간단한 방법을 제공합니다. 예를 들어 3차원 공간에서의 위치 latexmath:[(x, y, z)]가 다음 방정식으로 결정되는 입자를 생각해 봅시다.
+
+[stem]
+++++
+\begin{aligned}
+\dot{x} + 3\ddot{y} - 2z &= 0 \\
+\ddot{y} + 5\dot{z} &= 0
+\end{aligned}
+++++
+
+라플라스 변환(Laplace transform)으로 알려진 도구를 사용하면 이를 "미분한다"는 뜻의 형식적 변수 latexmath:[D]를 포함하는 선형 계로 바꿀 수 있습니다. 그러면 이 계는 다음과 같이 됩니다.
+
+[stem]
+++++
+\begin{aligned}
+Dx + 3D^2 y - 2z &= 0 \\
+D^2 y + 5Dz &= 0
+\end{aligned}
+++++
+
+그리고 이는 다음 신호 흐름 그래프로 표현할 수 있습니다.
+
+image::p174_b02.png[미분방정식 계의 신호 흐름 그래프,width=65%,align=center]
+
+**자유 프롭의 사상으로서의 신호 흐름 그래프.**
+프롭을 이용하면 단순화된 신호 흐름 그래프를 형식적으로 정의할 수 있습니다.
+
+**정의 5.45.**
+latexmath:[R]이 리그라고 합시다. 다음과 같은 생성원 집합 latexmath:[G_R]을 생각합니다.
+
+[stem]
+++++
+G_R := \{\mathrm{add},\, \mathrm{zero},\, \mathrm{copy},\, \mathrm{discard}\} \cup \{\mathrm{scalar}_a \mid a \in R\}
+++++
+
+그리고 latexmath:[s, t \colon G_R \to \mathbb{N}]을 각각 생성원 아이콘의 왼쪽과 오른쪽에 매달린 선의 개수로 정의합니다. **단순화된 신호 흐름 그래프(simplified signal flow graph)**는 이 생성원 집합 latexmath:[G_R] 위의 자유 프롭(free prop) latexmath:[\mathbf{Free}(G_R)]의 사상(morphism)입니다. 우리는 latexmath:[\mathbf{SFG}_R := \mathbf{Free}(G_R)]으로 정의합니다.
+
+당분간은 우리가 아는 신호 흐름 그래프가 이것뿐이므로 "단순화된"이라는 말은 생략하겠습니다. 피드백까지 포함한 완전한 형태의 신호 흐름 그래프는 다음 절에서 다시 다루겠습니다.
+
+**예제.**
+배선도(wiring diagram) 및 포트 그래프(port graph)의 표현 방식과 더 일관되게 맞추려면, latexmath:[\mathbf{Free}(G_R)]의 사상은 조금 다르게 그려져야 합니다. 예를 들어 엄밀히 말해 연습문제 5.43의 신호 흐름 그래프는 다음과 같이 그려야 합니다.
+
+image::p175_b01.png[상자로 둘러싼 생성원으로 그린 신호 흐름 그래프,width=75%,align=center]
+
+상자에 latexmath:[G_R]의 원소를 표기하기로 약속했기 때문입니다. 하지만 상자를 제거하고 연습문제 5.43처럼 그 안의 아이콘만 보는 것이 눈에 훨씬 편하므로, 앞으로도 그런 방식으로 다이어그램을 그리겠습니다.
+
+더 중요한 점은, 프롭이 신호 흐름 그래프의 **의미론(semantics)**을 이해하기 위한 언어를 제공한다는 것입니다. 신호 흐름 그래프 자체는 자유 프롭의 사상이지만, 프롭 표시(presentation)에서처럼 프롭에 방정식을 추가하면 신호가 흐르는 모형 안에서의 의미가 드러납니다. 이 방정식들은 두 신호 흐름 그래프가 신호에 대해 언제 같은 방식으로 작용하는지 알려 줍니다. 예를 들어 다음 두 신호 흐름 그래프는 모두 같은 행동을 표현합니다.
+
+image::p175_b02.png[복사의 결합법칙을 나타내는 동치인 두 신호 흐름 그래프,width=65%,align=center]
+
+즉, 하나의 입력 신호가 두 번 복사되어 동일한 입력 신호 세 개가 출력됩니다.
+
+두 신호 흐름 그래프 latexmath:[S, T]가 거의 같고, 유일한 차이가 어느 한 곳에서 위 그림의 왼쪽을 오른쪽으로 바꾼 것뿐이라면, latexmath:[S]와 latexmath:[T]는 같은 행동을 가집니다. 물론 신호 흐름 그래프에 적용해도 그 행동을 바꾸지 않는 다른 치환들도 존재합니다. 우리의 다음 목표는 이러한 치환들에 대한 완전한 기술(description)을 찾는 것입니다.
+
+==== 리그 위의 행렬 프롭
+
+신호 흐름 그래프는 행렬과 밀접하게 관련되어 있습니다. 앞선 장들에서는 퀀탈 latexmath:[\mathcal{V}](모든 이음을 가지는 닫힌 모노이달 선순서)에 값을 갖는 행렬이 프로함자(profunctor)처럼 서로 연결된 점들과 그 사이의 연결 체계를 어떻게 나타내는지 살펴보았습니다. 퀀탈은 행렬 곱셈이 제대로 작동하는 데 필요한 구조와 공리를 제공해 주었습니다. 그런데 우리는 퀀탈이 리그의 예라는 것을 이미 알고 있으며, 사실 행렬 곱셈은 임의의 리그 latexmath:[R]에서도 잘 정의됩니다. 앞서 고정된 latexmath:[n \in \mathbb{N}]에 대해 latexmath:[R]의 원소로 이루어진 latexmath:[(n \times n)] 행렬들의 집합 latexmath:[\mathbf{Mat}_n(R)]이 자연스럽게 리그를 이룬다고 설명했습니다. 한 걸음 더 나아가 **모든** 행렬을 하나의 대수 구조로 모으면 무엇이 될까요? 그 결과가 바로 프롭입니다!
+
+latexmath:[R]에 값을 갖는 **latexmath:[(m \times n)] 행렬 latexmath:[M]**은 함수 latexmath:[M \colon (\underline{m} \times \underline{n}) \to R]입니다. latexmath:[(m \times n)] 행렬 latexmath:[M]과 latexmath:[(n \times p)] 행렬 latexmath:[N]이 주어지면, 둘의 **합성(composite)**은 임의의 latexmath:[a \in \underline{m}]과 latexmath:[c \in \underline{p}]에 대해 다음과 같이 정의되는 latexmath:[(m \times p)] 행렬 latexmath:[M \,;\, N]입니다.
+
+[stem]
+++++
+(M \,;\, N)(a, c) := \sum_{b \in \underline{n}} M(a, b) * N(b, c)
+++++
+
+여기서 latexmath:[\sum_{b \in \underline{n}}]은 여느 때와 같이 리그 latexmath:[R]의 덧셈 연산 latexmath:[+]를 반복 적용하는 것을 뜻합니다.
+
+[NOTE]
+====
+관례적으로 행렬 latexmath:[A]가 벡터 latexmath:[v]에 작용할 때는 latexmath:[v]를 열벡터(column vector)로 두고 latexmath:[Av] 순서로 곱합니다. 그러나 이 책의 합성 규약에 맞추어, 우리는 latexmath:[v]를 행벡터(row vector)로 두고 반대 순서인 latexmath:[v \,;\, A]를 사용합니다. 예를 들어 아래 생성원들의 행렬 해석 표에서 이 규약이 암묵적으로 사용됩니다.
+====
+
+**정의 5.48.**
+latexmath:[R]이 리그라고 합시다. **latexmath:[R]-행렬의 프롭(prop of latexmath:[R]-matrices)** latexmath:[\mathbf{Mat}(R)]은 사상 latexmath:[m \to n]이 latexmath:[R]에 값을 갖는 latexmath:[(m \times n)] 행렬인 프롭으로 정의합니다. 사상의 합성은 위 행렬 곱셈 공식으로 주어집니다. 모노이달 곱은 행렬의 직합(direct sum)으로 주어집니다. 즉, 행렬 latexmath:[A \colon m \to n]과 latexmath:[B \colon p \to q]가 주어지면, latexmath:[A + B \colon m + p \to n + q]를 다음 블록 행렬로 정의합니다.
+
+[stem]
+++++
+\begin{pmatrix}
+A & 0 \\
+0 & B
+\end{pmatrix}
+++++
+
+여기서 각 latexmath:[0]은 적절한 크기(latexmath:[m \times q]와 latexmath:[p \times n])의 영행렬을 나타냅니다. 우리는 행렬 곱셈과 직합의 임의의 조합을 행렬의 **상호연결(interconnection)**이라고 부릅니다.
+
+**연습문제 5.49.**
+latexmath:[A]와 latexmath:[B]가 latexmath:[\mathbb{N}]에 값을 갖는 다음과 같은 행렬이라고 합시다.
+
+[stem]
+++++
+A = \begin{pmatrix}
+3 & 3 & 1 \\
+2 & 0 & 4
+\end{pmatrix}
+\qquad
+B = \begin{pmatrix}
+2 & 5 & 6 & 1
+\end{pmatrix}
+++++
+
+직합 행렬 latexmath:[A + B]는 무엇입니까?
+
+==== 신호 흐름 그래프를 행렬로 바꾸기
+
+이제 각 신호 흐름 그래프의 뜻, 즉 **의미론(semantics)**을 말할 때 정확히 무엇을 의미하는지 더 신중하게 생각해 봅시다. 여기에는 행렬을 사용하겠습니다.
+
+image::p177_b01.png[행렬로 변환할 서론의 신호 흐름 그래프,width=70%,align=center]
+
+위와 같은 예제(서론의 식 (5.1)에서 다시 가져옴)에서 출력 선 latexmath:[a]와 latexmath:[b]로 나오는 신호는 입력 값 latexmath:[x]와 latexmath:[y]가 증폭된 값들의 특정한 합으로 주어집니다. 만약 입력과 출력 신호만 측정할 수 있고 그 사이에서 일어나는 일은 전혀 신경 쓰지 않는다면, 각 신호 흐름 그래프는 증폭률의 행렬 하나로 축약해도 무방합니다. 서론의 신호 흐름 그래프는 (자세한 표시를 위해) 아래 왼쪽 표로, 혹은 문맥상 라벨이 분명하다면 오른쪽 행렬로 나타낼 수 있습니다.
+
+[cols="1,1,1",options="header",width="45%",align="center"]
+|===
+| | latexmath:[a] | latexmath:[b]
+| latexmath:[x] | 15 | 3
+| latexmath:[y] | 0 | 21
+|===
+
+[stem]
+++++
+\begin{pmatrix}
+15 & 3 \\
+0 & 21
+\end{pmatrix}
+++++
+
+**모든 신호 흐름 그래프는 행렬로 해석될 수 있습니다.**
+앞서 정의한 생성원 집합 latexmath:[G_R]의 각 원소를 행렬로 해석하여 아래 표에 다시 정리했습니다. 예를 들어 latexmath:[a \in R]에 의한 증폭은 latexmath:[1 \times 1] 행렬 latexmath:[(a) \colon 1 \to 1]로 해석합니다. 이는 입력 latexmath:[x \in R]을 받아 latexmath:[a * x]를 반환하는 연산입니다. 마찬가지로 덧셈 아이콘은 latexmath:[2 \times 1] 행렬 latexmath:[\binom{1}{1}]로 해석합니다. 이는 두 입력 latexmath:[x]와 latexmath:[y]로 이루어진 행벡터를 받아 latexmath:[x + y]를 반환하는 연산입니다. 각 생성원의 해석을 표로 정리하면 다음과 같습니다.
+
+image::p177_b03.png[각 생성원 아이콘의 행렬 해석 표,width=70%,align=center]
+
+영 신호와 폐기 모두 빈 행렬로 표현되지만, 차원이 서로 다르다는 점에 유의하십시오. 선형대수학에서는 다양한 latexmath:[n]에 대해 latexmath:[0 \times n] 또는 latexmath:[n \times 0] 꼴의 행렬을 서로 다르게 취급하는 일이 흔치 않지만, 회계 관리(bookkeeping) 목적을 위해 이들을 구별해 둘 수 있습니다. 즉, 임의의 latexmath:[n]에 대해 latexmath:[0 \times 3] 행렬에 latexmath:[3 \times n] 행렬을 곱할 수는 있지만, latexmath:[2 \times n] 행렬을 곱할 수는 없습니다.
+
+신호 흐름 그래프는 자유 프롭의 사상이므로, 위 표만으로도 임의의 신호 흐름 다이어그램을 행렬로 해석할 수 있음을 보이기에 충분합니다.
+
+**정리 5.52.**
+생성원 latexmath:[g \in G_R]의 아이콘을 위 표에 기술된 행렬로 보내는 프롭 함자(prop functor) latexmath:[S \colon \mathbf{SFG}_R \to \mathbf{Mat}(R)]가 존재합니다.
+
+**증명.**
+자유 프롭의 보편 성질(universal property)로부터 즉시 따라 나옵니다.
+
+이제 임의의 신호 흐름 그래프 latexmath:[g]로부터 행렬 latexmath:[S(g)]를 구성했습니다. 하지만 이 행렬을 어떻게 명시적으로 만들어 낼 수 있을까요? 서론의 신호 흐름 그래프 예제와 생성원 정의 모두에서 대응하는 행렬의 크기는 latexmath:[m \times n](여기서 latexmath:[m]은 입력의 수, latexmath:[n]은 출력의 수)이었고, latexmath:[(i, j)]번째 성분은 latexmath:[i]번째 입력이 latexmath:[j]번째 출력에 기여하는 증폭률을 나타냈습니다. 함자 latexmath:[S]가 일반적으로 이렇게 작동하기를 기대할 수 있는데, 실제로 그럴까요? 우리는 함자 latexmath:[S]를 얻기 위해 자유 구성의 보편 성질이라는 큰 망치를 사용했습니다. 이제 다음 목표는 그것이 기대한 대로 작동하는지 확인하는 것입니다. 이는 곧 살펴보듯 프롭 표현식 집합 위의 귀납법(induction)을 사용하는 문제입니다.footnote:[수학적 귀납법은 도미노 넘어뜨리기에 비유할 수 있는 형식적 증명 기법입니다. 시작 도미노를 모두 쓰러뜨릴 수 있고, 앞선 도미노가 쓰러지면 각 도미노도 반드시 쓰러진다고 확신할 수 있다면, 결국 모든 도미노가 쓰러질 것이라고 확신할 수 있습니다. 더 엄밀한 설명이나 아래 명제의 증명이 어떻게 진정한 귀납법의 사례인지 이해하고 싶다면 친절한 동네 수학자에게 물어보십시오!]
+
+**명제 5.53.**
+latexmath:[g]가 latexmath:[m]개의 입력과 latexmath:[n]개의 출력을 갖는 신호 흐름 그래프라고 합시다. 행렬 latexmath:[S(g)]는 latexmath:[(i, j)]번째 성분이 latexmath:[i]번째 입력이 latexmath:[j]번째 출력에 기여하는 증폭률을 나타내는 latexmath:[(m \times n)] 행렬입니다.
+
+**증명.**
+임의의 latexmath:[G_R]-생성 프롭 표현식은 다음 두 규칙을 사용하여 사상 latexmath:[\mathrm{id}_0 \colon 0 \to 0], latexmath:[\mathrm{id}_1 \colon 1 \to 1], latexmath:[\sigma \colon 2 \to 2], 그리고 latexmath:[G_R]의 생성원들로부터 만들어집니다.
+
+* latexmath:[\alpha \colon m \to n]과 latexmath:[\beta \colon p \to q]가 표현식이면 latexmath:[(\alpha + \beta) \colon (m + p) \to (n + q)]도 표현식입니다.
+* latexmath:[\alpha \colon m \to n]과 latexmath:[\beta \colon n \to p]가 표현식이면 latexmath:[\alpha \,;\, \beta \colon m \to p]도 표현식입니다.
+
+정리 5.52에 의해 latexmath:[S]는 프롭 함자이므로 항등 사상, 합성, 모노이달 곱, 대칭을 보존해야 합니다. 먼저 latexmath:[g]가 latexmath:[\mathrm{id}_0], latexmath:[\mathrm{id}_1], latexmath:[\sigma]일 때 명제가 참임을 보이겠습니다.
+
+빈 신호 흐름 그래프 latexmath:[\mathrm{id}_0 \colon 0 \to 0]은 유일한 (빈) 행렬 latexmath:[() \colon 0 \to 0]으로 보내져야 합니다. 사상 latexmath:[\mathrm{id}_1], latexmath:[\sigma], 그리고 latexmath:[a \in R]에 의한 스칼라 증폭은 각각 항등 행렬, 교환(swap) 행렬, 스칼라 행렬 latexmath:[(a)]로 사상됩니다.
+
+[stem]
+++++
+\mathrm{id}_1 \;\mapsto\; \begin{pmatrix} 1 \end{pmatrix}
+\qquad
+\sigma \;\mapsto\; \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}
+\qquad
+\mathrm{scalar}_a \;\mapsto\; \begin{pmatrix} a \end{pmatrix}
+++++
+
+각 경우마다 latexmath:[(i, j)]번째 성분은 latexmath:[i]번째 입력이 latexmath:[j]번째 출력에 기여하는 증폭률을 정확히 제공합니다.
+
+이제 명제가 latexmath:[\alpha \colon m \to n]과 latexmath:[\beta \colon p \to q]에 대해 성립할 때, (i) latexmath:[\alpha \,;\, \beta](latexmath:[n = p]인 경우)와 (ii) latexmath:[\alpha + \beta](일반적인 경우)에 대해서도 성립함을 보이면 됩니다.
+
+(i)을 증명하기 위해 latexmath:[\alpha \,;\, \beta]의 다음 그림을 생각해 봅시다.
+
+image::p179_b01.png[신호 흐름 그래프의 합성,width=70%,align=center]
+
+여기서 latexmath:[\alpha \colon m \to n]과 latexmath:[\beta \colon n \to q]는 명제를 만족한다고 가정한 신호 흐름 그래프입니다. latexmath:[\alpha \,;\, \beta]의 latexmath:[i]번째 입력과 latexmath:[k]번째 출력을 생각해 보고, 이를 간단히 latexmath:[i]와 latexmath:[k]라고 부릅시다. 우리는 latexmath:[i]가 latexmath:[k]에 기여하는 증폭률이 latexmath:[i]에서 latexmath:[k]로 가는 모든 경로에 대해 각 경로의 증폭률을 더한 값임을 보이고 싶습니다. 이를 위해 어떤 latexmath:[j \in \underline{n}]을 하나 고정하고, latexmath:[j]를 거쳐 latexmath:[i]에서 latexmath:[k]로 가는 경로들을 살펴봅시다. 리그 latexmath:[R]의 분배법칙에 의해, latexmath:[j]를 거쳐 latexmath:[i]에서 latexmath:[k]로 가는 총 증폭률은 latexmath:[i]에서 latexmath:[j]로 가는 모든 경로의 총 증폭률과 latexmath:[j]에서 latexmath:[k]로 가는 모든 경로의 총 증폭률의 곱입니다. latexmath:[i]에서 latexmath:[k]로 가는 모든 경로는 반드시 latexmath:[\alpha]의 어떤 latexmath:[j]번째 출력(이자 latexmath:[\beta]의 latexmath:[j]번째 입력)을 지나야 하므로, latexmath:[i]가 latexmath:[k]에 기여하는 총 증폭률은 다음과 같습니다.
+
+[stem]
+++++
+\sum_{j \in \underline{n}} \alpha(i, j) * \beta(j, k)
+++++
+
+이는 정확히 프롭 latexmath:[\mathbf{Mat}(R)]에서의 합성 latexmath:[S(\alpha) \,;\, S(\beta)]인 행렬 곱셈 공식입니다. 따라서 latexmath:[\alpha]와 latexmath:[\beta]가 명제를 만족하면 latexmath:[\alpha \,;\, \beta]도 명제를 만족합니다.
+
+(ii)의 증명은 더 직접적입니다. 신호 흐름 그래프의 모노이달 곱 latexmath:[\alpha + \beta]는 다음과 같이 생겼습니다.
+
+image::p179_b02.png[신호 흐름 그래프의 모노이달 곱,width=70%,align=center]
+
+새로운 경로는 전혀 생성되지 않으며, 유일한 변화는 입력과 출력에 번호를 다시 매기는 것뿐입니다. 특히 latexmath:[\alpha]의 latexmath:[i]번째 입력은 latexmath:[\alpha + \beta]의 latexmath:[i]번째 입력이 되고, latexmath:[\alpha]의 latexmath:[j]번째 출력은 latexmath:[\alpha + \beta]의 latexmath:[j]번째 출력이 되며, latexmath:[\beta]의 latexmath:[i]번째 입력은 latexmath:[\alpha + \beta]의 latexmath:[(m + i)]번째 입력이, latexmath:[\beta]의 latexmath:[j]번째 출력은 latexmath:[\alpha + \beta]의 latexmath:[(n + j)]번째 출력이 됩니다. 이는 latexmath:[(i, j)]번째 성분이 latexmath:[i]번째 입력이 latexmath:[j]번째 출력에 기여하는 증폭률인 행렬이 latexmath:[S(\alpha) + S(\beta) = S(\alpha + \beta)]임을 뜻합니다. 이로써 명제가 증명됩니다.
+
+**연습문제 5.55.**
+
+. 다음 신호 흐름 그래프는 어떤 행렬을 나타냅니까?
+
+image::p179_b03.png[연습문제 5.55의 첫 번째 신호 흐름 그래프,width=35%,align=center]
+
+. 다음 신호 흐름 그래프는 어떤 행렬을 나타냅니까?
+
+image::p180_b01.png[연습문제 5.55의 두 번째 신호 흐름 그래프,width=35%,align=center]
+
+. 두 행렬은 같습니까?
+
+==== 함자적 의미론이라는 아이디어
+
+방금 배운 내용을 잠시 멈추고 되돌아봅시다. 첫째, 신호 흐름 다이어그램은 어떤 프롭의 사상입니다. 이는 기존의 신호 흐름 다이어그램으로부터 새로운 것을 만들어 내는 두 가지 특별한 연산, 즉 합성(직렬 연결)과 모노이달 곱(병렬 연결)을 갖고 있음을 뜻합니다. 우리는 이것을 신호 흐름 다이어그램의 "문법(grammar)" 또는 "구문론(syntax)"을 지정하는 것으로 생각할 수 있습니다.
+
+하나의 언어로서 신호 흐름 그래프는 구문론뿐만 아니라 의미론도 가집니다. 즉, 각 신호 흐름 다이어그램은 행렬로 해석될 수 있습니다. 게다가 행렬도 같은 문법적 구조를 가집니다. 행렬은 프롭을 이루며, 합성과 모노이달 곱을 사용하여 기존 행렬로부터 새로운 행렬을 만들 수 있습니다. 우리는 앞선 정리에서 의미론적 해석이 신호 흐름 그래프의 프롭에서 행렬의 프롭으로 가는 프롭 함자임을 보임으로써 이 그림을 완성했습니다. 따라서 행렬은 신호 흐름 다이어그램에 대한 **함자적 의미론(functorial semantics)**을 제공한다고 말합니다.
+
+함자적 의미론은 합성성(compositionality)의 핵심적인 발현입니다. 이는 큰 신호 흐름 그래프 latexmath:[g]의 행렬 의미 latexmath:[S(g)]를 다음 절차로 계산할 수 있음을 말해 줍니다.
+
+. latexmath:[g]를 작은 조각들로 나눕니다.
+. 각 조각에 대해 매우 단순한 행렬을 계산합니다.
+. 행렬 곱셈과 직합을 사용하여 조각들을 다시 합쳐 원하는 의미 latexmath:[S(g)]를 얻습니다.
+
+이러한 함자성은 실제로도 유용합니다. 예를 들어 신호 흐름 그래프의 의미론을 계산하는 속도를 높여 줍니다. 규모가 큰 신호 흐름 그래프에서는 경로를 일일이 추적하는 것보다 행렬을 합성하는 것이 훨씬 빠르기 때문입니다.
+
+=== 그래프 선형대수학
+
+이 절에서는 앞서 다룬 아이디어를 확장하는 **그래프 선형대수학**(graphical linear algebra)이라는 체계를 전개하기 시작합니다. 이 형식주의는 실제로 상당히 강력합니다. 예를 들어 제어이론의 어떤 추측들은 비록 결국 해결되긴 했지만 상당히 정교한 행렬 대수 논증이 필요했는데, 이 체계를 사용하면 이를 쉽고 **그래프적으로** 증명할 수 있습니다 (Fong, Sobocinski, Rapisardo, 2016).
+
+==== \mathbf{Mat}(R)의 표시
+
+latexmath:[R]을 앞 절에서 정의한 리그(rig)라고 합시다. 앞 절의 주요 정리인 정리는 임의의 신호 흐름 그래프(signal flow graph)를 행렬로 변환하는 함자(functor) latexmath:[S\colon \mathbf{SFG}_R \to \mathbf{Mat}(R)]를 제공했습니다. 이제 우리는 latexmath:[S]가 "충만"(full)함을, 즉 임의의 행렬이 어떤 신호 흐름 그래프로 표현될 수 있음을 보이고자 합니다.
+
+**명제.** latexmath:[\mathbf{Mat}(R)]의 임의의 행렬 latexmath:[M]에 대하여, latexmath:[S(g) = M]을 만족하는 신호 흐름 그래프 latexmath:[g \in \mathbf{SFG}_R]가 존재합니다.
+
+**증명 스케치.** latexmath:[M \in \mathbf{Mat}(R)]를 latexmath:[(m \times n)]-행렬이라고 합시다. 우리는 latexmath:[S(g) = M]인 신호 흐름 그래프 latexmath:[g]를 원합니다. 특히 latexmath:[S(g)(i, j)]를 계산할 때, 단순히 latexmath:[i]번째 입력이 latexmath:[j]번째 출력에 기여하는 증폭량(amplification)을 계산하면 된다는 것을 알고 있습니다. 따라서 핵심 아이디어는 latexmath:[i]번째 입력에서 latexmath:[j]번째 출력으로 가는 경로가 정확히 하나뿐이며, 그 경로에 스칼라 곱셈 아이콘이 정확히 하나, 즉 latexmath:[M(i, j)]만 있도록 latexmath:[g]를 구성하는 것입니다.
+
+일반적인 구성은 다소 기술적이지만(아래 연습문제 참조), latexmath:[2 \times 2]-행렬의 경우만 살펴보아도 아이디어가 분명해집니다. latexmath:[M]이 latexmath:[2 \times 2]-행렬
+
+[stem]
+++++
+\begin{pmatrix} a & b \\ c & d \end{pmatrix}
+++++
+
+라고 가정해 봅시다. 그러면 latexmath:[g]를 다음 신호 흐름 그래프로 정의합니다.
+
+image::p181_b01.png[2x2 행렬을 나타내는 신호 흐름 그래프,width=50%,align=center]
+
+경로를 따라가 보면 latexmath:[S(g) = M]임을 쉽게 알 수 있습니다. latexmath:[g]가 네 개의 층(layer)의 합성임에 주목하세요. 각 층은 차례로 (i) 복사 및 버리기 사상, (ii) 스칼라 곱셈, (iii) 교환 및 항등 사상, (iv) 덧셈 및 영(zero) 사상의 모노이달 곱(monoidal product)입니다.
+
+일반적인 경우는 다음 연습문제를 참고하세요.
+
+**연습문제.** 다음 행렬들을 나타내는 신호 흐름 그래프를 그리세요.
+
+1. latexmath:[\begin{pmatrix} 0 \\ 1 \\ 2 \end{pmatrix}]
+2. latexmath:[\begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix}]
+3. latexmath:[\begin{pmatrix} 1 & 2 & 3 \\ 4 & 5 & 6 \end{pmatrix}]
+
+**연습문제.** 앞선 명제의 상세한 증명을 작성하세요. latexmath:[M]이 latexmath:[m \times n]-행렬이라고 가정합시다. 위의 latexmath:[2 \times 2] 사례의 아이디어를 따라, latexmath:[m]개의 입력과 latexmath:[n]개의 출력을 갖는 신호 흐름 그래프 latexmath:[g]를 차례로 (i) 복사 및 버리기 사상, (ii) 스칼라, (iii) 교환 및 항등 사상, (iv) 덧셈 및 영 사상으로 이루어진 네 층의 합성으로 구성하세요.
+
+또한 앞선 명제와 그 증명을 사용하여, 행렬의 프롭(prop)인 latexmath:[\mathbf{Mat}(R)]의 표시(presentation)를 줄 수 있습니다.
+
+**정리.** 프롭 latexmath:[\mathbf{Mat}(R)]은 다음과 같은 표시를 갖는 프롭과 동형입니다. 생성원(generator)의 집합은 앞 절의 정의에서 제시한 latexmath:[\mathbf{SFG}_R]의 생성원 집합과 같은 집합 latexmath:[G_R]입니다. 즉 덧셈(latexmath:[2 \to 1], 흰 점), 영(latexmath:[0 \to 1], 흰 점), 복사(latexmath:[1 \to 2], 검은 점), 버리기(latexmath:[1 \to 0], 검은 점)와 각 latexmath:[a \in R]에 대한 스칼라 곱셈 아이콘(latexmath:[1 \to 1])으로 이루어집니다.
+
+임의의 latexmath:[a, b \in R]에 대하여 다음 등식들이 성립합니다. 먼저 쌍모노이드(bimonoid) 관계식은 다음과 같습니다.
+
+image::p182_b01.png[Mat(R) 표시의 쌍모노이드 및 가환성, 결합성, 단위원 등식들,width=85%,align=center]
+
+위 도식에서 첫 번째 행은 차례로 여가환성(cocommutativity), 가환성(commutativity), 덧셈-복사 쌍모노이드 법칙이고, 두 번째 행은 여결합성(coassociativity), 결합성(associativity), 덧셈-버리기 쌍모노이드 법칙이며, 세 번째 행은 여단위원성(counitality), 단위원성(unitality), 영-복사 쌍모노이드 법칙입니다. 여기에 더해 영(latexmath:[0 \to 1])을 버리기(latexmath:[1 \to 0])와 합성하면 빈 다이어그램(latexmath:[0 \to 0]의 항등 사상)과 같아집니다.
+
+스칼라 곱셈과 덧셈에 관한 관계식은 다음과 같습니다.
+
+image::p182_b02.png[스칼라 곱셈 및 스칼라 덧셈 관계식,width=80%,align=center]
+
+즉 latexmath:[a]와 latexmath:[b]를 차례로 합성하면 latexmath:[ab]가 되고, 복사로 분기한 뒤 각각 latexmath:[a], latexmath:[b]를 곱해 덧셈으로 합치면 latexmath:[a+b]가 됩니다. 또한 latexmath:[1] 스칼라 아이콘은 항등선(latexmath:[1 \to 1])과 같고, latexmath:[0] 스칼라 아이콘은 버리기(latexmath:[1 \to 0]) 뒤에 영(latexmath:[0 \to 1])을 합성한 것과 같습니다.
+
+스칼라와 복사·덧셈의 호환성(준동형사상) 관계식은 다음과 같습니다.
+
+image::p182_b03.png[스칼라의 복사 및 덧셈 호환성 관계식,width=80%,align=center]
+
+여기에 더해 latexmath:[a] 스칼라 아이콘 뒤에 버리기(latexmath:[1 \to 0])를 합성하면 단순히 버리기(latexmath:[1 \to 0])와 같아지고, 영(latexmath:[0 \to 1]) 뒤에 latexmath:[a] 스칼라 아이콘을 합성하면 단순히 영(latexmath:[0 \to 1])과 같아집니다.
+
+**증명.** 핵심 아이디어는 이 등식들이 latexmath:[G_R]로 생성된 임의의 프롭 식을 앞선 명제의 증명에서 사용한 **정규형**(normal form) — 즉 검은 노드는 모두 왼쪽에, 흰 노드는 모두 오른쪽에, 스칼라는 모두 가운데에 있는 형태 — 으로 다시 쓰기에 충분하다는 것입니다. 이것으로 같은 행렬을 나타내는 임의의 두 식이 서로 같음을 보일 수 있습니다. 상세한 내용은 Baez–Erbele (2015) 또는 Bonchi–Sobociński–Zanasi (2017)에서 찾아볼 수 있습니다.
+
+**행렬의 건전하고 완전한 표시.** 익숙해지고 나면 위 정리는 행렬에 대해 직관적이고 시각적으로 추론하는 방법을 제공합니다. 실제로 이 정리는 두 신호 흐름 그래프가 같은 행렬을 나타내는 것과, 위의 등식들 및 프롭 공리를 국소적으로 적용하여 한쪽을 다른 쪽으로 바꿀 수 있는 것이 서로 동치임을 함의합니다.
+
+그래프 규칙만을 사용하여 두 신호 흐름 그래프가 같음을 증명할 수 있다는 사실은 논리학 용어로 말할 수 있습니다. 즉 이 그래프 규칙들이 **건전하고 완전한 추론 체계**(sound and complete reasoning system)를 제공한다고 말합니다. 더 구체적으로 말하면, **건전하다**(sound)는 위 진술의 순방향을 가리킵니다. 즉 주어진 규칙을 사용하여 한쪽을 다른 쪽으로 바꿀 수 있다면 두 신호 흐름 그래프는 같은 행렬을 나타냅니다. **완전하다**(complete)는 역방향을 가리킵니다. 즉 두 신호 흐름 그래프가 같은 행렬을 나타낸다면 위 정리의 등식들을 사용하여 한쪽을 다른 쪽으로 변환할 수 있습니다.
+
+**예제.** 아래 두 신호 흐름 그래프는 모두 같은 행렬 latexmath:[\begin{pmatrix} 0 \\ 6 \end{pmatrix}]를 나타냅니다.
+
+image::p183_b01.png[같은 행렬을 나타내는 두 신호 흐름 그래프,width=70%,align=center]
+
+이는 위 정리의 등식들만 사용하여 한쪽을 다른 쪽으로 변환할 수 있다는 뜻입니다. 실제로 첫 번째 단계에서는 덧셈 뒤에 버리기가 오는 부분을 두 개의 버리기로 바꾸는 쌍모노이드 법칙을 적용하여 다음과 같이 변형합니다.
+
+image::p183_b02.png[쌍모노이드 법칙을 적용한 첫 번째 변형 단계,width=70%,align=center]
+
+그다음 오른쪽의 검은 점(버리기)과 복사 후 버리기(여단위원성)를 단순화하여 위쪽 입력은 버리기로만 이어지고 아래쪽 입력은 latexmath:[2]와 latexmath:[3] 스칼라 아이콘을 차례로 통과하도록 바꾼 뒤, 마지막으로 스칼라 곱셈 법칙(latexmath:[2 \cdot 3 = 6])을 적용하면 오른쪽 신호 흐름 그래프가 얻어집니다.
+
+**연습문제.**
+
+1. 앞의 행렬 그리기 연습문제에 나온 각 행렬에 대하여, 그 행렬을 나타내는 **또 다른** 신호 흐름 그래프를 그리세요.
+2. 위의 등식들과 프롭 공리를 사용하여 두 신호 흐름 그래프가 같은 행렬을 나타냄을 증명하세요.
+
+**연습문제.** 다음 두 신호 흐름 그래프를 생각해 봅시다.
+
+image::p183_b03.png[비교할 두 신호 흐름 그래프,width=85%,align=center]
+
+1. latexmath:[R = (\mathbb{N}, 0, +, 1, *)]라고 합시다. 앞선 정리의 latexmath:[\mathbf{Mat}(R)] 표시를 살펴봄으로써, 두 신호 흐름 그래프가 나타내는 행렬을 직접 계산하지 **않고도** 두 그래프가 **서로 다른** 행렬을 나타냄을 증명하세요.
+2. 이제 리그가 latexmath:[R = \mathbb{N}/3\mathbb{N}]라고 가정합시다(이 뜻이 익숙하지 않다면, 오른쪽 다이어그램의 모든 latexmath:[3]을 latexmath:[0]으로 바꾸어 생각하세요). 앞선 정리의 표시를 사용하여 이 다이어그램의 최소 표현이라고 부를 만한 형태를 찾으세요.
+
+==== 여담: 모노이달 범주 안의 모노이드 대상
+
+앞선 정리의 등식들의 다양한 부분집합은 수학의 여러 다른 분야(예: 표현론)에서 익숙한 구조들을 부호화합니다. 예를 들어 이 등식 모음 안에는 (여)모노이드, (여)모노이드 준동형사상, 프로베니우스 대수(Frobenius algebra), 그리고 (조금 재배열하면) 호프 대수(Hopf algebra)의 공리들이 들어 있습니다. 그중 첫 번째 예인 모노이드의 개념은 이제 우리에게 특히 익숙하므로, 아래에서 이를 대수적 용어와 다이어그램적 용어 모두로 간략히 살펴보겠습니다.
+
+**정의.** 대칭 모노이달 범주(symmetric monoidal category) latexmath:[(\mathcal{C}, I, \otimes)] 안의 **모노이드 대상**(monoid object) latexmath:[(M, \mu, \eta)]는 latexmath:[\mathcal{C}]의 대상 latexmath:[M]과 사상 latexmath:[\mu\colon M \otimes M \to M], latexmath:[\eta\colon I \to M]으로 이루어지며 다음을 만족합니다.
+
+- (a) latexmath:[(\mu \otimes \mathrm{id}) \,;\, \mu = (\mathrm{id} \otimes \mu) \,;\, \mu]
+- (b) latexmath:[(\eta \otimes \mathrm{id}) \,;\, \mu = \mathrm{id} = (\mathrm{id} \otimes \eta) \,;\, \mu]
+
+**가환 모노이드 대상**(commutative monoid object)은 여기에 더해 다음을 만족하는 모노이드 대상입니다.
+
+- (c) latexmath:[\sigma_{M, M} \,;\, \mu = \mu]
+
+여기서 latexmath:[\sigma_{M, M}]은 latexmath:[\mathcal{C}]에서 latexmath:[M] 위의 교환 사상(swap map)입니다. 우리는 종종 이를 간단히 latexmath:[\sigma]로 표기합니다.
+
+모노이드 대상이라는 이름은 이것이 일반적인 모노이드 개념의 추상화이기 때문에 붙었습니다.
+
+**예제.** latexmath:[(\mathbf{Set}, 1, \times)] 안의 모노이드 대상은 앞서 정의한 평범한 옛날 모노이드 그대로입니다. 즉 집합 latexmath:[M], 함수 latexmath:[\mu\colon M \times M \to M](중위 표기법 latexmath:[*]로 적음), 그리고 원소 latexmath:[\eta(1) \in M](latexmath:[e]로 적음)으로 이루어지며, latexmath:[(a * b) * c = a * (b * c)]와 latexmath:[a * e = a = e * a]를 만족합니다.
+
+**연습문제.** 실수 집합 latexmath:[\mathbb{R}]을 생각해 봅시다.
+
+1. latexmath:[\mu\colon \mathbb{R} \times \mathbb{R} \to \mathbb{R}]을 latexmath:[\mu(a, b) = a * b]로 정의하고 latexmath:[\eta \in \mathbb{R}]을 latexmath:[\eta = 1]로 정의하면, latexmath:[(\mathbb{R}, *, 1)]이 위 정의의 세 조건을 모두 만족함을 보이세요.
+2. latexmath:[\mu\colon \mathbb{R} \times \mathbb{R} \to \mathbb{R}]을 latexmath:[\mu(a, b) = a + b]로 정의하고 latexmath:[\eta \in \mathbb{R}]을 latexmath:[\eta = 0]으로 정의하면, latexmath:[(\mathbb{R}, +, 0)]이 위 정의의 세 조건을 모두 만족함을 보이세요.
+
+**예제.** 그래프적으로 우리는 latexmath:[\mu]를 흰 덧셈 아이콘(latexmath:[2 \to 1])으로, latexmath:[\eta]를 흰 영 아이콘(latexmath:[0 \to 1])으로 그릴 수 있습니다. 그러면 위 정의의 공리 (a), (b), (c)는 다음과 같이 됩니다.
+
+image::p184_b01.png[모노이드 대상의 공리 (a), (b), (c)의 다이어그램 표현,width=50%,align=center]
+
+// (예제 계속: 도식적 모노이드 대상)
+(결합법칙의 우변: 아래쪽 두 입력선을 먼저 흰색 점(덧셈)으로 합친 뒤 위쪽 입력선과 다시 흰색 점으로 합치는 그래프)
+
+. 아래쪽 입력에 덧셈 항등원(왼쪽에 들어오는 선이 없는 흰색 점, 즉 `0`)을 두고 위쪽 입력선과 흰색 점(덧셈)으로 합친 그래프는, 단일 항등선과 같습니다(단위법칙: latexmath:[x + 0 = x]).
+. 두 입력선을 서로 교차시킨 뒤 흰색 점(덧셈)으로 합친 그래프는, 교차시키지 않고 바로 흰색 점으로 합친 그래프와 같습니다(교환법칙: latexmath:[y + x = x + y]).
+
+이 세 가지 등식은 모두 프롭 latexmath:[\mathbf{Mat}(R)]의 표시(presentation) 정리에 들어 있습니다. 따라서 우리는 곧바로 다음 결론을 얻을 수 있습니다. 세 쌍 latexmath:[(1, \mu, \eta)](여기서 latexmath:[\mu]는 덧셈 아이콘이고 latexmath:[\eta]는 영(0) 아이콘입니다)는 프롭 latexmath:[\mathbf{Mat}(R)] 안의 가환 모노이드 대상(commutative monoid object)입니다.
+
+[NOTE]
+====
+**연습문제.**
+임의의 리그(rig) latexmath:[R]에 대해, 대상 latexmath:[n \in \mathbb{N}]을 집합 latexmath:[R^n]으로 보내고 사상(행렬) latexmath:[M \colon m \to n]을 벡터-행렬 곱셈으로 주어지는 함수 latexmath:[R^m \to R^n]으로 보내는 함자(functor) latexmath:[U \colon \mathbf{Mat}(R) \to \mathbf{Set}]이 존재합니다.
+
+latexmath:[\mathbf{Mat}(R)]은 프롭이므로 모노이드 단위는 latexmath:[0]이고 모노이드 곱은 latexmath:[+]임을 상기하세요. 또한 (통상적인 모노이드 구조를 가진) latexmath:[\mathbf{Set}]에서 모노이드 단위는 원소가 하나뿐인 집합 latexmath:[\{1\}]이고 모노이드 곱은 latexmath:[\times]임을 상기하세요.
+
+. 위에서 정의한 함자 latexmath:[U \colon \mathbf{Mat}(R) \to \mathbf{Set}]이 모노이드 단위와 모노이드 곱을 보존함을 확인하세요.
+. latexmath:[(M, \mu, \eta)]가 latexmath:[\mathbf{Mat}(R)] 안의 모노이드 대상이면, latexmath:[(U(M), U(\mu), U(\eta))]는 latexmath:[\mathbf{Set}] 안의 모노이드 대상임을 보이세요. (이 사실은 특히 latexmath:[U]뿐만 아니라 임의의 모노이드 함자(monoidal functor)에 대해서도 성립합니다.)
+. 앞선 예제에서 우리는 덧셈 아이콘 latexmath:[\mu]와 영(0) 아이콘 latexmath:[\eta]로 이루어진 세 쌍이 프롭 latexmath:[\mathbf{Mat}(R)] 안의 가환 모노이드 대상이라고 했습니다. 만약 latexmath:[R = \mathbb{R}]이 실수 리그라면, 이는 집합 latexmath:[\mathbb{R}] 위에 하나의 모노이드 구조가 주어진다는 뜻입니다. 그런데 앞선 연습문제에서는 실수 위에 latexmath:[(\mathbb{R}, *, 1)]과 latexmath:[(\mathbb{R}, +, 0)]이라는 두 가지 모노이드 구조를 다루었습니다. 이 중 어느 것인가요?
+====
+
+**예제.**
+latexmath:[\mathbf{Mat}(R)]에서 latexmath:[(1, \delta, \varepsilon)](여기서 latexmath:[\delta]는 검은색 점으로 그린 복사 아이콘이고 latexmath:[\varepsilon]은 버리기(discard) 아이콘입니다)는 latexmath:[\mathbf{Mat}(R)^{\mathrm{op}}] 안의 가환 모노이드 대상을 이룹니다. 따라서 우리는 latexmath:[(1, \delta, \varepsilon)]이 latexmath:[\mathbf{Mat}(R)] 안에서 **여가환 여모노이드 대상(co-commutative comonoid object)**을 이룬다고도 말합니다.
+
+**예제.**
+**대칭 엄격 모노이드 범주(symmetric strict monoidal category)**는 다름 아닌 latexmath:[(\mathbf{Cat}, \times, \mathbf{1})] 안의 가환 모노이드 대상입니다. 이에 대해서는 다음 장에서 자세히 풀어 보겠습니다.
+
+**예제.**
+앞서 정의한 대칭 모노이드 선순서(symmetric monoidal preorder)는 다름 아닌 선순서(preorder)와 단조 사상(monotone map)으로 이루어진 대칭 모노이드 범주 latexmath:[(\mathbf{Preord}, \times, \mathbf{1})] 안의 가환 모노이드 대상입니다.
+
+**예제.**
+가환 모노이드의 텐서곱을 알고 계신 (또는 짐작할 수 있는) 독자를 위해 덧붙이자면, 리그(rig)는 텐서곱을 갖춘 가환 모노이드들의 대칭 모노이드 범주 latexmath:[(\mathbf{CMon}, \otimes, \mathbb{N})] 안의 모노이드 대상입니다.
+
+[NOTE]
+====
+두 개의 생성원 latexmath:[\mu \colon 2 \to 1], latexmath:[\eta \colon 0 \to 1]과 모노이드 대상의 정의에 나오는 세 가지 등식을 사용하여 프롭 latexmath:[\mathcal{M}]을 표시(presentation)하면, 이를 ‘모노이드 범주 안의 모노이드 이론(the theory of monoids in monoidal categories)’이라 부를 수 있습니다. 이는 임의의 모노이드 범주 latexmath:[\mathcal{C}]에서 latexmath:[\mathcal{C}] 안의 모노이드 대상들이 엄격 모노이드 함자 latexmath:[\mathcal{M} \to \mathcal{C}]에 대응한다는 뜻입니다. 이러한 종류의 아이디어는 빌 로비어(Bill Lawvere)가 창시하고 많은 연구자가 확장한 대수적 이론(algebraic theories)의 연구로 이어집니다. 이에 대해서는 이 장의 요약 및 더 읽을거리를 참고하세요.
+====
+
+==== 신호 흐름 그래프: 피드백과 그 이상
+
+이야기의 이 지점까지 우리는 모든 신호 흐름 그래프(signal flow graph)가 하나의 행렬을 나타내며, 이것이 행렬에 대해 추론하는 새로운 방법을 제공한다는 사실을 확인했습니다. 이는 단순히 도식적 행렬(graphical matrices)의 이야기가 아니라 도식적 **선형대수학(graphical linear algebra)**이라는 아름다운 이야기의 시작에 불과합니다. 이 장을 마무리하면서 그 이야기가 어떻게 이어지는지 간단히 엿보겠습니다.
+
+신호 흐름 그래프의 그림적 성격은 우리가 그래프를 가지고 자유롭게 놀아 보도록 부추깁니다. 보통 복사 아이콘은 왼쪽에서 선 하나가 들어와 검은색 점에서 오른쪽의 선 두 개로 갈라지도록 그리지만, 이를 똑같이 좌우로 뒤집어서 왼쪽의 선 두 개가 검은색 점에서 만나 오른쪽의 선 하나로 합쳐지는 아이콘으로 그릴 수도 있습니다. 그것은 무엇을 의미할까요? 흐름 그래프의 의미론(semantics)을 다시 한 번 생각해 봅시다.
+
+**행동적 접근법(behavioral approach).**
+신호 흐름 그래프 latexmath:[g \colon m \to n]은 입력 latexmath:[x \in R^m]을 받아 출력 latexmath:[y \in R^n]을 내놓습니다. 사실 우리가 신경 쓰는 것이 이것뿐이므로, 신호 흐름 그래프 latexmath:[g]를 입력과 출력의 쌍 latexmath:[(x, y)]들의 집합으로 나타낸다고 생각할 수도 있습니다. 우리는 이 집합을 latexmath:[g]의 **행동(behavior)**이라 부르고 latexmath:[\mathsf{Beh}(g) \subseteq R^m \times R^n]으로 표기합니다. 예를 들어 ‘복사’ 흐름 그래프는 입력 latexmath:[1]을 출력 latexmath:[(1, 1)]로 보내므로 latexmath:[(1, (1, 1))]을 복사 행동의 원소로 간주합니다. 마찬가지로 모든 latexmath:[x \in R]에 대해 latexmath:[(x, (x, x))]가 복사 행동에 속하므로 다음을 얻습니다.
+
+[stem]
+++++
+\mathsf{Beh}(\delta) = \{ (x, (x, x)) \mid x \in R \}.
+++++
+
+추상적으로, 신호 흐름 그래프 latexmath:[g \colon m \to n]의 행동은 다음과 같습니다.
+
+[stem]
+++++
+\mathsf{Beh}(g) = \big\{ \big(x, S(g)(x)\big) \mid x \in R^m \big\} \subseteq R^m \times R^n.
+++++
+
+**아이콘의 거울상(mirror image).**
+위의 행동적 관점은 앞에서 논의한 다이어그램들의 거울상을 어떻게 해석할지에 대한 실마리를 제공합니다. 아이콘 latexmath:[g \colon m \to n]을 뒤집으면 입력과 출력이 바뀌므로, 이 뒤집힌 아이콘을 latexmath:[g^{\mathrm{op}}]로 표기하면 latexmath:[g^{\mathrm{op}} \colon n \to m]이어야 합니다. 따라서 latexmath:[\mathsf{Beh}(g) \subseteq R^m \times R^n]이면 latexmath:[\mathsf{Beh}(g^{\mathrm{op}}) \subseteq R^n \times R^m]이 필요합니다. 이를 얻는 간단한 방법 중 하나는 각 쌍 latexmath:[(a, b)]를 latexmath:[(b, a)]로 바꾸는 것이며, 그러면 다음과 같습니다.
+
+[stem]
+++++
+\mathsf{Beh}(g^{\mathrm{op}}) := \big\{ \big(S(g)(x), x\big) \mid x \in R^m \big\} \subseteq R^n \times R^m.
+++++
+
+이를 **전치 관계(transposed relation)**라고 부릅니다.
+
+[NOTE]
+====
+**연습문제.**
+
+. 뒤집힌 덧셈 아이콘 latexmath:[\mu^{\mathrm{op}} \colon 1 \to 2]의 행동 latexmath:[\mathsf{Beh}(\mu^{\mathrm{op}})]는 무엇인가요?
+. 뒤집힌 복사 아이콘 latexmath:[\delta^{\mathrm{op}} \colon 2 \to 1]의 행동 latexmath:[\mathsf{Beh}(\delta^{\mathrm{op}})]는 무엇인가요?
+====
+
+앞의 두 식은 신호 흐름 그래프와 그 거울상을 해석하는 공식을 제공합니다. 하지만 두 방향을 행동적으로 결합할 수 없다면 무척 실망스러울 것입니다. 다행히도 우리는 그렇게 할 수 있습니다.
+
+**방향의 결합.**
+다음과 같은 다이어그램의 행동은 무엇이어야 할까요?
+
+image::p187_b01.png[두 방향의 아이콘을 결합한 신호 흐름 그래프 예시,width=70%,align=center]
+
+생각을 조금 더 형식화하여 행동부터 따져 봅시다. 신호 흐름 그래프 latexmath:[m \to n]의 행동은 부분집합 latexmath:[B \subseteq R^m \times R^n], 즉 하나의 관계(relation)입니다. 그렇다면 사상 latexmath:[m \to n]이 관계들인 프롭(prop)을 구성해 보면 어떨까요?
+
+관계를 합성하고 모노이드 곱을 취하는 방법을 알아야 합니다. 그리고 이 관계들의 프롭이 기존의 프롭 latexmath:[\mathbf{Mat}(R)]을 포함하기를 원한다면, 새로운 합성과 모노이드 곱은 latexmath:[\mathbf{Mat}(R)]에서의 기존 연산을 일반화해야 합니다. 행렬 latexmath:[M \colon m \to n]과 latexmath:[N \colon n \to p]에 해당하는 신호 흐름 그래프가 주어졌을 때, 각각의 행동은 관계 latexmath:[B_1 := \{(x, Mx) \mid x \in R^m\}]과 latexmath:[B_2 := \{(y, Ny) \mid y \in R^n\}]이며, latexmath:[M \,;\, N]의 행동은 관계 latexmath:[\{(x, x \,;\, M \,;\, N) \mid x \in R^m\}]입니다. 이것은 관계 합성의 한 사례입니다. 관계 latexmath:[B_1 \subseteq R^m \times R^n]과 latexmath:[B_2 \subseteq R^n \times R^p]가 주어졌을 때, 그 합성 latexmath:[B_1 \,;\, B_2 \subseteq R^m \times R^p]는 다음과 같이 정의됩니다.
+
+[stem]
+++++
+B_1 \,;\, B_2 := \{ (x, z) \mid \exists\, y \in R^n,\ (x, y) \in B_1 \text{ and } (y, z) \in B_2 \}.
+++++
+
+우리는 이 식을 두 행동의 합성에 대한 일반적인 정의로 삼겠습니다.
+
+**정의 (latexmath:[R]-관계의 프롭).**
+latexmath:[R]을 리그(rig)라고 합시다. **latexmath:[R]-관계들의 프롭** latexmath:[\mathbf{Rel}_R]은 부분집합 latexmath:[B \subseteq R^m \times R^n]을 사상으로 갖습니다. 이 사상들은 위의 관계 합성 규칙으로 합성되며, 모노이드 곱은 두 집합의 곱(product)을 취해 형성합니다.
+
+[NOTE]
+====
+**연습문제.**
+앞선 정의에서 우리는 프롭 latexmath:[\mathbf{Rel}_R]의 모노이드 곱 latexmath:[+]을 빠르게 지나갔습니다. latexmath:[B \subseteq R^m \times R^n]과 latexmath:[C \subseteq R^p \times R^q]가 latexmath:[\mathbf{Rel}_R]의 사상일 때, latexmath:[B + C]를 집합 표기법으로 적어 보세요.
+====
+
+**(더 이상 단순화되지 않은) 신호 흐름 그래프.**
+앞에서 신호 흐름 그래프의 생성원 집합을 latexmath:[G_R]로 표기했음을 상기하세요. 또한 각 latexmath:[g \in G_R]에 대해 latexmath:[g]의 거울상을 latexmath:[g^{\mathrm{op}}]로 표기했습니다. 이제 생성원들의 모든 거울상의 집합을 latexmath:[G_R^{\mathrm{op}} := \{g^{\mathrm{op}} \mid g \in G_R\}]로 표기합시다. 그리고 다음과 같은 프롭을 정의합니다.
+
+[stem]
+++++
+\mathbf{SFG}_R^+ := \mathbf{Free}\left(G_R \sqcup G_R^{\mathrm{op}}\right).
+++++
+
+프롭 latexmath:[\mathbf{SFG}_R^+]의 사상을 **(비단순화) 신호 흐름 그래프((non-simplified) signal flow graph)**라고 부릅니다. 이는 이제 뒤집힌 아이콘도 사용할 수 있으므로 앞선 정의의 단순화된 신호 흐름 그래프를 확장한 것입니다. 자유 프롭(free prop)의 보편 성질(universal property)에 의해, 생성원들의 행동(뒤집힌 아이콘의 행동은 전치 관계)이 무엇인지 정해 두었으므로 임의의 신호 흐름 그래프의 행동이 유일하게 결정됩니다.
+
+다음 두 연습문제는 이 행동이 무엇인지 이해하는 데 도움을 줍니다.
+
+[NOTE]
+====
+**연습문제.**
+latexmath:[g \colon m \to n], latexmath:[h \colon \ell \to n]을 신호 흐름 그래프라고 합시다. latexmath:[h^{\mathrm{op}} \colon n \to \ell]도 신호 흐름 그래프이므로 합성 latexmath:[g \,;\, (h^{\mathrm{op}})]를 만들 수 있습니다.
+====
+
+image::p188_b01.png[g와 h의 반대 방향을 합성한 신호 흐름 그래프,width=70%,align=center]
+
+latexmath:[g \,;\, (h^{\mathrm{op}})]의 행동이 latexmath:[R^m \times R^\ell]의 부분집합으로서 다음과 같음을 보이세요.
+
+[stem]
+++++
+\mathsf{Beh}(g \,;\, (h^{\mathrm{op}})) = \{ (x, y) \mid S(g)(x) = S(h)(y) \}.
+++++
+
+[NOTE]
+====
+**연습문제.**
+latexmath:[g \colon m \to n], latexmath:[h \colon m \to p]를 신호 흐름 그래프라고 합시다. latexmath:[(g^{\mathrm{op}}) \colon n \to m]도 신호 흐름 그래프이므로 합성 latexmath:[g^{\mathrm{op}} \,;\, h]를 만들 수 있습니다.
+====
+
+image::p188_b02.png[g의 반대 방향과 h를 합성한 신호 흐름 그래프,width=70%,align=center]
+
+latexmath:[g^{\mathrm{op}} \,;\, h]의 행동이 다음과 같음을 보이세요.
+
+[stem]
+++++
+\mathsf{Beh}((g^{\mathrm{op}}) \,;\, h) = \{ (S(g)(x), S(h)(x)) \mid x \in R^m \}.
+++++
+
+**신호 흐름 그래프를 통한 선형대수학.**
+앞에서 모든 행렬 즉 선형 사상이 신호 흐름 그래프의 행동으로 표현될 수 있음을 보았고, 방금 연습문제에서는 선형 방정식계의 해집합도 표현될 수 있음을 보았습니다. 여기에는 핵(kernel)과 상(image) 같은 선형대수학의 핵심 개념들이 포함됩니다.
+
+[NOTE]
+====
+**연습문제.**
+선형대수학, 특히 핵과 여핵(cokernel)을 알고 있는 독자를 위한 연습문제입니다. latexmath:[R]을 체(field), latexmath:[g \colon m \to n]을 신호 흐름 그래프, latexmath:[S(g) \in \mathbf{Mat}(R)]을 이에 대응하는 latexmath:[(m \times n)]-행렬이라고 합시다.
+
+. 아래에 보인 것처럼 latexmath:[g]와 뒤집힌 latexmath:[0] 아이콘들의 합성이 행렬 latexmath:[S(g)]의 핵과 같음을 보이세요.
+. 아래에 보인 것처럼 뒤집힌 버리기(폐기) 아이콘들과 latexmath:[g]의 합성이 행렬 latexmath:[S(g)]의 상과 같음을 보이세요.
+. 임의의 신호 흐름 그래프 latexmath:[g]에 대해 부분집합 latexmath:[\mathsf{Beh}(g) \subseteq R^m \times R^n]이 선형 부분공간임을 보이세요. 즉 latexmath:[b_1, b_2 \in \mathsf{Beh}(g)]이면 임의의 latexmath:[r \in R]에 대해 latexmath:[b_1 + b_2]와 latexmath:[r * b_1]도 latexmath:[\mathsf{Beh}(g)]에 속함을 보이세요.
+====
+
+image::p188_b03.png[g의 출력에 뒤집힌 0 아이콘을 연결한 그래프(핵),width=50%,align=center]
+
+image::p188_b04.png[g의 입력에 뒤집힌 버리기 아이콘을 연결한 그래프(상),width=50%,align=center]
+
+이로써 우리는 신호 흐름 그래프가 선형대수학의 많은 개념을 다루는 균일하고 합성적인(compositional) 언어를 제공한다는 사실을 확인했습니다. 더욱이 방금 연습문제에서 신호 흐름 그래프의 행동이 하나의 선형 관계(linear relation), 즉 그 원소들을 더하고 스칼라 latexmath:[r \in R]로 곱할 수 있는 관계임을 보였습니다. 사실 그 역도 성립합니다. 임의의 선형 관계 latexmath:[B \subseteq R^m \times R^n]는 신호 흐름 그래프로 나타낼 수 있습니다.
+
+[NOTE]
+====
+**연습문제.**
+latexmath:[R] 위의 선형 관계들이 하나의 프롭 latexmath:[\mathbf{LinRel}_R]을 이룬다는 사실을 보이고 싶을 수 있습니다. 즉 앞선 정의의 프롭 latexmath:[\mathbf{Rel}_R]의 부분 프롭으로서, 사상 latexmath:[m \to n]들이 선형인 부분집합 latexmath:[B \subseteq R^m \times R^n]인 프롭이 존재함을 보이고 싶은 것입니다. 다시 말해 임의의 latexmath:[(x, y) \in B]와 latexmath:[r \in R]에 대해 latexmath:[(r * x, r * y) \in B]이고, 임의의 latexmath:[(x', y') \in B]에 대해 latexmath:[(x + x', y + y') \in B]인 부분집합들입니다.
+
+이는 물론 충분히 보일 수 있지만, 이 연습문제에서는 두 선형 관계의 합성이 선형임을 증명하는 것만 요청합니다.
+====
+
+행렬의 프롭에 대해 건전하고 완전한 표시(presentation)를 주었던 것과 똑같이, latexmath:[R] 위의 선형 관계들에 대해서도 건전하고 완전한 표시를 줄 수 있습니다. 더욱이 생성원 집합이 latexmath:[G_R \sqcup G_R^{\mathrm{op}}]이고 등식들이 행렬의 프롭 표시 등식들에 몇 가지를 더한 표시를 줄 수 있습니다. 이 표시는 선형대수학을 수행하는 도식적 방법을 제공합니다. 선형 부분공간들 사이의 등식이 참일 필요충분조건은, 그것이 이 표시의 등식들을 써서 증명될 수 있는 것입니다.
+
+어렵지는 않지만 완전한 표시는 더 읽을거리로 남겨 두겠습니다. 대신에 선형 관계들의 프롭에 대한 탐색을 마무리하면서, 그 ‘몇 가지 더한’ 등식 중 일부가 관계들 역시 — 공동 설계 문제에서처럼 — **콤팩트 닫힌 범주(compact closed category)**를 이룬다는 사실을 말해 준다는 점을 짚고 넘어가겠습니다.
+
+**콤팩트 닫힌 구조(compact closed structure).**
+신호 흐름 그래프에서 사용할 수 있는 아이콘들을 가지고, 앞선 정의의 ‘컵(cup)’과 ‘캡(cap)’처럼 생긴 사상들을 만들 수 있습니다.
+
+image::p189_b01.png[버리기 아이콘과 복사 아이콘 및 그 거울상으로 만든 컵과 캡 사상,width=70%,align=center]
+
+이 그래프들의 행동은 각각 다음과 같습니다.
+
+[stem]
+++++
+\{ (0, (x, x)) \mid x \in R \} \subseteq R^0 \times R^2 \qquad \text{and} \qquad \{ ((x, x), 0) \mid x \in R \} \subseteq R^2 \times R^0.
+++++
+
+실제로 이 두 사상은 프롭 latexmath:[\mathbf{Rel}_R]에서 대상 latexmath:[1]이 자기 자신의 쌍대(dual)임을 보여 줍니다. 위의 두 사상은 각각 콤팩트 닫힌 범주 정의의 latexmath:[\eta_1]과 latexmath:[\epsilon_1] 역할을 합니다. 이 사상들의 모노이드 곱을 이용하면 latexmath:[\mathbf{Rel}_R]의 모든 대상이 자기 자신의 쌍대임을 보일 수 있습니다.
+
+도식적으로 이것은 다음 세 개의 신호 흐름 그래프가 모두 같은 관계를 나타낸다는 것을 뜻합니다.
+
+image::p189_b02.png[스네이크 등식을 만족하는 세 개의 신호 흐름 그래프,width=70%,align=center]
+
+이러한 관계들을 이용하면 다음 결과를 바로 확인할 수 있습니다.
+
+**정리.**
+프롭 latexmath:[\mathbf{Rel}_R]은 모든 대상 latexmath:[n \in \mathbb{N}]이 자기 자신의 쌍대(latexmath:[n = n^*])인 콤팩트 닫힌 범주(compact closed category)입니다.
+
+신호 흐름 그래프를 더 단순하게 만들기 위해, 다음 등식들로 새로운 아이콘 컵과 캡을 정의합니다.
+
+image::p190_b01.png[단순화된 컵과 캡 아이콘의 정의,width=70%,align=center]
+
+**다시 제어 이론으로.**
+이 틀 안에서 간단한 제어 이론 문제를 어떻게 표현할지 생각해 보며 마무리하겠습니다. 자동차의 속도를 원하는 속도 latexmath:[u]로 유지하는 시스템을 설계하고 싶다고 합시다. 우리는 latexmath:[s s^{-1} = s^{-1} s = 1]이고 계수가 latexmath:[\mathbb{R}]에 속하는 latexmath:[s]와 latexmath:[s^{-1}]의 다항식 리그 latexmath:[\mathbb{R}[s, s^{-1}\]] 위의 신호 흐름 다이어그램에서 작업하겠습니다. 이는 제어 이론에서 표준적인 설정이며, latexmath:[s]는 적분(integration)으로, latexmath:[s^{-1}]은 미분(differentiation)으로 생각합니다.
+
+실제 속도 latexmath:[v]에 기여하는 세 가지 요인이 있습니다. 첫째, 실제 속도 latexmath:[v] 그 자체입니다. 둘째, 외부 힘 latexmath:[F]입니다. 셋째, 제어 시스템입니다. 제어 시스템은 원하는 속도와 실제 속도의 어떤 선형 결합 latexmath:[a * u + b * v]를 취한 뒤, 이를 어떤 배율 latexmath:[p]만큼 증폭하여 (음수일 수도 있는) 가속도를 만들어 냅니다. 자동차의 질량을 latexmath:[m]이라 할 때, 이 시스템을 다음과 같이 나타낼 수 있습니다.
+
+image::p190_b02.png[자동차 속도 유지를 위한 제어 시스템의 신호 흐름 그래프,width=70%,align=center]
+
+이 그래프는 다음과 같은 방정식으로 읽을 수 있는데, 여기서 latexmath:[v]가 두 번 나타난다는 점에 주목하세요.
+
+[stem]
+++++
+v = \int \frac{1}{m} F(t)\,dt + u(t) + p \int \big(a u(t) + b v(t)\big)\,dt.
+++++
+
+그러면 우리의 제어 문제는 다음과 같이 묻습니다. 이 신호 흐름 그래프의 행동이 관계 latexmath:[\{(F, u, v) \mid u = v\}]에 가까워지도록 하려면 latexmath:[a]와 latexmath:[b]를 어떻게 선택해야 할까요? 문제를 이처럼 정식화함으로써, 우리는 앞에서 논의한 논리의 확장들을 사용하여 이처럼 복잡하고 현실적인 문제에 대해 추론할 수 있습니다.
+
+=== 요약 및 더 읽을거리
+
+이 장의 목표는 프롭(prop)이 신호 흐름 그래프(signal flow graph)를 어떻게 형식화하고 선형대수학에 대한 새로운 관점을 어떻게 제공하는지 설명하는 것이었습니다. 이를 위해 우리는 보편 성질(universal property)의 관점에서 자유 구조(free structure)와 표시된 구조(presented structure)의 아이디어를 살펴보았습니다. 덕분에 우리는 우리의 필요에 정확히 맞는 프롭을 만들 수 있었습니다.
+
+파베우 소보친스키(Paweł Sobociński)의 *Graphical Linear Algebra* 블로그는 이 장의 핵심 주제를 쉽고 재미있게 탐구하며, 행렬식·고유벡터·0으로 나누기 같은 개념들이 신호 흐름 그래프로 어떻게 표현될 수 있는지 계속해서 설명합니다. 기술적인 세부 사항을 알고 싶다면 Baez와 Erbele(2015), 또는 Zanasi의 학위논문과 그와 관련된 일련의 논문들(Bonchi, Sobociński, Zanasi 등)로 시작해 볼 수 있습니다. 제어 이론에의 응용에 관한 자세한 내용은 Fong, Sobociński, Rapisardo(2016)를 참고하세요. 제어 이론의 관점에서 이 장의 아이디어와 철학은 Willems(2007)의 행동적 접근법(behavioral approach)에 큰 영향을 받았습니다.
+
+추상대수학을 공부해 보지 않은 독자를 위해 언급하자면, 환(ring)·모노이드(monoid)·행렬(matrix)은 추상대수학의 표준적인 내용이며 Fraleigh(1967)와 같은 표준 입문서에서 찾을 수 있습니다. 반환(semiring)이라고도 알려진 리그(rig)는 다소 덜 알려져 있지만 그만큼 흥미롭습니다. 관련 문헌에 대한 포괄적인 개관은 Głazek(2013)에서 찾을 수 있습니다.
+
+아마도 이 장에서 가장 중요한 아이디어는 구조를 구문(syntax)과 의미론(semantics)으로 분리하고 이 둘을 함자(functor)로 연결하는 것입니다. 이는 신호 흐름 그래프를 연구하는 핵심 주제뿐만 아니라, 모노이드 범주 안의 모노이드 대상 등을 다룬 대수적 이론 소절에도 나타납니다. 함자적 의미론(functorial semantics)이라는 아이디어 역시 로비어(Lawvere)에서 비롯된 것으로, 그의 학위논문(Lawvere, 2004)에 처음 등장합니다.

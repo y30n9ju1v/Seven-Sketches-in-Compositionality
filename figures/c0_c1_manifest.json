@@ -1,0 +1,474 @@
+[
+  {
+    "file": "p04_d01.png",
+    "pdf_page": 4,
+    "book_page": "preface-2",
+    "w": 435.0,
+    "h": 229.0,
+    "ctx": "the basic idea being communicated in the following diagram? make lemon ﬁlling make meringue separate egg ﬁll crust add m"
+  },
+  {
+    "file": "p05_d01.png",
+    "pdf_page": 5,
+    "book_page": "preface-3",
+    "w": 147.4,
+    "h": 95.9,
+    "ctx": "Page number Diﬃculty Most math books Diﬃculty Ch. 1 Ch. 2 Ch. 3 Ch. 4 Ch. 5 Ch. 6 Ch. 7 End This book"
+  },
+  {
+    "file": "p05_d02.png",
+    "pdf_page": 5,
+    "book_page": "preface-3",
+    "w": 246.4,
+    "h": 93.3,
+    "ctx": "Page number Diﬃculty Most math books Diﬃculty Ch. 1 Ch. 2 Ch. 3 Ch. 4 Ch. 5 Ch. 6 Ch. 7 End This book"
+  },
+  {
+    "file": "p15_d01.png",
+    "pdf_page": 15,
+    "book_page": 3,
+    "w": 95.7,
+    "h": 83.2,
+    "ctx": "are connected, but neither are connected to ∗. We shall draw this like so: • ∗ ◦ Connections are symmetric, so if a is c"
+  },
+  {
+    "file": "p15_d02.png",
+    "pdf_page": 15,
+    "book_page": 3,
+    "w": 95.0,
+    "h": 81.5,
+    "ctx": "Here we depict two more systems, one in which none of the points are connected, and one in which all three points are co"
+  },
+  {
+    "file": "p15_d03.png",
+    "pdf_page": 15,
+    "book_page": 3,
+    "w": 100.9,
+    "h": 83.8,
+    "ctx": "Here we depict two more systems, one in which none of the points are connected, and one in which all three points are co"
+  },
+  {
+    "file": "p15_d04.png",
+    "pdf_page": 15,
+    "book_page": 3,
+    "w": 94.4,
+    "h": 80.6,
+    "ctx": "either true or false; she assigns true if • is connected to ∗, and false otherwise. So Φ assigns the value true to the f"
+  },
+  {
+    "file": "p15_d05.png",
+    "pdf_page": 15,
+    "book_page": 3,
+    "w": 100.9,
+    "h": 83.8,
+    "ctx": "either true or false; she assigns true if • is connected to ∗, and false otherwise. So Φ assigns the value true to the f"
+  },
+  {
+    "file": "p15_d06.png",
+    "pdf_page": 15,
+    "book_page": 3,
+    "w": 95.0,
+    "h": 81.5,
+    "ctx": "and Φ assigns the value false to the three remaining systems: • ∗ ◦ • ∗ ◦ • ∗ ◦ (1.2) The last piece of setup is to give"
+  },
+  {
+    "file": "p15_d07.png",
+    "pdf_page": 15,
+    "book_page": 3,
+    "w": 95.7,
+    "h": 83.2,
+    "ctx": "and Φ assigns the value false to the three remaining systems: • ∗ ◦ • ∗ ◦ • ∗ ◦ (1.2) The last piece of setup is to give"
+  },
+  {
+    "file": "p15_d08.png",
+    "pdf_page": 15,
+    "book_page": 3,
+    "w": 95.7,
+    "h": 83.2,
+    "ctx": "and Φ assigns the value false to the three remaining systems: • ∗ ◦ • ∗ ◦ • ∗ ◦ (1.2) The last piece of setup is to give"
+  },
+  {
+    "file": "p16_d01.png",
+    "pdf_page": 16,
+    "book_page": 4,
+    "w": 95.0,
+    "h": 81.5,
+    "ctx": "the union of the connections in A and B.” In our three-element system, it means for example that • ∗ ◦ ∨ • ∗ ◦ \u0003 • ∗ ◦ a"
+  },
+  {
+    "file": "p16_d02.png",
+    "pdf_page": 16,
+    "book_page": 4,
+    "w": 95.7,
+    "h": 83.2,
+    "ctx": "the union of the connections in A and B.” In our three-element system, it means for example that • ∗ ◦ ∨ • ∗ ◦ \u0003 • ∗ ◦ a"
+  },
+  {
+    "file": "p16_d03.png",
+    "pdf_page": 16,
+    "book_page": 4,
+    "w": 95.7,
+    "h": 83.2,
+    "ctx": "the union of the connections in A and B.” In our three-element system, it means for example that • ∗ ◦ ∨ • ∗ ◦ \u0003 • ∗ ◦ a"
+  },
+  {
+    "file": "p16_d04.png",
+    "pdf_page": 16,
+    "book_page": 4,
+    "w": 100.9,
+    "h": 83.8,
+    "ctx": "◦ ◦ ◦ and • ∗ ◦ ∨ • ∗ ◦ \u0003 • ∗ ◦ (1.3) Exercise 1.4. What is the result of joining the following two systems?"
+  },
+  {
+    "file": "p16_d05.png",
+    "pdf_page": 16,
+    "book_page": 4,
+    "w": 95.7,
+    "h": 83.2,
+    "ctx": "and • ∗ ◦ ∨ • ∗ ◦ \u0003 • ∗ ◦ (1.3) Exercise 1.4. What is the result of joining the following two systems?"
+  },
+  {
+    "file": "p16_d06.png",
+    "pdf_page": 16,
+    "book_page": 4,
+    "w": 95.7,
+    "h": 83.2,
+    "ctx": "and • ∗ ◦ ∨ • ∗ ◦ \u0003 • ∗ ◦ (1.3) Exercise 1.4. What is the result of joining the following two systems?"
+  },
+  {
+    "file": "p16_d07.png",
+    "pdf_page": 16,
+    "book_page": 4,
+    "w": 143.2,
+    "h": 115.9,
+    "ctx": "Exercise 1.4. What is the result of joining the following two systems? 11• 12• 13• 21• 22• 23• 11• 12• 13• 21• 22• 23• ∨"
+  },
+  {
+    "file": "p16_d08.png",
+    "pdf_page": 16,
+    "book_page": 4,
+    "w": 143.2,
+    "h": 115.9,
+    "ctx": "Exercise 1.4. What is the result of joining the following two systems? 11• 12• 13• 21• 22• 23• 11• 12• 13• 21• 22• 23• ∨"
+  },
+  {
+    "file": "p17_d01.png",
+    "pdf_page": 17,
+    "book_page": 5,
+    "w": 95.0,
+    "h": 81.5,
+    "ctx": "systems A and B, we say that A ≤B if, whenever x is connected to y in A, then x is connected to y in B. For example, • ∗"
+  },
+  {
+    "file": "p17_d02.png",
+    "pdf_page": 17,
+    "book_page": 5,
+    "w": 95.7,
+    "h": 83.2,
+    "ctx": "systems A and B, we say that A ≤B if, whenever x is connected to y in A, then x is connected to y in B. For example, • ∗"
+  },
+  {
+    "file": "p17_d03.png",
+    "pdf_page": 17,
+    "book_page": 5,
+    "w": 263.7,
+    "h": 254.8,
+    "ctx": "This notion of ≤leads to the following diagram: • ∗ ◦ • ∗ ◦ • ∗ ◦ • ∗ ◦ • ∗ ◦ (1.5) where an arrow from system A to syst"
+  },
+  {
+    "file": "p21_d01.png",
+    "pdf_page": 21,
+    "book_page": 9,
+    "w": 143.2,
+    "h": 115.9,
+    "ctx": "2. Show that for each p ∈P there is a p ∈P such that Ap \u0003 Ap′. ♦ Exercise 1.17. Consider the partition shown below: 11• "
+  },
+  {
+    "file": "p23_d01.png",
+    "pdf_page": 23,
+    "book_page": 11,
+    "w": 95.3,
+    "h": 88.4,
+    "ctx": "arbitrary function surjective function injective function bĳective function 3 →3 3 ↠2 2 ↣3 3 \u001b−→3 • • • • • • • • • • • "
+  },
+  {
+    "file": "p23_d02.png",
+    "pdf_page": 23,
+    "book_page": 11,
+    "w": 95.3,
+    "h": 88.4,
+    "ctx": "arbitrary function surjective function injective function bĳective function 3 →3 3 ↠2 2 ↣3 3 \u001b−→3 • • • • • • • • • • • "
+  },
+  {
+    "file": "p23_d03.png",
+    "pdf_page": 23,
+    "book_page": 11,
+    "w": 95.3,
+    "h": 88.4,
+    "ctx": "arbitrary function surjective function injective function bĳective function 3 →3 3 ↠2 2 ↣3 3 \u001b−→3 • • • • • • • • • • • "
+  },
+  {
+    "file": "p23_d04.png",
+    "pdf_page": 23,
+    "book_page": 11,
+    "w": 95.3,
+    "h": 88.4,
+    "ctx": "arbitrary function surjective function injective function bĳective function 3 →3 3 ↠2 2 ↣3 3 \u001b−→3 • • • • • • • • • • • "
+  },
+  {
+    "file": "p23_d05.png",
+    "pdf_page": 23,
+    "book_page": 11,
+    "w": 95.3,
+    "h": 88.4,
+    "ctx": "Example 1.23. An important but very simple sort of function is the identity function on a set X, denoted idX. It is the "
+  },
+  {
+    "file": "p23_d06.png",
+    "pdf_page": 23,
+    "book_page": 11,
+    "w": 95.3,
+    "h": 88.4,
+    "ctx": "2. Find two sets A and B and a function f : A →B that is surjective but not injective. Now consider the four relations s"
+  },
+  {
+    "file": "p23_d07.png",
+    "pdf_page": 23,
+    "book_page": 11,
+    "w": 95.3,
+    "h": 88.4,
+    "ctx": "2. Find two sets A and B and a function f : A →B that is surjective but not injective. Now consider the four relations s"
+  },
+  {
+    "file": "p23_d08.png",
+    "pdf_page": 23,
+    "book_page": 11,
+    "w": 95.3,
+    "h": 88.4,
+    "ctx": "2. Find two sets A and B and a function f : A →B that is surjective but not injective. Now consider the four relations s"
+  },
+  {
+    "file": "p23_d09.png",
+    "pdf_page": 23,
+    "book_page": 11,
+    "w": 95.3,
+    "h": 88.4,
+    "ctx": "2. Find two sets A and B and a function f : A →B that is surjective but not injective. Now consider the four relations s"
+  },
+  {
+    "file": "p24_d01.png",
+    "pdf_page": 24,
+    "book_page": 12,
+    "w": 143.2,
+    "h": 115.9,
+    "ctx": "example. Consider the partition of S B {11, 12, 13, 21, 22, 23} shown below: 11• 12• 13• 21• 22• 23• S B It has been par"
+  },
+  {
+    "file": "p24_d02.png",
+    "pdf_page": 24,
+    "book_page": 12,
+    "w": 95.3,
+    "h": 88.4,
+    "ctx": "{1} →X, namely the function sending 1 to x. For example, the three functions {1} →{1, 2, 3} shown below correspond to th"
+  },
+  {
+    "file": "p24_d03.png",
+    "pdf_page": 24,
+    "book_page": 12,
+    "w": 95.3,
+    "h": 88.4,
+    "ctx": "{1} →X, namely the function sending 1 to x. For example, the three functions {1} →{1, 2, 3} shown below correspond to th"
+  },
+  {
+    "file": "p24_d04.png",
+    "pdf_page": 24,
+    "book_page": 12,
+    "w": 95.3,
+    "h": 88.4,
+    "ctx": "{1} →X, namely the function sending 1 to x. For example, the three functions {1} →{1, 2, 3} shown below correspond to th"
+  },
+  {
+    "file": "p26_d01.png",
+    "pdf_page": 26,
+    "book_page": 14,
+    "w": 106.1,
+    "h": 79.9,
+    "ctx": "Example 1.37. Here is a picture of a graph: G \u0003 1• 2• 3• 4• a b c e d It has V {1 2 3 4} and A {a b c d e} The source an"
+  },
+  {
+    "file": "p28_d01.png",
+    "pdf_page": 28,
+    "book_page": 16,
+    "w": 168.6,
+    "h": 112.4,
+    "ctx": "For example, the preorder whose Hasse diagram is drawn on the left corresponds to the partition drawn on the right. • • "
+  },
+  {
+    "file": "p28_d02.png",
+    "pdf_page": 28,
+    "book_page": 16,
+    "w": 168.6,
+    "h": 112.4,
+    "ctx": "For example, the preorder whose Hasse diagram is drawn on the left corresponds to the partition drawn on the right. • • "
+  },
+  {
+    "file": "p28_d03.png",
+    "pdf_page": 28,
+    "book_page": 16,
+    "w": 200.5,
+    "h": 135.9,
+    "ctx": "this is the order we mean). For example, taking X \u0003 {0, 1, 2}, we depict P(X) as X {0, 1} {0, 2} {1, 2} {0} {1} {2}  Se"
+  },
+  {
+    "file": "p29_d01.png",
+    "pdf_page": 29,
+    "book_page": 17,
+    "w": 130.1,
+    "h": 118.1,
+    "ctx": "order by letting U ≤V if U is contained in V. For example, if (B, ≤) is the booleans (Example 1.34), then its preorder o"
+  },
+  {
+    "file": "p30_d01.png",
+    "pdf_page": 30,
+    "book_page": 18,
+    "w": 100.5,
+    "h": 108.2,
+    "ctx": "18 CHAPTER 1. GENERATIVE EFFECTS: ORDERS AND ADJUNCTIONS below: c• b• • a 2• • 1 For bonus points, compute the upper set"
+  },
+  {
+    "file": "p30_d02.png",
+    "pdf_page": 30,
+    "book_page": 18,
+    "w": 290.0,
+    "h": 150.0,
+    "ctx": "in order to count as a valid monotone map, so if element x is above element y in the lefthand preorder A, then the image"
+  },
+  {
+    "file": "p31_d01.png",
+    "pdf_page": 31,
+    "book_page": 19,
+    "w": 95.4,
+    "h": 69.0,
+    "ctx": "and true to 24 is a monotone map, because it preserves order. false true 0 1 · · · 17 18 · · · 23 24 · · ·"
+  },
+  {
+    "file": "p31_d02.png",
+    "pdf_page": 31,
+    "book_page": 19,
+    "w": 435.5,
+    "h": 240.6,
+    "ctx": "in fact forms a tree, often called the tree of life. At the top of the following diagram we see a small part of it: • sa"
+  },
+  {
+    "file": "p34_d01.png",
+    "pdf_page": 34,
+    "book_page": 22,
+    "w": 126.7,
+    "h": 146.5,
+    "ctx": "Example 1.76. Here are the Hasse diagrams for three preorders P, Q, and R, all of which are isomorphic: P B e• d• c• b• "
+  },
+  {
+    "file": "p34_d02.png",
+    "pdf_page": 34,
+    "book_page": 22,
+    "w": 111.8,
+    "h": 147.1,
+    "ctx": "Example 1.76. Here are the Hasse diagrams for three preorders P, Q, and R, all of which are isomorphic: P B e• d• c• b• "
+  },
+  {
+    "file": "p34_d03.png",
+    "pdf_page": 34,
+    "book_page": 22,
+    "w": 111.8,
+    "h": 147.1,
+    "ctx": "Example 1.76. Here are the Hasse diagrams for three preorders P, Q, and R, all of which are isomorphic: P B e• d• c• b• "
+  },
+  {
+    "file": "p36_d01.png",
+    "pdf_page": 36,
+    "book_page": 24,
+    "w": 114.9,
+    "h": 109.7,
+    "ctx": "Example 1.84 (Multiple meets or joins may exist). It may also be the case that a subset A has more than one meet or join"
+  },
+  {
+    "file": "p37_d01.png",
+    "pdf_page": 37,
+    "book_page": 25,
+    "w": 129.0,
+    "h": 93.0,
+    "ctx": "their intersection A ∧B \u0003 A ∩B, while the join is their union, A ∨B \u0003 A ∪B. A B A ∨B A ∧B Perhaps this justiﬁes the term"
+  },
+  {
+    "file": "p39_d01.png",
+    "pdf_page": 39,
+    "book_page": 27,
+    "w": 106.4,
+    "h": 79.4,
+    "ctx": "1. Let f , 1 be the monotone maps shown below: P 1• 2• 3• P Q • 1 • 2 • 3 Q f 1 Is it the case that f is left adjoint to"
+  },
+  {
+    "file": "p40_d01.png",
+    "pdf_page": 40,
+    "book_page": 28,
+    "w": 106.4,
+    "h": 79.4,
+    "ctx": "2. Let f , 1 be the monotone maps shown below: P 1• 2• 3• P Q • 1 • 2 • 3 Q f 1 Is it the case that f is left adjoint to"
+  },
+  {
+    "file": "p40_d02.png",
+    "pdf_page": 40,
+    "book_page": 28,
+    "w": 113.6,
+    "h": 89.8,
+    "ctx": "1 taking the epi-mono factorization to get a surjection out of S. S T P P ⊔S T 1 c ⌜ S T im(1 # c) P 1 1#c c By the end "
+  },
+  {
+    "file": "p41_d01.png",
+    "pdf_page": 41,
+    "book_page": 29,
+    "w": 207.3,
+    "h": 115.9,
+    "ctx": "partition shown on the right. 1• 2• 3• 4• partitioned S 3• 4• 12• T 3• 4• 12• partitioned T { Exercise 1.103. There are "
+  },
+  {
+    "file": "p41_d02.png",
+    "pdf_page": 41,
+    "book_page": 29,
+    "w": 108.9,
+    "h": 115.9,
+    "ctx": "partition shown on the right. 1• 2• 3• 4• partitioned S 3• 4• 12• T 3• 4• 12• partitioned T { Exercise 1.103. There are "
+  },
+  {
+    "file": "p41_d03.png",
+    "pdf_page": 41,
+    "book_page": 29,
+    "w": 282.0,
+    "h": 122.3,
+    "ctx": "Here is a picture of how 1∗takes a partition on T and “pulls it back” to a partition on S: • • 11 21 • • 11 21 • • 11 21"
+  },
+  {
+    "file": "p41_d04.png",
+    "pdf_page": 41,
+    "book_page": 29,
+    "w": 168.6,
+    "h": 112.4,
+    "ctx": "Here is a picture of how 1∗takes a partition on T and “pulls it back” to a partition on S: • • 11 21 • • 11 21 • • 11 21"
+  },
+  {
+    "file": "p43_d01.png",
+    "pdf_page": 43,
+    "book_page": 31,
+    "w": 117.5,
+    "h": 135.2,
+    "ctx": "Example 1.113. Right adjoints need not preserve joins. Here is an example: 1• 2• 3.9• 4• P B 1• 2• 4• \u0003: Q 1 f Let 1 be "
+  },
+  {
+    "file": "p43_d02.png",
+    "pdf_page": 43,
+    "book_page": 31,
+    "w": 117.5,
+    "h": 135.2,
+    "ctx": "Example 1.113. Right adjoints need not preserve joins. Here is an example: 1• 2• 3.9• 4• P B 1• 2• 4• \u0003: Q 1 f Let 1 be "
+  }
+]

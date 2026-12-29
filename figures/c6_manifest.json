@@ -1,0 +1,555 @@
+[
+  {
+    "file": "p193_b01.png",
+    "pdf_page": 193,
+    "w_px": 804,
+    "h_px": 472,
+    "ctx": "m that models a ﬂip-ﬂop, an electric circuit—important in computer memory—that can store a bit of information:"
+  },
+  {
+    "file": "p194_b01.png",
+    "pdf_page": 194,
+    "w_px": 625,
+    "h_px": 97,
+    "ctx": "To start, we have a bunch of circuit components: a power source, a switch, and a lamp connected to a resistor:"
+  },
+  {
+    "file": "p194_b02.png",
+    "pdf_page": 194,
+    "w_px": 659,
+    "h_px": 65,
+    "ctx": "e drawings above, the ports are simply the dangling end points of the wires, they would be redrawn as follows:"
+  },
+  {
+    "file": "p194_b03.png",
+    "pdf_page": 194,
+    "w_px": 661,
+    "h_px": 135,
+    "ctx": "ircles ◦connected by arrows to two ports •. Each will be a witness-to- connection, saying ‘connect these two!’"
+  },
+  {
+    "file": "p195_b01.png",
+    "pdf_page": 195,
+    "w_px": 491,
+    "h_px": 135,
+    "ctx": "at we need to do: just identify—i.e. merge or make equal—the ports as indicated, to get the following circuit:"
+  },
+  {
+    "file": "p195_b02.png",
+    "pdf_page": 195,
+    "w_px": 99,
+    "h_px": 72,
+    "ctx": "ach pair of natural numbers (m, n), an icon sm,n : m →n. These icons, known as spiders,3 are drawn as follows:"
+  },
+  {
+    "file": "p196_b01.png",
+    "pdf_page": 196,
+    "w_px": 374,
+    "h_px": 104,
+    "ctx": "nection points are connected, they fuse to form an even more ‘connect-y’ connection point. Here is an example:"
+  },
+  {
+    "file": "p197_b01.png",
+    "pdf_page": 197,
+    "w_px": 257,
+    "h_px": 149,
+    "ctx": "a category C need not have an initial object. As a diﬀerent sort of example, consider the category shown here:"
+  },
+  {
+    "file": "p197_b02.png",
+    "pdf_page": 197,
+    "w_px": 1029,
+    "h_px": 88,
+    "ctx": " each of the graphs below, consider the free category on that graph, and say whether it has an initial object."
+  },
+  {
+    "file": "p198_b01.png",
+    "pdf_page": 198,
+    "w_px": 746,
+    "h_px": 191,
+    "ctx": "s of morphisms ( f : A → T, 1 : B →T), there exists a unique morphism [ f , 1]: A+B →T such that the following"
+  },
+  {
+    "file": "p199_b01.png",
+    "pdf_page": 199,
+    "w_px": 781,
+    "h_px": 414,
+    "ctx": "ιB : B →A ⊔B."
+  },
+  {
+    "file": "p200_b01.png",
+    "pdf_page": 200,
+    "w_px": 154,
+    "h_px": 151,
+    "ctx": " →X and 1 : A →Y be morphisms in C that have a common domain. The pushout X +A Y is the colimit of the diagram"
+  },
+  {
+    "file": "p200_b02.png",
+    "pdf_page": 200,
+    "w_px": 244,
+    "h_px": 168,
+    "ctx": "ect X +A Y and (ii) morphisms ιX : X → X +A Y and ιY : Y →X +A Y satisfying (a) and (b) below. (a) The diagram"
+  },
+  {
+    "file": "p200_b03.png",
+    "pdf_page": 200,
+    "w_px": 179,
+    "h_px": 171,
+    "ctx": "(We will explain the ‘⌜’ symbol below.) (b) For all objects T and morphisms x : X →T, y : Y →T, if the diagram"
+  },
+  {
+    "file": "p200_b04.png",
+    "pdf_page": 200,
+    "w_px": 324,
+    "h_px": 241,
+    "ctx": "Y T y commutes, then there exists a unique morphism t : X +A Y →T such that"
+  },
+  {
+    "file": "p201_b01.png",
+    "pdf_page": 201,
+    "w_px": 180,
+    "h_px": 177,
+    "ctx": "sms i : A →A′ and j : X →X′, we can take X′ to be the pushout X +A A′, i.e. the following is a pushout square:"
+  },
+  {
+    "file": "p201_b02.png",
+    "pdf_page": 201,
+    "w_px": 180,
+    "h_px": 166,
+    "ctx": "f ′ B i−1 # f # j. To see this, observe that if there is any object T such that the following square commutes:"
+  },
+  {
+    "file": "p201_b03.png",
+    "pdf_page": 201,
+    "w_px": 261,
+    "h_px": 235,
+    "ctx": "x \u0003 i # a, and so we are forced to take x′: X →T to be x′ B j−1 # x. This makes the following diagram commute:"
+  },
+  {
+    "file": "p202_b01.png",
+    "pdf_page": 202,
+    "w_px": 975,
+    "h_px": 232,
+    "ctx": "nnected components of X ⊔Y. Exercise 6.26. What is the pushout of the functions f : 4 →5 and 1 : 4 →3 pictured"
+  },
+  {
+    "file": "p202_b02.png",
+    "pdf_page": 202,
+    "w_px": 611,
+    "h_px": 171,
+    "ctx": "d the coproduct will be the same. Indeed, suppose X and Y have a coproduct X + Y; then the diagram to the left"
+  },
+  {
+    "file": "p203_b01.png",
+    "pdf_page": 203,
+    "w_px": 908,
+    "h_px": 228,
+    "ctx": "6.2. COLIMITS AND CONNECTION 191 given by the ‘ﬂoor’ functions, f (a) B ⌊a/2⌋and 1(a) B ⌊(a + 1)/2⌋."
+  },
+  {
+    "file": "p203_b02.png",
+    "pdf_page": 203,
+    "w_px": 1091,
+    "h_px": 292,
+    "ctx": "rposes, if D : J →C looks like the diagram to the left, then a cocone on it shown in the diagram to the right:"
+  },
+  {
+    "file": "p204_b01.png",
+    "pdf_page": 204,
+    "w_px": 284,
+    "h_px": 233,
+    "ctx": " Let C be a category with all pushouts, and suppose we want to take the colimit of the following diagram in C:"
+  },
+  {
+    "file": "p204_b02.png",
+    "pdf_page": 204,
+    "w_px": 972,
+    "h_px": 268,
+    "ctx": "e know how to take pushouts. So suppose we do that; then we see another pushout diagram so we take the pushout"
+  },
+  {
+    "file": "p205_b01.png",
+    "pdf_page": 205,
+    "w_px": 372,
+    "h_px": 62,
+    "ctx": "mit on the empty graph. The formula thus says the initial object in Set is the empty set : there are no v ∈V."
+  },
+  {
+    "file": "p206_b01.png",
+    "pdf_page": 206,
+    "w_px": 1062,
+    "h_px": 126,
+    "ctx": "we gave in Example 6.25. ♦ Example 6.42. Another important type of ﬁnite colimit is the coequalizer. These are"
+  },
+  {
+    "file": "p206_b02.png",
+    "pdf_page": 206,
+    "w_px": 661,
+    "h_px": 166,
+    "ctx": "it in the introduction to hint at why colimits are useful for interconnection. Consider the following picture:"
+  },
+  {
+    "file": "p207_b01.png",
+    "pdf_page": 207,
+    "w_px": 747,
+    "h_px": 110,
+    "ctx": "ans form a category, we should begin by saying how composition would work. So suppose we have two cospans in C"
+  },
+  {
+    "file": "p207_b02.png",
+    "pdf_page": 207,
+    "w_px": 527,
+    "h_px": 110,
+    "ctx": "ot of the ﬁrst is equal to the left foot of the second, we might stick them together into a diagram like this:"
+  },
+  {
+    "file": "p207_b03.png",
+    "pdf_page": 207,
+    "w_px": 1016,
+    "h_px": 193,
+    "ctx": "ut of N 1 ←−B h−→P exists in C, as shown on the left, we can extract a new cospan in C, as shown on the right:"
+  },
+  {
+    "file": "p207_b04.png",
+    "pdf_page": 207,
+    "w_px": 639,
+    "h_px": 128,
+    "ctx": "gram shown left below are equivalent iﬀthere is an isomorphism P \u001b P′ making the diagram to the right commute:"
+  },
+  {
+    "file": "p208_b01.png",
+    "pdf_page": 208,
+    "w_px": 883,
+    "h_px": 271,
+    "ctx": "t A and N be ﬁve element sets, and B be a six element set. Below are two depictions of a cospan A f −→N 1 ←−B."
+  },
+  {
+    "file": "p209_b01.png",
+    "pdf_page": 209,
+    "w_px": 881,
+    "h_px": 257,
+    "ctx": "arrow notation:"
+  },
+  {
+    "file": "p209_b02.png",
+    "pdf_page": 209,
+    "w_px": 1010,
+    "h_px": 257,
+    "ctx": " + C in CospanFinSet. ♦ Exercise 6.49. Depicting the composite of cospans in Eq. (6.47) with the wire notation"
+  },
+  {
+    "file": "p210_b01.png",
+    "pdf_page": 210,
+    "w_px": 972,
+    "h_px": 104,
+    "ctx": "µ: X ⊗X →X η: I →X obeying"
+  },
+  {
+    "file": "p210_b02.png",
+    "pdf_page": 210,
+    "w_px": 796,
+    "h_px": 116,
+    "ctx": "ions above ((co-)associativity, (co-)unitality, (co-)commutativity), as well as the following three equations:"
+  },
+  {
+    "file": "p211_b01.png",
+    "pdf_page": 211,
+    "w_px": 791,
+    "h_px": 140,
+    "ctx": "enius monoid in a monoidal category (C, I, ⊗). Let m, n ∈N. Deﬁne sm,n : X⊗m →X⊗n to be the following morphism"
+  },
+  {
+    "file": "p211_b02.png",
+    "pdf_page": 211,
+    "w_px": 369,
+    "h_px": 83,
+    "ctx": "ial cases when m \u0003 0 or n \u0003 0. We call sm,n the spider of type (m, n), and can draw it more simply as the icon"
+  },
+  {
+    "file": "p211_b03.png",
+    "pdf_page": 211,
+    "w_px": 362,
+    "h_px": 134,
+    "ctx": ") are constructed only from spiders, and (iii) are connected, Theorem 6.55 immediately implies they are equal:"
+  },
+  {
+    "file": "p211_b04.png",
+    "pdf_page": 211,
+    "w_px": 629,
+    "h_px": 91,
+    "ctx": " with a Frobenius structure. Which of the morphisms X ⊗X →X ⊗X ⊗X in the following list are necessarily equal?"
+  },
+  {
+    "file": "p212_b01.png",
+    "pdf_page": 212,
+    "w_px": 658,
+    "h_px": 91,
+    "ctx": "200 CHAPTER 6. CIRCUITS: HYPERGRAPH CATEGORIES AND OPERADS"
+  },
+  {
+    "file": "p212_b02.png",
+    "pdf_page": 212,
+    "w_px": 678,
+    "h_px": 125,
+    "ctx": "2."
+  },
+  {
+    "file": "p212_b03.png",
+    "pdf_page": 212,
+    "w_px": 679,
+    "h_px": 90,
+    "ctx": "3."
+  },
+  {
+    "file": "p212_b04.png",
+    "pdf_page": 212,
+    "w_px": 678,
+    "h_px": 138,
+    "ctx": "4."
+  },
+  {
+    "file": "p212_b05.png",
+    "pdf_page": 212,
+    "w_px": 713,
+    "h_px": 161,
+    "ctx": ""
+  },
+  {
+    "file": "p213_b01.png",
+    "pdf_page": 213,
+    "w_px": 1033,
+    "h_px": 389,
+    "ctx": "ires. Here is an example of a wiring diagram that represents a composite of morphisms in a hypergraph category"
+  },
+  {
+    "file": "p214_b01.png",
+    "pdf_page": 214,
+    "w_px": 1086,
+    "h_px": 179,
+    "ctx": "202 CHAPTER 6. CIRCUITS: HYPERGRAPH CATEGORIES AND OPERADS that"
+  },
+  {
+    "file": "p214_b02.png",
+    "pdf_page": 214,
+    "w_px": 1060,
+    "h_px": 179,
+    "ctx": "X ⊗Y X ⊗Y X ⊗Y \u0003 X X Y Y Y X ⊗Y \u0003 X Y"
+  },
+  {
+    "file": "p215_b01.png",
+    "pdf_page": 215,
+    "w_px": 738,
+    "h_px": 107,
+    "ctx": "osition 6.66. Hypergraph categories are self-dual compact closed categories, if we deﬁne the cup and cap to be"
+  },
+  {
+    "file": "p215_b02.png",
+    "pdf_page": 215,
+    "w_px": 980,
+    "h_px": 391,
+    "ctx": "Proof. The proof is a straightforward application of the Frobenius and unitality axioms:"
+  },
+  {
+    "file": "p216_b01.png",
+    "pdf_page": 216,
+    "w_px": 814,
+    "h_px": 188,
+    "ctx": "xample 6.69 are natural in S and T. In other words, given f : S →S′ and 1 : T →T′, show that the diagram below"
+  },
+  {
+    "file": "p217_b01.png",
+    "pdf_page": 217,
+    "w_px": 384,
+    "h_px": 278,
+    "ctx": "To see how this works, let us start with the following example circuit:"
+  },
+  {
+    "file": "p217_b02.png",
+    "pdf_page": 217,
+    "w_px": 738,
+    "h_px": 309,
+    "ctx": "interface. We do this by marking the ports in the interface using functions from ﬁnite sets:"
+  },
+  {
+    "file": "p217_b03.png",
+    "pdf_page": 217,
+    "w_px": 633,
+    "h_px": 199,
+    "ctx": "Suppose given another such decorated cospan with input B"
+  },
+  {
+    "file": "p218_b01.png",
+    "pdf_page": 218,
+    "w_px": 884,
+    "h_px": 223,
+    "ctx": "them together into a single diagram:"
+  },
+  {
+    "file": "p218_b02.png",
+    "pdf_page": 218,
+    "w_px": 915,
+    "h_px": 262,
+    "ctx": "tion is given by gluing the circuits along the identiﬁcations speciﬁed by B, resulting in the decorated cospan"
+  },
+  {
+    "file": "p220_b01.png",
+    "pdf_page": 220,
+    "w_px": 423,
+    "h_px": 162,
+    "ctx": "1 2 3 4 and let f : 4 →3 be the function"
+  },
+  {
+    "file": "p220_b02.png",
+    "pdf_page": 220,
+    "w_px": 660,
+    "h_px": 66,
+    "ctx": "s them together as a circuit on the disjoint union of vertices V + V′. Exercise 6.82. Suppose we have circuits"
+  },
+  {
+    "file": "p221_b01.png",
+    "pdf_page": 221,
+    "w_px": 345,
+    "h_px": 86,
+    "ctx": " \u0003 2, equipped with the battery element of Circ(2) connecting node 1 and node 2. We’ll depict this as follows:"
+  },
+  {
+    "file": "p221_b02.png",
+    "pdf_page": 221,
+    "w_px": 345,
+    "h_px": 86,
+    "ctx": "position in CospanCirc. First we’ll consider composition. Consider the following decorated cospan from 1 to 1:"
+  },
+  {
+    "file": "p221_b03.png",
+    "pdf_page": 221,
+    "w_px": 1039,
+    "h_px": 86,
+    "ctx": " is rather compact! Let’s unpack it together. We’ll start with the cospans. The cospans we wish to compose are"
+  },
+  {
+    "file": "p222_b01.png",
+    "pdf_page": 222,
+    "w_px": 659,
+    "h_px": 238,
+    "ctx": "imply ignore the decorations for now.) If we pushout over the common set 1 \u0003 {◦}, we obtain the pushout square"
+  },
+  {
+    "file": "p222_b02.png",
+    "pdf_page": 222,
+    "w_px": 356,
+    "h_px": 109,
+    "ctx": "(6.85) This means the composite cospan is"
+  },
+  {
+    "file": "p222_b03.png",
+    "pdf_page": 222,
+    "w_px": 502,
+    "h_px": 65,
+    "ctx": "6.82. It takes the two decorations, both circuits in Circ(2), and turns them into the single, disjoint circuit"
+  },
+  {
+    "file": "p222_b04.png",
+    "pdf_page": 222,
+    "w_px": 345,
+    "h_px": 65,
+    "ctx": "nd [ιN, ιP] is in fact the function f from Exercise 6.80! This means the decoration on the composite cospan is"
+  },
+  {
+    "file": "p222_b05.png",
+    "pdf_page": 222,
+    "w_px": 516,
+    "h_px": 108,
+    "ctx": "Putting this all together, the composite circuit is"
+  },
+  {
+    "file": "p222_b06.png",
+    "pdf_page": 222,
+    "w_px": 502,
+    "h_px": 109,
+    "ctx": "(M) × Circ(N) →Circ(M + N). So, for example, suppose we want to take the monoidal product of the open circuits"
+  },
+  {
+    "file": "p223_b01.png",
+    "pdf_page": 223,
+    "w_px": 832,
+    "h_px": 111,
+    "ctx": "6.5. OPERADS AND THEIR ALGEBRAS 211"
+  },
+  {
+    "file": "p223_b02.png",
+    "pdf_page": 223,
+    "w_px": 662,
+    "h_px": 187,
+    "ctx": "The result is given by stacking them. In other words, their monoidal product is:"
+  },
+  {
+    "file": "p223_b03.png",
+    "pdf_page": 223,
+    "w_px": 970,
+    "h_px": 139,
+    "ctx": "ompositions of your own. Exercise 6.88. Write x for the open circuit in (6.87). Also deﬁne cospans η: 0 →2 and"
+  },
+  {
+    "file": "p224_b01.png",
+    "pdf_page": 224,
+    "w_px": 1044,
+    "h_px": 389,
+    "ctx": " wiring diagrams for a second. We saw that wiring diagrams for hypergraph categories basically look like this:"
+  },
+  {
+    "file": "p224_b02.png",
+    "pdf_page": 224,
+    "w_px": 821,
+    "h_px": 343,
+    "ctx": "e are just ports. We want a more succinct model of composition for circuit diagrams; something that looks more"
+  },
+  {
+    "file": "p226_b01.png",
+    "pdf_page": 226,
+    "w_px": 913,
+    "h_px": 187,
+    "ctx": " 1 ∈O(m + n −1). The coherence conditions say that these functions ◦i capture the following intuitive picture:"
+  },
+  {
+    "file": "p227_b01.png",
+    "pdf_page": 227,
+    "w_px": 481,
+    "h_px": 339,
+    "ctx": "ct operations in this operad using diagrams like we drew above. For example, here’s a picture of an operation:"
+  },
+  {
+    "file": "p228_b01.png",
+    "pdf_page": 228,
+    "w_px": 175,
+    "h_px": 176,
+    "ctx": "or box in another wiring diagram. Exercise 6.96. 1. Consider the following cospan f ∈Cospan(2, 2; 2):"
+  },
+  {
+    "file": "p228_b02.png",
+    "pdf_page": 228,
+    "w_px": 261,
+    "h_px": 189,
+    "ctx": "ter circle with two ports. 2. Draw the wiring diagram correspondingtothefollowingcospan 1 ∈Cospan(2, 2, 2; 0):"
+  },
+  {
+    "file": "p229_b01.png",
+    "pdf_page": 229,
+    "w_px": 369,
+    "h_px": 198,
+    "ctx": "with that t-marked terminals. As an operad algebra, Circ: Cospan →Set transforms wiring diagrams like this one"
+  },
+  {
+    "file": "p229_b02.png",
+    "pdf_page": 229,
+    "w_px": 659,
+    "h_px": 65,
+    "ctx": "Circ(2) × Circ(2) × Circ(2) →Circ(0). We could apply this function to the three elements of Circ(2) shown here"
+  },
+  {
+    "file": "p230_b01.png",
+    "pdf_page": 230,
+    "w_px": 498,
+    "h_px": 165,
+    "ctx": "YPERGRAPH CATEGORIES AND OPERADS and the result would be the closed circuit from the beginning of the chapter:"
+  }
+]

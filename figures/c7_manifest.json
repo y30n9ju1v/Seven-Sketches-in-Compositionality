@@ -1,0 +1,205 @@
+[
+  {
+    "file": "p234_b01.png",
+    "pdf_page": 234,
+    "w_px": 860,
+    "h_px": 202,
+    "ctx": "A. This in turn aﬀects the real distance S, so there is a feedback loop. Consider the following model diagram:"
+  },
+  {
+    "file": "p234_b02.png",
+    "pdf_page": 234,
+    "w_px": 633,
+    "h_px": 273,
+    "ctx": "uld imagine opening up the ‘sensor’ component box in Eq. (7.1) and seeing an interaction between subcomponents"
+  },
+  {
+    "file": "p236_b01.png",
+    "pdf_page": 236,
+    "w_px": 1011,
+    "h_px": 191,
+    "ctx": "224 CHAPTER 7. LOGIC OF BEHAVIOR: SHEAVES, TOPOSES, LANGUAGES"
+  },
+  {
+    "file": "p237_b01.png",
+    "pdf_page": 237,
+    "w_px": 736,
+    "h_px": 138,
+    "ctx": " we have discussed so far, so let’s begin there. Suppose that C is a category and consider the diagrams below:"
+  },
+  {
+    "file": "p237_b02.png",
+    "pdf_page": 237,
+    "w_px": 732,
+    "h_px": 164,
+    "ctx": "-hand square is a pullback. Proposition 7.3. In the commutative diagram below, suppose that the (B, C, B′, C′)"
+  },
+  {
+    "file": "p238_b01.png",
+    "pdf_page": 238,
+    "w_px": 490,
+    "h_px": 176,
+    "ctx": "hism (resp. epimorphism) if the square to the left is a pullback (resp. the square to the right is a pushout):"
+  },
+  {
+    "file": "p238_b02.png",
+    "pdf_page": 238,
+    "w_px": 181,
+    "h_px": 176,
+    "ctx": "′ →B is an isomorphism and f : A →B is any morphism. Show that i′ is an isomorphism, in the following diagram:"
+  },
+  {
+    "file": "p238_b03.png",
+    "pdf_page": 238,
+    "w_px": 158,
+    "h_px": 176,
+    "ctx": "A B f 2. Show that for any map f : A →B, the square shown is a pullback:"
+  },
+  {
+    "file": "p238_b04.png",
+    "pdf_page": 238,
+    "w_px": 192,
+    "h_px": 166,
+    "ctx": "A B f Exercise 7.8. Suppose the following diagram is a pullback in a category C:"
+  },
+  {
+    "file": "p239_b01.png",
+    "pdf_page": 239,
+    "w_px": 695,
+    "h_px": 188,
+    "ctx": "unique up to isomorphism. Exercise 7.9. Factor the following function f : 3 →3 as an epimorphism followed by a"
+  },
+  {
+    "file": "p240_b01.png",
+    "pdf_page": 240,
+    "w_px": 774,
+    "h_px": 199,
+    "ctx": " in E, there is a unique morphism ⌜m⌝: Y →Ωsuch that the diagram on the left of Eq. (7.13) is a pullback in E:"
+  },
+  {
+    "file": "p242_b01.png",
+    "pdf_page": 242,
+    "w_px": 850,
+    "h_px": 266,
+    "ctx": "t can be sent to true is (true, true). Thus ⌜(true, true)⌝(P, Q) ∈B must be given by the following truth table"
+  },
+  {
+    "file": "p242_b02.png",
+    "pdf_page": 242,
+    "w_px": 347,
+    "h_px": 234,
+    "ctx": "kwards this time. The truth table for the OR of P and Q, i.e. that of the function ∨: B × B →B deﬁning OR, is:"
+  },
+  {
+    "file": "p243_b01.png",
+    "pdf_page": 243,
+    "w_px": 503,
+    "h_px": 233,
+    "ctx": " two booleans P, Q, deﬁne P ⇒Q to mean P \u0003 (P ∧Q). 1. Write down the truth table for the statement P \u0003 (P ∧Q):"
+  },
+  {
+    "file": "p245_b01.png",
+    "pdf_page": 245,
+    "w_px": 685,
+    "h_px": 144,
+    "ctx": "7.3. SHEAVES If P and Q are presheaves, a morphism α: P →Q between them is a natural trans-"
+  },
+  {
+    "file": "p245_b02.png",
+    "pdf_page": 245,
+    "w_px": 514,
+    "h_px": 121,
+    "ctx": "Q Example 7.23. Let ArShp be the category shown below:"
+  },
+  {
+    "file": "p245_b03.png",
+    "pdf_page": 245,
+    "w_px": 365,
+    "h_px": 246,
+    "ctx": "ArShp B • • tgt The reason we call our category ArShp is that we can imagine of it as an ‘arrow shape.’"
+  },
+  {
+    "file": "p245_b04.png",
+    "pdf_page": 245,
+    "w_px": 1002,
+    "h_px": 191,
+    "ctx": "ction 3.3.5; there we showed that database instances on Gr—i.e. presheaves on ArShp— are just directed graphs,"
+  },
+  {
+    "file": "p247_b01.png",
+    "pdf_page": 247,
+    "w_px": 766,
+    "h_px": 295,
+    "ctx": " it open and put it in Op if, for every (x, y) ∈U there exists a (small enough) ϵ > 0 such that B(x, y; ϵ) ⊆U."
+  },
+  {
+    "file": "p250_b01.png",
+    "pdf_page": 250,
+    "w_px": 610,
+    "h_px": 360,
+    "ctx": "f X is sent to the element of Y immediately below it. For example, f (a1) \u0003 f (a2) \u0003 a, f (b1) \u0003 b, and so on."
+  },
+  {
+    "file": "p251_b01.png",
+    "pdf_page": 251,
+    "w_px": 1082,
+    "h_px": 361,
+    "ctx": "answer this, let’s clip the picture (7.37) and look only at the relevant part:"
+  },
+  {
+    "file": "p251_b02.png",
+    "pdf_page": 251,
+    "w_px": 755,
+    "h_px": 275,
+    "ctx": "as in Eq. (7.39), we get a section over V by ‘restricting’ our attention to what s does on {a}."
+  },
+  {
+    "file": "p252_b01.png",
+    "pdf_page": 252,
+    "w_px": 420,
+    "h_px": 433,
+    "ctx": "So consider s1 ∈Sec f (U1) and s2 ∈Sec f (U2) shown below."
+  },
+  {
+    "file": "p252_b02.png",
+    "pdf_page": 252,
+    "w_px": 224,
+    "h_px": 433,
+    "ctx": "th send b to b2—the two sections shown in Eq. (7.43) can be glued to form a single section over U \u0003 {a, b, e}:"
+  },
+  {
+    "file": "p253_b01.png",
+    "pdf_page": 253,
+    "w_px": 504,
+    "h_px": 262,
+    "ctx": " it. Here’s a picture of one tangent plane—all the tangent vectors emanating from some ﬁxed point—on a sphere:"
+  },
+  {
+    "file": "p257_b01.png",
+    "pdf_page": 257,
+    "w_px": 869,
+    "h_px": 236,
+    "ctx": "7.4. TOPOSES 245"
+  },
+  {
+    "file": "p257_b02.png",
+    "pdf_page": 257,
+    "w_px": 825,
+    "h_px": 119,
+    "ctx": "0; 0), (0, V; 0), (V, V; 0), or (0, 0; 0), respectively. Exercise 7.55. Consider the subgraph H ⊆G shown here:"
+  },
+  {
+    "file": "p261_b01.png",
+    "pdf_page": 261,
+    "w_px": 249,
+    "h_px": 172,
+    "ctx": "y speaking, the universally-quantiﬁed predicate corresponds to the sub- sheaf given by the following pullback:"
+  },
+  {
+    "file": "p262_b01.png",
+    "pdf_page": 262,
+    "w_px": 330,
+    "h_px": 156,
+    "ctx": " : S × T →S as on the upper right; then take the epi-mono factorization of the composite as on the lower left:"
+  }
+]

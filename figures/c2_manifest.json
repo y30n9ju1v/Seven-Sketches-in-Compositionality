@@ -1,0 +1,275 @@
+[
+  {
+    "file": "p052_b01.png",
+    "pdf_page": 52,
+    "w_px": 1069,
+    "h_px": 580,
+    "ctx": "e knows how to implement each of the interior boxes, how to implement the preparation of a lemon meringue pie:"
+  },
+  {
+    "file": "p052_b02.png",
+    "pdf_page": 52,
+    "w_px": 995,
+    "h_px": 245,
+    "ctx": "with an unbaked pie resource. We could take this whole method and combine it with others, e.g. baking the pie:"
+  },
+  {
+    "file": "p055_b01.png",
+    "pdf_page": 55,
+    "w_px": 124,
+    "h_px": 83,
+    "ctx": "y you build a new ≤relationship from old ones is by chaining them together. We denote the relationship x ≤y by"
+  },
+  {
+    "file": "p055_b02.png",
+    "pdf_page": 55,
+    "w_px": 1053,
+    "h_px": 114,
+    "ctx": "We can chain some number of these ≤-relationships—say 0, 1, 2, or 3 of them—together in series as shown here"
+  },
+  {
+    "file": "p056_b01.png",
+    "pdf_page": 56,
+    "w_px": 497,
+    "h_px": 185,
+    "ctx": " monoidal structure, we can combine relationships not only in series but also in parallel. Here is an example:"
+  },
+  {
+    "file": "p056_b02.png",
+    "pdf_page": 56,
+    "w_px": 1057,
+    "h_px": 221,
+    "ctx": ". Later we will see that for other sorts of categorical structures, there are other styles of wiring diagrams:"
+  },
+  {
+    "file": "p057_b01.png",
+    "pdf_page": 57,
+    "w_px": 794,
+    "h_px": 139,
+    "ctx": "is a box with a wire labeled x on the left and a wire labeled y on the right is valid; see the ﬁrst box below:"
+  },
+  {
+    "file": "p057_b02.png",
+    "pdf_page": 57,
+    "w_px": 1060,
+    "h_px": 108,
+    "ctx": "wires in parallel corresponds to adding their labels, and the wire labeled 0 is equivalent to no wires at all."
+  },
+  {
+    "file": "p057_b03.png",
+    "pdf_page": 57,
+    "w_px": 820,
+    "h_px": 150,
+    "ctx": "3.14 −1 −1 2.14 0 And here we express a couple facts about (R, ≤, 0, +) in this language: 4 ≤7 and"
+  },
+  {
+    "file": "p058_b01.png",
+    "pdf_page": 58,
+    "w_px": 829,
+    "h_px": 197,
+    "ctx": "and x2 ≤y2 then x1 ⊗x2 ≤ y1 ⊗y2. This corresponds to the idea that stacking any two valid boxes in parallel is"
+  },
+  {
+    "file": "p058_b02.png",
+    "pdf_page": 58,
+    "w_px": 805,
+    "h_px": 149,
+    "ctx": " x ⊗(y ⊗z) says that we don’t have to worry about whether we build up diagrams from the top or from the bottom"
+  },
+  {
+    "file": "p058_b03.png",
+    "pdf_page": 58,
+    "w_px": 805,
+    "h_px": 150,
+    "ctx": "aying that there is no distinction between the stuﬀon the very left above and the stuﬀ on the very right, i.e."
+  },
+  {
+    "file": "p058_b04.png",
+    "pdf_page": 58,
+    "w_px": 818,
+    "h_px": 120,
+    "ctx": ". Finally, the symmetry condition (d), that x ⊗y \u0003 y ⊗x, says that a diagram is valid even if its wires cross:"
+  },
+  {
+    "file": "p059_b01.png",
+    "pdf_page": 59,
+    "w_px": 361,
+    "h_px": 82,
+    "ctx": "Each box in the diagram has a left side and a right side, say x and y, and represents the assertion that x ≤y."
+  },
+  {
+    "file": "p059_b02.png",
+    "pdf_page": 59,
+    "w_px": 728,
+    "h_px": 223,
+    "ctx": "a graphical proof that says: if all of the interior assertions are correct, then so is the exterior assertion."
+  },
+  {
+    "file": "p061_b01.png",
+    "pdf_page": 61,
+    "w_px": 571,
+    "h_px": 212,
+    "ctx": "ee reactions given in Eq. (2.22), and the exterior box corresponds to the composite reaction x + y + k →z + k."
+  },
+  {
+    "file": "p062_b01.png",
+    "pdf_page": 62,
+    "w_px": 1069,
+    "h_px": 575,
+    "ctx": "t would certainly clutter our diagram and our thinking if we had to carry these resources through the diagram:"
+  },
+  {
+    "file": "p062_b02.png",
+    "pdf_page": 62,
+    "w_px": 531,
+    "h_px": 248,
+    "ctx": "need it; we can just discard it. In terms of wiring diagrams, this can be shown using a new icon , as follows:"
+  },
+  {
+    "file": "p063_b01.png",
+    "pdf_page": 63,
+    "w_px": 597,
+    "h_px": 152,
+    "ctx": "he physical disc, thereby forming a second physical disc! In diagrams, the distinction is between the relation"
+  },
+  {
+    "file": "p063_b02.png",
+    "pdf_page": 63,
+    "w_px": 694,
+    "h_px": 152,
+    "ctx": "blank cd Beyoncé cd and the relation"
+  },
+  {
+    "file": "p063_b03.png",
+    "pdf_page": 63,
+    "w_px": 439,
+    "h_px": 152,
+    "ctx": ". Namely, in wiring diagram notation, copying information appears as a new icon, , allowing us to split wires:"
+  },
+  {
+    "file": "p064_b01.png",
+    "pdf_page": 64,
+    "w_px": 789,
+    "h_px": 255,
+    "ctx": ": MONOIDAL PREORDERS AND ENRICHMENT Now with two copies of the email, we can send one to Alice and one to Bob."
+  },
+  {
+    "file": "p064_b02.png",
+    "pdf_page": 64,
+    "w_px": 669,
+    "h_px": 179,
+    "ctx": "nds to the usual multiplication operation ∗. That is, with this correspondence, the two tables below match up:"
+  },
+  {
+    "file": "p065_b01.png",
+    "pdf_page": 65,
+    "w_px": 927,
+    "h_px": 179,
+    "ctx": "practice than the second. Exercise 2.29. Let (B, ≤) be as above, but now consider the monoidal product to be ∨"
+  },
+  {
+    "file": "p066_b01.png",
+    "pdf_page": 66,
+    "w_px": 367,
+    "h_px": 191,
+    "ctx": "min” as the monoidal product. 1. Make sense of “min” by ﬁlling in the multiplication table with elements of P."
+  },
+  {
+    "file": "p070_b01.png",
+    "pdf_page": 70,
+    "w_px": 370,
+    "h_px": 336,
+    "ctx": " CHAPTER 2. RESOURCES: MONOIDAL PREORDERS AND ENRICHMENT consider the preorder generated by the Hasse diagram:"
+  },
+  {
+    "file": "p070_b02.png",
+    "pdf_page": 70,
+    "w_px": 596,
+    "h_px": 308,
+    "ctx": "ply the hom-object X(x, y). So, for example, the above preorder in Eq. (2.48) can be represented by the matrix"
+  },
+  {
+    "file": "p072_b01.png",
+    "pdf_page": 72,
+    "w_px": 338,
+    "h_px": 211,
+    "ctx": "rom x to z, the distance is always at most what you get by choosing an intermediate point y and going x →y →z."
+  },
+  {
+    "file": "p074_b01.png",
+    "pdf_page": 74,
+    "w_px": 819,
+    "h_px": 282,
+    "ctx": "t-to- traverse, which for simplicity we just call length. For example, consider the following weighted graphs:"
+  },
+  {
+    "file": "p074_b02.png",
+    "pdf_page": 74,
+    "w_px": 707,
+    "h_px": 222,
+    "ctx": "es by setting d(p, q) to be the length of the shortest path from p to q. For example, here is the the table of"
+  },
+  {
+    "file": "p074_b03.png",
+    "pdf_page": 74,
+    "w_px": 740,
+    "h_px": 265,
+    "ctx": "z 7 4 0 Exercise 2.58. Fill out the following table of distances in the weighted graph X from"
+  },
+  {
+    "file": "p075_b01.png",
+    "pdf_page": 75,
+    "w_px": 327,
+    "h_px": 192,
+    "ctx": "2.3. ENRICHMENT 63 For example, the matrix associated to Y in Eq. (2.56) would be"
+  },
+  {
+    "file": "p075_b02.png",
+    "pdf_page": 75,
+    "w_px": 370,
+    "h_px": 234,
+    "ctx": "ort of “matrix multiplication.” Exercise 2.60. Fill out the matrix MX associated to the graph X in Eq. (2.56):"
+  },
+  {
+    "file": "p079_b01.png",
+    "pdf_page": 79,
+    "w_px": 646,
+    "h_px": 274,
+    "ctx": "2.76. Let X and Y be the Lawvere metric spaces (i.e. Cost-categories) deﬁned by the following weighted graphs:"
+  },
+  {
+    "file": "p080_b01.png",
+    "pdf_page": 80,
+    "w_px": 531,
+    "h_px": 300,
+    "ctx": "TER 2. RESOURCES: MONOIDAL PREORDERS AND ENRICHMENT derive from the weighted graphs for X and Y in Eq. (2.77):"
+  },
+  {
+    "file": "p080_b02.png",
+    "pdf_page": 80,
+    "w_px": 564,
+    "h_px": 191,
+    "ctx": "ize what is known as the Kronecker product of matrices. The matrices for X and Y in Eq. (2.77) are shown below"
+  },
+  {
+    "file": "p080_b03.png",
+    "pdf_page": 80,
+    "w_px": 735,
+    "h_px": 329,
+    "ctx": "B ∞ 0 3 C ∞ ∞ 0 q 8 0 and their product is as follows:"
+  },
+  {
+    "file": "p086_b01.png",
+    "pdf_page": 86,
+    "w_px": 917,
+    "h_px": 280,
+    "ctx": "ph Y from Eq. (2.56). One can read oﬀthe associated matrix MY, and one can calculate the associated metric dY:"
+  },
+  {
+    "file": "p087_b01.png",
+    "pdf_page": 87,
+    "w_px": 779,
+    "h_px": 220,
+    "ctx": "path traversing 2 edges or fewer. Similarly M3 Y tells us about the shortest path traversing 3 edges or fewer:"
+  }
+]

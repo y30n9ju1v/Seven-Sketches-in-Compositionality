@@ -1,0 +1,296 @@
+[
+  {
+    "file": "p160_b01.png",
+    "pdf_page": 160,
+    "w_px": 624,
+    "h_px": 155,
+    "ctx": "148 CHAPTER 5. SIGNAL FLOW GRAPHS: PROPS, PRESENTATIONS, & PROOFS signal ﬂow graph:"
+  },
+  {
+    "file": "p160_b02.png",
+    "pdf_page": 160,
+    "w_px": 625,
+    "h_px": 187,
+    "ctx": "d v \u0003 3x + 21y (lower right). Let’s show some steps from this computation (leaving others oﬀto avoid clutter):"
+  },
+  {
+    "file": "p162_b01.png",
+    "pdf_page": 162,
+    "w_px": 653,
+    "h_px": 192,
+    "ctx": "is relatively easy to formalize using universal properties,3 but one might get better intuition from pictures:"
+  },
+  {
+    "file": "p164_b01.png",
+    "pdf_page": 164,
+    "w_px": 694,
+    "h_px": 356,
+    "ctx": "S, PRESENTATIONS, & PROOFS Example 5.14. Here is an example of a (2, 3)-port graph, i.e. with m \u0003 2 and n \u0003 3:"
+  },
+  {
+    "file": "p164_b02.png",
+    "pdf_page": 164,
+    "w_px": 955,
+    "h_px": 194,
+    "ctx": "are connected by wires: m O"
+  },
+  {
+    "file": "p164_b03.png",
+    "pdf_page": 164,
+    "w_px": 391,
+    "h_px": 222,
+    "ctx": "The internal ﬂow graph—which one can see is acyclic—is shown below:"
+  },
+  {
+    "file": "p165_b01.png",
+    "pdf_page": 165,
+    "w_px": 175,
+    "h_px": 141,
+    "ctx": ", !, !, idn), where !:  →N is the unique function. The identity on an object, say 3, is depicted as follows:"
+  },
+  {
+    "file": "p167_b01.png",
+    "pdf_page": 167,
+    "w_px": 683,
+    "h_px": 102,
+    "ctx": "ith one vertex and with one arrow from the vertex to itself for each a ∈A. So if A \u0003 {a, b} then Loop(A) looks"
+  },
+  {
+    "file": "p168_b01.png",
+    "pdf_page": 168,
+    "w_px": 656,
+    "h_px": 264,
+    "ctx": "erator. For example, if G \u0003 { f : 1 →1, 1 : 2 →2, h : 2 →1}, then the following is a morphism 3 →2 in Free(G):"
+  },
+  {
+    "file": "p170_b01.png",
+    "pdf_page": 170,
+    "w_px": 657,
+    "h_px": 264,
+    "ctx": "n. Finally, compose all of those action columns. For example, in the picture below we see four action columns:"
+  },
+  {
+    "file": "p173_b01.png",
+    "pdf_page": 173,
+    "w_px": 624,
+    "h_px": 186,
+    "ctx": "37, where the scalars are the natural numbers. Recall the signal ﬂow graph from Eq. (5.1) in the introduction:"
+  },
+  {
+    "file": "p174_b01.png",
+    "pdf_page": 174,
+    "w_px": 513,
+    "h_px": 170,
+    "ctx": " ∗7 ampliﬁcation, contributes 21y. Exercise 5.43. The following ﬂow graph takes in two natural numbers x and y"
+  },
+  {
+    "file": "p174_b02.png",
+    "pdf_page": 174,
+    "w_px": 403,
+    "h_px": 269,
+    "ctx": "Dx + 3D2y −2z \u0003 0 D2y + 5Dz \u0003 0 which can be represented by the signal ﬂow graph"
+  },
+  {
+    "file": "p175_b01.png",
+    "pdf_page": 175,
+    "w_px": 882,
+    "h_px": 325,
+    "ctx": "ghtly diﬀerently. For example, technically the signal ﬂow graph from Exercise 5.43 should be drawn as follows:"
+  },
+  {
+    "file": "p175_b02.png",
+    "pdf_page": 175,
+    "w_px": 478,
+    "h_px": 107,
+    "ctx": "nition 5.33. These equations will tell us when two signal ﬂow graphs act the same way on signals. For example,"
+  },
+  {
+    "file": "p177_b01.png",
+    "pdf_page": 177,
+    "w_px": 623,
+    "h_px": 156,
+    "ctx": "fully what we mean when we talk about the meaning, or semantics, of each signal ﬂow graph. We’ll use matrices."
+  },
+  {
+    "file": "p177_b02.png",
+    "pdf_page": 177,
+    "w_px": 501,
+    "h_px": 166,
+    "ctx": "ther the matrix on the left (for more detail) or the matrix on the right if the labels are clear from context:"
+  },
+  {
+    "file": "p177_b03.png",
+    "pdf_page": 177,
+    "w_px": 633,
+    "h_px": 395,
+    "ctx": "sting of two inputs, x and y, and returns x + y. Here is a table showing the interpretation of each generator."
+  },
+  {
+    "file": "p179_b01.png",
+    "pdf_page": 179,
+    "w_px": 689,
+    "h_px": 141,
+    "ctx": "To prove (i), consider the following picture of α # β:"
+  },
+  {
+    "file": "p179_b02.png",
+    "pdf_page": 179,
+    "w_px": 788,
+    "h_px": 314,
+    "ctx": "he proposition when α and β do. Proving (ii) is more straightforward. The monoidal product α + β of signal ﬂow"
+  },
+  {
+    "file": "p179_b03.png",
+    "pdf_page": 179,
+    "w_px": 172,
+    "h_px": 108,
+    "ctx": "Exercise 5.55. 1. What matrix does the signal ﬂow graph"
+  },
+  {
+    "file": "p180_b01.png",
+    "pdf_page": 180,
+    "w_px": 158,
+    "h_px": 78,
+    "ctx": "168 CHAPTER 5. SIGNAL FLOW GRAPHS: PROPS, PRESENTATIONS, & PROOFS 2. What about the signal ﬂow graph"
+  },
+  {
+    "file": "p181_b01.png",
+    "pdf_page": 181,
+    "w_px": 301,
+    "h_px": 202,
+    "ctx": " case of 2 × 2-matrices. Suppose M is the 2 × 2-matrix ( a b c d ). Then we deﬁne 1 to be the signal ﬂow graph"
+  },
+  {
+    "file": "p182_b01.png",
+    "pdf_page": 182,
+    "w_px": 1074,
+    "h_px": 280,
+    "ctx": "e same as the set of generators for SFGR; see Deﬁnition 5.45. We have the following equations for any a, b ∈R:"
+  },
+  {
+    "file": "p182_b02.png",
+    "pdf_page": 182,
+    "w_px": 875,
+    "h_px": 86,
+    "ctx": "\u0003 \u0003 \u0003 \u0003"
+  },
+  {
+    "file": "p182_b03.png",
+    "pdf_page": 182,
+    "w_px": 910,
+    "h_px": 115,
+    "ctx": "a b \u0003 ab a b \u0003 a+b 1 0"
+  },
+  {
+    "file": "p183_b01.png",
+    "pdf_page": 183,
+    "w_px": 688,
+    "h_px": 143,
+    "ctx": "Example 5.61. Both of the signal ﬂow graphs below represent the same matrix, \u00000 6 \u0001 :"
+  },
+  {
+    "file": "p183_b02.png",
+    "pdf_page": 183,
+    "w_px": 724,
+    "h_px": 175,
+    "ctx": "s means that one can be transformed into the other by using only the equations from Theorem 5.60. Indeed, here"
+  },
+  {
+    "file": "p183_b03.png",
+    "pdf_page": 183,
+    "w_px": 1019,
+    "h_px": 171,
+    "ctx": "rove that the two signal ﬂow graphs represent the same matrix. ♦ Exercise 5.63. Consider the signal ﬂow graphs"
+  },
+  {
+    "file": "p184_b01.png",
+    "pdf_page": 184,
+    "w_px": 351,
+    "h_px": 212,
+    "ctx": "ample 5.68. Graphically, we can depict µ \u0003 and η \u0003 . Then axioms (a), (b), and (c) from Deﬁnition 5.65 become:"
+  },
+  {
+    "file": "p185_b01.png",
+    "pdf_page": 185,
+    "w_px": 1100,
+    "h_px": 114,
+    "ctx": "a monoid structure on the set R. But in Exercise 5.67 we gave two such monoid structures. Which one is it? ♦"
+  },
+  {
+    "file": "p186_b01.png",
+    "pdf_page": 186,
+    "w_px": 1101,
+    "h_px": 101,
+    "ctx": "ts at how the story continues. The pictoral nature of signal ﬂow graphs invites us to play with them. While we"
+  },
+  {
+    "file": "p186_b02.png",
+    "pdf_page": 186,
+    "w_px": 980,
+    "h_px": 91,
+    "ctx": "This is called the transposed relation. Exercise 5.77."
+  },
+  {
+    "file": "p187_b01.png",
+    "pdf_page": 187,
+    "w_px": 837,
+    "h_px": 201,
+    "ctx": " GRAPHICAL LINEAR ALGEBRA 175 Combining directions. What should the behavior be for a diagram such as the fol-"
+  },
+  {
+    "file": "p188_b01.png",
+    "pdf_page": 188,
+    "w_px": 497,
+    "h_px": 123,
+    "ctx": " ℓ→n be signal ﬂow graphs. Note that hop : n →ℓis a signal ﬂow graph, and we can form the composite 1 # (hop):"
+  },
+  {
+    "file": "p188_b02.png",
+    "pdf_page": 188,
+    "w_px": 497,
+    "h_px": 126,
+    "ctx": " m →p be signal ﬂow graphs. Note that (1op): n →m is a signal ﬂow graph, and we can form the composite 1op # h"
+  },
+  {
+    "file": "p188_b03.png",
+    "pdf_page": 188,
+    "w_px": 313,
+    "h_px": 152,
+    "ctx": " the associated (m × n)-matrix (see Theorem 5.53). 1. Show that the composite of 1 with 0-reverses, shown here"
+  },
+  {
+    "file": "p188_b04.png",
+    "pdf_page": 188,
+    "w_px": 277,
+    "h_px": 152,
+    "ctx": "is equal to the kernel of the matrix S(1). 2. Show that the composite of discard-reverses with 1, shown here"
+  },
+  {
+    "file": "p189_b01.png",
+    "pdf_page": 189,
+    "w_px": 498,
+    "h_px": 97,
+    "ctx": "le to us for signal ﬂow graphs, we can build morphisms that look like the ‘cup’ and ‘cap’ from Deﬁnition 4.58:"
+  },
+  {
+    "file": "p189_b02.png",
+    "pdf_page": 189,
+    "w_px": 965,
+    "h_px": 152,
+    "ctx": "e can show that any object in RelR is dual to itself. Graphically, this means that the three signal ﬂow graphs"
+  },
+  {
+    "file": "p190_b01.png",
+    "pdf_page": 190,
+    "w_px": 952,
+    "h_px": 106,
+    "ctx": "is dual to itself, n \u0003 n∗. To make our signal ﬂow graphs simpler, we deﬁne new icons cup and cap by the"
+  },
+  {
+    "file": "p190_b02.png",
+    "pdf_page": 190,
+    "w_px": 694,
+    "h_px": 231,
+    "ctx": "e a (possibly negative) acceleration. We can represent this system as follows, where m is the mass of the car."
+  }
+]

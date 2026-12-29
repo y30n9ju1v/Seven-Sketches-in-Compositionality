@@ -1,0 +1,1008 @@
+== 행동의 논리: 층, 토포스, 언어
+
+=== 기계가 안전하다는 것을 어떻게 증명할 수 있을까?
+
+서로 상호작용하는 구성요소(component)들로 이루어진 시스템을 설계하려고 한다고 상상해 봅시다. 머릿속에 목표가 없다면 이런 일을 하지는 않을 것입니다. 여러분은 시스템이 무언가를 수행하기를, 즉 어떤 특정한 방식으로 행동(behave)하기를 원합니다. 다시 말해, 시스템이 가질 수 있는 가능성들을 더 작은 집합으로 제한하고자 합니다. 자동차가 도로 위에 머물기를 원하고, 온도가 특정 범위 안에 유지되기를 원하며, 다리가 트럭이 지나가기에 안전하기를 원합니다. 가능한 모든 경우 중에서 시스템은 오직 일부만 허용해야 합니다.
+
+시스템은 정해진 방식으로 상호작용하는 구성요소들로 이루어져 있으므로, 어떤 환경에서든 전체 시스템의 가능한 행동은 각 구성요소가 국소적인 환경에서 보일 수 있는 가능한 행동들과 그것들이 상호작용하는 정확한 방식에 의해 결정됩니다.footnote:[잘 알려진 창발성(emergence) 개념은 가능성에 관한 것이 아니라 예측에 관한 것입니다. 구성요소들의 예측이 주어졌을 때 전체 시스템의 행동을 예측하는 것은 악명 높게 어렵습니다. 이중 진자의 행동은 혼돈적(chaotic)——즉 초기 조건에 극도로 민감——이지만, 그것을 이루는 두 개의 진자는 그렇지 않습니다. 하지만 이중 진자의 가능성 집합은 완전히 이해되어 있습니다. 바로 두 팔이 가질 수 있는 가능한 각위치와 각속도의 집합입니다. 이 장에서 기계의 성질을 말할 때는 항상 그 행동에 대한 보장(guarantee)을 뜻하며, 관련된 확률을 뜻하지는 않습니다. 물론 후자 역시 충분히 흥미로운 주제이지만 말입니다.] 이 장에서는 시간에 따라 일어나는 일반적인 **행동 유형**(behavior type)을 기술하고, 구성요소들의 성질과 상호작용 패턴으로부터 더 큰 규모 시스템의 성질을 증명할 수 있는 논리(logic)를 다룰 것입니다.
+
+예를 들어, 자율 주행 차량이 다른 물체들로부터 일정한 안전 거리 latexmath:[\mathtt{safe} \in \mathbb{R}]를 유지하도록 만들고 싶다고 가정해 봅시다. 이를 위해서는 여러 구성요소가 상호작용해야 합니다. 실제 거리를 내부 변수 latexmath:[S']로 근사하는 센서(sensor), latexmath:[S']를 사용해 어떤 행동 latexmath:[A]를 취할지 결정하는 제어기(controller), 그리고 latexmath:[A]에 기반한 가속도로 차량을 움직이는 모터(motor)가 그것입니다. 이 움직임은 다시 실제 거리 latexmath:[S]에 영향을 주므로 피드백 루프(feedback loop)가 형성됩니다.
+
+다음 모델 다이어그램(식 (7.1))을 살펴봅시다.
+
+image::p234_b01.png[센서, 제어기, 모터가 피드백 루프로 연결된 자율 주행 차량 모델 다이어그램,width=70%,align=center]
+
+위 다이어그램에서 거리 latexmath:[S]는 외부 인터페이스로 노출되어 있습니다. 이는 더 큰 시스템의 다른 구성요소들이 상호작용하고 싶어 할 수 있는 변수로 latexmath:[S]를 생각한다는 뜻일 뿐입니다. 어떤 변수도 노출하지 않을 수도 있었고(그러면 닫힌 시스템이 됩니다), latexmath:[A]나 latexmath:[S'] 혹은 둘 다를 함께 노출할 수도 있었습니다.
+
+시스템이 latexmath:[S \geq \mathtt{safe}]를 보장하려면, 각 구성요소가 저마다의 성질을 보장해야 합니다. 그런데 이 구성요소들인 '센서, 제어기, 모터'는 무엇이며, 각각 어떤 일을 할까요?
+
+어떤 구성요소를 이해하는 한 가지 방법은 그것을 열어 보고 내부가 어떻게 조립되어 있는지 살펴보는 것입니다. 자세히 연구하면 그것이 무엇을 할지 말할 수 있을지도 모릅니다. 예를 들어, 위 다이어그램에서 latexmath:[S]가 노출되어 있었던 것과 마찬가지로, 식 (7.1)의 'sensor' 상자를 열어 하위 구성요소들 사이의 상호작용을 들여다보는 상황을 상상해 볼 수 있습니다.
+
+image::p234_b02.png[센서 상자를 열어 레이더, 소나, 처리기의 상호작용으로 나타낸 다이어그램,width=60%,align=center]
+
+하나의 단위를 확대해서 다른 단위들의 합성으로 바라보는 이러한 능력은 설계에서 중요합니다. 하지만 결국에는 더 이상 내려가는 것을 멈추고, 눈앞에 있는 구성요소들의 성질만을 이용해 합성된 시스템의 성질을 증명해야 합니다. 걱정하지 마세요. 이 장에서 다루는 모든 것은 완전히 합성적(compositional)입니다. 즉, 더 낮은 수준의 하위 시스템을 열어 보고 프랙탈 같은 합성 구조를 활용하는 것과 완벽하게 양립합니다. 다만 어떤 시점에서는 더 낮은 수준 시스템들의 구성요소 성질을 주어진 것으로 받아들이고, 현재 수준에서 시스템을 설계하는 것이 여러분의 임무입니다.
+
+우리는 각 구성요소를 자신의 포트(port)에서 변하는 값들 사이에 (시간에 걸쳐) 유지하는 관계로 생각할 것입니다. "번쩍임을 볼 때마다 나는 버튼에 가하는 압력을 높인다." 이것은 내 눈 포트와 손가락 포트에서 변하는 값들 사이에 내가 시간에 걸쳐 유지하는 관계입니다. 곧 더 엄밀하게 만들겠지만, 식 (7.1)의 상황을 조금 더 구체화하면 이해에 도움이 될 것입니다. 센서는 latexmath:[S]와 latexmath:[S'] 사이의 관계를 유지합니다. 예를 들어 실제 거리 latexmath:[S]와 내부 표현 latexmath:[S']의 차이가 latexmath:[5\mathrm{cm}] 이하라는 식입니다. 제어기는 latexmath:[S']와 행동 신호 latexmath:[A] 사이의 관계를 유지합니다. 예를 들어 어느 시점에든 latexmath:[S < \mathtt{safe}]이면 1초 이내에 latexmath:[A = \mathtt{go}] 신호를 내보낸다는 식입니다. 모터는 latexmath:[A]와 latexmath:[S] 사이의 관계를 유지합니다. 예를 들어 latexmath:[A]가 다음 식 (7.2)에 따라 latexmath:[S]의 이계도함수를 결정합니다.
+
+[stem]
+++++
+\left((A = \mathtt{go}) \Rightarrow \ddot{S} > 1\right) \wedge \left((A = \mathtt{stop}) \Rightarrow \ddot{S} = 0\right).
+++++
+
+상호작용하는 전체 시스템의 성질을 증명하고 싶다면, 각 구성요소가 유지하는 관계는 식 (7.2)에서 본 것과 비슷한 형식 논리 언어(formal logical language)로 작성되어야 합니다. 그런 토대 위에서 우리는 표준적인 증명 기법을 사용하여 하위 시스템의 성질들을 전체 시스템의 성질로 결합할 수 있습니다. 이것이 바로 이 장의 목표입니다.
+
+우리는 구성요소 시스템들이 어떤 배열로 연결되어 더 큰 규모의 시스템을 만드는지 이야기했습니다. 또한 연결 배열이 주어졌을 때, 구성요소 시스템들의 행동 성질이 전체 시스템의 행동 성질을 결정한다고도 말했습니다. 그런데 행동 성질(behavioral property)이란 정확히 무엇일까요?
+
+이 장에서는 매우 일반적인 행동 개념에 대한 형식 언어와 의미론(semantics)을 제시하고자 합니다. 수학 그 자체도 하나의 형식 언어이지만, 통상적인 수학적 모델링에서는 이 방대한 언어의 어느 조각이든 언제든 어떤 이유로든 꺼내 씁니다. 서로 다른 시스템을 결합할 때 여러 모델이 적절한 방식으로 맞물려 있는지 확인하는 일은 "인간의 이해"에 맡기곤 합니다. 이번 작업은 다릅니다. 우리는 행동——어떤 종류의 행동이든, 그리고 오직 행동만을——모델링하기 위한 도메인 특화 언어(domain-specific language)를 찾고 싶습니다. 드넓은 수학 세계와 달리, 우리가 다룰 수 있는 대상이 오직 행동뿐인 환경을 원하는 것입니다.
+
+이를 위해 **토포스**(topos)라고 불리는 특별한 종류의 **범주**(category)를 구성할 것입니다. 우리가 만들 토포스를 latexmath:[\mathbf{BT}]라고 부릅시다. 이 범주의 대상은 **행동 유형**(behavior type)——대략 말하면 원소가 시간에 따라 변할 수 있는 집합——입니다. 토포스에 관한 놀라운 사실footnote:[토포스(topos)의 복수형은 toposes 대신 *topoi*로 쓰이기도 합니다. 우리 취향에는 다소 격식을 차린 표현 같아 보입니다. 존스톤(Johnstone)이 제안했듯이, "끝까지 topoi라고 말하길 고집하는 사람들에게는 추운 날 산책을 나갈 때 따뜻한 차를 *thermoi*에 담아 들고 다니는지" 물어볼 수도 있겠습니다. 물론 다 가벼운 농담이고, 두 표현 모두 완벽하게 타당하며 널리 받아들여집니다.]은 수학 자체의 통상적인 형식 언어와 매우 닮은 **내부 언어**(internal language)를 갖추고 있다는 점입니다. 따라서 어떤 토포스 안에서든 그래프, 군, 위상 공간 등을 정의할 수 있습니다. 하지만 latexmath:[\mathbf{BT}] 안에서 우리가 그래프라고 부르는 것은 실제로는 시간에 따라 변하는 그래프가 되며, 마찬가지로 군과 공간이라고 부르는 것도 실제로는 시간에 따라 변하는 군과 공간이 됩니다.
+
+토포스 latexmath:[\mathbf{BT}]는 내부 언어뿐만 아니라 **층**(sheaf)이라는 개념을 이용한 수학적 의미론도 갖추고 있습니다. 기술적으로 층은 특정한 종류의 **함자**(functor)이지만, 통제된 방식으로 변하는 가능성의 공간으로 상상할 수 있습니다. 우리의 경우 층은 어떤 시간 개념에 따라 변하는 가능한 행동들의 공간이 될 것입니다. 행동 유형의 논리에서 증명하는 모든 성질은 이 층들의 범주 안에서 의미를 갖습니다.
+
+센서, 제어기, 모터 같은 시스템과 구성요소를 논의할 때 우리는 행동 유형을 언급했습니다. 이것들이 바로 토포스 latexmath:[\mathbf{BT}]의 대상이 됩니다. 아래 그림의 모든 선은 하나의 행동 유형을 나타내고, 모든 상자 latexmath:[X]는 행동 성질, 즉 latexmath:[X]가 자신의 포트에서 변하는 값들 사이에 유지하는 관계를 나타냅니다.
+
+image::p236_b01.png[각 선이 행동 유형을, 각 상자가 행동 성질을 나타내는 배선도,width=70%,align=center]
+
+예를 들어 다음과 같이 상상해 볼 수 있습니다.
+
+* latexmath:[S] (선): 시간 구간 latexmath:[[a, b\]] 위에서 latexmath:[S]의 행동은 연속인 실수값 함수 latexmath:[[a, b\] \to \mathbb{R}] 전체입니다.
+* latexmath:[A] (선): 시간 구간 latexmath:[[a, b\]] 위에서 latexmath:[A]의 행동은 latexmath:[\{\mathtt{go}, \mathtt{stop}\}] 같은 유한 집합에 값을 갖는 조각별 상수 함수(piecewise constant function) 전체입니다.
+* 제어기 (상자): 관계 latexmath:[\{(S', A) \mid \text{Eq. (7.2)}\}], 즉 식 (7.2)에서 제어기가 해야 한다고 말한 바를 따르는 모든 행동 쌍 latexmath:[(S', A)]의 집합입니다.
+
+=== 모범 토포스로서의 집합 범주 Set
+
+우리는 행동 유형이 토포스를 이룬다는 것을 보게 될 것이므로, 토포스라는 매우 추상적인 대상을 생각해 보려 합니다. 시작하기 위해 가장 떠올리기 쉬운 토포스 중 하나인 집합의 토포스 latexmath:[\mathbf{Set}]에서 출발하겠습니다. 이 절에서는 집합과 다른 모든 토포스가 공유하는 공통점을 논의하고, 다른 토포스에 대한 직관을 얻기 위해 집합 범주의 세부 사항을 조금 살펴보겠습니다. 특히 궁극적으로 행동의 논리를 이해하고 싶으므로 집합의 논리에 각별히 주의를 기울일 것입니다.
+
+실제로 논리와 집합은 밀접하게 관련되어 있습니다. 예를 들어 논리적 진술——더 공식적으로는 **술어**(predicate)——``likes_cats``는 사람들의 집합 latexmath:[P]에서 진리값(truth value) 집합 latexmath:[\mathbb{B} = \{\mathtt{false}, \mathtt{true}\}]로 가는 함수를 정의합니다. 여기서 latexmath:[\mathtt{Brendan} \in P]는 고양이를 좋아하므로 latexmath:[\mathtt{true}]로 보내지고, latexmath:[\mathtt{Ursula} \in P]는 좋아하지 않으므로 latexmath:[\mathtt{false}]로 보내집니다. 다르게 보면, ``likes_cats``는 정확히 고양이를 좋아하는 사람들로 이루어진 latexmath:[P]의 부분집합도 정의합니다.
+
+[stem]
+++++
+\{p \in P \mid \mathtt{likes\_cats}(p)\}.
+++++
+
+이 부분집합들의 관점에서 보면 논리 연산은 집합 연산에 대응합니다. 예를 들어 AND는 교집합에 대응합니다. 실제로 술어 ``likes_cats_AND_likes_dogs``에 의해 latexmath:[\mathtt{true}]로 보내지는 사람들의 집합은 ``likes_cats``에 대한 집합과 ``likes_dogs``에 대한 집합의 교집합과 같습니다.
+
+우리는 3장에서 데이터베이스 질의의 예인 이러한 연산들이 latexmath:[\mathbf{Set}] 안의 **극한**(limit)과 **여극한**(colimit)으로 기술될 수 있음을 보았습니다. 실제로 범주 latexmath:[\mathbf{Set}]은 그러한 구조와 성질을 많이 가지고 있어서, 그것들이 함께 모여 그 환경 안에서 논리를 가능하게 합니다. 이 절에서는 이러한 성질들을 식별하고, 그것들을 이용해 논리 연산을 어떻게 정의할 수 있는지 보이려 합니다.
+
+왜 이런 구조와 성질들을 추상적으로 찾아내려 할까요? 다음 절에서는 이 성질들을 마찬가지로 갖추고 있는 다른 범주들을 찾아 나설 것입니다. 토포스라고 불리는 그러한 범주들은 논리를 수행할 수 있을 만큼 latexmath:[\mathbf{Set}]과 충분히 닮았으면서도, 훨씬 더 복잡하고 흥미로운 의미론을 갖습니다. 실제로 우리는 그 논리가 집합의 성질이 아니라 매우 일반적인 기계의 행동 성질에 대해 추론하게 해 주는 토포스 하나를 다루게 될 것입니다.
+
+==== 모든 토포스가 공유하는 Set 유사 성질
+
+이 책에서 증명하지는 않겠지만, 토포스는 여러 면에서 latexmath:[\mathbf{Set}]과 닮은 범주입니다. 임의의 토포스 latexmath:[\mathcal{E}]에 대해 성립하는 몇 가지 사실은 다음과 같습니다.
+
+. latexmath:[\mathcal{E}]는 모든 극한(limit)을 가집니다.
+. latexmath:[\mathcal{E}]는 모든 여극한(colimit)을 가집니다.
+. latexmath:[\mathcal{E}]는 데카르트 닫힘(cartesian closed)입니다.
+. latexmath:[\mathcal{E}]는 전사-단사 분해(epi-mono factorization)를 가집니다.
+. latexmath:[\mathcal{E}]는 **부분대상 분류자**(subobject classifier) latexmath:[1 \xrightarrow{\mathtt{true}} \Omega]를 가집니다.
+
+특히 latexmath:[\mathbf{Set}]은 토포스이므로, 위의 모든 사실은 latexmath:[\mathcal{E} = \mathbf{Set}]에 대해 성립합니다. 우리의 첫 번째 목표는 이 개념들을 간략히 복습하는 것이며, 특히 부분대상 분류자에 가장 집중하겠습니다.
+
+**극한과 여극한.** 극한과 여극한은 3장에서 간략히 다루었지만, 기본 아이디어는 곱을 취하거나, 방정식을 사용해 부분대상을 정의하거나, 서로소 합집합을 만들거나, 몫(quotient)을 취함으로써 기존 대상에서 새로운 대상을 만들 수 있다는 것입니다. 또한 종말 대상(terminal object) latexmath:[1]과 시작 대상(initial object) latexmath:[0]도 존재합니다. 가장 중요한 극한(각각 여극한)의 유형 중 하나는 풀백(pullback)(각각 **푸시아웃**(pushout))입니다. 아래 작업을 위해서는 지금까지 다룬 것보다 풀백에 대해 조금 더 알아야 하므로, 거기서부터 시작합시다.
+
+latexmath:[\mathcal{C}]가 범주라고 가정하고 아래 다이어그램들을 살펴봅시다.
+
+image::p237_b01.png[풀백 사각형의 모호성을 설명하는 두 개의 가환 다이어그램,width=70%,align=center]
+
+왼쪽 다이어그램에서 모서리 기호 latexmath:[\lrcorner]는 모호함 없이 사각형 latexmath:[(B, C, E, F)]가 풀백임을 뜻합니다. 하지만 오른쪽 다이어그램에서 모서리 기호는 latexmath:[(A, B, D, E)]가 풀백이라는 뜻일까요, 아니면 latexmath:[(A, C, D, F)]가 풀백이라는 뜻일까요? 모호합니다. 하지만 다음에 보이듯이, 오른쪽 사각형이 풀백이라면 이 모호함은 사라집니다.
+
+[NOTE]
+====
+**명제 7.3.** 아래의 가환 다이어그램에서 사각형 latexmath:[(B, C, B', C')]가 풀백이라고 가정합시다.
+
+image::p237_b02.png[풀백 붙이기 보조정리를 위한 두 개가 맞붙은 가환 사각형,width=70%,align=center]
+
+그러면 사각형 latexmath:[(A, B, A', B')]가 풀백일 필요충분조건은 직사각형 latexmath:[(A, C, A', C')]가 풀백인 것입니다.
+====
+
+[TIP]
+====
+**연습문제 7.4.** 3장의 극한 정의를 사용하여 명제 7.3을 증명하세요.
+====
+
+**전사-단사 분해.** 약어 'epi'는 **전사사상**(epimorphism)을 뜻하고, 약어 'mono'는 **단사사상**(monomorphism)을 뜻합니다. 전사사상은 전사 함수(surjection)처럼 작동하는 사상이고, 단사사상은 단사 함수(injection)처럼 작동하는 사상입니다.footnote:[전사 함수(surjection)는 '위로(onto)', 단사 함수(injection)는 '일대일(one-to-one)'이라고 부르기도 합니다. 그리스어 접두사 *epi*와 *mono*는 여기에서 비롯되었습니다.] 우리는 이것들을 푸시아웃과 풀백을 이용해 형식적으로 정의할 수 있습니다.
+
+[NOTE]
+====
+**정의 7.5.** latexmath:[\mathcal{C}]가 범주이고 latexmath:[f \colon A \to B]가 사상이라고 합시다. 왼쪽 사각형이 풀백이면 latexmath:[f]를 **단사사상**(monomorphism)이라 하고, 오른쪽 사각형이 푸시아웃이면 **전사사상**(epimorphism)이라 합니다.
+
+image::p238_b01.png[단사사상을 정의하는 풀백 사각형과 전사사상을 정의하는 푸시아웃 사각형,width=60%,align=center]
+====
+
+[TIP]
+====
+**연습문제 7.6.** latexmath:[\mathbf{Set}]에서 단사사상이 곧 단사 함수임을 보이세요.
+
+. latexmath:[f]가 단사사상이면 단사 함수임을 보이세요.
+. latexmath:[f \colon A \to B]가 단사 함수이면 단사사상임을 보이세요.
+====
+
+[TIP]
+====
+**연습문제 7.7.**
+
+. 동형사상(isomorphism)을 임의의 사상을 따라 풀백한 것이 동형사상임을 보이세요. 즉, latexmath:[i \colon B' \to B]가 동형사상이고 latexmath:[f \colon A \to B]가 임의의 사상이라고 가정합시다. 다음 다이어그램에서 latexmath:[i']가 동형사상임을 보이세요.
+
+image::p238_b02.png[동형사상의 풀백을 나타내는 사각형 다이어그램,width=28%,align=center]
+
+. 임의의 사상 latexmath:[f \colon A \to B]에 대해, 아래에 보인 사각형이 풀백임을 보이세요.
+
+image::p238_b03.png[양옆이 항등사상인 풀백 사각형 다이어그램,width=25%,align=center]
+====
+
+[TIP]
+====
+**연습문제 7.8.** 범주 latexmath:[\mathcal{C}]에서 다음 다이어그램이 풀백이라고 가정합시다.
+
+image::p238_b04.png[단사사상의 풀백을 나타내는 사각형 다이어그램,width=28%,align=center]
+
+명제 7.3과 연습문제 7.7을 사용하여, latexmath:[f]가 단사사상이면 latexmath:[f']도 단사사상임을 보이세요.
+====
+
+이제 전사사상과 단사사상을 정의했으므로, 전사-단사 분해가 무엇인지 말할 수 있습니다. latexmath:[\mathcal{E}]의 사상 latexmath:[f \colon C \to D]가 '상(image)'을 가지면, 즉 대상 latexmath:[\mathrm{im}(f)], 전사사상 latexmath:[C \twoheadrightarrow \mathrm{im}(f)], 그리고 단사사상 latexmath:[\mathrm{im}(f) \rightarrowtail D]가 존재하여 그 합성이 latexmath:[f]가 되면 latexmath:[f]는 **전사-단사 분해**(epi-mono factorization)를 갖는다고 말합니다.
+
+latexmath:[\mathbf{Set}]에서 전사사상은 전사 함수이고 단사사상은 단사 함수입니다. 모든 함수 latexmath:[f \colon C \to D]는 자신의 상 latexmath:[\mathrm{im}(f) = \{f(c) \mid c \in C\}]으로 가는 전사 함수와, 이 상을 공역 latexmath:[D] 안으로 넣는 포함 사상의 합성으로 분해될 수 있습니다. 게다가 이 분해는 동형사상 차이를 제외하고 유일합니다.
+
+[TIP]
+====
+**연습문제 7.9.** 다음 함수 latexmath:[f \colon \underline{3} \to \underline{3}]을 전사사상 뒤에 단사사상이 이어지는 합성으로 분해하세요.
+
+image::p239_b01.png[세 원소 집합에서 세 원소 집합으로 가는 함수 f의 다이어그램,width=60%,align=center]
+====
+
+어떤 토포스 latexmath:[\mathcal{E}]에서나 마찬가지입니다. 임의의 사상 latexmath:[f \colon c \to d]에 대해 전사사상 latexmath:[e]와 단사사상 latexmath:[m]이 존재하여 latexmath:[f = (e \,;\, m)]이 성립합니다.
+
+**데카르트 닫힘.** 범주 latexmath:[\mathcal{C}]가 데카르트 닫힘(cartesian closed)이라는 것은 latexmath:[\mathcal{C}]가 곱에 의해 주어지는 대칭 모노이달 구조를 가지며, 이에 대해 모노이달 닫힘(monoidal closed)임을 뜻합니다. (우리는 앞서 2장에서 선순서에 대한 모노이달 닫힘을 보았고, 4장에서 콤팩트 닫힘의 따름정리로도 보았습니다.) 조금 더 일상적인 말로 하면, 데카르트 닫힘이란 임의의 두 대상 latexmath:[C, D \in \mathcal{C}]에 대해 '홈-대상(hom-object)' latexmath:[D^C \in \mathcal{C}]가 존재하고, 임의의 latexmath:[A \in \mathcal{C}]에 대해 다음의 자연 동형사상(식 (7.10))이 성립함을 뜻합니다.
+
+[stem]
+++++
+\mathcal{C}(A \times C, D) \cong \mathcal{C}(A, D^C)
+++++
+
+이렇게 생각해 봅시다. 당신이 latexmath:[A]이고 내가 latexmath:[C]이며, 우리는 어떤 게임 latexmath:[f(-,-) \colon A \times C \to D]를 통해 상호작용하고 있다고 합시다. 당신이 어떤 행동 latexmath:[a \in A]를 취하고 내가 어떤 행동 latexmath:[c \in C]를 취하면, latexmath:[f(a,c)]는 latexmath:[D] 안의 어떤 값이 됩니다. 당신은 자기중심적이지만 다정하기 때문에, 이 상황을 마치 나만을 위한 게임 경험을 만들어 주는 것처럼 생각합니다. 당신이 latexmath:[a]를 하면, 나 혼자를 위한 게임 latexmath:[f(a,-) \colon C \to D]를 만들어 주는 셈입니다. 이 형식주의에서 latexmath:[D^C]는 나를 위한 게임들의 집합을 나타냅니다. 이제 당신은 latexmath:[D]에 값을 갖는 2인용 게임을, 당신이 플레이어이고 ... latexmath:[D]에 값을 갖는 1인용 게임에 값을 갖는 1인용 게임으로 바꾼 것입니다. 이 변환은 가역적입니다——원할 때마다 관점을 전환할 수 있습니다——그리고 이를 **커링**(currying)이라고 부릅니다.
+
+[TIP]
+====
+**연습문제 7.11.** latexmath:[\mathcal{V} = (V, \leq, I, \otimes)]가 (단위원을 갖는 가환) 콴탈(quantale)이고 모든 latexmath:[v, w, x \in V]에 대해 다음을 만족한다고 가정합시다.
+
+* latexmath:[v \leq I],
+* latexmath:[v \otimes w \leq v]이고 latexmath:[v \otimes w \leq w], 그리고
+* latexmath:[x \leq v]이고 latexmath:[x \leq w]이면 latexmath:[x \leq v \otimes w].
+
+. latexmath:[\mathcal{V}]가 데카르트 닫힘 범주, 사실상 데카르트 닫힘 **선순서**(preorder)임을 보이세요.
+. 모든 데카르트 닫힘 선순서를 이런 방식으로 얻을 수 있을까요?
+====
+
+**부분대상 분류자.** 부분대상 분류자(subobject classifier) 개념은 조금 더 주의를 기울여야 합니다. 그 존재가 범주 latexmath:[\mathcal{C}]에 엄청난 결과를 가져다주기 때문입니다. 특히 '진리값'이라 불리는 것들을 제공함으로써 latexmath:[\mathcal{C}] 안에 풍부한 **고차 논리**(higher order logic) 체계가 존재할 수 있는 무대를 만들어 줍니다. 이 고차 논리는 latexmath:[\mathcal{C}]가 유한 극한을 갖고 데카르트 닫힘일 때 온전한 위력을 드러냅니다. 이러한 사실들이 진리값 위의 논리 연산을 낳기 때문입니다.footnote:[유한 극한을 갖고, 데카르트 닫힘이며, 부분대상 분류자를 갖는 범주를 **초등 토포스**(elementary topos)라고 부릅니다. 여기서는 더 자세히 다루지 않겠지만, 일반 범주론에서 가장 일반적인 토포스 개념입니다. 누군가 토포스라고 말할 때, "그로텐디크 토포스인가요, 초등 토포스인가요?"라고 물어볼 수도 있습니다. 어느 쪽이 기본값인지에 대해 널리 합의된 바가 없는 듯하기 때문입니다.] 특히 고차 논리는 어떤 토포스 안에서나 존재합니다.
+
+우리는 부분대상 분류자를 가능한 한 자세히 설명할 것입니다. 사실 7.2절의 남은 부분이 전부 이 주제에 대한 것입니다.
+
+==== 부분대상 분류자
+
+부분대상 분류자의 정의를 내리기 전에, latexmath:[\mathbf{Set}]에서 단사사상은 단사 함수이고 임의의 단사 함수 latexmath:[X \rightarrowtail Y]는 latexmath:[Y]의 부분집합과 동형이라는 점을 떠올려 봅시다. 덕분에 다음 정의를 읽을 때 latexmath:[Y]로 가는 단사사상을 개념화하는 간단하고 유용한 방법을 얻을 수 있습니다. 그것들을 latexmath:[Y]의 부분대상(subobject)으로 생각해도 아무런 해가 없습니다.
+
+[NOTE]
+====
+**정의 7.12.** latexmath:[\mathcal{E}]가 유한 극한을 갖는 범주, 즉 풀백과 종말 대상 latexmath:[1]을 갖는 범주라고 합시다. latexmath:[\mathcal{E}] 안의 **부분대상 분류자**(subobject classifier)는 대상 latexmath:[\Omega \in \mathcal{E}]와 단사사상 latexmath:[\mathtt{true} \colon 1 \to \Omega]로 이루어지며, 다음 성질을 만족합니다. latexmath:[\mathcal{E}] 안의 임의의 대상 latexmath:[X, Y]와 단사사상 latexmath:[m \colon X \rightarrowtail Y]에 대해, 식 (7.13)의 왼쪽 다이어그램이 latexmath:[\mathcal{E}]에서 풀백이 되게 하는 유일한 사상 latexmath:[\ulcorner m \urcorner \colon Y \to \Omega]가 존재합니다.
+
+image::p240_b01.png[부분대상 분류자의 특성 사상과 술어에 의한 풀백을 나타내는 두 다이어그램,width=70%,align=center]
+
+우리는 latexmath:[\ulcorner m \urcorner]을 latexmath:[m]의 **특성 사상**(characteristic map)이라 부르거나, latexmath:[\ulcorner m \urcorner]이 latexmath:[m]을 **분류한다**(classify)고 말합니다. 거꾸로 임의의 사상 latexmath:[p \colon Y \to \Omega]가 주어지면, latexmath:[\mathtt{true}]의 풀백을 식 (7.13)의 오른쪽처럼 표기합니다.
+
+latexmath:[Y] 위의 **술어**(predicate)는 사상 latexmath:[Y \to \Omega]를 뜻합니다.
+====
+
+정의 7.12는 한눈에 머리에 들어오기가 조금 어렵습니다. 부분적으로는 그 결과를 상상하기 힘들기 때문입니다. 그것은 우주에서 날아온 초고밀도 덩어리 같은 것이어서, 20세기 후반의 과학적 탐구를 통해 우리는 그것이 지닌 범주에 초능력을 부여한다는 사실을 알게 되었습니다. 그 결과 중 일부를 아래에서 설명하겠지만, 아주 빠르게 핵심 아이디어를 말하면 다음과 같습니다.
+
+범주가 부분대상 분류자를 가지면, 임의의 대상 latexmath:[Y]의 부분대상들을 그 latexmath:[Y]에서 특별한 대상 latexmath:[\Omega]로 가는 사상으로 바꿔 주는 번역기가 생깁니다. 단사사상 latexmath:[\mathtt{true} \colon 1 \to \Omega]의 풀백은 반대 방향으로 가는 번역기를 제공하여, 사상 latexmath:[Y \to \Omega]를 latexmath:[Y]의 부분대상으로 바꿔 줍니다. 우주에서 온 초고밀도 덩어리라는 환상 대신 조금 더 정제된 이야기로 바꿔 말할 수도 있습니다. "어떤 대상 latexmath:[Y]든 신탁 latexmath:[\Omega]에게 질문을 던져 무엇이 참인지 찾음으로써 자기 자신——자신의 부분들과 그것들이 어떻게 맞물리는지의 논리——을 이해한다." 혹은 완전히 정확하지만 건조하게 말하자면, "latexmath:[Y]의 부분대상들은 latexmath:[Y] 위의 술어들에 의해 분류된다."
+
+이제 이야기와 구호에서 구체적인 사실로 넘어갑시다.
+
+**latexmath:[\mathbf{Set}] 안의 부분대상 분류자.** latexmath:[\mathbf{Set}]은 토포스이므로 부분대상 분류자를 가집니다. 그것은 대단한 성질을 가진다는 어떤 집합일 텐데, 과연 어떤 집합일까요?
+
+latexmath:[\mathbf{Set}] 안의 부분대상 분류자는 불리언(boolean) 집합(식 (7.14))입니다.
+
+[stem]
+++++
+\Omega_{\mathbf{Set}} \coloneqq \mathbb{B} = \{\mathtt{true}, \mathtt{false}\}.
+++++
+
+따라서 latexmath:[\mathbf{Set}]에서 진리값은 참과 거짓입니다.
+
+정의(정의 7.12)에 따라 부분대상 분류자에는 보통 latexmath:[\mathtt{true} \colon 1 \to \Omega]라고 부르는 사상이 딸려 있습니다. latexmath:[\mathbf{Set}]의 경우 이 역할은 1을 latexmath:[\mathtt{true}]로 보내는 함수 latexmath:[1 \to \{\mathtt{true}, \mathtt{false}\}]가 맡습니다. 다시 말해 이 경우 사상 latexmath:[\mathtt{true}]는 이름값을 톡톡히 합니다.
+
+집합에서 단사사상은 앞서 언급했듯이 그저 단사 함수입니다. 따라서 정의 7.12는 집합 사이의 임의의 단사 함수 latexmath:[m \colon X \rightarrowtail Y]에 대해 어떤 풀백 성질을 갖는 특성 함수 latexmath:[\ulcorner m \urcorner \colon Y \to \{\mathtt{true}, \mathtt{false}\}]를 찾을 수 있어야 한다고 말합니다. 우리는 latexmath:[\ulcorner m \urcorner]을 다음과 같이 정의해 봅시다.
+
+[stem]
+++++
+\ulcorner m \urcorner(y) \coloneqq
+\begin{cases}
+  \mathtt{true} & \mathrm{if}\; m(x) = y \;\mathrm{for\;some}\; x \in X \\
+  \mathtt{false} & \mathrm{otherwise}
+\end{cases}
+++++
+
+다시 말해 latexmath:[X]를 latexmath:[Y]의 부분대상으로 생각하면, latexmath:[\ulcorner m \urcorner(y)]가 latexmath:[\mathtt{true}]일 필요충분조건은 latexmath:[y \in X]가 됩니다.
+
+특히 부분대상 분류자 성질은 부분집합 latexmath:[X \subseteq Y]를 함수 latexmath:[p \colon Y \to \mathbb{B}]로 바꾸고, 그 반대도 해 줍니다. 이 과정이 작동하는 방식은 정의 7.12에 담겨 있지만, 기본 아이디어는 latexmath:[X]가 latexmath:[p]에 의해 latexmath:[\mathtt{true}]로 보내지는 latexmath:[Y]의 모든 원소의 집합(식 (7.15))이 된다는 것입니다.
+
+[stem]
+++++
+X = \{y \in Y \mid p(y) = \mathtt{true}\}.
+++++
+
+이것이 식 (7.13)의 추상적 표기 latexmath:[\{Y \mid p\}]를 이해하는 데 도움이 될 것입니다.
+
+[TIP]
+====
+**연습문제 7.16.** latexmath:[X = \mathbb{N} = \{0, 1, 2, \ldots\}]이고 latexmath:[Y = \mathbb{Z} = \{\ldots, -1, 0, 1, 2, \ldots\}]라고 합시다. latexmath:[X \subseteq Y]이므로 이를 단사사상 latexmath:[m \colon X \rightarrowtail Y]로 생각합니다. 정의 7.12에 따라 여기에는 특성 함수 latexmath:[\ulcorner m \urcorner \colon Y \to \mathbb{B}]가 있습니다.
+
+. latexmath:[\ulcorner m \urcorner(-5) \in \mathbb{B}]는 무엇인가요?
+. latexmath:[\ulcorner m \urcorner(0) \in \mathbb{B}]는 무엇인가요?
+====
+
+[TIP]
+====
+**연습문제 7.17.**
+
+. 항등 함수 latexmath:[\mathrm{id}_{\mathbb{N}} \colon \mathbb{N} \to \mathbb{N}]을 생각해 봅시다. 이것은 단사 함수이므로 특성 함수 latexmath:[\ulcorner \mathrm{id}_{\mathbb{N}} \urcorner \colon \mathbb{N} \to \mathbb{B}]를 가집니다. latexmath:[\ulcorner \mathrm{id}_{\mathbb{N}} \urcorner]에 대한 구체적인 설명, 즉 각 자연수 latexmath:[n \in \mathbb{N}]에 대한 정확한 값을 제시하세요.
+. 공집합에서 출발하는 유일한 함수 latexmath:[!_{\mathbb{N}} \colon \varnothing \to \mathbb{N}]을 생각해 봅시다. latexmath:[\ulcorner !_{\mathbb{N}} \urcorner \colon \mathbb{N} \to \mathbb{B}]에 대한 구체적인 설명을 제시하세요.
+====
+
+==== 토포스 Set 안의 논리
+
+앞서 말했듯이 어떤 토포스 latexmath:[\mathcal{E}]의 부분대상 분류자든 논리를 수행할 수 있는 무대를 마련해 줍니다. 일반적으로 토포스 논리가 어떻게 작동하는지 조금 설명하기 전에, 토포스 latexmath:[\mathbf{Set}] 안의 논리에 집중하면서 계속 구체적으로 작업해 봅시다.
+
+**AND 연산 얻기.** 원소 latexmath:[(\mathtt{true}, \mathtt{true})]를 콕 집어내는 함수 latexmath:[1 \to \mathbb{B} \times \mathbb{B}]를 생각해 봅시다. 이것은 단사사상이므로 특성 함수 latexmath:[\ulcorner (\mathtt{true}, \mathtt{true}) \urcorner \colon \mathbb{B} \times \mathbb{B} \to \mathbb{B}]를 정의합니다. 이 함수는 무엇일까요? 식 (7.15)에 의해 latexmath:[\mathtt{true}]로 보내질 수 있는 latexmath:[\mathbb{B} \times \mathbb{B}]의 유일한 원소는 latexmath:[(\mathtt{true}, \mathtt{true})]입니다. 따라서 latexmath:[\ulcorner (\mathtt{true}, \mathtt{true}) \urcorner(P, Q) \in \mathbb{B}]는 다음 진리표로 주어져야 합니다.
+
+[cols="1,1,2",options="header"]
+|===
+| latexmath:[P] | latexmath:[Q] | latexmath:[\ulcorner (\mathtt{true}, \mathtt{true}) \urcorner(P, Q)]
+| latexmath:[\mathtt{true}] | latexmath:[\mathtt{true}] | latexmath:[\mathtt{true}]
+| latexmath:[\mathtt{true}] | latexmath:[\mathtt{false}] | latexmath:[\mathtt{false}]
+| latexmath:[\mathtt{false}] | latexmath:[\mathtt{true}] | latexmath:[\mathtt{false}]
+| latexmath:[\mathtt{false}] | latexmath:[\mathtt{false}] | latexmath:[\mathtt{false}]
+|===
+
+이것은 정확히 latexmath:[P]와 latexmath:[Q]의 AND, 즉 latexmath:[P \wedge Q]에 대한 진리표입니다. 다시 말해 latexmath:[\ulcorner (\mathtt{true}, \mathtt{true}) \urcorner = \wedge]입니다. 이것이 latexmath:[\wedge]를 함수 latexmath:[\wedge \colon \mathbb{B} \times \mathbb{B} \to \mathbb{B}]로 정의한다는 점에 주목하세요. 그리고 우리는 통상적인 중위 표기법(infix notation) latexmath:[x \wedge y \coloneqq \wedge(x, y)]를 사용합니다.
+
+**OR 연산 얻기.** 이번에는 거꾸로 가 봅시다. latexmath:[P]와 latexmath:[Q]의 OR, 즉 OR을 정의하는 함수 latexmath:[\vee \colon \mathbb{B} \times \mathbb{B} \to \mathbb{B}]의 진리표(식 (7.18))는 다음과 같습니다.
+
+[cols="1,1,1",options="header"]
+|===
+| latexmath:[P] | latexmath:[Q] | latexmath:[P \vee Q]
+| latexmath:[\mathtt{true}] | latexmath:[\mathtt{true}] | latexmath:[\mathtt{true}]
+| latexmath:[\mathtt{true}] | latexmath:[\mathtt{false}] | latexmath:[\mathtt{true}]
+| latexmath:[\mathtt{false}] | latexmath:[\mathtt{true}] | latexmath:[\mathtt{true}]
+| latexmath:[\mathtt{false}] | latexmath:[\mathtt{false}] | latexmath:[\mathtt{false}]
+|===
+
+이 함수를 어떤 부분집합 latexmath:[m \colon X \subseteq \mathbb{B} \times \mathbb{B}]의 특성 함수 latexmath:[\ulcorner m \urcorner]으로 얻고 싶다면, latexmath:[X]는 어떤 부분집합이어야 할까요? 식 (7.15)에 의해 latexmath:[X]는 latexmath:[\mathtt{true}]로 보내지는 latexmath:[y \in Y]의 집합이어야 합니다. 따라서 latexmath:[m]은 세 원소로 이루어진 부분집합
+
+[stem]
+++++
+X = \{(\mathtt{true}, \mathtt{true}), (\mathtt{true}, \mathtt{false}), (\mathtt{false}, \mathtt{true})\} \subseteq \mathbb{B} \times \mathbb{B}
+++++
+
+의 특성 사상입니다. 나중에 이 아이디어를 임의의 토포스로 일반화할 준비로, latexmath:[X]를 오직 앞에서 나열한 토포스의 성질들만으로 생각하는 방법이 필요합니다. 실제로 latexmath:[X]는 latexmath:[\{\mathtt{true}\} \times \mathbb{B}]와 latexmath:[\mathbb{B} \times \{\mathtt{true}\}]의 합집합——부분대상 분류자와 종말 대상이 관련된 극한들의 여극한——으로 생각할 수 있습니다. 이 기술은 임의의 토포스 latexmath:[\mathcal{E}]에서 유사한 latexmath:[\Omega \times \Omega]의 부분대상을 구성하고, 그로부터 사상 latexmath:[\Omega \times \Omega \to \Omega]를 분류하게 해 줄 것입니다.
+
+[TIP]
+====
+**연습문제 7.19.** 모든 불리언은 부정(negation)을 가지며, latexmath:[\neg \mathtt{false} = \mathtt{true}]이고 latexmath:[\neg \mathtt{true} = \mathtt{false}]입니다. 함수 latexmath:[\neg \colon \mathbb{B} \to \mathbb{B}]는 어떤 것 (*?*)의 특성 함수입니다.
+
+. (*?*)는 어떤 종류의 것이어야 할까요? 예를 들어 latexmath:[\neg]은 대상의 특성 함수일까요? 토포스일까요? 사상일까요? 부분대상일까요? 풀백 다이어그램일까요?
+. 이제 (*?*)가 어떤 종류인지 알았으니, 그 종류 중에서 정확히 어떤 것인가요?
+====
+
+[TIP]
+====
+**연습문제 7.20.** 두 불리언 latexmath:[P, Q]가 주어졌을 때, latexmath:[P \Rightarrow Q]를 latexmath:[P = (P \wedge Q)]라는 뜻으로 정의합시다.
+
+. 진술 latexmath:[P = (P \wedge Q)]에 대한 진리표를 작성하세요.
+
+[cols="1,1,1,2",options="header"]
+|===
+| latexmath:[P] | latexmath:[Q] | latexmath:[P \wedge Q] | latexmath:[P = (P \wedge Q)]
+| latexmath:[\mathtt{true}] | latexmath:[\mathtt{true}] | ? | ?
+| latexmath:[\mathtt{true}] | latexmath:[\mathtt{false}] | ? | ?
+| latexmath:[\mathtt{false}] | latexmath:[\mathtt{true}] | ? | ?
+| latexmath:[\mathtt{false}] | latexmath:[\mathtt{false}] | ? | ?
+|===
+
+. latexmath:[P \Rightarrow Q]가 무엇을 뜻하는지 이미 알고 있다면, 그것이 위 표의 마지막 열과 일치하나요?
+. latexmath:[P \Rightarrow Q]에 대한 특성 함수 latexmath:[m \colon \mathbb{B} \times \mathbb{B} \to \mathbb{B}]는 무엇인가요?
+. latexmath:[m]은 어떤 부분대상을 분류하나요?
+====
+
+[TIP]
+====
+**연습문제 7.21.** 집합 latexmath:[E \coloneqq \{n \in \mathbb{N} \mid n \text{ is even}\}], latexmath:[P \coloneqq \{n \in \mathbb{N} \mid n \text{ is prime}\}], 그리고 latexmath:[T \coloneqq \{n \in \mathbb{N} \mid n \geq 10\}]을 생각해 봅시다. 각각은 latexmath:[\mathbb{N}]의 부분집합이므로 함수 latexmath:[\mathbb{N} \to \mathbb{B}]를 정의합니다.
+
+. latexmath:[\ulcorner E \urcorner(17)]은 무엇인가요?
+. latexmath:[\ulcorner P \urcorner(17)]은 무엇인가요?
+. latexmath:[\ulcorner T \urcorner(17)]은 무엇인가요?
+. latexmath:[(\ulcorner E \urcorner \wedge \ulcorner P \urcorner) \vee \ulcorner T \urcorner]에 의해 분류되는 집합에서 가장 작은 세 원소를 말하세요.
+====
+
+**복습.** 지금 우리가 어디에 있고 어디로 가는지 점검해 봅시다. 7.1절에서는 행동에 관한 성질을 증명한다는 목표를 세웠고, 토포스 이론이 그것을 수행하기에 좋은 수학적 환경이라고 말했습니다. 이제 모범 토포스로서의 latexmath:[\mathbf{Set}]을 다룬 7.2절의 끝에 왔습니다. 지금까지 어떤 일이 있었을까요?
+
+먼저 모든 토포스가 공유하는 latexmath:[\mathbf{Set}]의 성질들——극한과 여극한, 데카르트 닫힘, 전사-단사 분해, 그리고 부분대상 분류자——에 대해 이야기했습니다. 그다음에는 부분대상 분류자를 일반적으로, 그리고 구체적인 토포스 latexmath:[\mathbf{Set}] 안에서 생각해 보기 시작했습니다. latexmath:[\mathbf{Set}]에서 부분대상 분류자는 불리언 집합 latexmath:[\mathbb{B}]였는데, latexmath:[Y]의 어떤 부분집합이든 특정 술어 latexmath:[p \colon Y \to \mathbb{B}]에 의해 분류되기 때문입니다. 마지막으로 latexmath:[\Omega]를 이용해 논리를 이해하는 방법을 논의했습니다. 논리 연결사 역할을 하는 여러 사상 latexmath:[\wedge, \vee, \Rightarrow \colon \Omega \times \Omega \to \Omega]와 latexmath:[\neg \colon \Omega \to \Omega] 등이 존재합니다. 이것들은 진리값 위의 연산들입니다.
+
+우리는 토포스에 대해 많은 이야기를 했지만, 지금까지 본 토포스는 집합 범주 단 하나뿐입니다. 사실은 우리도 모르는 사이에 더 많은 토포스를 이미 보았습니다. 3장에서 다룬 임의의 데이터베이스 스키마 위의 인스턴스 범주 latexmath:[\mathcal{C}\mathrm{-Inst}]가 바로 토포스입니다. 이런 토포스를 **준층 토포스**(presheaf topos)라고 부르며 근본적으로 중요하지만, 우리는 **층 토포스**(sheaf topos)에 집중할 것입니다. 우리의 행동 유형 토포스가 바로 층 토포스이기 때문입니다.
+
+층은 매혹적이지만 매우 추상적인 수학적 대상입니다. 수학적 담력이 약한 분들을 위한 것은 아닙니다(신체적 담력이 약한 분들은 얼마든지 계속 진행하셔도 좋습니다).
+
+=== 층
+
+층(sheaf) 이론은 범주론보다 먼저 시작되었습니다. 예를 들어 “호몰로지 군을 위한 국소 계수계(local coefficient systems for homology groups)” 같은 형태로 등장했습니다. 하지만 함자와 사이트(site)를 이용한 현대적 정식화는 토포스(topos)도 창시한 그로텐디크(Grothendieck)에게서 비롯되었습니다.
+
+기본 아이디어는 공간 그 자체를 연구하기보다 공간 **위에서** 일어나는 일을 연구해야 한다는 것입니다. 공간은 그저 사건이 벌어지는 ‘사이트’일 뿐입니다. 예를 들어 평면 latexmath:[\mathbb{R}^2]를 하나의 공간으로 생각한다면 그 안의 점과 영역만 살피게 될 것입니다. 그러나 latexmath:[\mathbb{R}^2]를 무언가가 일어나는 사이트로 생각한다면 평면 전체에 걸친 기상 체계나 사구, 물질의 궤적과 흐름 같은 것을 떠올릴 수 있습니다. 한 공간 위에서 일어날 수 있는 일에는 여러 종류가 있으며, 이것이 바로 층입니다. 즉, 공간 위의 층은 대략 “그 공간 위에서 일어날 수 있는 일의 한 종류”입니다. 층의 관점에서 점이나 영역을 생각하고 싶다면, 그것들을 지금 벌어지는 일을 바라보는 서로 다른 시점으로 여깁니다. 결국 중요한 것은 공간 위에서 일어나는 일이며, 공간의 부분들은 그 공연을 감상하는 서로 다른 관점일 뿐입니다.
+
+이는 데이터베이스를 떠올리게 합니다. 데이터베이스에서 흥미로운 부분은 스키마가 아니라 데이터입니다. 분명히 말해, 데이터베이스의 스키마는 하나의 사이트—공간 같은 역할을 하는 것—이며 그 위의 모든 인스턴스들이 이루는 범주는 토포스입니다. 일반적으로 어떤 작은 범주 latexmath:[\mathcal{C}]든 하나의 사이트로 생각할 수 있으며, 이에 대응하는 토포스는 함자 latexmath:[\mathcal{C}^{\mathrm{op}} \to \mathbf{Set}]들의 범주입니다.footnote:[함자 latexmath:[\mathcal{C} \to \mathbf{Set}]들의 범주 역시 토포스입니다. 정의하는 사이트로 latexmath:[\mathcal{C}^{\mathrm{op}}]를 사용하면 됩니다.] 이러한 함자를 latexmath:[\mathcal{C}] **위의 준층**(presheaf)이라고 부릅니다.
+
+우리가 방금 아주 거대한 토포스 계열 하나를 도입했다는 사실을 눈치채셨나요? 어떤 범주 latexmath:[\mathcal{C}]가 주어지든 그 위의 준층들이 이루는 토포스가 있다고 말했습니다. 그러니 층으로 넘어가기 전에 먼저 예비 주제로 준층을 살펴봅시다. 여기서 발전시키는 용어와 사고방식은 나중에 층으로 일반화될 것입니다.
+
+==== 준층
+
+앞서 다룬 함자(functor)와 자연 변환(natural transformation)의 정의를 떠올려 봅시다. 준층(presheaf)은 그저 함자일 뿐이지만, 특정한 기하학적 방식으로 생각하게 만드는 특별한 용어를 사용합니다.
+
+**정의 (준층).**
+latexmath:[\mathcal{C}]를 작은 범주(category)라 하자. latexmath:[\mathcal{C}] 위의 **준층**(presheaf) latexmath:[P]는 함자 latexmath:[P \colon \mathcal{C}^{\mathrm{op}} \to \mathbf{Set}]이다. 각 대상 latexmath:[c \in \mathcal{C}]에 대하여 집합 latexmath:[P(c)]를 latexmath:[c] **위의 latexmath:[P]의 단면들의 집합**(the set of sections of latexmath:[P] over latexmath:[c])이라 부른다. 각 사상 latexmath:[f \colon c' \to c]에 대하여 함수 latexmath:[P(f) \colon P(c) \to P(c')]를 latexmath:[f] **를 따른 제한 사상**(restriction map along latexmath:[f])이라 부른다. 임의의 단면 latexmath:[s \in P(c)]에 대하여 latexmath:[P(f)(s) \in P(c')], 곧 latexmath:[f]를 따른 제한을 latexmath:[s|_f]로 표기하기도 한다.
+
+latexmath:[P]와 latexmath:[Q]가 준층일 때, 그 사이의 **사상**(morphism) latexmath:[\alpha \colon P \to Q]는 함자들 사이의 자연 변환이다.
+
+image::p245_b01.png[준층 사이의 사상으로서의 자연 변환 다이어그램,width=70%,align=center]
+
+**예제 7.23.**
+latexmath:[\mathbf{ArShp}]를 아래에 보인 범주라 하자.
+
+image::p245_b02.png[범주 ArShp 정의 다이어그램,width=70%,align=center]
+
+이 범주를 latexmath:[\mathbf{ArShp}]라 부르는 이유는 이것을 ‘화살표 모양(arrow shape)’으로 상상할 수 있기 때문이다.
+
+image::p245_b03.png[화살표 모양 ArShp의 시각화,width=70%,align=center]
+
+latexmath:[\mathbf{ArShp}] 위의 준층은 함자 latexmath:[I \colon \mathbf{ArShp}^{\mathrm{op}} \to \mathbf{Set}]이며, 이는 latexmath:[\mathbf{ArShp}^{\mathrm{op}}] 위의 데이터베이스 인스턴스다. latexmath:[\mathbf{ArShp}^{\mathrm{op}}]는 3.3.5절에서 latexmath:[\mathbf{Gr}]라 불렀던 범주다. 그곳에서 우리는 latexmath:[\mathbf{Gr}] 위의 데이터베이스 인스턴스—즉 latexmath:[\mathbf{ArShp}] 위의 준층—가 다름 아닌 유향 그래프라는 것을 보였다. 예를 들어 다음과 같다.
+
+image::p245_b04.png[ArShp 위의 준층으로서의 유향 그래프 예시,width=70%,align=center]
+
+임의의 범주 latexmath:[\mathcal{C}] 위의 준층을 생각할 때, 위 화살표 모양에서 그랬듯 latexmath:[\mathcal{C}]의 대상들을 일종의 도형(shape)으로, latexmath:[\mathcal{C}]의 사상들을 도형들 사이의 연속 사상으로 상상하면 자연스러운 경우가 많다. 이러한 맥락에서 준층 latexmath:[P]는 일종의 레고 조립품처럼 생각할 수 있다. 즉 latexmath:[P]는 latexmath:[\mathcal{C}]의 사상들을 이용해 연결한, latexmath:[\mathcal{C}]의 도형들로 만들어진다. latexmath:[\mathcal{C}]가 화살표 모양일 때 준층은 그래프다. 따라서 그래프란 정점을 화살표의 시점 또는 종점으로 포함시키는 사상을 써서 정점과 화살표를 이어 만든 일종의 레고 조립품이라고 말할 수 있다. 머릿속에 그려지는가?
+
+이 진술은 꽤 엄밀하게 만들 수 있다. 여기서 자세히 다룰 수는 없지만, 위의 레고 아이디어는 “latexmath:[\mathcal{C}] 위의 준층 범주는 latexmath:[\mathcal{C}]의 자유 여극한 완비화(free colimit completion)이다”라는 공식적 진술로 요약된다. 자세한 내용은 가까운 친절한 범주론자에게 물어보길 바란다.
+
+레고 조립품으로 보든 데이터베이스 인스턴스로 보든 준층은 비교적 단순합니다. 준층과 층의 차이는 층이 일종의 ‘덮개 정보(covering information)’를 고려한다는 점입니다. 가장 자명한 덮개 개념은 모든 대상이 자기 자신만 덮고 그 외에는 아무것도 덮지 않는다고 하는 것입니다. 이 자명한 덮개를 쓰면 준층과 층은 완전히 같습니다. 그러나 우리의 행동론적 맥락에서는 자명하지 않은 덮개 개념이 필요하며, 따라서 층과 준층은 조금 달라집니다. 다음 목표는 위상 공간 위의 층을 이해하는 것입니다.
+
+==== 위상 공간
+
+앞에서 우리는 공간을 연구하는 대신, 공간은 무언가가 벌어지는 단순한 ‘사이트’로 여긴다고 했습니다. 또한 공간 위에서 일어날 수 있는 일을 층이라 부르며, 이는 언제나 토포스라는 종류의 범주를 이룬다고 말했습니다. 층들의 토포스를 정의하려면 먼저 그 층들이 존재하는 사이트에서 출발해야 합니다.
+
+사이트는 매우 추상적인 수학적 대상이므로 이 책에서는 엄밀하게 정의하지 않겠습니다. 하지만 가장 쉽게 떠올릴 수 있는 사이트의 한 종류는 위상 공간(topological space)에서 오는 것입니다. 모든 위상 공간은 자연스럽게 사이트의 구조를 갖습니다. 지금까지 공간을 엄밀히 정의하지 않은 채 이야기해 왔으니, 이제 제대로 정의해 봅시다.
+
+**정의 (위상 공간).**
+latexmath:[X]를 집합이라 하고, latexmath:[\mathsf{P}(X) = \{U \subseteq X\}]를 그 부분집합들의 집합이라 하자. latexmath:[X] 위의 **위상**(topology)은 부분집합 latexmath:[\mathsf{Op} \subseteq \mathsf{P}(X)]—그 원소들을 **열린집합**(open sets)이라 부른다footnote:[달리 말해 부분집합 latexmath:[U \subseteq X]가 latexmath:[U \in \mathsf{Op}]일 때 latexmath:[U]를 **열린**(open) 집합이라 한다.]—로서 다음 조건을 만족한다.
+
+1. 전체집합: 부분집합 latexmath:[X \subseteq X]는 열려 있다. 즉, latexmath:[X \in \mathsf{Op}].
+2. 이항 교집합: latexmath:[U, V \in \mathsf{Op}]이면 latexmath:[(U \cap V) \in \mathsf{Op}].
+3. 임의의 합집합: latexmath:[I]가 집합이고 각 latexmath:[i \in I]에 대하여 열린집합 latexmath:[U_i \in \mathsf{Op}]가 주어지면, 그 합집합도 열려 있다. 즉, latexmath:[\left(\bigcup_{i \in I} U_i\right) \in \mathsf{Op}]. 특히 latexmath:[I = \varnothing]인 경우는 공집합이 열려 있다는 뜻, 곧 latexmath:[\varnothing \in \mathsf{Op}]로 해석한다.
+
+latexmath:[U = \bigcup_{i \in I} U_i]이면 latexmath:[(U_i)_{i \in I}]가 latexmath:[U]를 **덮는다**(covers)고 말한다.
+
+집합 latexmath:[X]와 그 위의 위상 latexmath:[\mathsf{Op}]의 순서쌍 latexmath:[(X, \mathsf{Op})]를 **위상 공간**(topological space)이라 부른다.
+
+두 위상 공간 latexmath:[(X, \mathsf{Op}_X)]와 latexmath:[(Y, \mathsf{Op}_Y)] 사이의 **연속함수**(continuous function)는 모든 latexmath:[U \in \mathsf{Op}_Y]에 대하여 원상(preimage) latexmath:[f^{-1}(U)]가 latexmath:[\mathsf{Op}_X]에 속하는 함수 latexmath:[f \colon X \to Y]이다.
+
+준층 절의 끝부분에서 층이 ‘덮개 정보’를 고려한다는 점에서 준층과 다르다고 언급했습니다. 열린집합을 다른 열린집합들의 합집합으로 덮는 개념을 방금 정의했고, 이것은 곧 이어질 층의 정의에서 본격적으로 쓰입니다.
+
+**예제 (latexmath:[\mathbb{R}^2] 위의 보통 위상).**
+latexmath:[\mathbb{R}^2] 위의 보통 위상 latexmath:[\mathsf{Op}]는 ‘latexmath:[\epsilon]-구(latexmath:[\epsilon]-ball)’를 바탕으로 한다. 임의의 latexmath:[\epsilon \in \mathbb{R}] (latexmath:[\epsilon > 0])과 점 latexmath:[p = (x, y) \in \mathbb{R}^2]에 대하여, latexmath:[p]**를 중심으로 하는 latexmath:[\epsilon]-구**를 다음과 같이 정의한다.
+
+[stem]
+++++
+B(p; \epsilon) \coloneqq \{p' \in \mathbb{R}^2 \mid d(p, p') < \epsilon\}
+++++
+
+footnote:[여기서 latexmath:[d((x,y),(x',y')) \coloneqq \sqrt{(x-x')^2+(y-y')^2}]는 두 점 사이의 보통 ‘유클리드 거리’다. latexmath:[d]는 임의의 거리함수로 일반화할 수 있다.]
+
+달리 말해 latexmath:[B(x, y; \epsilon)]은 latexmath:[(x, y)]에서 거리가 latexmath:[\epsilon] 미만인 모든 점의 집합이다.
+
+임의의 부분집합 latexmath:[U \subseteq \mathbb{R}^2]에 대하여, 모든 latexmath:[(x, y) \in U]마다 latexmath:[B(x, y; \epsilon) \subseteq U]를 만족하는 (충분히 작은) latexmath:[\epsilon > 0]이 존재하면 latexmath:[U]를 열려 있다고 하고 latexmath:[\mathsf{Op}]에 넣는다.
+
+image::p247_b01.png[R^2 안의 열린집합 U와 점 p=(x,y) 및 그 주위의 epsilon-구,width=70%,align=center]
+
+latexmath:[\mathbb{R}^2]를 다른 임의의 거리 공간 latexmath:[X]로 바꾸어도 같은 아이디어가 작동한다. 즉, 모든 latexmath:[p \in U]마다 latexmath:[p]를 중심으로 하며 latexmath:[U]에 포함되는 latexmath:[\epsilon]-구가 존재하는 부분집합 latexmath:[U]를 열린집합으로 삼으면 위상 공간이 된다. 따라서 모든 거리 공간은 위상 공간으로 여길 수 있다.
+
+**연습문제.**
+집합 latexmath:[\mathbb{R}]을 생각해 봅시다. 이 집합은 latexmath:[d(x_1, x_2) \coloneqq |x_1 - x_2|]인 거리 공간입니다.
+
+1. 앞선 latexmath:[\mathbb{R}^2] 예제에 나온 latexmath:[\epsilon]-구의 1차원 유비는 무엇입니까? 즉, 각 latexmath:[x \in \mathbb{R}]에 대하여 latexmath:[B(x, \epsilon)]을 정의해 보세요.
+2. 앞선 예제와의 유비로 볼 때, 임의의 부분집합 latexmath:[U \subseteq \mathbb{R}]이 언제 열려 있다고 불립니까?
+3. latexmath:[(U_i)_{i \in \{1, 2\}}]가 latexmath:[U]를 덮도록 하는 latexmath:[\mathbb{R}]의 세 열린집합 latexmath:[U_1, U_2, U]를 찾으세요.
+4. latexmath:[I]가 무한집합일 때 latexmath:[(U_i)_{i \in I}]가 latexmath:[U]를 덮도록 하는 열린집합 latexmath:[U]와 열린집합들의 모임 latexmath:[(U_i)_{i \in I}]를 찾으세요.
+
+**예제 (거친 위상과 고운 위상).**
+임의의 집합 latexmath:[X]에는 가능한 한 가장 적은 열린집합을 갖는 ‘가장 거친(coarsest)’ 위상 latexmath:[\mathsf{Op}_{\mathrm{crse}} = (\varnothing, X)]가 있다. 반대로 가능한 한 가장 많은 열린집합을 갖는 ‘가장 고운(finest)’ 위상 latexmath:[\mathsf{Op}_{\mathrm{fine}} = \mathsf{P}(X)]도 있다. 후자 latexmath:[(X, \mathsf{P}(X))]를 **집합 latexmath:[X] 위의 이산 공간**(discrete space on the set latexmath:[X])이라 부른다.
+
+**연습문제.**
+
+1. 임의의 집합 latexmath:[X]에 대하여, 앞선 예제에서 latexmath:[\mathsf{Op}_{\mathrm{crse}}]라 부른 것이 실제로 위상인지(즉 위상 공간의 정의의 조건들을 만족하는지) 확인하세요.
+2. latexmath:[\mathsf{Op}_{\mathrm{fine}}] 역시 실제로 위상인지 확인하세요.
+3. latexmath:[(X, \mathsf{P}(X))]가 이산 공간이고 latexmath:[(Y, \mathsf{Op}_Y)]가 임의의 위상 공간일 때, 모든 함수 latexmath:[X \to Y]가 연속임을 보이세요.
+
+**예제 (시에르핀스키 공간).**
+latexmath:[X = \{1, 2\}] 위에 가능한 위상은 네 가지다. 두 가지는 앞선 예제의 latexmath:[\mathsf{Op}_{\mathrm{crse}}]와 latexmath:[\mathsf{Op}_{\mathrm{fine}}]이고, 나머지 두 가지는 다음과 같다.
+
+[stem]
+++++
+\mathsf{Op}_1 \coloneqq \left\{\varnothing, \{1\}, X\right\}
+\qquad \text{and} \qquad
+\mathsf{Op}_2 \coloneqq \left\{\varnothing, \{2\}, X\right\}
+++++
+
+두 위상 공간 latexmath:[(\{1, 2\}, \mathsf{Op}_1)]과 latexmath:[(\{1, 2\}, \mathsf{Op}_2)]는 동형이며, 둘 중 어느 것이나 **시에르핀스키 공간**(the Sierpinski space)이라 부를 수 있다.
+
+**위상 공간의 열린집합은 선순서를 이룬다.**
+
+위상 공간 latexmath:[(X, \mathsf{Op})]가 주어졌을 때, 집합 latexmath:[\mathsf{Op}]는 부분집합 관계를 이용해 선순서(preorder) latexmath:[(\mathsf{Op}, \subseteq)]의 구조를 갖습니다. 모든 latexmath:[U \in \mathsf{Op}]에 대해 latexmath:[U \subseteq U]이므로 반사적이며, latexmath:[U \subseteq V]이고 latexmath:[V \subseteq W]이면 latexmath:[U \subseteq W]이므로 추이적입니다.
+
+어떤 선순서든—따라서 latexmath:[\mathsf{Op}]도—범주로 여길 수 있음을 떠올려 봅시다. 그 대상은 열린집합 latexmath:[U]들이며, 임의의 latexmath:[U, V]에 대해 사상 집합 latexmath:[\mathsf{Op}(U, V)]는 latexmath:[U \not\subseteq V]이면 공집합이고 latexmath:[U \subseteq V]이면 원소 하나를 갖습니다.
+
+**연습문제.**
+앞선 시에르핀스키 공간 예제의 latexmath:[(X, \mathsf{Op}_1)]을 떠올려 봅시다.
+
+1. 그 열린집합들의 선순서에 대한 하세 도형(Hasse diagram)을 적으세요.
+2. 모든 덮개를 적으세요.
+
+**연습문제 (부분공간 위상).**
+임의의 위상 공간 latexmath:[(X, \mathsf{Op})]가 주어졌을 때, 어떤 부분집합 latexmath:[Y \subseteq X]에도 **부분공간 위상**(subspace topology)을 부여할 수 있습니다. 이를 latexmath:[\mathsf{Op}_{?\cap Y}]라 부릅시다. 이 위상에서는 latexmath:[A = B \cap Y]를 만족하는 열린집합 latexmath:[B \in \mathsf{Op}]가 존재할 때 부분집합 latexmath:[A \subseteq Y]를 열려 있다고, 즉 latexmath:[A \in \mathsf{Op}_{?\cap Y}]로 정의합니다.
+
+1. 전체집합 latexmath:[Y]가 열려 있음을, 즉 latexmath:[Y \in \mathsf{Op}_{?\cap Y}]임을 보이는 latexmath:[B \in \mathsf{Op}]를 찾으세요.
+2. latexmath:[\mathsf{Op}_{?\cap Y}]가 위상 공간의 정의의 뜻에서 위상임을 보이세요.footnote:[힌트 1: 임의의 집합 latexmath:[I], latexmath:[U_i \subseteq X]인 집합들의 모임 latexmath:[(U_i)_{i \in I}], 그리고 집합 latexmath:[V \subseteq X]에 대하여 latexmath:[\left(\bigcup_{i \in I} U_i\right) \cap V = \bigcup_{i \in I}(U_i \cap V)]가 성립한다. 힌트 2: 임의의 latexmath:[U, V, W \subseteq X]에 대하여 latexmath:[(U \cap W) \cap (V \cap W) = (U \cap V) \cap W]가 성립한다.]
+3. 포함 함수 latexmath:[Y \hookrightarrow X]가 연속함수임을 보이세요.
+
+**비고.**
+latexmath:[(X, \mathsf{Op})]가 위상 공간이라 하고 열린집합들의 선순서 latexmath:[(\mathsf{Op}, \subseteq)]를 생각해 보자. 사실 latexmath:[(\mathsf{Op}, \subseteq, X, \cap)]는 언제나 닫힌 단조 선순서의 뜻에서 콴탈(quantale)이다. 이 사실이 꼭 필요하지는 않지만, 다음 연습문제에서 조금 생각해 보길 권한다.
+
+**연습문제.**
+앞 장에서 우리는 latexmath:[\mathbb{B}]-범주가 선순서이고 latexmath:[\mathbf{Cost}]-범주가 로비어 거리 공간(Lawvere metric space)이라는 점을 다루었으며, 다른 콴탈 latexmath:[\mathcal{V}]에 대해서도 latexmath:[\mathcal{V}]-범주의 해석을 상상해 보았습니다.
+
+latexmath:[(X, \mathsf{Op})]가 위상 공간이고 latexmath:[\mathcal{V}]가 앞선 비고의 대응하는 콴탈일 때, latexmath:[\mathcal{V}]-범주를 어떻게 상상할 수 있을까요?
+
+==== 위상 공간 위의 층
+
+지금까지 온 길을 요약하면, 위상 공간 latexmath:[(X, \mathsf{Op})]는 집합 latexmath:[X]와 우리가 ‘열렸다’고 부르는 부분집합들의 모임이며, 이 열린 부분집합들은 latexmath:[\mathsf{Op}]로 표기하는 선순서—따라서 범주—를 이룹니다. latexmath:[X] 위의 층은 ‘층 조건(sheaf condition)’이라는 적절한 이름이 붙은 특별한 성질을 만족하는 latexmath:[\mathsf{Op}] 위의 준층입니다.
+
+준층에 관한 용어와 표기법을 다시 떠올려 봅시다. latexmath:[\mathsf{Op}] 위의 준층은 함자 latexmath:[P \colon \mathsf{Op}^{\mathrm{op}} \to \mathbf{Set}]입니다. 따라서 모든 열린집합 latexmath:[U \in \mathsf{Op}]마다 latexmath:[U] **위의 단면들의 집합**이라 부르는 집합 latexmath:[P(U)]가 있고, 모든 열린집합의 포함 관계 latexmath:[V \subseteq U]마다 **제한**(restriction)이라 부르는 함수 latexmath:[P(U) \to P(V)]가 있습니다. latexmath:[s \in P(U)]가 latexmath:[U] 위의 단면일 때, latexmath:[V]로의 제한을 latexmath:[s|_V]로 표기할 수 있습니다. 또한 latexmath:[U = \bigcup_{i \in I} U_i]일 때 열린집합들의 모임 latexmath:[(U_i)_{i \in I}]가 열린집합 latexmath:[U]를 **덮는다**고 한다는 점도 기억합시다.
+
+이제 다음 정의를 내릴 준비가 되었습니다. 이 정의는 여러 단계로 이어집니다. 먼저 일치 가족(matching family), 다음으로 접착(gluing), 그다음으로 층 조건(sheaf condition), 이어서 층(sheaf), 마지막으로 층들의 범주를 정의합니다.
+
+**정의 (층).**
+latexmath:[(X, \mathsf{Op})]를 위상 공간이라 하고 latexmath:[P \colon \mathsf{Op}^{\mathrm{op}} \to \mathbf{Set}]를 latexmath:[\mathsf{Op}] 위의 준층이라 하자.
+
+latexmath:[(U_i)_{i \in I}]를 latexmath:[U]를 덮는 열린집합 latexmath:[U_i \in \mathsf{Op}]들의 모임이라 하자. latexmath:[(U_i)_{i \in I}] **위의 latexmath:[P]-단면들의 일치 가족**(matching family) latexmath:[(s_i)_{i \in I}]는 각 latexmath:[i \in I]에 대한 단면 latexmath:[s_i \in P(U_i)]들로 이루어지며, 모든 latexmath:[i, j \in I]에 대하여 다음을 만족한다.
+
+[stem]
+++++
+s_i|_{U_i \cap U_j} = s_j|_{U_i \cap U_j}.
+++++
+
+덮개 latexmath:[U = \bigcup_{i \in I} U_i]에 대한 일치 가족 latexmath:[(s_i)_{i \in I}]가 주어졌을 때, 모든 latexmath:[i \in I]에 대하여 latexmath:[s|_{U_i} = s_i]가 성립하면 latexmath:[s \in P(U)]를 그 일치 가족의 **접착**(gluing) 또는 **접착된 단면**(glued section)이라 말한다.
+
+모든 일치 가족 latexmath:[(s_i)_{i \in I}]에 대하여 유일한 접착 latexmath:[s \in P(U)]가 존재하면, latexmath:[P]는 **덮개 latexmath:[U = \bigcup_{i \in I} U_i]에 대한 층 조건(sheaf condition)을 만족한다**고 말한다. latexmath:[P]가 모든 덮개에 대해 층 조건을 만족하면 latexmath:[P]를 latexmath:[(X, \mathsf{Op})] **위의 층**(sheaf)이라 한다.
+
+따라서 층은 모든 열린 덮개에 대해 층 조건을 만족하는 준층일 뿐이다. latexmath:[P]와 latexmath:[Q]가 층일 때, 이 층들 사이의 **사상**(morphism) latexmath:[f \colon P \to Q]는 그 바탕 준층들 사이의 사상—즉 자연 변환—에 지나지 않는다. latexmath:[X] 위의 층들의 범주를 latexmath:[\mathbf{Shv}(X, \mathsf{Op})]로 표기한다.
+
+latexmath:[X] 위의 층들의 범주는 토포스이지만, 그것은 곧 다루겠습니다.
+
+**예제 (빈 덮개).**
+일치 가족 개념이 적용되는 우스우면서도—하지만 매우 중요한—특수한 경우가 있다. 이 예제는 직관을 주기 위해서가 아니라, 강조하건대 중요하고도 놓치기 쉬운 경우이기 때문에 제시한다. 아무 수도 더하지 않은 합이 latexmath:[0]이고 아무 수도 곱하지 않은 곱이 latexmath:[1]인 것처럼, 아무 집합도 합하지 않은 합집합은 공집합이다. 따라서 latexmath:[U = \varnothing \subseteq X]와 latexmath:[I = \varnothing]을 택하면, 부분집합들의 빈 모임(각 latexmath:[i \in I]마다 하나씩인데 그런 latexmath:[i]가 없다)이 latexmath:[U]를 덮는다. 이 경우 빈 튜플 latexmath:[()]이 단면들의 일치 가족으로 간주되며, 이것이 공집합의 빈 덮개에 대한 유일한 일치 가족이다.
+
+달리 말해, 준층 latexmath:[P \colon \mathsf{Op}^{\mathrm{op}} \to \mathbf{Set}]가 층이 되기 위한 필요조건(그러나 충분조건인 경우는 거의 없다)은 latexmath:[P(\varnothing) \cong \{()\}]인 것, 곧 latexmath:[P(\varnothing)]가 원소 하나짜리 집합이어야 한다는 것이다.
+
+**확장 예제: 함수의 단면.**
+이 예제는 직관을 돕기 위한 것으로, ‘단면’과 ‘제한’이라는 용어를 쉽게 시각화할 수 있는 경우를 보여 줍니다.
+
+아래 그림에 나타낸 함수 latexmath:[f \colon X \to Y]를 생각해 봅시다. 여기서 latexmath:[X]의 각 원소는 바로 아래에 있는 latexmath:[Y]의 원소로 보내집니다. 예를 들어 latexmath:[f(a_1) = f(a_2) = a], latexmath:[f(b_1) = b] 등과 같습니다.
+
+image::p250_b01.png[함수 f: X -> Y의 파이버 배치 그림 (식 7.37),width=70%,align=center]
+
+각 점 latexmath:[y \in Y]에 대하여, 그 위에 있는 원상 집합 latexmath:[f^{-1}(y) \subseteq X]를 흔히 **latexmath:[y] 위의 파이버**(fiber over latexmath:[y])라 부릅니다. 서로 다른 latexmath:[f]는 latexmath:[X]의 여덟 원소를 latexmath:[Y] 위에 서로 다르게 배열할 것이고, 그러면 latexmath:[Y]의 원소들은 서로 다른 파이버를 갖게 됩니다.
+
+**연습문제.**
+식 (7.37)에 보인 함수 latexmath:[f \colon X \to Y]를 생각해 봅시다.
+
+1. latexmath:[a] 위의 latexmath:[f]의 파이버는 무엇입니까?
+2. latexmath:[c] 위의 latexmath:[f]의 파이버는 무엇입니까?
+3. latexmath:[d] 위의 latexmath:[f]의 파이버는 무엇입니까?
+4. 모든 파이버가 원소를 하나 또는 두 개만 갖도록 하는 함수 latexmath:[f' \colon X \to Y]의 예를 하나 들어 보세요.
+
+이제 latexmath:[X]와 latexmath:[Y]를 이산 위상 공간으로 여깁시다. 그러면 모든 부분집합이 열려 있고, latexmath:[f]는 자동으로 연속입니다(앞선 이산 공간 연습문제 참고). 우리는 latexmath:[f]를 위와 같은 파이버 관점에서 latexmath:[Y] 위에 latexmath:[X]를 배치한 것으로 생각하고, 이것을 이용해 latexmath:[Y] 위의 층을 만들겠습니다. 이를 위해 먼저 준층—즉 함자 latexmath:[\mathsf{Sec}_f \colon \mathsf{Op}(Y)^{\mathrm{op}} \to \mathbf{Set}]—을 만든 다음 그것이 층임을 증명하겠습니다.
+
+임의의 부분집합 latexmath:[U \subseteq Y]에 대하여 준층 latexmath:[\mathsf{Sec}_f]를 다음과 같이 정의합니다.
+
+[stem]
+++++
+\mathsf{Sec}_f(U) \coloneqq \{s \colon U \to X \mid (s \,;\, f)(u) = u \text{ for all } u \in U\}.
+++++
+
+latexmath:[\mathsf{Sec}_f(U)]는 latexmath:[U] 위에서 latexmath:[f] 배치의 ‘단면(cross-section)’을 고르는 모든 방법의 집합이라고 설명할 수 있습니다. 즉, 원소 latexmath:[s \in \mathsf{Sec}_f(U)]는 latexmath:[U] 위의 각 파이버마다 원소를 하나씩 선택하는 것입니다.
+
+예를 들어 latexmath:[U = \{a, b\}]라고 합시다. latexmath:[\mathsf{Sec}_f(U)]에는 그런 latexmath:[s]가 몇 개 있을까요? 이 물음에 답하기 위해 식 (7.37)의 그림을 잘라내어 관련된 부분만 살펴봅시다.
+
+image::p251_b01.png[U={a,b} 위의 여섯 가지 모든 단면 s1부터 s6 (식 7.39),width=70%,align=center]
+
+식 (7.39)의 그림을 보면 latexmath:[U] 위에서 latexmath:[f]의 모든 단면을 어떻게 얻는지 아시겠지요?
+
+**연습문제.**
+식 (7.37)을 참고하세요.
+
+1. latexmath:[V_1 = \{a, b, c\}]라 하자. 식 (7.39)에서 한 것처럼 그 위의 모든 단면, 즉 latexmath:[\mathsf{Sec}_f(V_1)]의 모든 원소를 그려 보세요.
+2. latexmath:[V_2 = \{a, b, c, d\}]라 하자. 다시 모든 단면 latexmath:[\mathsf{Sec}_f(V_2)]를 그려 보세요.
+3. latexmath:[V_3 = \{a, b, d, e\}]라 하자. 단면(latexmath:[\mathsf{Sec}_f(V_3)]의 원소)은 몇 개입니까?
+
+이제 여러분은 여러 latexmath:[U \subseteq Y]에 대한 단면 latexmath:[\mathsf{Sec}_f(U)]를 이해하셨을 것입니다. 이것이 대상 위에서의 latexmath:[\mathsf{Sec}_f]이므로, 준층으로서의 latexmath:[\mathsf{Sec}_f]를 절반쯤 이해한 셈입니다. 즉, 준층으로서 latexmath:[\mathsf{Sec}_f]는 모든 부분집합 latexmath:[V \subseteq U]에 대한 제한 사상도 포함합니다. 다행히 제한 사상은 쉽습니다. latexmath:[V \subseteq U], 예를 들어 latexmath:[V = \{a\}]이고 latexmath:[U = \{a, b\}]일 때, 식 (7.39) 같은 단면 latexmath:[s]가 주어지면 우리의 관심을 latexmath:[s]가 latexmath:[\{a\}]에서 하는 일로 ‘제한’함으로써 latexmath:[V] 위의 단면을 얻습니다.
+
+image::p251_b02.png[V={a}로의 제한 사상 시각화,width=70%,align=center]
+
+**연습문제.**
+
+1. 단면들의 집합 latexmath:[\mathsf{Sec}_f(\{a, b, c\})]와 latexmath:[\mathsf{Sec}_f(\{a, c\})]를 모두 써 보세요.
+2. 제한 사상을 나타내도록 첫 번째 집합에서 두 번째 집합으로 선을 그어 보세요.
+
+이제 latexmath:[\mathsf{Sec}_f]를 준층으로 이해했습니다. 다음으로 이것이 층임을, 즉 모든 덮개에 대해 층 조건을 만족함을 어떻게 보는지 설명하겠습니다. 층 조건을 이해하기 위해 집합 latexmath:[U_1 = \{a, b\}]와 latexmath:[U_2 = \{b, e\}]를 생각해 봅시다. 이 둘은 집합 latexmath:[U = \{a, b, e\} = U_1 \cup U_2]를 덮습니다. 층의 정의에 따라 이 덮개에 대한 일치 가족은 겹치는 집합 latexmath:[U_1 \cap U_2 = \{b\}]에서 서로 일치하는 latexmath:[U_1] 위의 단면과 latexmath:[U_2] 위의 단면으로 이루어집니다.
+
+그러니 아래에 보인 latexmath:[s_1 \in \mathsf{Sec}_f(U_1)]과 latexmath:[s_2 \in \mathsf{Sec}_f(U_2)]를 살펴봅시다.
+
+image::p252_b01.png[겹침 영역 b에서 일치하는 두 단면 g1과 g2 (식 7.43),width=70%,align=center]
+
+단면 latexmath:[g_1]과 latexmath:[g_2]는 겹치는 부분에서 일치하므로—둘 다 latexmath:[b]를 latexmath:[b_2]로 보냅니다—식 (7.43)에 보인 두 단면은 접착되어 latexmath:[U = \{a, b, e\}] 위의 단면 하나를 이룰 수 있습니다.
+
+image::p252_b02.png[g1과 g2를 접착해 얻은 U={a,b,e} 위의 단일 단면,width=70%,align=center]
+
+**연습문제.**
+다시 latexmath:[U_1 = \{a, b\}]이고 latexmath:[U_2 = \{b, e\}]여서 겹침 영역이 latexmath:[U_1 \cap U_2 = \{b\}]라 합시다.
+
+1. 겹침 영역에서 **일치하지 않는** 단면 latexmath:[s_1 \in \mathsf{Sec}_f(U_1)]과 latexmath:[s_2 \in \mathsf{Sec}_f(U_2)]를 찾으세요.
+2. 1번의 답 latexmath:[(s_1, s_2)]에 대하여 latexmath:[s|_{U_1} = s_1]이고 latexmath:[s|_{U_2} = s_2]를 만족하는 단면 latexmath:[s \in \mathsf{Sec}_f(U_1 \cup U_2)]를 찾을 수 있습니까?
+3. 겹침 영역에서 **일치하지만** 식 (7.43)에서의 우리 선택과는 다른 단면 latexmath:[h_1 \in \mathsf{Sec}_f(U_1)]과 latexmath:[h_2 \in \mathsf{Sec}_f(U_2)]를 찾으세요.
+4. latexmath:[h|_{U_1} = h_1]이고 latexmath:[h|_{U_2} = h_2]를 만족하는 단면 latexmath:[h \in \mathsf{Sec}_f(U_1 \cup U_2)]를 찾을 수 있습니까?
+
+**층의 다른 예들.**
+
+위의 확장 예제는 위상 공간들 사이의 임의의 연속함수 latexmath:[f \colon X \to Y]로 일반화됩니다.
+
+**예제 (연속함수의 단면들의 층).**
+latexmath:[f \colon (X, \mathsf{Op}_X) \to (Y, \mathsf{Op}_Y)]를 연속함수라 하자. 다음과 같이 주어지는 함자 latexmath:[\mathsf{Sec}_f \colon \mathsf{Op}_Y^{\mathrm{op}} \to \mathbf{Set}]를 생각하자.
+
+[stem]
+++++
+\mathsf{Sec}_f(U) \coloneqq \{g \colon U \to X \mid g \text{ is continuous and } (g \,;\, f)(u) = u \text{ for all } u \in U\}.
+++++
+
+latexmath:[\mathsf{Op}_Y]의 사상은 포함 사상 latexmath:[V \subseteq U]이다. latexmath:[g \colon U \to X]와 latexmath:[V \subseteq U]가 주어졌을 때 latexmath:[g]의 latexmath:[V]로의 제한이라 부르는 것은 우리가 보통 제한이라고 뜻하는 바로 그것이며, 앞의 제한 사상 그림에서 본 것과 같다. 이번에도 latexmath:[\mathsf{Sec}_f]가 층임을 확인할 수 있다.
+
+**예제 (벡터장들의 층).**
+공간 latexmath:[M] 위의 층으로 멋진 예가 바로 latexmath:[M] 위의 벡터장(vector field)들이다. 지구 표면의 모든 지점에서 풍속을 계산한다면 지구 위의 벡터장이라 부르는 것을 얻게 된다. 만약 당신이 아프가니스탄의 모든 지점에서 풍속을 알고 내가 파키스탄의 모든 지점에서 풍속을 아는데 두 계산이 국경 근처에서 일치한다면, 우리는 정보를 접착하여 두 나라의 합집합 위의 풍속을 얻을 수 있다. 지구 표면의 모든 가능한 열린집합 위의 모든 가능한 풍속장들이 모여 벡터장들의 층을 이룬다.
+
+조금 더 형식적으로 말해 보자. 다양체(manifold) latexmath:[M]—그냥 지구 표면 같은 구면이라고 상상하면 된다—에는 언제나 접다발(tangent bundle)이라 부르는 것이 있다. 이것은 점들이 순서쌍 latexmath:[(m, v)]인 공간 latexmath:[TM]으로, 여기서 latexmath:[m \in M]은 다양체 위의 점이고 latexmath:[v]는 그 점에서 뻗어 나오는 접벡터다. 아래는 구면 위의 한 접평면—고정된 어떤 점에서 뻗어 나오는 모든 접벡터—을 그린 그림이다.
+
+image::p253_b01.png[구면 M 위의 한 점 m에서의 접평면과 접벡터 v,width=70%,align=center]
+
+접다발 latexmath:[TM]은 위에 보인 접평면 전체—거기 그려진 세 벡터를 포함해—뿐만 아니라 구면 위의 다른 모든 점에서의 접평면을 포함한다.
+
+다양체 latexmath:[M] 위의 접다발 latexmath:[TM]에는 latexmath:[(m, v) \mapsto m]으로 보내는, 다양체로 되돌아가는 연속 사상 latexmath:[\pi \colon TM \to M]이 딸려 있다. latexmath:[\pi]는 “접벡터를 잊어버리고 그것이 어느 점에서 뻗어 나왔는지만 기억한다”고 말할 수 있다. 앞선 연속함수의 단면 예제에 따라 latexmath:[\pi]는 층 latexmath:[\mathsf{Sec}_\pi]를 정의한다. 이것은 ‘latexmath:[M] 위의 접벡터 단면들의 층’이라 부를 수도 있겠지만 보통 **latexmath:[M] 위의 벡터장들의 층**이라 부른다. 이것이 바로 위에서 지구의 풍속 층을 말할 때 묘사하던 것이다. 열린 부분집합 latexmath:[U \subseteq M]이 주어졌을 때 원소 latexmath:[v \in \mathsf{Sec}_\pi(U)]는 각 점 latexmath:[u \in U]에 접벡터 latexmath:[v(u)]를 연속적으로 배정하므로 latexmath:[U] 위의 벡터장이라 불린다. latexmath:[u]에서의 접벡터는 그 지점의 풍속을 알려준다.
+
+여기서 재미있는 곁가지 이야기를 하나 해보자. 지구 같은 구면 다양체 latexmath:[M]의 경우, latexmath:[U \neq M]이기만 하면 모든 열린집합 latexmath:[U]에 대해 결코 latexmath:[0]이 되지 않는 벡터장 latexmath:[v \in \mathsf{Sec}_\pi(U)]가 존재함을 증명할 수 있다. 즉 latexmath:[U] 전역에 걸쳐 바람이 불고 있을 수 있다. 그러나 푸앵카레(Poincaré)의 정리에 따르면 구 전체를 살펴보면 바람이 전혀 불지 않는 점 latexmath:[m \in M]이 반드시 존재한다. 그것은 허리케인의 눈이나 혹은 가마(cowlick) 같은 것이다. 가마는 머리카락이 갈 방향이 없어 위로 뻗쳐 버릴 때 생긴다! 위로 뻗친 머리카락은 접벡터로 치지 않는다. 접벡터는 머리 표면을 따라 평평하게 누운 채 시작해야 하기 때문이다. 푸앵카레는 여러분의 머리가 1인치 길이의 머리카락으로 완전히 덮여 있다면 적어도 하나의 가마가 반드시 있음을 증명했다. 국소 단면(임의의 latexmath:[U \subseteq X] 위)과 전역 단면(latexmath:[X] 위) 사이의 이 차이—즉 latexmath:[U \neq X]일 때는 언제나 머리를 깔끔하게 빗을 수 있지만 latexmath:[U = X]일 때는 깔끔하게 빗을 수 없다는 사실—는 일종의 생성적 효과(generative effect)로 볼 수 있으며, 코호몰로지(cohomology)로 측정할 수 있다.
+
+**연습문제.**
+앞선 벡터장 예제처럼 latexmath:[M]이 구면이라면, 층의 정의에 따라 latexmath:[M] 위의 층들의 범주 latexmath:[\mathbf{Shv}(M)]을 생각할 수 있음을 압니다. 사실 이런 범주들이 토포스이며 우리가 지금 나아가는 목적지입니다.
+
+그런데 latexmath:[M] 위의 층들이 곧 벡터장들입니까? 즉 latexmath:[M] 위의 층들과 latexmath:[M] 위의 벡터장들 사이에 일대일 대응이 있습니까? 만약 그렇다면 왜 그렇습니까? 그렇지 않다면 latexmath:[M] 위의 층들과 latexmath:[M] 위의 벡터장들은 어떤 관계입니까?
+
+**예제 (한 점 공간 위의 층으로서의 집합).**
+모든 위상 공간 latexmath:[(X, \mathsf{Op})]마다 그 위의 층들의 토포스가 있다. 집합론의 이야기로 여길 수 있는 집합들의 토포스는 한 점 공간 latexmath:[\{*\}] 위의 층들의 범주다. 토포스 이론에서 우리는 집합들의 범주—거대하고 놀라우며 풍부한 범주—를 단 하나의 점에 대응하는 것으로 본다. 훨씬 더 흥미로운 위상 공간(사실은 훨씬 더 일반적인 ‘사이트’) 위에서 펼쳐질 수 있는 임의의 토포스들이 얼마나 더 복잡할지 상상해 보라.
+
+**연습문제 (시에르핀스키 공간 위의 층).**
+앞선 시에르핀스키 공간 예제의 latexmath:[(\{1, 2\}, \mathsf{Op}_1)]을 생각해 봅시다.
+
+1. 이 공간의 범주 latexmath:[\mathsf{Op}]는 무엇입니까? (앞선 연습문제에서 이미 알아냈을 수도 있습니다. 아직 아니라면 지금 해 보세요.)
+2. latexmath:[\mathsf{Op}] 위의 준층은 무엇으로 이루어집니까?
+3. latexmath:[\mathsf{Op}]에 대한 층 조건은 무엇입니까?
+4. latexmath:[\mathsf{Op}] 위의 층을 하나의 함수와 어떻게 동일시할 수 있습니까?
+
+=== 토포스
+
+**토포스(topos)**는 층(sheaf)들의 범주로 정의됩니다.footnote:[이것은 **층 토포스(sheaf topos)** 또는 **그로텐디크 토포스(Grothendieck topos)**라고도 불립니다. 로베르(Lawvere)에 의해 제안된 **초등 토포스(elementary topos)**라는 더 일반적인 종류의 토포스도 있습니다.] 따라서 임의의 위상 공간(topological space) latexmath:[(X,\mathbf{Op})]에 대하여 앞에서 정의한 범주 latexmath:[\mathbf{Shv}(X,\mathbf{Op})]는 토포스입니다. 특히 유일한 위상을 가진 한 점 공간 latexmath:[X=\mathbf{1}]을 택하면, 이 장 내내 이야기하고 집합을 층으로 보는 예제에서도 명시적으로 확인했듯이 범주 latexmath:[\mathbf{Set}]가 토포스임을 알 수 있습니다. 또한 임의의 데이터베이스 스키마—즉 유한 표시된 범주(finitely presented category)—latexmath:[\mathcal{C}]에 대하여 latexmath:[\mathcal{C}] 위의 데이터베이스 인스턴스들의 범주 latexmath:[\mathcal{C}\text{-}\mathbf{Inst}] 역시 토포스입니다.footnote:[우리는 토포스를 층들의 범주라고 정의했는데 데이터베이스 인스턴스는 준층(presheaf)입니다. 그런데 어떻게 latexmath:[\mathcal{C}\text{-}\mathbf{Inst}]가 토포스가 될까요? 사실 준층도 층의 일종으로 간주됩니다. 더 명확하게 설명하지 못해 양해를 구합니다. 이 모든 것은 **사이트(site)**라는 개념을 도입하면 엄밀하게 정식화할 수 있지만, 불행히도 이 개념은 이 장의 범위를 넘어서는 추상성을 띠고 있습니다.] 토포스는 이 두 가지 부류의 예제를 비롯하여 훨씬 더 많은 대상을 포괄합니다.
+
+토포스는 겉보기에 전혀 다른 여러 가지 이유로 놀라울 만큼 훌륭한 구조입니다. 이 스케치에서 주목할 이유는 모든 토포스가 범주 latexmath:[\mathbf{Set}]와 같은 구조적 성질을 많이 공유한다는 점입니다. 실제로 앞에서 살펴보았듯이 모든 토포스는 극한(limit)과 여극한(colimit)을 가지며, 데카르트 닫힘(cartesian closed)이고, 에피-모노 분해(epi-mono factorization)를 가지며, 부분대상 분류자(subobject classifier)를 가집니다. 이러한 성질들을 이용하면 토포스 latexmath:[\mathcal{E}]에서 의미론(semantics)을 갖는 논리(logic)를 전개할 수 있습니다. 앞서 집합에 대해 이 내용을 설명했지만, 이제는 위상 공간 위의 층에 대해 상상해 보십시오. 그곳에서는 같은 논리 기호 latexmath:[\wedge, \vee, \neg, \Rightarrow, \exists, \forall]가 단순한 부분집합이 아니라 벡터장(vector field)이나 연속함수의 단면(section) 같은 부분층(sub-sheaf)들에 대한 연산이 됩니다.
+
+이를 더 깊이 이해하기 위해 부분대상 분류자 latexmath:[\mathtt{true}\colon 1 \to \Omega]가 더 일반적인 상황에서 무엇인지 설명해야 합니다. 토포스 latexmath:[\mathbf{Set}]에서 부분대상 분류자는 불리언 집합 latexmath:[\Omega=\mathbb{B}]라고 했습니다. 층 토포스 latexmath:[\mathcal{E}=\mathbf{Shv}(X,\mathbf{Op})]에서 대상 latexmath:[\Omega\in\mathcal{E}]는 단순한 집합이 아니라 층입니다. 과연 어떤 층일까요?
+
+==== 층 토포스에서의 부분대상 분류자
+
+이 소절에서는 층 토포스 latexmath:[\mathbf{Shv}(X,\mathbf{Op})]에서의 부분대상 분류자 latexmath:[\Omega], 즉 진리값들의 대상(object of truth values)을 이해하고자 합니다. latexmath:[\Omega]는 층이므로, 층의 정의를 이 경우에 차근차근 적용해 봅시다. 층 latexmath:[\Omega]는 층 조건(sheaf condition)을 만족하는 준층(presheaf)입니다. 준층으로서 이것은 단순히 함자(functor) latexmath:[\Omega\colon\mathbf{Op}^{\mathrm{op}}\to\mathbf{Set}]입니다. 즉, 각 열린 집합 latexmath:[U\subseteq X]에 집합 latexmath:[\Omega(U)]를 할당하고, latexmath:[V\subseteq U]일 때마다 제한 사상(restriction map) latexmath:[\Omega(U)\to\Omega(V)]를 갖추고 있습니다. 따라서 latexmath:[\Omega]를 이해하기 위해 먼저 "이것은 어떤 준층인가?"라는 질문부터 던져 봅시다.
+
+그 답은 이렇습니다. latexmath:[\Omega]는 각 latexmath:[U\in\mathbf{Op}]에 latexmath:[U]의 열린 부분집합들의 집합을 할당하는 준층입니다.
+
+[stem]
+++++
+\Omega(U) := \{U' \in \mathbf{Op} \mid U' \subseteq U\}.
+++++
+
+참 간단하지 않습니까? 그리고 latexmath:[V\subseteq U]에 대한 제한 사상은 다음과 같이 주어집니다.
+
+[stem]
+++++
+\begin{aligned}
+\Omega(U) &\longrightarrow \Omega(V) \\
+U' &\longmapsto U' \cap V.
+\end{aligned}
+++++
+
+이것이 함자적(functorial)이라는 사실은 직접 확인할 수 있으며(아래 연습문제 참조), 그 뒤에도 여전히 층 조건을 만족함을 보여야 합니다. 그래도 최소한 latexmath:[\Omega]를 이해하는 데 애를 먹을 필요는 없습니다. latexmath:[\Omega]는 latexmath:[\mathbf{Op}] 자체와 매우 닮아 있습니다.
+
+**연습문제.** latexmath:[X=\{1\}]을 한 점 공간이라 합시다. 앞서 이 공간의 부분대상 분류자는 불리언 집합 latexmath:[\mathbb{B}]라고 했는데, 이것이 위에서 준 latexmath:[\Omega(U)]의 정의와 어떻게 일치합니까?
+
+**연습문제.** 다음 물음에 답하십시오.
+
+. 위에서 주어진 latexmath:[\Omega]의 정의가 함자적임을 보이십시오. 즉 latexmath:[W\subseteq V\subseteq U]일 때마다 제한 사상 latexmath:[\Omega(U)\to\Omega(V)] 뒤에 제한 사상 latexmath:[\Omega(V)\to\Omega(W)]를 합성한 것이 제한 사상 latexmath:[\Omega(U)\to\Omega(W)]와 같음을 보이십시오.
+. latexmath:[\Omega]가 준층이라고 결론 내리기 위해 필요한 조건이 그것뿐입니까?
+
+위에서 정의한 latexmath:[\Omega]가 층 조건을 만족함을 보이기 위해, 덮개(cover) latexmath:[U=\bigcup_{i\in I}U_i]가 주어지고 각 latexmath:[i\in I]에 대하여 원소 latexmath:[V_i\in\Omega(U_i)], 즉 열린 집합 latexmath:[V_i\subseteq U_i]가 주어졌다고 가정합시다. 나아가 모든 latexmath:[i,j\in I]에 대해 latexmath:[V_i\cap U_j = V_j\cap U_i]가 성립한다고, 즉 이 원소들이 정합 족(matching family)을 이룬다고 가정합시다. 이제 latexmath:[V := \bigcup_{i\in I} V_i]로 정의하면, 이것은 latexmath:[U]의 열린 부분집합이므로 latexmath:[V]를 latexmath:[\Omega(U)]의 원소로 볼 수 있습니다. 다음 계산은 latexmath:[V]가 실제로 latexmath:[(V_i)_{i\in I}]의 접합(gluing)임을 검증합니다.
+
+[stem]
+++++
+V \cap U_j = \left(\bigcup_{i\in I} V_i\right) \cap U_j = \bigcup_{i\in I} (V_i \cap U_j) = \bigcup_{i\in I} (V_j \cap U_i) = \left(\bigcup_{i\in I} U_i\right) \cap V_j = V_j.
+++++
+
+다시 말해 모든 latexmath:[j\in I]에 대하여 latexmath:[V\cap U_j = V_j]입니다. 따라서 우리의 latexmath:[\Omega]는 준층에서 층으로 격상되었습니다!
+
+눈썰미가 좋은 독자라면 부분대상 분류자를 정의하는 데 필요한 모든 데이터를 아직 제시하지 않았다는 것을 알아챘을 것입니다. 대상 latexmath:[\Omega]를 어엿한 부분대상 분류자로 만들려면 층 사상 latexmath:[\mathtt{true}\colon \{1\}\to\Omega]도 주어져야 합니다. 여기서 latexmath:[\{1\}\colon \mathbf{Op}^{\mathrm{op}}\to\mathbf{Set}]는 종말 층(terminal sheaf)으로, 모든 열린 집합을 원소가 하나뿐인 종말 집합 latexmath:[\{1\}]으로 보냅니다. 부분대상 분류자를 위한 올바른 사상 latexmath:[\mathtt{true}\colon \{1\}\to\Omega]는 모든 latexmath:[U\in\mathbf{Op}]에 대하여 latexmath:[1]을 가장 큰 열린 부분집합 latexmath:[U\subseteq U]로 보내는 함수 latexmath:[\{1\}=\{1\}(U)\to\Omega(U)]를 할당하는 층 사상입니다. 앞으로는 latexmath:[\{1\}]을 간단히 latexmath:[1]로 표기하겠습니다.
+
+**핵심 요약: 진리값은 열린 집합입니다.**
+
+핵심은 공간 latexmath:[(X,\mathbf{Op})] 위의 층들의 토포스에서 진리값들이 바로 그 공간의 열린 집합들이라는 점입니다. 누군가 "성질 latexmath:[P]가 참입니까?"라고 물으면, 그 대답은 예/아니오가 아니라 "열린 부분집합 latexmath:[U] 위에서 참입니다"가 됩니다. 만약 이 latexmath:[U]가 전체 공간 latexmath:[U=X]라면 latexmath:[P]는 완전히 참이고, 아무것도 없는 공집합 latexmath:[U=\varnothing]라면 완전히 거짓입니다. 그러나 일반적으로는 어떤 곳에서는 참이고 다른 곳에서는 그렇지 않습니다.
+
+**예제.** 그래프(graph)들의 범주 latexmath:[\mathbf{Grph}]는 준층 토포스이며, 앞서 데이터베이스 스키마의 예제에서 보았듯이 특정 데이터베이스 스키마에 대한 인스턴스들의 범주로도 생각할 수 있습니다. 따라서 토포스 latexmath:[\mathbf{Grph}]의 부분대상 분류자 latexmath:[\Omega]는 하나의 그래프이므로 그림으로 그릴 수 있습니다. 그 모습은 다음과 같습니다.
+
+image::p257_b01.png[그래프 범주의 부분대상 분류자 그래프,width=70%,align=center]
+
+스스로 latexmath:[\Omega]를 찾아내는 가장 쉬운 방법은 요네다 보조정리(Yoneda Lemma)라는 도구를 사용하는 것이지만, 여기서는 이를 소개하지 않았습니다. 그래프 토포스에 관한 친절하고 쉬운 입문서로는 비냐(Vigna)의 논문(2003)을 참고하시기 바랍니다. 종말 그래프(terminal graph)는 꼭짓점 하나와 루프 하나로 이루어진 그래프이며, 그래프 준동형사상 latexmath:[\mathtt{true}\colon 1\to\Omega]는 그 루프를 latexmath:[(V,V;\, A)]로 보냅니다.
+
+임의의 그래프 latexmath:[G]와 부분그래프 latexmath:[i\colon H\subseteq G]가 주어졌을 때, latexmath:[H]를 분류하는 그래프 준동형사상 latexmath:[\ulcorner H\urcorner\colon G\to\Omega]를 구성해야 합니다. 아이디어는 latexmath:[G]의 각 부분에 대하여 "그것이 latexmath:[H]에 얼마나 속하는가"를 결정하는 것입니다. latexmath:[G]의 꼭짓점 latexmath:[v]는 latexmath:[H]에 속하거나 속하지 않거나 둘 중 하나입니다. 속하면 latexmath:[V]로 보내고, 속하지 않으면 latexmath:[0]으로 보냅니다. 그러나 화살표 latexmath:[a]는 더 복잡합니다. latexmath:[a]가 latexmath:[H]에 속하면 latexmath:[(V,V;\, A)]로 보냅니다. 하지만 latexmath:[H]에 속하지 않는다면 수학적 구조가 우리에게 더 많은 질문을 던지도록 요구합니다. 출발점(source)이 latexmath:[H]에 속하는가? 도착점(target)이 latexmath:[H]에 속하는가? 둘 다인가? 둘 다 아닌가? 이 질문들에 대한 답에 따라 latexmath:[a]를 각각 latexmath:[(V,0;\, 0)], latexmath:[(0,V;\, 0)], latexmath:[(V,V;\, 0)], latexmath:[(0,0;\, 0)]으로 보냅니다.
+
+**연습문제.** 아래에 제시된 부분그래프 latexmath:[H\subseteq G]를 생각해 봅시다.
+
+image::p257_b02.png[부분그래프 H와 전체 그래프 G,width=70%,align=center]
+
+이를 분류하는 그래프 준동형사상 latexmath:[\ulcorner H\urcorner\colon G\to\Omega]를 찾으십시오. 앞의 예제를 참고하십시오.
+
+==== 층 토포스에서의 논리
+
+논리 연결사(logical connective)인 AND, OR, IMPLIES, NOT을 살펴봅시다. 위상 공간 latexmath:[(X,\mathbf{Op})]가 있다고 가정합니다. 진리값 latexmath:[U,V\in\Omega(X)]로 간주되는 두 열린 집합 latexmath:[U,V]가 주어졌을 때, 이들의 논리곱(conjunction) "latexmath:[U] AND latexmath:[V]"는 교집합이고, 논리합(disjunction) "latexmath:[U] OR latexmath:[V]"는 합집합입니다.
+
+[stem]
+++++
+(U \wedge V) := U \cap V
+\qquad\text{and}\qquad
+(U \vee V) := U \cup V.
+++++
+
+latexmath:[\wedge]가 latexmath:[\cap]처럼 보이고 latexmath:[\vee]가 latexmath:[\cup]처럼 보이므로 이 식들은 기억하기 쉽습니다. 함의(implication) latexmath:[U\Rightarrow V]는 latexmath:[R\cap U\subseteq V]를 만족하는 가장 큰 열린 집합 latexmath:[R]입니다. 즉, 다음과 같습니다.
+
+[stem]
+++++
+(U \Rightarrow V) := \bigcup_{\{R\in\mathbf{Op}\mid R\cap U\subseteq V\}} R.
+++++
+
+일반적으로 위 식을 더 이상 간단하게 줄이기는 쉽지 않으므로, 함의는 위상적으로 사고하기 가장 까다로운 논리 연결사입니다.
+
+마지막으로 latexmath:[U]의 부정(negation)은 latexmath:[\neg U := (U\Rightarrow\mathtt{false})]로 주어지며, 이것은 비교적 단순한 형태가 됩니다. 위 함의의 공식에 따르면 latexmath:[\neg U]는 latexmath:[R\cap U=\varnothing]을 만족하는 모든 열린 집합 latexmath:[R]의 합집합, 즉 latexmath:[U]의 여집합에 포함된 모든 열린 집합의 합집합입니다. 위상수학을 아는 독자라면 latexmath:[\neg U]가 "latexmath:[U]의 여집합의 내부(interior of the complement of latexmath:[U])"라는 것을 알아볼 것입니다.
+
+**예제.** 실직선 latexmath:[X=\mathbb{R}]을 보통 위상을 가진 위상 공간으로 생각해 봅시다. latexmath:[U,V\in\Omega(X)]를 열린 집합 latexmath:[U=\{x\in\mathbb{R}\mid x<3\}]과 latexmath:[V=\{x\in\mathbb{R}\mid -4<x<4\}]라 합시다. 구간 표기법으로는 latexmath:[U=(-\infty,3)], latexmath:[V=(-4,4)]입니다. 그러면 다음이 성립합니다.
+
+* latexmath:[U\wedge V = (-4,3)].
+* latexmath:[U\vee V = (-\infty,4)].
+* latexmath:[\neg U = (3,\infty)].
+* latexmath:[\neg V = (-\infty,-4)\cup(4,\infty)].
+* latexmath:[(U\Rightarrow V) = (-4,\infty)].
+* latexmath:[(V\Rightarrow U) = U].
+
+**연습문제.** 실직선 latexmath:[\mathbb{R}]을 위상 공간으로 생각하고, 열린 부분집합 latexmath:[U=\mathbb{R}-\{0\}]을 고려합시다.
+
+. latexmath:[\neg U]는 어떤 열린 부분집합입니까?
+. latexmath:[\neg\neg U]는 어떤 열린 부분집합입니까?
+. latexmath:[U\subseteq\neg\neg U]가 참입니까?
+. latexmath:[\neg\neg U\subseteq U]가 참입니까?
+
+위에서 각 논리 연결사에 대응하는 열린 집합 연산들을 설명했는데, 기호 latexmath:[\mathtt{true}]와 latexmath:[\mathtt{false}]에 대응하는 열린 집합들도 있습니다. 다음 연습문제에서 이를 탐구해 봅시다.
+
+**연습문제.** latexmath:[(X,\mathbf{Op})]를 위상 공간이라 합시다.
+
+. 기호 latexmath:[\mathtt{true}]가 임의의 열린 집합 latexmath:[U\in\mathbf{Op}]에 대하여 latexmath:[(\mathtt{true}\wedge U)=U]를 만족하는 열린 집합에 대응한다고 합시다. 그것은 어떤 열린 집합입니까?
+. latexmath:[\mathtt{true}]에 기대할 수 있는 다른 성질들로 latexmath:[(\mathtt{true}\vee U)=\mathtt{true}], latexmath:[(U\Rightarrow\mathtt{true})=\mathtt{true}], latexmath:[(\mathtt{true}\Rightarrow U)=U]가 있습니다. 이 성질들이 1번에서 구한 답에 대해서도 성립합니까?
+. 기호 latexmath:[\mathtt{false}]가 임의의 열린 집합 latexmath:[U\in\mathbf{Op}]에 대하여 latexmath:[(\mathtt{false}\vee U)=U]를 만족하는 열린 집합에 대응한다고 합시다. 그것은 어떤 열린 집합입니까?
+. latexmath:[\mathtt{false}]에 기대할 수 있는 다른 성질들로 latexmath:[(\mathtt{false}\wedge U)=\mathtt{false}], latexmath:[(\mathtt{false}\Rightarrow U)=\mathtt{true}]가 있습니다. 이 성질들이 3번에서 구한 답에 대해서도 성립합니까?
+
+**예제.** 공간 latexmath:[X] 위의 벡터 다발(vector bundle) latexmath:[\pi\colon E\to X]에 대응하는 층은 그 단면(section)들의 층 latexmath:[\mathsf{Sec}_\pi]입니다. 즉, 각 열린 집합 latexmath:[i_U\colon U\subseteq X]에 latexmath:[s\,;\,\pi = i_U]를 만족하는 함수 latexmath:[s\colon U\to E]들의 집합을 할당합니다. 예를 들어 접다발(tangent bundle) latexmath:[\pi\colon TM\to M]의 경우, 대응하는 층(이를 latexmath:[\mathtt{VF}]라 부릅시다)은 각 latexmath:[U]에 latexmath:[U] 위의 벡터장들의 집합 latexmath:[\mathtt{VF}(U)]를 할당합니다.
+
+그러면 토포스의 내부 논리를 사용해 벡터장의 성질들을 다룰 수 있습니다. 예를 들어 주어진 벡터장 latexmath:[v]가 어떤 스칼라 함수의 기울기(gradient)에서 나오는 가장 큰 부분공간 latexmath:[\mathtt{Grad}(v)]를 묻는 술어 latexmath:[\mathtt{Grad}\colon\mathtt{VF}\to\Omega]를 생각할 수 있습니다. 또한 벡터장이 영(zero)이 아닌 가장 큰 열린 집합을 묻는 술어도 생각할 수 있습니다. 그다음 latexmath:[\wedge]나 latexmath:[\vee] 같은 논리 연산을 적용하여, 원하는 다양한 성질들이 성립하는 정확한 부분다양체(submanifold)를 좁혀 나가고 그곳에서 다른 어떤 성질들이 강제로 성립할 수밖에 없는지 논리적으로 추론할 수 있습니다.
+
+==== 술어
+
+영어 문법에서 **술어(predicate)**는 문장에서 주어 뒤에 오는 부분을 말합니다. 예를 들어 "...는 짝수이다" 또는 "...는 날씨를 좋아한다"는 술어입니다. 모든 주어가 주어진 술어에 어울리는 것은 아닙니다. 예를 들어 "7은 짝수이다"는 거짓일 수 있지만 말이 됩니다. 반면 "2.7은 짝수이다"는 그다지 말이 되지 않고, "2.7은 날씨를 좋아한다"는 확실히 말이 되지 않습니다. 컴퓨터 과학에서는 이를 "'2.7은 날씨를 좋아한다'는 표현은 유형 검사(type check)를 통과하지 못한다"고 표현할 것입니다.
+
+핵심은 각 술어가 하나의 유형(type), 즉 그 술어에 넣었을 때 의미가 통하는 주어의 유형과 연관되어 있다는 점입니다. 적절한 유형의 주어에 술어를 적용하면 결과로 진리값이 나옵니다. "7은 짝수이다"는 참이거나 거짓입니다. 어쩌면 "밥(Bob)은 날씨를 좋아한다"는 어떤 날은 참이고 다른 날은 거짓일 수 있습니다. 사실 이 진리값은 해마다(올해는 날씨가 나쁘다), 계절마다, 시간마다 바뀔 수 있습니다. 일상 언어에서 우리는 문장의 진리값이 시간에 따라 변할 것으로 기대하며, 이것이 바로 이 장의 동기입니다. 우리는 진리값이 시간에 따라 변하는 논리를 향해 나아가고 있습니다.
+
+토포스 latexmath:[\mathcal{E}=\mathbf{Shv}(X,\mathbf{Op})]에서 술어란 층 latexmath:[S\in\mathcal{E}]와 진리값들의 층인 부분대상 분류자 latexmath:[\Omega\in\mathcal{E}] 사이의 층 사상 latexmath:[p\colon S\to\Omega]입니다. 층의 정의에 따라 임의의 열린 집합 latexmath:[U\subseteq X]에 대해 함수 latexmath:[p(U)\colon S(U)\to\Omega(U)]를 얻습니다. 바로 앞의 예—이후의 행동 유형의 토포스 절에서 더 자세히 다룰 것입니다—에서 latexmath:[S]가 사람들의 층(사람들은 시간이 지나면서 나타나고 사라집니다)이고, latexmath:[\mathrm{Bob}\in S(U)]가 시간 구간 latexmath:[U] 동안 존재하는 한 사람이며, latexmath:[p]가 "날씨를 좋아한다"라는 술어라면, latexmath:[p(\mathrm{Bob})]는 밥이 날씨를 좋아하는 시간들의 집합입니다. 따라서 "밥은 날씨를 좋아하는가?"에 대한 답은 "여름에는 그렇고, 2018년 4월과 2019년 5월에도 그렇지만, 그 밖의 시간에는 아닙니다" 같은 형태가 됩니다. 그것이 바로 주어 밥에 술어 latexmath:[p]를 적용하여 얻은 시간적 진리값 latexmath:[p(\mathrm{Bob})]입니다.
+
+**연습문제.** 방금 우리는 "...는 날씨를 좋아한다" 같은 술어 latexmath:[p\colon S\to\Omega]가 단면 latexmath:[s\in S(U)](예: latexmath:[s=\mathrm{Bob}])에 어떻게 작용하는지 설명했습니다. 하지만 부분대상 분류자의 정의에 따르면 임의의 술어 latexmath:[p\colon S\to\Omega]는 부분대상 latexmath:[\{S\mid p\}\subseteq S]도 정의합니다. 이 부분층의 단면들을 설명하십시오.
+
+**부분대상들의 부분순서집합.**
+
+토포스 latexmath:[\mathcal{E}=\mathbf{Shv}(X,\mathbf{Op})]와 대상(층) latexmath:[S\in\mathcal{E}]에 대하여, latexmath:[S]-술어들의 집합 latexmath:[|\Omega^S|=\mathcal{E}(S,\Omega)]에는 자연스럽게 부분순서집합(poset) 구조가 부여되며, 이를 다음과 같이 표기합니다.
+
+[stem]
+++++
+(|\Omega^S|, \leq^S).
+++++
+
+두 술어 latexmath:[p,q\colon S\to\Omega]에 대하여 첫 번째가 두 번째를 함의할 때 latexmath:[p\leq^S q]라고 씁니다. 더 정확히 말하면, 임의의 latexmath:[U\in\mathbf{Op}]와 단면 latexmath:[s\in S(U)]에 대해 두 열린 부분집합 latexmath:[p(s)\subseteq U]와 latexmath:[q(s)\subseteq U]를 얻는데, 모든 latexmath:[U\in\mathbf{Op}]와 latexmath:[s\in S(U)]에 대해 latexmath:[p(s)\subseteq q(s)]이면 latexmath:[p\leq^S q]라고 정의합니다. 우리는 종종 latexmath:[\leq^S]에서 위첨자를 생략하고 간단히 latexmath:[\leq]라고 씁니다. 형식 논리 표기법에서는 latexmath:[\vdash] 기호를 사용하여 latexmath:[p\leq^S q]를 다음 중 하나처럼 표기하기도 합니다.
+
+[stem]
+++++
+s:S \mid p(s) \vdash q(s)
+\qquad\text{or}\qquad
+p(s) \vdash_{s:S} q(s).
+++++
+
+특히 latexmath:[S=1]이 종말 대상인 경우 latexmath:[|\Omega^S|]를 latexmath:[|\Omega|]로 표기하고, 원소 latexmath:[p\in|\Omega|]를 **명제(proposition)**라고 부릅니다. 이들은 단순히 사상 latexmath:[p\colon 1\to\Omega]입니다.
+
+이 선순서(preorder)는 부분순서—즉 부분순서집합(poset)—를 이룹니다. 다시 말해 latexmath:[p\leq q]이고 latexmath:[q\leq p]이면 latexmath:[p=q]입니다. 그 이유는 임의의 부분집합 latexmath:[U,V\subseteq X]에 대해 latexmath:[U\subseteq V]이고 latexmath:[V\subseteq U]이면 latexmath:[U=V]이기 때문입니다.
+
+**연습문제.** 공간 latexmath:[X], 층 latexmath:[S\in\mathbf{Shv}(X)], 그리고 latexmath:[p(s)\vdash_{s:S} q(s)]를 만족하는 두 술어 latexmath:[p,q\colon S\to\Omega]의 예를 하나 들어 보십시오. 엄밀할 필요는 없습니다.
+
+앞에서 살펴본 모든 논리 기호(latexmath:[\mathtt{true},\mathtt{false},\wedge,\vee,\Rightarrow,\neg])는 이러한 임의의 부분순서집합 latexmath:[|\Omega^S|] 안에서 의미를 갖습니다. 두 술어 latexmath:[p,q\colon S\to\Omega]에 대해 latexmath:[(p\wedge q)\colon S\to\Omega]는 latexmath:[(p\wedge q)(s) := p(s)\wedge q(s)]로 정의하고, latexmath:[\vee]도 마찬가지로 정의합니다. 이 때문에 이러한 연산들은 latexmath:[S] 위에서 **점별 계산된다(computed pointwise)**고 말합니다. 이 정의들을 따르면 부분순서집합 latexmath:[|\Omega^S|]에서 기호 latexmath:[\wedge]는 만남(meet)이 되고 latexmath:[\vee]는 이음(join)이 됩니다.
+
+지금까지 정의한 모든 논리 구조를 갖춘 latexmath:[S] 위의 술어들의 부분순서집합 latexmath:[|\Omega^S|]는 **헤이팅 대수(Heyting algebra)**라고 불리는 구조를 이룹니다. 여기서는 이를 정의하지 않겠지만, 더 자세한 정보는 이 장의 끝부분에서 안내하는 참고문헌에서 찾을 수 있습니다. 이제 양화(quantification)로 넘어가 봅시다.
+
+==== 양화
+
+**양화(quantification)**에는 보편 양화(universal quantification)와 존재 양화(existential quantification), 즉 "모든 ...에 대하여(for all)"와 "...가 존재한다(there exists)"의 두 가지가 있습니다. 각각은 latexmath:[n+1]변수 술어를 입력받아 latexmath:[n]변수 술어를 반환합니다.
+
+**예제.** 두 층 latexmath:[S,T\in\mathbf{Shv}(X,\mathbf{Op})]와 술어 latexmath:[p\colon S\times T\to\Omega]가 있다고 합시다. latexmath:[T]가 뉴스거리가 된다고 여겨지는 사건들을 나타내고 latexmath:[S]가 다시 사람들의 집합이라고 해 봅시다. 그러면 시간의 부분집합 latexmath:[U]에 대해 단면 latexmath:[t\in T(U)]는 latexmath:[U] 내내 뉴스거리로 여겨지는 어떤 사건이고, 단면 latexmath:[s\in S(U)]는 latexmath:[U] 내내 존재하는 한 사람입니다. 술어 latexmath:[p]를 "latexmath:[s]가 latexmath:[t]에 대해 걱정한다"라고 상상해 봅시다. 앞의 술어 소절에서 보았듯이 술어 latexmath:[p]는 단순히 참이나 거짓을 반환하지 않습니다. 사람 latexmath:[s]와 뉴스 항목 latexmath:[t]가 주어지면, latexmath:[p(s,t)]가 참이 되는 시간들의 부분집합에 해당하는 진리값을 반환합니다.
+
+"latexmath:[T]의 모든 latexmath:[t]에 대하여, ...는 latexmath:[t]에 대해 걱정한다"는 그 자체로 변수 하나(latexmath:[S])에 대한 술어이며, 다음과 같이 표기합니다.
+
+[stem]
+++++
+\forall(t:T).\, p(s,t).
+++++
+
+이 술어를 사람 latexmath:[s]에게 적용하면 그 사람이 뉴스의 모든 것에 대해 걱정하는 시간들이 반환됩니다. 마찬가지로 "latexmath:[s]가 latexmath:[t]에 대해 걱정하도록 하는 latexmath:[t\in T]가 존재한다" 역시 latexmath:[S]에 대한 술어이며, latexmath:[\exists(t:T).\, p(s,t)]로 표기합니다. 이것을 사람 latexmath:[s]에게 적용하면 latexmath:[s]가 뉴스의 항목 중 적어도 하나에 대해 걱정하는 시간들을 얻습니다.
+
+**연습문제.** latexmath:[\Omega=\mathbb{B}]인 토포스 latexmath:[\mathbf{Set}]에서 다음과 같이 정의된 술어 latexmath:[p\colon\mathbb{N}\times\mathbb{Z}\to\mathbb{B}]를 생각해 봅시다.
+
+[stem]
+++++
+p(n,z) = \begin{cases}
+\mathtt{true} & \text{ if } n \leq |z| \\
+\mathtt{false} & \text{ if } n > |z|.
+\end{cases}
+++++
+
+. 술어 latexmath:[\forall(z:\mathbb{Z}).\, p(n,z)]가 성립하는 latexmath:[n\in\mathbb{N}]의 집합은 무엇입니까?
+. 술어 latexmath:[\exists(z:\mathbb{Z}).\, p(n,z)]가 성립하는 latexmath:[n\in\mathbb{N}]의 집합은 무엇입니까?
+. 술어 latexmath:[\forall(n:\mathbb{N}).\, p(n,z)]가 성립하는 latexmath:[z\in\mathbb{Z}]의 집합은 무엇입니까?
+. 술어 latexmath:[\exists(n:\mathbb{N}).\, p(n,z)]가 성립하는 latexmath:[z\in\mathbb{Z}]의 집합은 무엇입니까?
+
+이제 latexmath:[p]가 주어졌을 때 latexmath:[S] 위의 보편 양화 술어 latexmath:[\forall(t:T).\, p(s,t)]와 존재 양화 술어 latexmath:[\exists(t:T).\, p(s,t)]를 얻었습니다. 이들을 층 사상 latexmath:[S\to\Omega]로, 또는 동등하게 latexmath:[S]의 부분층으로 어떻게 형식적으로 이해할 수 있을까요?
+
+**보편 양화.**
+
+술어 latexmath:[p\colon S\times T\to\Omega]가 주어졌을 때, 보편 양화 술어 latexmath:[\forall(t:T).\, p(s,t)]는 임의의 열린 집합 latexmath:[U]와 단면 latexmath:[s\in S(U)]를 받아 특정 열린 집합 latexmath:[V\in\Omega(U)]를 반환합니다. 구체적으로는 모든 latexmath:[t\in T(V)]에 대해 latexmath:[p(s|_{V},t)=V]가 성립하도록 하는 가장 큰 열린 집합 latexmath:[V\subseteq U]를 반환합니다.
+
+**연습문제.** latexmath:[s]가 구간 latexmath:[U] 내내 살아 있는 사람이라고 합시다. 위 정의를 앞의 예제인 latexmath:[p(s,t)=]"사람 latexmath:[s]가 뉴스 latexmath:[t]에 대해 걱정한다"에 적용해 보십시오. 여기서 latexmath:[T(V)]는 구간 latexmath:[V] 내내 뉴스에 나오는 항목들의 집합입니다.
+
+. 한 사람 latexmath:[s]에 대해 latexmath:[\forall(t:T).\, p(s,t)]는 latexmath:[U]의 어떤 열린 부분집합입니까?
+. 이것이 앞에서 덜 형식적으로 설명한 의미론적 해석과 일치합니까?
+
+추상적으로 말하면, 보편 양화 술어는 다음 풀백(pullback)으로 주어지는 부분층에 해당합니다.
+
+image::p261_b01.png[보편 양화 술어를 정의하는 풀백 다이어그램,width=40%,align=center]
+
+여기서 latexmath:[p'\colon S\to\Omega^T]는 latexmath:[S\times T\to\Omega]를 커링(currying)한 것이고, latexmath:[\mathtt{true}^T]는 합성 사상 latexmath:[1\times T\xrightarrow{!} 1\xrightarrow{\mathtt{true}}\Omega]를 커링한 것입니다.
+
+**존재 양화.**
+
+술어 latexmath:[p\colon S\times T\to\Omega]가 주어졌을 때, 존재 양화 술어 latexmath:[\exists(t:T).\, p(s,t)]는 임의의 열린 집합 latexmath:[U]와 단면 latexmath:[s\in S(U)]를 받아 특정 열린 집합 latexmath:[V\in\Omega(U)], 즉 latexmath:[p(s|_{V_i},t_i)=V_i]를 만족하는 어떤 latexmath:[t_i\in T(V_i)]가 존재하는 모든 열린 집합 latexmath:[V_i]의 합집합 latexmath:[V=\bigcup_i V_i]를 반환합니다. 만약 그 결과가 latexmath:[U] 자체라면, "아, 그러면 latexmath:[p]를 만족하는 어떤 latexmath:[t\in T(U)]가 존재하는구나"라고 생각하고 싶겠지만 반드시 그렇지는 않습니다. 그저 latexmath:[U]의 덮개 latexmath:[U=\bigcup U_i]와 위에서 설명한 것처럼 각각 latexmath:[p]를 만족하는 국소 단면(local section) latexmath:[t_i\in T(U_i)]들이 존재할 뿐입니다. 이처럼 존재 양화자는 표기법에는 드러나지 않은 채 "수면 아래에서" 덮개를 고려하는 많은 일을 수행합니다.
+
+**연습문제.** 위 정의를 앞의 예제인 "사람 latexmath:[s]가 뉴스 latexmath:[t]에 대해 걱정한다" 술어에 적용해 보십시오.
+
+. 한 사람 latexmath:[s]에 대해 latexmath:[\exists(t:T).\, p(s,t)]는 어떤 열린 집합입니까?
+. 이것이 기대한 의미론적 해석과 일치합니까?
+
+추상적으로 말하면 존재 양화 술어는 다음과 같이 주어집니다. 먼저 latexmath:[p]에 의해 분류되는 부분대상 latexmath:[\{(s,t)\in S\times T\mid p(s,t)\}\subseteq S\times T]에서 출발하여, 오른쪽 위의 경로를 따라 사영 latexmath:[\pi_S\colon S\times T\to S]와 합성합니다. 그다음 왼쪽 아래의 경로처럼 그 합성 사상의 에피-모노 분해를 취합니다.
+
+image::p262_b01.png[존재 양화 술어를 정의하는 에피-모노 분해 다이어그램,width=45%,align=center]
+
+그러면 아래쪽 사상이 우리가 원하는 latexmath:[S]의 부분층입니다.
+
+==== 양상
+
+앞 장에서 우리는 논리에서 나타나는 선순서 위의 폐포 연산자(closure operator)로서 양상 연산자(modal operator), 즉 **양상(modality)**을 논한 적이 있습니다. 그때 말했던 선순서는 바로 이 절에서 다룬 술어들의 부분순서집합입니다. 즉 임의의 대상 latexmath:[S\in\mathcal{E}]에 대하여 latexmath:[S] 위의 술어들의 부분순서집합 latexmath:[(|\Omega^S|,\leq^S)]가 있으며, 여기서 latexmath:[|\Omega^S|=\mathcal{E}(S,\Omega)]는 범주 latexmath:[\mathcal{E}]에서 사상 latexmath:[S\to\Omega]들의 집합입니다.
+
+**정의.** latexmath:[\mathbf{Shv}(X)]에서의 **양상(modality)**이란 모든 latexmath:[U\subseteq X]와 latexmath:[p,q\in\Omega(U)]에 대하여 다음 세 성질을 만족하는 층 사상 latexmath:[j\colon\Omega\to\Omega]입니다.
+
+[loweralpha]
+. latexmath:[p\leq j(p)];
+. latexmath:[(j\,;\, j)(p)\leq j(p)]; 그리고
+. latexmath:[j(p\wedge q)=j(p)\wedge j(q)].
+
+**연습문제.** latexmath:[j\colon\Omega\to\Omega]가 latexmath:[X] 위의 층 사상이며 모든 latexmath:[U\subseteq X]와 latexmath:[p\in\Omega(U)]에 대하여 latexmath:[p\leq j(p)]가 성립한다고 합시다. 모든 latexmath:[q\in\Omega(U)]에 대하여 latexmath:[j(j(q))\leq j(q)]일 필요충분조건이 latexmath:[j(j(q))=j(q)]임을 보이십시오.
+
+앞서 비공식적으로 임의의 명제 latexmath:[p](예: "밥은 샌디에이고에 있다")에 대하여 "latexmath:[p]라고 가정하면, ..."이라는 양상 연산자가 있다고 말했습니다. 이제 이것을 형식적으로 만들 수 있습니다.
+
+**명제.** 명제 latexmath:[p\in|\Omega|]를 하나 고정합시다. 그러면 다음이 성립합니다.
+
+[loweralpha]
+. latexmath:[q]를 latexmath:[p\Rightarrow q]로 보내는 층 사상 latexmath:[\Omega\to\Omega]는 양상입니다.
+. latexmath:[q]를 latexmath:[p\vee q]로 보내는 층 사상 latexmath:[\Omega\to\Omega]는 양상입니다.
+. latexmath:[q]를 latexmath:[(q\Rightarrow p)\Rightarrow p]로 보내는 층 사상 latexmath:[\Omega\to\Omega]는 양상입니다.
+
+여기서는 이 명제를 증명할 수 없지만, 이 장의 끝부분에서 참고문헌을 안내하겠습니다.
+
+**연습문제.** latexmath:[S]를 앞서 다룬 사람들의 층이라 하고, latexmath:[j\colon\Omega\to\Omega]를 "밥이 샌디에이고에 있다고 가정하면..."이라 합시다.
+
+. 아무 술어 latexmath:[p\colon S\to\Omega](예: "날씨를 좋아한다")를 하나 정하십시오.
+. 시간 구간 latexmath:[U]를 하나 택하십시오. 임의의 사람 latexmath:[s\in S(U)]에 대해 latexmath:[p(s)]는 어떤 종류의 대상이며 무엇을 의미합니까?
+. latexmath:[j(p(s))]는 어떤 종류의 대상이며 무엇을 의미합니까?
+. latexmath:[p(s)\leq j(p(s))]가 참입니까? 간략히 설명하십시오.
+. latexmath:[j(j(p(s)))=j(p(s))]가 참입니까? 간략히 설명하십시오.
+. 다른 술어 latexmath:[q\colon S\to\Omega]를 하나 택하십시오. latexmath:[j(p\wedge q)=j(p)\wedge j(q)]가 참입니까? 간략히 설명하십시오.
+
+==== 유형 이론과 의미론
+
+지금까지 토포스의 논리를 열린 집합의 관점에서 이야기해 왔지만, 사실 이것은 따로 떼어 놓고 보는 것이 훨씬 좋은 두 가지 아이디어를 섞어 놓은 것입니다. 첫 번째는 **논리(logic)** 즉 형식 언어(formal language)이고, 두 번째는 **의미론(semantics)** 즉 의미(meaning)입니다. 형식 언어는 다음과 같이 생겼습니다.
+
+[stem]
+++++
+\forall(t:T).\, \exists(s:S).\, f(s) = t.
+++++
+
+반면 의미론적 진술은 "층 사상 latexmath:[f\colon S\to T]는 에피사상(epimorphism)이다"와 같은 형태입니다. 앞선 논리적 세계에서 모든 진술은 엄격한 규칙에 따라 형성된 언어적 표현이며, 모든 증명 역시 엄격한 규칙을 따르는 연역입니다. 뒤의 의미론적 세계에서 진술과 증명은 수학적 대상으로서의 층 자체에 관한 것입니다. 이것이 다소 거친 설명임은 인정합니다. 다시 말하지만 여기서 우리의 목표는 맛보기, 즉 더 깊은 독서로 이끄는 초대장을 건네는 것뿐입니다.
+
+어떤 논리 체계에 **의미론을 제공한다**는 것은 형식 언어의 각 논리적 진술을 특정 층들과 그 관계에 대한 수학적 진술로 변환하는 컴파일러(compiler)를 제공한다는 뜻입니다. 컴퓨터는 논리적 연역들이 층에 대해 무엇을 "의미"하는지 전혀 모르면서도 그 연역을 수행할 수 있습니다. 모든 형식 증명이 관련된 층에 관한 참된 사실로 변환될 때, 우리는 그 의미론이 **건전하다(sound)**고 말합니다.
+
+모든 토포스에는 구성과 형식 증명을 수행할 수 있는 형식 언어가 부여되며, 이를 종종 그 토포스의 **내부 언어(internal language)**라고 부릅니다. 이 언어는 건전한 의미론—일종의 논리-대-층 컴파일러—을 가지며, 이것은 **범주적 의미론(categorical semantics)** 또는 **크립키-조얄 의미론(Kripke-Joyal semantics)**이라는 이름으로 불립니다. 앞서 기본 아이디어는 설명했고, 관련 문헌은 이 장의 끝부분에서 안내하겠습니다.
+
+**예제.** 모든 토포스 latexmath:[\mathcal{E}]와 모든 사상 latexmath:[f\colon S\to T]에 대하여, 사상 latexmath:[f]가 에피사상일 필요충분조건은 바로 앞의 수식 latexmath:[\forall(t:T).\,\exists(s:S).\, f(s)=t]가 성립하는 것입니다. 예를 들어 테이블이 100개(그중 하나를 latexmath:[c\in\mathrm{Ob}(\mathcal{C})]라 표기)이고 외래 키 열이 500개(그중 하나를 latexmath:[f\colon c\to c']라 표기)인 스키마 latexmath:[\mathcal{C}] 위의 데이터베이스 인스턴스들을 생각해 봅시다.
+
+latexmath:[S]와 latexmath:[T]가 두 인스턴스이고 latexmath:[f]가 둘 사이의 자연 변환(natural transformation)이라면, 위 식이 성립하는지 물을 수 있습니다. 이 단순한 수식은 크립키-조얄 의미론에 의해 다음과 같은 질문으로 컴파일됩니다.
+
+____
+모든 테이블 latexmath:[c\in\mathrm{Ob}(\mathcal{C})]와 모든 행 latexmath:[s\in S(c)]에 대하여 latexmath:[f(s)=t]를 만족하는 행 latexmath:[t\in T(c)]가 존재하는가?
+____
+
+이것이 바로 latexmath:[f]가 전사(surjective)라는 뜻입니다. 그다지 인상적이지 않을 수도 있지만, 데이터베이스를 다루든 위상 공간을 다루든 대수기하학의 복잡한 개념을 다루든 상관없이, 저 수식은 언제나 전사성(surjectivity)에 대한 질문으로 컴파일됩니다. 위상 공간의 경우에는 대략 다음과 같이 번역될 것입니다.
+
+____
+모든 열린 집합 latexmath:[U\subseteq X]와 다발 latexmath:[S]의 모든 단면 latexmath:[s\in S(U)]에 대하여, latexmath:[U]의 열린 덮개 latexmath:[(U_i\subseteq U)_{i\in I}]와 각 latexmath:[i\in I]에 대한 다발 latexmath:[T]의 단면 latexmath:[t_i\in T(U_i)]가 존재하여, latexmath:[f(t_i)=s|_{U_i}](즉 latexmath:[s]의 latexmath:[U_i]로의 제한)가 성립하는가?
+____
+
+=== 행동 유형의 토포스
+
+이제 층 토포스에서의 논리를 다루었으므로, 처음의 동기였던 예제인 **행동 유형(behavior type)**의 토포스로 돌아갑시다. 행동 유형이 놓일 층의 바탕 위상 공간부터 살펴보겠습니다. 이 공간은 **구간 도메인(interval domain)**이라고 불립니다.
+
+[NOTE]
+====
+앞에서는 시간을 매우 직관적으로 생각했습니다. 예를 들어 사람들이 뉴스에 대해 걱정하는 상황을 다룰 때가 그랬습니다. 이제부터는 시간을 조금 다른 방식으로 생각할 것이지만, 앞에서 내린 답을 바꾸거나 그때 했던 직관적 사고를 다시 고칠 필요는 없습니다.
+====
+
+==== 구간 도메인
+
+구간 도메인 latexmath:[\mathbb{I}\mathbb{R}]은 시간 구간들을 모델링하기 위해 우리가 사용할 구체적인 위상 공간입니다. 다시 말해 우리는 구간 도메인 위의 층들의 범주 latexmath:[\mathbf{Shv}(\mathbb{I}\mathbb{R})]에 관심을 갖습니다.
+
+위상 공간을 정의하려면 점들의 집합 latexmath:[X]와 latexmath:[X] 위의 위상 latexmath:[\mathbf{Op}]의 쌍 latexmath:[(X,\mathbf{Op})]을 주어야 합니다. latexmath:[\mathbb{I}\mathbb{R}]의 점들의 집합은 모든 유한 닫힌 구간들의 집합입니다.
+
+[stem]
+++++
+\mathbb{I}\mathbb{R} := \{[d,u] \subseteq \mathbb{R} \mid d \leq u\}.
+++++
+
+latexmath:[\mathbb{R}]의 두 수 latexmath:[a<b]에 대하여 집합 latexmath:[o_{[a,b\]} := \{[d,u\]\in\mathbb{I}\mathbb{R}\mid a<d\leq u<b\}]를 **기저 열린 집합(basic open set)**이라고 부릅니다. 위상 latexmath:[\mathbf{Op}]는 이 기저 열린 집합들로 결정되는데, 어떤 부분집합 latexmath:[U]가 기저 열린 집합들의 모임의 합집합이면 열린 집합입니다.
+
+예를 들어 latexmath:[o_{[0,5\]}]는 열린 집합이며, 열린 구간 latexmath:[\{x\in\mathbb{R}\mid 0<x<5\}] 안에 포함되는 모든 latexmath:[[d,u\]]를 원소로 가집니다. 마찬가지로 latexmath:[o_{[4,8\]}]도 열린 집합이지만, latexmath:[o_{[0,5\]}\cup o_{[4,8\]}\neq o_{[0,8\]}]라는 점에 주의하십시오. 실제로 구간 latexmath:[[2,6\]]은 우변에는 속하지만 좌변에는 속하지 않습니다.
+
+**연습문제.** 다음을 설명하십시오.
+
+. 왜 latexmath:[[2,6\]\in o_{[0,8\]}]인지 설명하십시오.
+. 왜 latexmath:[[2,6\]\notin o_{[0,5\]}\cup o_{[4,8\]}]인지 설명하십시오.
+
+위에서 설명한 latexmath:[\mathbb{I}\mathbb{R}]의 열린 집합들의 모임을 latexmath:[\mathbf{Op}]라 표기하고, 이 공간 위의 층들의 토포스를 latexmath:[\mathbf{BT} := \mathbf{Shv}(\mathbb{I}\mathbb{R},\mathbf{Op})]로 표기합시다. 이것을 **행동 유형(behavior type)**의 토포스라고 부릅니다.
+
+latexmath:[\mathbb{I}\mathbb{R}]에는 매우 중요한 부분공간이 하나 있는데, 바로 익숙한 실수 공간 latexmath:[\mathbb{R}]입니다. 우리는 다음 동형사상을 통해 latexmath:[\mathbb{R}]을 latexmath:[\mathbb{I}\mathbb{R}]의 부분공간으로 봅니다.
+
+[stem]
+++++
+\mathbb{R} \cong \{[d,u] \in \mathbb{I}\mathbb{R} \mid d = u\}.
+++++
+
+latexmath:[\mathbb{R}] 위의 보통 위상을 앞에서 살펴보았지만, latexmath:[\mathbb{R}]이 latexmath:[\mathbb{I}\mathbb{R}]의 부분집합이기 때문에 부분공간 위상(subspace topology)도 얻게 됩니다. 독자가 확인할 수 있듯이 이 두 위상은 일치합니다.
+
+**연습문제.** 부분집합 latexmath:[U\subseteq\mathbb{R}]이 부분공간 latexmath:[\mathbb{R}\subseteq\mathbb{I}\mathbb{R}]의 부분공간 위상에서 열린 집합일 필요충분조건이 latexmath:[U\cap\mathbb{R}]이 latexmath:[\mathbb{R}]의 보통 위상에서 열린 집합임을 보이십시오.
+
+==== 구간 도메인 위의 층
+
+지면 관계상 층 토포스 latexmath:[\mathbf{BT}=\mathbf{Shv}(\mathbb{I}\mathbb{R},\mathbf{Op})]에 대해 아주 깊이 들어가기는 어렵습니다. 관심 있는 독자는 이 장의 끝부분에서 안내하는 참고문헌을 보시기 바랍니다. 이 소절에서는 latexmath:[\mathbb{I}\mathbb{R}] 위의 층이 무엇을 의미하는지 간략히 논의하고, 부분대상 분류자를 포함한 몇 가지 예를 살펴보겠습니다.
+
+**구간 도메인 위의 층이란 무엇인가?**
+
+구간 도메인 latexmath:[(\mathbb{I}\mathbb{R},\mathbf{Op})] 위의 층 latexmath:[S]는 함자 latexmath:[S\colon\mathbf{Op}^{\mathrm{op}}\to\mathbf{Set}]입니다. 이것은 각 열린 집합 latexmath:[U]에 집합 latexmath:[S(U)]를 할당하는데, 이것을 어떻게 해석해야 할까요? 원소 latexmath:[s\in S(U)]는 "구간 latexmath:[U] 내내 일어나는 사건"을 나타내는 것으로 볼 수 있습니다. 이러한 latexmath:[U]-사건 latexmath:[s]와 열린 부분집합 latexmath:[V\subseteq U]가 주어지면 제한된 latexmath:[V]-사건 latexmath:[s|_{V}]가 주어지는데, 이것은 latexmath:[s]를 latexmath:[V] 내내 일어나는 사건으로 바라보았을 때의 모습입니다. 만약 latexmath:[U=\bigcup_{i\in I}U_i]이고 각 latexmath:[i\in I]에 대하여 서로 정합하는 latexmath:[U_i]-사건 latexmath:[(s_i)]들을 찾을 수 있다면, 층 조건에 의해 이들을 모두 포괄하는 유일한 접합, 즉 각 latexmath:[i\in I]에 대해 latexmath:[s|_{U_i}=s_i]를 만족하는 latexmath:[U]-사건 latexmath:[s\in S(U)]이 존재합니다.
+
+앞에서 모든 열린 집합 latexmath:[U\subseteq\mathbb{I}\mathbb{R}]이 기저 열린 집합 latexmath:[o_{[a,b\]}]들의 합집합으로 쓰일 수 있다고 했습니다. 이것은 임의의 층 latexmath:[S]가 기저 열린 집합에서의 값 latexmath:[S(o_{[a,b\]})]들에 의해 결정된다는 뜻입니다. 나아가 층 조건은 이 값들이 어떤 의미에서 연속적으로 변함을 함의하며, 이를 형식적으로 다음과 같이 표현할 수 있습니다.
+
+[stem]
+++++
+S(o_{[a,b]}) \cong \lim_{\epsilon > 0} S(o_{[a-\epsilon, b+\epsilon]}).
+++++
+
+하지만 세부 사항으로 들어가는 대신 흥미로울 만한 몇 가지 유형의 층을 소개하겠습니다.
+
+**예제.** 임의의 집합 latexmath:[A]에 대하여 각 열린 집합 latexmath:[U]에 집합 latexmath:[\mathtt{A}(U) := A]를 할당하는 층 latexmath:[\mathtt{A}\in\mathbf{Shv}(\mathbb{I}\mathbb{R})]가 존재합니다. 이 덕분에 우리는 정수나 실수, 알파벳 문자 같은 것들을 마치 하나의 행동인 것처럼 다룰 수 있습니다. latexmath:[7\in\mathbb{N}]은 어떤 종류의 행동일까요? 절대 변하지 않는 행동입니다. 언제나 7이지요. 따라서 latexmath:[\mathtt{A}]는 latexmath:[A] 위의 **상수 층(constant sheaf)**이라고 불립니다.
+
+**예제.** 위상 공간 latexmath:[(X,\mathbf{Op}_X)]를 하나 고정합시다. 그러면 **latexmath:[\mathbb{I}\mathbb{R}]에서 latexmath:[X]로 가는 국소 함수들의 층(sheaf of local functions from latexmath:[\mathbb{I}\mathbb{R}] to latexmath:[X])** latexmath:[F_X]가 존재합니다. 즉 임의의 열린 집합 latexmath:[U\in\mathbf{Op}_{\mathbb{I}\mathbb{R}}]에 대하여 집합 latexmath:[F_X(U) := \{f\colon U\to X\mid f\text{ is continuous}\}]를 할당합니다. 또한 부분공간 latexmath:[\mathbb{R}\subseteq\mathbb{I}\mathbb{R}] 위의 국소 함수들의 층 latexmath:[G_X]도 있습니다. 즉 임의의 열린 집합 latexmath:[U\in\mathbf{Op}_{\mathbb{I}\mathbb{R}}]에 대하여 집합 latexmath:[G_X(U) := \{f\colon U\cap\mathbb{R}\to X\mid f\text{ is continuous}\}]를 할당합니다.
+
+**연습문제.** 바로 앞의 예제가 타당한지 확인해 봅시다. 임의의 위상 공간 latexmath:[(X,\mathbf{Op}_X)]와 구간 도메인의 임의의 부분집합 latexmath:[R\subseteq\mathbb{I}\mathbb{R}]을 고정하고, latexmath:[H_X(U) := \{f\colon U\cap R\to X\mid f\text{ is continuous}\}]로 정의합시다.
+
+. latexmath:[H_X]는 준층입니까? 아니라면 왜 아닙니까? 그렇다면 제한 사상은 무엇입니까?
+. latexmath:[H_X]는 층입니까? 왜 그렇거나 그렇지 않습니까?
+
+**예제.** 또 다른 예들은 열린 하이브리드 동역학계(open hybrid dynamical system)의 세계에서 나옵니다. 이들은 연속적인 움직임—보통 벡터장을 따라가는 궤적으로 상상합니다—과 이산적인 도약(discrete jump)이 혼합된 행동을 보이는 기계들입니다. 이 도약은 자발적으로 도착하는 신호에 의해 유발된다고 생각할 수 있습니다. 어떤 시간 구간 동안 하이브리드 시스템은 할 수 있는 일과 할 수 없는 일이 있습니다. 여기서는 엄밀하게 전개하지 않겠지만, 임의의 하이브리드 시스템을 latexmath:[\mathbb{I}\mathbb{R}] 위의 층으로 변환하는 구성 방법이 존재합니다. 관련 문헌은 이 장의 끝부분에서 안내하겠습니다.
+
+우리가 상상할 수 있는 거의 모든 종류의 행동이 행동 유형이기 때문에, latexmath:[\mathbb{I}\mathbb{R}] 위의 층을 행동 유형이라고 부릅니다. 물론 사랑에 빠진 사람이 행동하는 방식 같은 복잡한 행동 유형은 식으로 적어 내기가 극히 어려울 것입니다. 하지만 아이디어는 간단합니다. 임의의 시간 구간, 예컨대 3일짜리 구간 latexmath:[(d,d+3)]에 대하여 latexmath:[L(d,d+3)]을 사랑에 빠진 사람이 할 수 있는 모든 가능한 행동들의 집합이라 합시다. 물론 크고 다루기 까다로운 집합이라 아무도 이를 엄밀하게 정의하고 싶어 하지는 않겠지만, 그런 종류의 행동이 시간을 거쳐 펼쳐진다고 상상할 수 있는 만큼 그에 대응하는 층도 상상할 수 있습니다.
+
+**구간 도메인 위의 층으로서의 부분대상 분류자.**
+
+모든 층 토포스에서 부분대상 분류자 latexmath:[\Omega]는 그 자체로 하나의 층이며, 토포스 안의 진리값을 담당합니다. 앞서 말했듯이 위상 공간 latexmath:[(X,\mathbf{Op})] 위의 층들에 대해서는 진리값이 열린 부분집합 latexmath:[U\in\mathbf{Op}]입니다.
+
+latexmath:[\mathbf{BT}]는 앞에서 정의한 공간 latexmath:[(\mathbb{I}\mathbb{R},\mathbf{Op})] 위의 층들의 토포스입니다. 언제나처럼 부분대상 분류자 latexmath:[\Omega]는 임의의 latexmath:[U\in\mathbf{Op}]에 latexmath:[U]의 열린 부분집합들의 집합을 할당하며, 이것들이 진리값입니다. 그런데 그 의미는 무엇일까요? 아이디어는 "밥은 날씨를 좋아한다" 같은 모든 명제가 마치 "...시간 구간 latexmath:[U] 내내 그렇습니다"라고 대답하듯 열린 집합 latexmath:[U]를 반환한다는 것입니다. 이것을 조금만 더 살펴봅시다.
+
+밥이 구간 latexmath:[(0,5)] 내내 날씨를 좋아하고, 또 구간 latexmath:[(4,8)] 내내 날씨를 좋아한다고 합시다. 그러면 아마도 밥은 구간 latexmath:[(0,8)] 내내 날씨를 좋아한다고 결론 내릴 수 있을 것입니다. 하지만 좀 더 불길한 문장인 "단 한 쌍의 눈이 위치 latexmath:[p]를 계속 지켜보았다"는 어떨까요? 이것이 latexmath:[(0,5)]에서 참이고 latexmath:[(4,8)]에서 참이라고 해서 latexmath:[(0,8)] 내내 참이라는 뜻은 아닙니다. 한 감시자가 다른 감시자와 교대했을 수도 있기 때문입니다. 또 다른 예로 "주식 시장이 10포인트 넘게 떨어지지 않았다"라는 문장을 생각해 봅시다. 이것도 latexmath:[(0,5)]에서 참이고 latexmath:[(4,8)]에서 참이지만 latexmath:[(0,8)]에서는 참이 아닐 수 있습니다. 이처럼 평가하는 데 시간이 걸리는 문장들의 의미론을 포착하려면 공간 latexmath:[\mathbb{R}]이 아니라 공간 latexmath:[\mathbb{I}\mathbb{R}]을 사용해야만 합니다.
+
+==== 시제 논리에서의 안전성 증명
+
+이제 자율 주행 차량이나 국가 영공 시스템의 비행기 같은 대상을 위한 안전성 증명(safety proof)에 무엇이 들어가는지에 대한 기본적인 아이디어는 갖추었습니다. 사실 이 장의 바탕을 이루는 아이디어들은 MIT, 하니웰(Honeywell Inc.), NASA 사이의 공동 프로젝트에서 나왔습니다. 이 프로젝트의 배경은 국가 영공 시스템이 서로 상호작용하는 수많은 시스템으로 이루어져 있다는 점이었습니다. 즉 비행기들 사이의 상호작용이 있고, 각 비행기는 물리 현상, 사람, 센서, 액추에이터 사이의 상호작용이며, 그 각각은 다시 더 기본적인 부품들 사이의 상호작용입니다. 이 장의 서두에서 다룬 자율 주행 차량 무리에도 똑같은 이야기가 성립합니다.
+
+어느 수준에서든 각 시스템이 어떤 성질을 만족한다고 보장된다고 가정해 봅시다. 예를 들어 엔진은 연료가 떨어졌거나, 연료관에 문제가 생겼거나, 아니면 인간 운전자나 조종사의 명령을 따르고 있다고 가정할 수 있습니다. 연료관이 파열되면 센서가 3초 이내에 사람에게 경고를 보낸다는 식입니다. 각 구성 요소는 여러 가지 변수와 상호작용합니다. 비행기의 경우 조종사는 무전기, 계기판의 위치, 추진기(thruster)의 위치, 눈앞의 시각 데이터와 상호작용합니다. 여기서는 조종사인 이 구성 요소는 이 변수들을 어떤 관계 안에 유지하도록 보장됩니다. "무언가를 보면 말하겠다"거나 "계기판이 latexmath:[\mathtt{bad\_pos}] 위치에 놓이면 1초 이내에 추진기를 작동시키겠다" 같은 식입니다. 우리는 이러한 보장을 **행동 계약(behavior contract)**이라고 부릅니다.
+
+위의 모든 내용은 행동 유형의 토포스 latexmath:[\mathbf{BT}] 안에서 포착될 수 있습니다. 변수들은 행동 유형입니다. 고도계는 그 값 latexmath:[\theta\in\mathbb{R}_{\geq 0}]이 시간에 대해 연속적으로 변하는 변수입니다. 추진기 역시 값이 구간 latexmath:[[0,1\]] 안에 있으며 연속적으로 변하는 변수입니다.
+
+보장된 관계들, 즉 행동 계약은 변수들 위의 술어로 주어집니다. 예를 들어 표시 계기판이 latexmath:[\mathtt{bad\_pos}] 위치에 놓인 지 1초 이내에 조종사가 항상 추진기를 작동시킨다는 계약은 술어 latexmath:[p\colon\mathtt{dials}\times\mathtt{thrusters}\to\Omega]로 포착할 수 있습니다. 아직 latexmath:[p]를 위한 엄밀한 형식 언어를 적어 내지는 않았지만, latexmath:[D:\mathtt{dials}]와 latexmath:[T:\mathtt{thrusters}]에 대한 술어 latexmath:[p(D,T)]를 다음과 같이 상상해 볼 수 있습니다.
+
+[stem]
+++++
+\begin{multline}
+\forall(t:\mathbb{R}).\, @_t\big(\mathtt{bad\_pos}(D)\big) \Rightarrow \\
+\exists(r:\mathbb{R}).\, (0 < r < 1) \wedge \forall(r':\mathbb{R}).\, 0 \leq r' \leq 5 \Rightarrow @_{t+r+r'}\big(\mathtt{engaged}(T)\big).
+\end{multline}
+++++
+
+여기서 latexmath:[@_t]는 앞에서 정의한 양상입니다. 사실 이것은 앞의 명제에서 세 번째 유형에 속하는 양상으로 밝혀지지만, 여기서는 깊이 다루지 않겠습니다. 명제 latexmath:[q]에 대하여 진술 latexmath:[@_t(q)]는 latexmath:[q]가 latexmath:[t] 주변의 충분히 작은 근방에서 참이라는 뜻입니다. 따라서 위 수식은 "계기판이 나쁜 위치에 있다고 알릴 때마다 1초 이내에 시작하여 5초 동안 추진기를 작동시키겠다"라고 말합니다.
+
+어떤 시간 구간 latexmath:[U] 동안 실제로 벌어진 사건들, 즉 실제 단면 latexmath:[D\in\mathtt{dials}(U)]와 단면 latexmath:[T\in\mathtt{thrusters}(U)]가 주어졌을 때, 위 술어는 latexmath:[U]의 어떤 부분에서는 성립하고 다른 부분에서는 성립하지 않을 것이며, 이것이 바로 latexmath:[p]의 진리값입니다. 바라건대 조종사가 비행하는 내내 자신의 행동 계약을 지키기를 기대하며, 그럴 경우 진리값은 구간 latexmath:[U] 전체에 걸쳐 latexmath:[\mathtt{true}]가 될 것입니다. 하지만 만약 조종사가 특정 구간에서 계약을 어긴다면 그 사실이 latexmath:[\Omega]에 기록됩니다.
+
+이 논리를 통해 위와 같은 공리들을 기록하고 그로부터 추론할 수 있습니다. 예를 들어 조종사와 비행기, 그리고 세 개의 레이더 중 적어도 하나가 계약을 지킨다면 안전한 이격 거리가 유지될 것임을 증명할 수 있습니다. 여기서는 더 자세한 내용을 다룰 수 없지만, 이 문제는 슐츠(Schultz)와 스피백(Spivak)의 2017년 논문에서 상세히 전개되어 있습니다.
+
+=== 요약 및 더 읽을거리
+
+이 장은 시간 구간들의 공간 위의 층을 사용하여 다양한 종류의 행동을 모델링하는 것에 관한 것이었습니다. 행동은 마치 지금 현재 일어나는 일처럼 보일 수 있지만, 실제로는 과거 행동에 대한 기억이 현재 행동의 의미를 결정합니다. 무언가에 전념하거나 어떤 과정을 계획하고 완수하려면 시간 구간에 걸쳐 추론할 수 있어야 합니다. 시간적 층—실제로는 임의의 사이트 위의 층—의 좋은 점은 그것들이 **토포스**라고 불리는 범주적 구조 안에 들어맞고, 이 구조가 매우 유용한 형식적 성질들을 많이 갖는다는 것입니다. 특히 토포스에는 시간적 층들이 더 큰 시스템 안에서 결합될 때 어떻게 함께 작동하는지를 형식적으로 추론할 수 있는 고차 논리(higher-order logic)가 갖추어져 있습니다. 이 이야기의 훨씬 더 자세한 버전은 Schultz and Spivak(2017)에 제시되어 있습니다. 물론 이것은 지난 60여 년 동안 발전해 온 토포스 이론과 도메인 이론이라는 거대한 건축물이 없이는 불가능했을 것입니다.
+
+층 토포스는 1960년대 그로텐디크(Grothendieck)와 그의 학파(Artin, Grothendieck, and Verdier, 1971)에 의해 대수기하학과 정수론의 교차점에 있는 **베유 추측(Weil conjectures)**을 증명하기 위한 접근법으로 발명되었습니다. 그 직후 로베르(Lawvere)와 티어니(Tierney)는 토포스가 논리를 수행하는 데 필요한 모든 구조를 갖추고 있음을 깨달았고, 수많은 범주론자들과 함께 이 주제는 여러 방향으로 눈부시게 발전했습니다. 훨씬 더 완전한 역사적 개괄을 보려면 McLarty(1990)를 참고하십시오.
+
+토포스 이론에 관한 참고문헌은 여러 종류가 있습니다. 범주를 소개하며 시작해 논리에 초점을 맞춰 토포스로 나아가는 책으로는 McLarty(1992)가 있습니다. 우리가 가장 좋아하는 책은 아마도 기하학적 측면이 중심 역할을 하는 Mac Lane and Moerdijk(1992)일 것입니다. 마지막으로 존스톤(Johnstone, 2002)은 이 이론의 방대한 양을 두 권짜리 세트로 집대성하여 학계에 큰 기여를 했습니다. 매우 밀도 높은 책이지만 진지한 학생이나 연구자에게는 필수 참고서입니다. 토포스 안의 논리에 대한 범주적(크립키-조얄) 의미론만을 보려면 Mac Lane and Moerdijk(1992), Jacobs(1999), 또는 Lambek and Scott(1988) 중 하나를 참고하시면 됩니다.
+
+이 장에서는 구간 도메인을 언급한 것을 제외하면 도메인 이론(domain theory)을 많이 다루지 않았습니다. 그러나 데이나 스콧(Dana Scott)의 의미에서의 도메인은 시제 유형 이론(temporal type theory)의 더 깊은 측면에서 중요한 역할을 합니다. 좋은 참고서로는 Gierz et al.(2003)이 있고, 입문서로는 Abramsky and Jung(1994)을 권합니다.
+
+어떤 의미에서 우리의 응용 분야는 매우 일반적인 종류의 동역학계였습니다. 이 주제에 대한 다른 범주적 접근법으로는 Joyal, Nielsen, and Winskel(1996), Haghverdi, Tabuada, and Pappas(2003), Ames and Sastry(2005), Lawvere(1986) 등이 있으며, 그 밖에도 수많은 연구가 있습니다.
+
+이 책의 일곱 가지 스케치를 즐겁게 읽으셨기를 바랍니다. 다음 단계로 친구나 동료들과 함께 응용 범주론 강독 모임을 열어 보는 것은 어떨까요? 동시에 여러분에게 익숙한 주제들에 대해 범주적으로 생각하는 방식을 찾아보시기를 바랍니다. 어쩌면 계속 성장하고 있는 응용 범주론 분야—또는 우리가 가끔 부르듯 **합성성(compositionality)**의 분야—에 여러분이 기여하고 싶은 무언가를 발견하게 될지도 모릅니다.

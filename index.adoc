@@ -1,0 +1,33 @@
+= 합성성의 일곱 스케치: 응용 범주론으로의 초대
+Brendan Fong, David I. Spivak (CC BY 4.0 한국어 완역본)
+:doctype: book
+:encoding: utf-8
+:lang: ko
+:stem: latexmath
+:imagesdir: figures
+:toc: left
+:toclevels: 2
+:sectnums:
+:sectnumlevels: 3
+:figure-caption: 그림
+:table-caption: 표
+:note-caption: 참고
+:tip-caption: 팁
+
+include::00-preface.adoc[]
+
+include::01-cascade-effects.adoc[]
+
+include::02-resource-theory.adoc[]
+
+include::03-data-transformations.adoc[]
+
+include::04-collaborative-design.adoc[]
+
+include::05-signal-flow-graphs.adoc[]
+
+include::06-electric-circuits.adoc[]
+
+include::07-logic-of-behavior.adoc[]
+
+include::08-solutions.adoc[]

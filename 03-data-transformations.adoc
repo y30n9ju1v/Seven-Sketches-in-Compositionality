@@ -1,0 +1,1174 @@
+== 데이터베이스: 범주, 함자, 그리고 (여)극한
+
+=== 데이터베이스란 무엇인가?
+
+서로 다른 출처의 데이터를 통합하는 일은 오늘날 산업계에서 매우 큰 문제입니다. 2008년의 한 연구(Bernstein & Haas, 2008)에 따르면 데이터 통합은 IT(정보 기술) 예산의 40%를 차지하며, 데이터 통합 소프트웨어 시장 규모는 2007년에 25억 달러에 달했고 매년 8% 이상의 속도로 성장하고 있었습니다. 다시 말해 이는 매우 중대한 문제인데, 도대체 데이터 통합이란 무엇일까요?
+
+**데이터베이스는 서로 맞물린 표들의 체계입니다.**
+
+데이터(data)는 어떤 **형식**(formation) 안에 저장될 때 비로소 정보(information)가 됩니다. 즉 숫자와 문자는 체계적으로 정리되기 전까지는 아무 의미가 없으며, 종종 서로 맞물린 표(interlocking tables)들의 체계로 정리됩니다. 이처럼 서로 맞물린 표들의 조직된 체계를 **데이터베이스**(database)라고 부릅니다. 우리가 아주 좋아하는 예제를 하나 보겠습니다.
+
+(3.1)
+
+[cols="^1,^1,^1,^1",options="header"]
+|===
+|Employee |FName |WorksIn |Mngr
+|1 |Alan |101 |2
+|2 |Ruth |101 |2
+|3 |Kris |102 |3
+|===
+
+[cols="^1,^1,^1",options="header"]
+|===
+|Department |DName |Secr
+|101 |Sales |1
+|102 |IT |3
+|===
+
+이 두 표는 첫 번째 열, 곧 세로줄(여기서는 왼쪽 첫 번째 열)로 구분된 특별한 열을 통해 서로 맞물립니다. 이 열을 **ID 열**(ID column)이라고 부릅니다. 첫 번째 표의 ID 열 이름은 ``Employee``이고, 두 번째 표의 ID 열 이름은 ``Department``입니다. ID 열에 들어 있는 항목들(예: ``1``, ``2``, ``3`` 또는 ``101``, ``102``)은 행의 이름표와 같습니다. 이들은 자신이 속한 표의 행 전체를 가리킵니다. 따라서 어떤 행을 모호함 없이 지정할 수 있도록 각 행의 이름표는 고유해야 합니다(한 표 안의 두 행이 같은 이름표를 가질 수 없습니다).
+
+각 표의 ID 열과 그 안에 있는 고유 식별자들의 집합이 바로 앞서 말한 '맞물림'을 가능하게 합니다. 실제로 여러 표의 다른 항목들은 ID 열을 사용하여 특정 표의 행을 참조할 수 있습니다. 예를 들어 ``WorksIn`` 열의 각 항목은 각 직원이 속한 부서를 참조하고, ``Mngr``(관리자) 열의 각 항목은 각 직원의 관리자를 나타내는 직원을 참조하며, ``Secr``(비서) 열의 각 항목은 각 부서의 비서를 나타내는 직원을 참조합니다. 이러한 모든 상호 참조를 관리하는 것이 바로 데이터베이스의 목적입니다.
+
+식 (3.1)을 다시 살펴보면, 어느 표에서든 ID 열이 아닌 모든 열은 일종의 이름표를 참조하고 있음을 알 수 있습니다. 이 가운데 ``WorksIn``, ``Mngr``, ``Secr``는 **내부 참조**(internal reference)이며 흔히 **외래 키**(foreign key)라고 불립니다. 이들은 어떤 (외부) 표의 ID 열에 있는 행(키)을 참조합니다. 반면 ``FName``과 ``DName``은 **외부 참조**(external reference)입니다. 이들은 문자열이나 정수처럼 그 의미가 더 널리 알려진 이름표를 참조합니다. 내부 참조 이름표는 일관되게 바꾸기만 하면 얼마든지 변경할 수 있습니다(예를 들어 모든 곳에서 ``1``을 ``1001``로 바꾸어도 의미는 변하지 않습니다). 하지만 외부 참조 이름표는 결코 그럴 수 없습니다! 모든 곳에서 ``Ruth``를 ``Bruce``로 바꾼다면 사람들이 데이터를 이해하는 방식 자체가 달라지고 맙니다.
+
+주어진 데이터베이스의 참조 구조—즉 표들이 외래 키를 통해 어떻게 맞물리는지—는 그 데이터베이스에 어떤 정보를 저장하려 했는지를 알려줍니다. 식 (3.1)의 참조 구조는 다음과 같이 그림으로 시각화할 수 있습니다.
+
+image::p090_b01.png[easySchema 그래프 다이어그램,width=65%,align=center]
+
+(3.2)
+
+이것은 1장에서 살펴본 선순서(preorder)의 하세 다이어그램(Hasse diagram)과 매우 비슷한 일종의 "데이터베이스용 하세 다이어그램"입니다. 이 그림을 어떻게 읽어야 할까요?
+
+식 (3.1)의 두 표는 그림 (3.2)에서 검은색 꼭짓점 두 개로 표현되며, ID 열과 같은 이름인 ``Employee``와 ``Department``가 붙어 있습니다. 그림에는 검은색이 아니라 흰색으로 그려진 꼭짓점이 하나 더 있는데, 이는 ``"Alan"``, ``"Alpha"``, ``"Sales"``와 같은 문자열의 외부 참조 타입을 나타냅니다. 다이어그램의 화살표들은 표에서 ID 열이 아닌 열들을 나타내며 참조 방향을 가리킵니다. 예를 들어 ``WorksIn``은 직원을 부서로 연결해 참조합니다.
+
+**연습문제 3.3.** 식 (3.1)에서 ID 열이 아닌 열의 개수를 세어 보십시오. 그림 (3.2)에서 화살표(외래 키)의 개수를 세어 보십시오. 이 경우에는 두 숫자가 같아야 합니다. 이것은 우연일까요?
+
+그림 (3.2)와 같은 하세 스타일의 다이어그램을 **데이터베이스 스키마**(database schema)라고 부릅니다. 이는 정보가 어떻게 조직되는지, 즉 데이터가 유지되는 형식을 나타냅니다. 데이터의 무결성(integrity)을 보장하기 위해 스키마에 때로 '비즈니스 규칙'(business rules)이라 불리는 규칙들을 추가할 수 있습니다. 이 규칙들이 위반되면 입력되는 데이터가 데이터베이스 설계자의 의도에 맞지 않는다는 사실을 알 수 있습니다. 예를 들어 설계자는 다음과 같은 규칙을 강제할 수 있습니다.
+
+* 모든 부서의 비서는 반드시 그 부서에서 근무해야 합니다.
+* 모든 직원의 관리자는 반드시 그 직원과 같은 부서에서 근무해야 합니다.
+
+이러한 규칙을 추가하면 스키마가 예를 들어 (3.2)의 ``easySchema``에서 아래의 ``mySchema``로 바뀝니다.
+
+image::p091_b01.png[제약 조건이 추가된 mySchema 다이어그램,width=65%,align=center]
+
+(3.4)
+
+다시 말해 ``easySchema``에 제약 조건을 더한 것이 ``mySchema``입니다.
+
+곧 알게 되겠지만, 데이터베이스 스키마는 범주(category) latexmath:[\mathcal{C}]이며, 데이터 자체는 '집합 값을 갖는' 함자(functor) latexmath:[\mathcal{C}\to\mathbf{Set}]로 주어지고, 데이터베이스들은 함자 latexmath:[\mathcal{C}\to\mathcal{D}]를 통해 서로 사상될 수 있습니다. 즉 데이터베이스 이론과 범주론 사이에는 상당히 넓은 접점이 있습니다. 이는 여러 논문에서 연구되어 왔으며, **함자적 질의 언어**(functorial query language)를 뜻하는 FQL이라는 실제 소프트웨어로도 구현되어 있습니다. 아래는 위 스키마에 대한 FQL 코드 예시입니다.
+
+[source,text]
+----
+   schema mySchema = {
+      nodes
+         Employee, Department;
+      attributes
+         DName : Department -> string,
+         FName : Employee   -> string;
+      arrows
+         Mngr    : Employee   -> Employee,
+         WorksIn : Employee   -> Department,
+         Secr    : Department -> Employee;
+      equations
+         Department.Secr.WorksIn = Department,
+         Employee.Mngr.WorksIn   = Employee.WorksIn;
+   }
+----
+
+**데이터베이스 간의 소통.**
+
+앞서 데이터베이스는 어떤 대상에 대한 정보를 저장하도록 설계된다고 말했습니다. 하지만 사람이나 조직에 따라 같은 종류의 대상을 서로 다른 방식으로 바라볼 수 있습니다. 예를 들어 한 은행은 유럽 표준에 따라 재무 기록을 저장하고 다른 은행은 일본 표준에 따라 저장할 수 있습니다. 만약 이 두 은행이 하나로 합병한다면, 데이터베이스 스키마의 모양이 서로 다름에도 불구하고 데이터를 공유할 수 있어야 합니다.
+
+데이터베이스는 흔히 수백, 수천 개의 맞물린 표로 이루어져 있기 때문에 이러한 문제는 일반적으로 매우 거대하고 복잡합니다. 게다가 이 문제는 기업이 합병할 때만 일어나는 것도 아닙니다. 한 회사가 매일같이 데이터베이스 사이로 데이터를 옮기는 일은 아주 흔합니다. 정보를 정리하는 방식에 따라 각기 다른 목적에 더 편리하기 때문입니다. 여행할 때는 옷을 여행 가방에 싸고 집에서는 옷장을 쓰는 것처럼, 어떤 것이든 정리하는 데 단 하나의 최선책이 있는 것은 아닙니다.
+
+범주론은 이러한 서로 다른 조직 형태 사이를 번역하는 수학적 접근법을 제공합니다. 즉 어떤 스키마에 딱 맞게 들어가는 데이터를 다른 스키마로 옮기는, 일종의 자동화된 재구성 과정인 **데이터 이관**(data migration)을 형식화합니다.
+
+간단한 사례를 하나 보겠습니다. 어느 항공사가 대략 같은 데이터를 담고 있는 두 개의 서로 다른 데이터베이스(아마도 서로 다른 시기에 만들어진 것)를 가지고 있다고 상상해 봅시다.
+
+image::p092_b01.png[항공사 스키마 A와 B 다이어그램,width=70%,align=center]
+
+(3.5)
+
+스키마 latexmath:[A]는 스키마 latexmath:[B]보다 더 세밀합니다(항공 좌석이 일등석일 수도 있고 일반석일 수도 있습니다). 하지만 두 스키마는 대체로 비슷합니다. 우리는 두 스키마가 하나의 함자로 연결될 수 있으며, latexmath:[A]에 맞는 데이터를 이 함자를 통해 스키마 latexmath:[B]로, 그리고 그 반대 방향으로도 이관할 수 있음을 곧 보게 될 것입니다.
+
+이 절의 처음에 소개한 통계는 기업 규모에서 이런 종류의 문제가 여전히 어렵고 비용이 많이 든다는 사실을 보여줍니다. 출발 스키마에서 대상 스키마로 데이터를 옮기려 시도하면, 이관된 데이터가 대상 스키마에 맞지 않거나 일부 제약 조건을 위반하는 일이 벌어질 수 있습니다. 실제 비즈니스 세계에서는 이런 일이 놀라울 만큼 자주 일어납니다. 하룻밤을 꼬박 새워 데이터를 옮겼는데 다음 날 아침에 보니 데이터가 망가져 더 이상 쓸 수 없게 된 경우가 적지 않습니다. 실제로 데이터베이스 이관 프로젝트의 절반 이상이 실패한다고 알려져 있습니다.
+
+이 장에서는 데이터를 이관하는 범주론적 방법을 다룹니다. 범주와 함자를 사용하면 주어진 데이터 이관이 실패하지 않을 것임, 즉 결과가 대상 스키마에 딱 맞고 모든 제약 조건을 만족할 것임을 사전에 증명할 수 있습니다.
+
+이 장의 내용은 범주론의 핵심을 다룹니다. 특히 범주(category), 함자(functor), 자연 변환(natural transformation), 수반(adjunction), 극한(limit), 여극한(colimit)을 논의합니다. 사실 이러한 개념 중 상당수가 이미 위의 설명에 등장했습니다.
+
+* 식 (3.4)와 같은 스키마 그림은 범주 latexmath:[\mathcal{C}]를 나타냅니다.
+* 식 (3.1)과 같은 인스턴스는 latexmath:[\mathcal{C}]에서 latexmath:[\mathbf{Set}]이라 불리는 특정 범주로 가는 함자입니다.
+* 식 (3.5)에서 latexmath:[A]의 일반석과 일등석을 latexmath:[B]의 항공 좌석으로 보내는 암묵적 사상은 함자 latexmath:[A\to B]를 이룹니다.
+* 스키마 사이로 데이터를 옮기는 데이터 이관의 개념은 수반 함자(adjoint functor)로 형식화됩니다.
+
+먼저 다음 절에서 범주의 정의와 다양한 종류의 예제를 살펴봅니다. 이어서 함자와 자연 변환을 논의함으로써 데이터베이스, 특히 그 인스턴스와 인스턴스 사이의 사상을 다시 다룰 것입니다. 그다음에는 1장에서 소개한 갈루아 연결(Galois connection)을 일반화하는 수반을 통해 데이터 이관을 논의합니다. 마지막으로 극한과 여극한에 관한 보너스 절을 제공합니다.footnote:[여기서 '보너스'란 이 장 자체를 이해하는 데 반드시 필수적인 것은 아니지만, 극한과 여극한이 책 전체와 앞으로 범주론을 다루는 모든 과정에서 계속 등장할 것이므로 독자 여러분이 장기적으로 큰 도움을 얻으리라는 뜻입니다.]
+
+=== 범주
+
+**범주**(category) latexmath:[\mathcal{C}]는 두 가지 성질을 만족하는 네 가지 데이터—대상, 사상, 항등 사상, 합성 규칙—로 구성됩니다.
+
+**정의 3.6.** **범주**(category) latexmath:[\mathcal{C}]를 지정하려면 다음을 지정해야 합니다.
+
+(i) **모음**(collection)footnote:[여기서 **모음**(collection)이란 집합과 비슷하게 어떤 것들을 모아 놓은 것이지만, 형식적으로 집합이 되기에는 너무 클 수 있는 것을 뜻합니다. 예를 들어 모든 집합의 모음은 그 자체가 집합이라면 러셀의 역설(Russell's paradox)에 빠지게 됩니다.] latexmath:[\mathrm{Ob}(\mathcal{C})]. 이 모음의 원소를 **대상**(object)이라 부릅니다.
+(ii) 모든 두 대상 latexmath:[c,d]에 대하여 집합 latexmath:[\mathcal{C}(c,d)].footnote:[이 집합 latexmath:[\mathcal{C}(c,d)]는 흔히 latexmath:[\mathrm{Hom}_{\mathcal{C}}(c,d)]로 표기하며 "latexmath:[c]에서 latexmath:[d]로 가는 hom-집합(hom-set)"이라고 부릅니다. "hom"이라는 말은 준동형사상(homomorphism)에서 왔고, 사상(morphism)은 그 줄임말입니다.] 이 집합의 원소를 latexmath:[c]에서 latexmath:[d]로 가는 **사상**(morphism)이라 부릅니다.
+(iii) 모든 대상 latexmath:[c\in\mathrm{Ob}(\mathcal{C})]에 대하여 사상 latexmath:[\mathrm{id}_c\in\mathcal{C}(c,c)]. 이를 latexmath:[c] 위의 **항등 사상**(identity morphism)이라 부릅니다.
+(iv) 모든 세 대상 latexmath:[c,d,e\in\mathrm{Ob}(\mathcal{C})]와 사상 latexmath:[f\in\mathcal{C}(c,d)], latexmath:[g\in\mathcal{C}(d,e)]에 대하여 사상 latexmath:[f\,;\,g\in\mathcal{C}(c,e)]. 이를 **latexmath:[f]와 latexmath:[g]의 합성**(composite of latexmath:[f] and latexmath:[g])이라 부릅니다.
+
+때로는 latexmath:[c\in\mathrm{Ob}(\mathcal{C})] 대신 간단히 latexmath:[c\in\mathcal{C}]라고 쓰기도 합니다. 또한 원소 latexmath:[f\in\mathcal{C}(c,d)]를 latexmath:[f\colon c\to d]로 표기하면 편리합니다. 여기서 latexmath:[c]를 latexmath:[f]의 **정의역**(domain), latexmath:[d]를 latexmath:[f]의 **공역**(codomain)이라 부릅니다.
+
+이러한 구성 요소들은 다음 두 조건을 만족해야 합니다.
+
+(a) **단위원성**(unitality): 임의의 사상 latexmath:[f\colon c\to d]에 대하여, latexmath:[c]나 latexmath:[d]의 항등 사상과 합성해도 아무 변화가 없습니다. 즉 latexmath:[\mathrm{id}_c\,;\,f = f]이고 latexmath:[f\,;\,\mathrm{id}_d = f]입니다.
+(b) **결합법칙**(associativity): 임의의 세 사상 latexmath:[f\colon c_0\to c_1], latexmath:[g\colon c_1\to c_2], latexmath:[h\colon c_2\to c_3]에 대하여 latexmath:[(f\,;\,g)\,;\,h = f\,;\,(g\,;\,h)]가 성립합니다. 이 합성은 간단히 latexmath:[f\,;\,g\,;\,h]로 씁니다.
+
+다음 목표는 범주의 다양한 예제를 많이 살펴보는 것입니다. 첫 번째 예제 원천은 1장의 하세 다이어그램 개념을 일반화하는 자유 범주와 유한 표시 범주입니다.
+
+==== 자유 범주
+
+1장에서 그래프가 꼭짓점(vertex)과 화살표(arrow)라는 두 종류의 것으로 구성된다는 정의를 기억해 보십시오. 이로부터 화살표들을 머리와 꼬리가 이어지도록 나열한 **경로**(path)를 정의할 수 있습니다. 모든 경로 latexmath:[p]에는 시작 꼭짓점과 끝 꼭짓점이 있습니다. latexmath:[p]가 latexmath:[v]에서 latexmath:[w]로 가면 latexmath:[p\colon v\to w]로 씁니다. 모든 꼭짓점 latexmath:[v]에는 화살표를 하나도 포함하지 않고 latexmath:[v]에서 시작해 latexmath:[v]에서 끝나는 **자명한 경로**(trivial path)가 있습니다. 이를 흔히 latexmath:[\mathrm{id}_v] 또는 간단히 latexmath:[v]로 표기합니다. 또한 경로들을 이어 붙일 수 있습니다. latexmath:[p\colon v\to w]와 latexmath:[q\colon w\to x]가 주어지면 그 연결(concatenation)은 latexmath:[p\,;\,q]로 표기하며 latexmath:[v\to x]로 가는 경로입니다.
+
+1장에서 우리는 선순서 latexmath:[(V,\leq)]를 나타내기 위해 그래프를 사용했습니다. 꼭짓점이 선순서의 원소를 이루고, 그래프 latexmath:[G]에 latexmath:[v]에서 latexmath:[w]로 가는 경로가 있을 때 latexmath:[v\leq w]라고 말했습니다. 이제 우리는 **자유 범주**(free category)라 불리는 특정한 범주들을 나타내기 위해 매우 비슷한 방식으로 그래프를 사용하겠습니다. 그런 다음 뒤이은 소절에서 선순서와 범주 사이의 강한 관계를 설명하겠습니다.
+
+**정의 3.7.** 임의의 그래프 latexmath:[G = (V,A,s,t)]에 대하여, **latexmath:[G] 위의 자유 범주**(free category on latexmath:[G])라 불리는 범주 latexmath:[\mathbf{Free}(G)]를 다음과 같이 정의할 수 있습니다. 대상은 꼭짓점 집합 latexmath:[V]이고, latexmath:[c]에서 latexmath:[d]로 가는 사상은 latexmath:[c]에서 latexmath:[d]로 가는 경로들입니다. 대상 latexmath:[c] 위의 항등 사상은 단순히 latexmath:[c]에서의 자명한 경로입니다. 합성은 경로의 연결로 주어집니다.
+
+예를 들어 latexmath:[\mathbf{2}]를 아래에 보인 그래프로부터 생성된 자유 범주로 정의합니다.
+
+image::p094_b01.png[자유 범주 2의 그래프 다이어그램,width=55%,align=center]
+
+(3.8)
+
+이 범주는 두 개의 대상 latexmath:[v_1, v_2]와 세 개의 사상 latexmath:[\mathrm{id}_{v_1}\colon v_1\to v_1], latexmath:[f_1\colon v_1\to v_2], latexmath:[\mathrm{id}_{v_2}\colon v_2\to v_2]를 가집니다. 여기서 latexmath:[\mathrm{id}_{v_1}]은 latexmath:[v_1]에서 시작해 latexmath:[v_1]에서 끝나는 길이 0의 경로이고, latexmath:[f_1]은 화살표 latexmath:[f_1] 하나로 이루어진 길이 1의 경로이며, latexmath:[\mathrm{id}_{v_2}]는 latexmath:[v_2]에서의 길이 0의 경로입니다. 표기법이 시사하듯이 latexmath:[\mathrm{id}_{v_1}]은 대상 latexmath:[v_1]의 항등 사상이고 latexmath:[\mathrm{id}_{v_2}]는 latexmath:[v_2]의 항등 사상입니다. 합성이 연결로 주어지므로 예를 들어 latexmath:[\mathrm{id}_{v_1}\,;\,f_1 = f_1], latexmath:[\mathrm{id}_{v_2}\,;\,\mathrm{id}_{v_2} = \mathrm{id}_{v_2}] 등이 성립합니다.
+
+앞으로는 맥락상 어느 쪽을 뜻하는지가 충분히 분명하다면 그래프와 그에 대응하는 자유 범주 latexmath:[\mathbf{Free}(G)]의 차이를 생략해 표기하기도 하겠습니다.
+
+**연습문제 3.9.** latexmath:[\mathbf{Free}(G)]가 정말로 범주가 되려면, 위에서 지정한 데이터가 단위원성과 결합법칙 성질을 만족하는지 확인해야 합니다. 임의의 그래프 latexmath:[G]에 대해 이 성질들이 성립함을 확인하십시오.
+
+**연습문제 3.10.** 여기에 보인 그래프 위의 자유 범주footnote:[앞서 말했듯이, 여기서는 그래프와 그에 대응하는 자유 범주의 차이를 생략하고 있습니다.]는 세 개의 대상과 여섯 개의 사상(그래프의 세 꼭짓점과 여섯 경로)을 가집니다.
+
+image::p095_b01.png[자유 범주 3의 그래프 다이어그램,width=50%,align=center]
+
+(3.11)
+
+latexmath:[\mathbf{3}]에 있는 여섯 개의 사상에 각각 하나씩, 총 여섯 개의 이름을 붙여 보십시오. 그런 다음 6×6 표를 만들고 행과 열에 방금 고른 여섯 개의 이름을 적으십시오.
+
+1. 합성이 존재하는 각 칸에 그 합성의 이름을 적어 표를 채우십시오.
+2. 항등 사상들은 어디에 있습니까?
+
+**연습문제 3.12.** 위 패턴을 바탕으로 몇 가지 정의를 내려 봅시다.
+
+1. 범주 latexmath:[\mathbf{1}]이란 무엇입니까? 즉 그 대상과 사상은 무엇입니까?
+2. 범주 latexmath:[\mathbf{0}]이란 무엇입니까?
+3. 임의의 latexmath:[n\in\mathbb{N}]에 대하여 latexmath:[\mathbf{n}]에 있는 사상의 개수를 구하는 공식은 무엇입니까?
+
+**예제 3.13 (자유 범주로서의 자연수).** 다음 그래프를 생각해 봅시다.
+
+image::p095_b02.png[고리 그래프 z와 화살표 s,width=18%,align=center]
+
+(3.14)
+
+이 그래프는 꼭짓점 하나와 화살표 하나만 가지고 있지만 경로는 무한히 많이 가집니다. 실제로 모든 자연수 latexmath:[n\in\mathbb{N}]에 대하여 길이 latexmath:[n]인 경로가 유일하게 존재합니다. 즉
+
+[stem]
+++++
+\mathsf{Path} = \{z,\; s,\; (s\,;\,s),\; (s\,;\,s\,;\,s),\; \ldots\}
+++++
+
+이며, 여기서 latexmath:[z]는 꼭짓점 latexmath:[z] 위의 길이 0인 경로로서 사상 latexmath:[\mathrm{id}_z]를 나타냅니다. latexmath:[\mathsf{Path}]와 자연수 집합 latexmath:[\mathbb{N}=\{0,1,2,3,\ldots\}] 사이에는 일대일 대응이 있습니다.
+
+이것은 대상이 하나인 범주의 한 예입니다. 대상이 하나인 범주를 **모노이드**(monoid)라고 부르며, 이 개념은 2장에서 처음 다루었습니다. 거기서 우리는 모노이드를 순서쌍 latexmath:[(M,*,e)]로 정의했는데, 여기서 latexmath:[*\colon M\times M\to M]은 함수이고 latexmath:[e\in M]은 원소이며 latexmath:[m*e = m = e*m]과 latexmath:[(m*n)*p = m*(n*p)]를 만족합니다.
+
+두 개념은 겉보기에 달라 보일지 모르지만 그 연결 관계를 설명하기는 쉽습니다. 대상이 하나(예: latexmath:[\bullet])인 범주 latexmath:[\mathcal{C}]가 주어지면, latexmath:[M := \mathcal{C}(\bullet,\bullet)], latexmath:[e = \mathrm{id}_{\bullet}]로 두고, 연산 latexmath:[*\colon\mathcal{C}(\bullet,\bullet)\times\mathcal{C}(\bullet,\bullet)\to\mathcal{C}(\bullet,\bullet)]을 합성 연산 latexmath:[* = \,;\,]으로 둡니다. 그러면 latexmath:[\mathcal{C}]가 범주이므로 모노이드의 결합법칙과 단위원성 조건이 만족됩니다.
+
+**연습문제 3.15.** 예제 3.13에서 우리는 고리 그래프 (3.14)의 경로들을 자연수 latexmath:[n\in\mathbb{N}]과 동일시했습니다. 경로들은 서로 이어 붙일 수 있습니다. 두 수 latexmath:[m,n\in\mathbb{N}]이 주어졌을 때, 각 수에 대응하는 경로들을 이어 붙이면 어떤 수에 대응합니까?
+
+==== 경로 방정식으로 범주 표시하기
+
+지금까지 임의의 그래프 latexmath:[G] 위에 자유 범주가 있음을 보았습니다. 하지만 여기서 멈출 필요는 없습니다. 그래프의 경로들 사이에 방정식을 추가하더라도 여전히 범주를 얻을 수 있습니다. 다만 두 경로 latexmath:[p]와 latexmath:[q]가 **평행**(parallel)할 때, 즉 같은 시작 꼭짓점과 같은 끝 꼭짓점을 가질 때에만 두 경로가 같다고 놓을 수 있습니다.
+
+경로 방정식이 함께 주어진 유한 그래프를 범주의 **유한 표시**(finite presentation)라 부르며, 그 결과로 얻어지는 범주를 **유한 표시 범주**(finitely-presented category)라고 합니다. 두 가지 예제를 보겠습니다.
+
+image::p096_b01.png[자유 사각형과 가환 사각형 표시 다이어그램,width=70%,align=center]
+
+이 둘은 모두 범주의 표시입니다. 왼쪽에는 방정식이 없으므로 앞선 소절에서 논의한 대로 자유 범주를 표시합니다. 자유 사각형(free square) 범주는 모든 경로가 서로 다른 사상이므로 열 개의 사상을 가집니다.
+
+**연습문제 3.16.**
+
+1. 위 자유 사각형 범주에 있는 열 개의 경로를 모두 적어 보십시오.
+2. 서로 다르면서 평행한 두 경로를 들어 보십시오.
+3. 서로 다르면서 평행하지 않은 두 경로를 들어 보십시오.
+
+반면 오른쪽에 표시된 범주는 latexmath:[f\,;\,h]와 latexmath:[g\,;\,i]가 같다고 놓았기 때문에 사상이 아홉 개뿐입니다. 이 범주를 **가환 사각형**(commutative square)이라고 부릅니다. 그 사상들은
+
+[stem]
+++++
+\{A,\; B,\; C,\; D,\; f,\; g,\; h,\; i,\; f\,;\,h\}
+++++
+
+입니다. "빠진 하나는 latexmath:[g\,;\,i]다"라고 말할 수도 있지만 그건 아주 정확한 표현은 아닙니다. latexmath:[g\,;\,i]는 latexmath:[f\,;\,h]와 같기 때문에 역시 거기에 들어 있습니다. 평소처럼 latexmath:[A]는 latexmath:[\mathrm{id}_A]를 뜻하는 등입니다.
+
+**연습문제 3.17.** 다음 다이어그램으로 표시되는 범주의 모든 사상을 적어 보십시오.
+
+image::p096_b02.png[대각선 화살표 j가 있는 가환 사각형 다이어그램,width=48%,align=center]
+
+**예제 3.18.** 또한 두 사상 사이에 방정식을 강제하면 종종 추가적인 방정식들이 따라 나온다는 점도 알아 두어야 합니다. 이런 현상이 나타나는 표시의 예를 두 가지 더 들어 보겠습니다.
+
+image::p097_b01.png[고리 그래프와 경로 방정식으로 표시된 범주 C와 D,width=50%,align=center]
+
+latexmath:[\mathcal{C}]에는 방정식 latexmath:[s\,;\,s = z]가 있습니다. 그런데 이로부터 latexmath:[s\,;\,s\,;\,s = z\,;\,s = s]가 따라 나옵니다! 마찬가지로 latexmath:[s\,;\,s\,;\,s\,;\,s = z\,;\,z = z]도 얻습니다. 실제로 latexmath:[\mathcal{C}]의 사상 집합은 단지 latexmath:[\{z,s\}]뿐이며, 합성은 latexmath:[s\,;\,s = z\,;\,z = z]와 latexmath:[z\,;\,s = s\,;\,z = s]로 기술됩니다. 군론에서는 이를 군 latexmath:[\mathbb{Z}/2\mathbb{Z}]라고 부릅니다.
+
+**연습문제 3.19.** 예제 3.18의 범주 latexmath:[\mathcal{D}]에 있는 모든 사상을 적어 보십시오.
+
+**참고 3.20.** 이제 우리는 3.1절의 스키마들(예: (3.2)와 (3.4))이 범주의 유한 표시임을 알 수 있습니다. 이 아이디어는 다음 절에서 다시 다루겠습니다.
+
+==== 선순서와 자유 범주: 스펙트럼의 양 끝
+
+1장에서 선순서를 나타내는 데 그래프를 썼고 위에서는 범주를 나타내는 데 그래프를 썼으니, 이 두 가지 용법 사이의 관계가 궁금할 것입니다. 지금 설명하고자 하는 핵심 아이디어는 다음과 같습니다.
+
+> "선순서(preorder)란 임의의 두 평행한 화살표가 항상 같은 범주이다."
+
+따라서 모든 선순서는 범주로 간주할 수 있고, 모든 범주는 일종의 "눌러 찌그러뜨리기"를 통해 선순서로 바꿀 수 있습니다. 이 두 아이디어를 살펴봅시다.
+
+**범주로서의 선순서.**
+
+latexmath:[(P,\leq)]가 선순서라고 합시다. 이 선순서는 다음과 같이 범주 latexmath:[\mathcal{P}]를 지정합니다. latexmath:[\mathcal{P}]의 대상은 정확히 latexmath:[P]의 원소들입니다. 즉 latexmath:[\mathrm{Ob}(\mathcal{P}) = P]입니다. 사상에 대해서는, latexmath:[p\leq q]이면 latexmath:[p\to q]로 가는 사상이 정확히 하나 있고, latexmath:[p\not\leq q]이면 latexmath:[p\to q]로 가는 사상이 하나도 없습니다. latexmath:[\leq]가 반사적(reflexive)이라는 사실이 모든 대상에 항등 사상이 있음을 보장하고, latexmath:[\leq]가 추이적(transitive)이라는 사실이 사상들을 합성할 수 있음을 보장합니다. 우리는 latexmath:[\mathcal{P}]를 **선순서 latexmath:[(P,\leq)]에 대응하는 범주**라고 부릅니다.
+
+실제로 선순서의 하세 다이어그램은 모든 꼭짓점 latexmath:[p]와 latexmath:[q]에 대하여 latexmath:[p\to q]로 가는 임의의 두 경로가 같다고 선언한 범주의 표시로 생각할 수 있습니다. 예를 들어 1장에서는 왼쪽 그래프와 같은 하세 다이어그램을 보았습니다.
+
+image::p097_b02.png[하세 다이어그램, 자유 범주, 선순서 표시 비교,width=70%,align=center]
+
+하세 다이어그램(왼쪽)은 겉보기에 방정식이 없는 자유 범주 표시(가운데)와 가장 닮아 보일 수 있지만, 그것은 옳지 않습니다. 자유 범주에는 맨 아래 대상에서 맨 위 대상으로 가는 사상(경로)이 세 개 있는 반면, 선순서는 주어진 두 대상 사이에 **최대 하나**의 사상만 있는 범주입니다. 대신 아래에서 위로 가는 이 경로들이 같다고 놓은 오른쪽 다이어그램이 왼쪽 선순서에 대한 올바른 표시입니다.
+
+**연습문제 3.21.** 아래 그래프들에 대응하는 선순서를 표시하려면 어떤 방정식들을 추가해야 합니까?
+
+image::p098_b01.png[선순서로 변환할 네 개의 그래프 G1, G2, G3, G4,width=70%,align=center]
+
+**범주의 선순서 반영.**
+
+임의의 범주 latexmath:[\mathcal{C}]가 주어지면, 평행한 두 사상 사이의 구별을 없애 버림으로써 선순서 latexmath:[(C,\leq)]를 얻을 수 있습니다. 즉 latexmath:[C := \mathrm{Ob}(\mathcal{C})]로 두고, latexmath:[\mathcal{C}(c_1,c_2)\neq\varnothing]일 때에만 latexmath:[c_1\leq c_2]로 정의합니다. latexmath:[\mathcal{C}]에서 latexmath:[c_1\to c_2]로 가는 사상이 한 개이든, 두 개이든, 쉰 개이든, 무한히 많든 선순서 반영(preorder reflection)은 그 차이를 보지 않습니다. 다만 사상이 아예 없는 것과 적어도 하나 있는 것의 차이는 구분합니다.
+
+**연습문제 3.22.** 예제 3.13의 범주 latexmath:[\mathbb{N}]의 선순서 반영은 무엇입니까?
+
+지금까지 우리는 선순서 사이의 수반 함자만 다루었지만 곧 일반적인 수반(adjunction)을 다룰 것입니다. 아래는 아직 정확히 이해하지 못할 수도 있지만 참인 진술입니다. 범주론 전문가에게 물어보면 잘 설명해 줄 것입니다.
+
+> 선순서를 범주로 간주하는 것은 선순서 반영을 통해 범주를 선순서로 바꾸는 것의 우 수반(right adjoint)입니다.
+
+**참고 3.23 (스펙트럼의 양 끝).** 이 소절의 핵심은 선순서와 자유 범주 모두 경로 방정식이 없는 그래프로 지정되지만, 이들은 하나의 스펙트럼에서 정반대 끝에 자리한다는 것입니다. 두 경우 모두 그래프의 꼭짓점은 범주의 대상이 되고 경로는 사상이 됩니다. 그러나 자유 범주의 경우에는 방정식이 하나도 없어 각 경로가 서로 다른 사상이 됩니다. 선순서의 경우에는 모든 평행한 경로가 같은 사상이 됩니다. 모든 범주 표시(즉 몇몇 방정식이 있는 그래프)는 자유 범주(방정식 없음)와 그 선순서 반영(가능한 모든 방정식) 사이의 어딘가에 위치합니다.
+
+==== 수학에서 중요한 범주들
+
+지금까지는 범주 표시에 관해 이야기했지만, 표시를 통하지 않고 직접 이해하는 것이 가장 좋은 범주들도 있습니다. 정의 3.6의 범주 정의를 다시 떠올려 봅시다. 수학에서 가장 중요한 범주는 집합의 범주입니다.
+
+**정의 3.24.** latexmath:[\mathbf{Set}]으로 표기하는 **집합의 범주**(category of sets)는 다음과 같이 정의됩니다.
+
+(i) latexmath:[\mathrm{Ob}(\mathbf{Set})]은 모든 집합의 모음입니다.
+(ii) latexmath:[S]와 latexmath:[T]가 집합이면, latexmath:[\mathbf{Set}(S,T)]는 latexmath:[S]에서 latexmath:[T]로 가는 모든 함수 latexmath:[f\colon S\to T]의 집합입니다.
+(iii) 각 집합 latexmath:[S]에 대하여 항등 사상은 모든 latexmath:[s\in S]에 대해 latexmath:[\mathrm{id}_S(s) := s]로 정의된 함수 latexmath:[\mathrm{id}_S\colon S\to S]입니다.
+(iv) latexmath:[f\colon S\to T]와 latexmath:[g\colon T\to U]가 주어지면 그 합성은 모든 latexmath:[s\in S]에 대해 latexmath:[(f\,;\,g)(s) := g(f(s))]로 정의된 함수 latexmath:[f\,;\,g\colon S\to U]입니다.
+
+이 정의들은 단위원성과 결합법칙 조건을 만족하므로 latexmath:[\mathbf{Set}]은 실제로 범주입니다.
+
+이와 밀접하게 관련된 것으로 범주 latexmath:[\mathbf{FinSet}]이 있습니다. 이는 유한 집합을 대상으로 하고 그 사이의 함수를 사상으로 하는 범주입니다.
+
+**연습문제 3.25.** latexmath:[\mathbf{2} = \{1,2\}]와 latexmath:[\mathbf{3} = \{1,2,3\}]이라 합시다. 이들은 정의 3.24에서 다룬 범주 latexmath:[\mathbf{Set}]의 대상들입니다. 집합 latexmath:[\mathbf{Set}(\mathbf{2},\mathbf{3})]의 모든 원소를 적어 보십시오. 모두 아홉 개가 나와야 합니다.
+
+**참고 3.26.** 범주가 latexmath:[\mathcal{V}]-범주(2장의 풍부화된 범주)와 도대체 무슨 관계가 있는지 궁금했을지도 모릅니다. 어쩌면 두 정의가 전혀 닮아 보이지 않는다고 생각했을 수도 있습니다. '풍부화된 범주'(enriched category)라는 용어에도 불구하고, latexmath:[\mathcal{V}]-범주는 추가 구조가 붙은 범주가 아닙니다. latexmath:[\mathbb{B}]-범주(즉 선순서)처럼 자연스럽게 범주로 볼 수 있는 latexmath:[\mathcal{V}]-범주도 있지만, latexmath:[\mathbf{Cost}]-범주처럼 그렇지 않은 것도 있습니다.
+
+latexmath:[\mathbf{Set}]이 중요한 이유는, 2장의 풍부화된 범주(enriched category) 정의를 일반화해 보면 정의 3.6의 뜻에서의 범주가 정확히 latexmath:[\mathbf{Set}]-범주임을 알게 되기 때문입니다. 그러므로 범주는 아주 특별한 latexmath:[\mathcal{V}]를 선택한 latexmath:[\mathcal{V}]-범주입니다. 이 주제는 2장의 대칭 모노이달 범주에서의 풍부화(enrichment)와 이어집니다. 지금은 다만 범주 latexmath:[\mathbf{Cost}]에 대한 깊은 이해—예를 들어 그것이 콴탈(quantale)임을 아는 것—가 로비어 거리 공간(Lawvere metric space)에 대한 통찰을 주듯, latexmath:[\mathbf{Set}]에 대한 연구가 범주에 대한 통찰을 준다는 점만 언급해 두겠습니다.
+
+수학자들이 소중히 여기는 다른 범주들도 많습니다.
+
+* latexmath:[\mathbf{Top}]: 위상 공간의 범주(근방)
+* latexmath:[\mathbf{Grph}]: 그래프의 범주(연결)
+* latexmath:[\mathbf{Meas}]: 측도 공간의 범주(양)
+* latexmath:[\mathbf{Mon}]: 모노이드의 범주(작용)
+* latexmath:[\mathbf{Grp}]: 군의 범주(가역 작용, 대칭)
+* latexmath:[\mathbf{Cat}]: 범주의 범주(맥락 속의 작용, 구조)
+
+하지만 사실 이 목록은 수학자들이 생각하는 범주의 다양성을 조금도 다 담아내지 못합니다. 수학자들은 그때그때 자신의 목적에 맞는 범주라면 무엇이든 만들어 사용합니다. 예를 들어 '차원이 최대 4인 연결 리만 다양체의 범주' 같은 것도 있습니다.
+
+예제를 만드는 방법을 하나 더 소개하겠습니다. 이미 가지고 있는 아무 범주나 가져와서 모든 사상의 방향을 뒤집으면, 그 결과는 다시 범주가 됩니다.
+
+**예제 3.27.** latexmath:[\mathcal{C}]를 범주라고 합시다. latexmath:[\mathcal{C}^{\mathrm{op}}]로 표기하는 latexmath:[\mathcal{C}]의 **반대 범주**(opposite category)는 대상이 latexmath:[\mathrm{Ob}(\mathcal{C}^{\mathrm{op}}) := \mathrm{Ob}(\mathcal{C})]로 같고, 임의의 두 대상 latexmath:[c,d\in\mathrm{Ob}(\mathcal{C})]에 대하여 latexmath:[\mathcal{C}^{\mathrm{op}}(c,d) := \mathcal{C}(d,c)]로 정의된 범주입니다. 항등 사상과 합성은 latexmath:[\mathcal{C}]에서와 같습니다.
+
+==== 범주에서의 동형사상
+
+앞선 소절들은 모두 범주의 예제—자유 범주, 표시된 범주, 수학에서 중요한 범주—에 관한 것이었습니다. 이 소절에서는 잠시 방향을 바꾸어 범주론의 중요한 개념인 **동형사상**(isomorphism)에 관해 이야기하겠습니다.
+
+범주 안에서는 종종 두 대상이 서로 바꿀 수 있다는 생각이 등장합니다. 예를 들어 범주 latexmath:[\mathbf{Set}]에서 집합 latexmath:[\{\blacksquare, \square\}]를 집합 latexmath:[\{0,1\}]로 바꾸어도 원소의 이름만 다를 뿐 모든 것이 똑같습니다. 비슷하게 선순서의 두 원소 latexmath:[a,b]가 latexmath:[a\leq b]이고 latexmath:[b\leq a](즉 latexmath:[a\cong b])이면, latexmath:[a]와 latexmath:[b]는 본질적으로 같습니다. 어떻게 그렇다는 걸까요? 다른 어떤 대상 latexmath:[c]에 대해서도 latexmath:[c\leq a \Leftrightarrow c\leq b]이고 latexmath:[c\geq a \Leftrightarrow c\geq b]라는 점에서 똑같이 행동하기 때문입니다. 동형사상의 개념은 이러한 '상호 교환 가능성'을 형식화합니다.
+
+**정의 3.28.** **동형사상**(isomorphism)이란 latexmath:[f\,;\,g = \mathrm{id}_A]와 latexmath:[g\,;\,f = \mathrm{id}_B]를 만족하는 사상 latexmath:[g\colon B\to A]가 존재하는 사상 latexmath:[f\colon A\to B]입니다. 이 경우 latexmath:[f]와 latexmath:[g]를 서로의 **역사상**(inverse)이라 부르며, 흔히 latexmath:[g = f^{-1}] 또는 동치로 latexmath:[f = g^{-1}]로 씁니다. 또한 latexmath:[A]와 latexmath:[B]를 **동형인**(isomorphic) 대상이라고 말합니다.
+
+**예제 3.29.** 집합 latexmath:[A := \{a,b,c\}]와 집합 latexmath:[\mathbf{3} = \{1,2,3\}]은 동형입니다. 즉 latexmath:[f(a)=2], latexmath:[f(b)=1], latexmath:[f(c)=3]으로 주어진 동형사상 latexmath:[f\colon A\to\mathbf{3}]이 존재합니다. 범주 latexmath:[\mathbf{Set}]에서의 동형사상은 바로 전단사 함수(bijection)입니다.
+
+유한 집합의 크기(cardinality)는 그 집합에 들어 있는 원소의 개수라는 점을 기억해 봅시다. 이는 latexmath:[\mathbf{FinSet}]에서의 동형사상으로 이해할 수 있습니다. 즉 임의의 유한 집합 latexmath:[A\in\mathbf{FinSet}]의 크기는 동형사상 latexmath:[A\cong\mathbf{n}]이 존재하게 하는 자연수 latexmath:[n\in\mathbb{N}]입니다. 게오르크 칸토어(Georg Cantor)는 임의의 집합 latexmath:[X]의 크기를 latexmath:[X]와 동형인 모든 집합으로 이루어진 동치류, 즉 latexmath:[X]의 동형류(isomorphism class)로 정의했습니다.
+
+**연습문제 3.30.**
+
+1. 예제 3.29에 주어진 함수 latexmath:[f]의 역함수 latexmath:[f^{-1}\colon\mathbf{3}\to A]는 무엇입니까?
+2. 서로 다른 동형사상 latexmath:[A\to\mathbf{3}]은 모두 몇 개입니까?
+
+**연습문제 3.31.** 임의의 범주 latexmath:[\mathcal{C}]와 임의의 대상 latexmath:[c\in\mathcal{C}]에 대하여 항등 사상 latexmath:[\mathrm{id}_c]가 동형사상임을 보이십시오.
+
+**연습문제 3.32.** 예제 3.13과 예제 3.18을 떠올려 봅시다. 모든 사상이 동형사상인 모노이드를 **군**(group)이라고 부릅니다.
+
+1. 예제 3.13의 모노이드는 군입니까?
+2. 예제 3.18의 모노이드 latexmath:[\mathcal{C}]는 어떻습니까?
+
+**연습문제 3.33.** latexmath:[G]를 그래프, latexmath:[\mathbf{Free}(G)]를 그에 대응하는 자유 범주라고 합시다. 누군가가 여러분에게 "latexmath:[\mathbf{Free}(G)]에서 동형사상은 항등 사상뿐이다"라고 말했습니다. 그 사람의 말이 맞습니까? 왜 그렇습니까, 또는 왜 그렇지 않습니까?
+
+**예제 3.34.** 이 예제에서는 어떤 의미에서 latexmath:[g]와 latexmath:[f]가 거의—그러나 완전히는 아닌—역사상이 될 수 있음을 보겠습니다.
+
+다음과 같이 정의된 두 함수 latexmath:[f\colon\mathbf{2}\to\mathbf{3}]과 latexmath:[g\colon\mathbf{3}\to\mathbf{2}]를 생각해 봅시다.
+
+[stem]
+++++
+f(1) = 1, \quad f(2) = 3 \qquad \text{and} \qquad g(1) = 1, \quad g(2) = 1, \quad g(3) = 2
+++++
+
+그러면 독자 여러분은 latexmath:[f\,;\,g = \mathrm{id}_{\mathbf{2}}]이지만 latexmath:[g\,;\,f \neq \mathrm{id}_{\mathbf{3}}]임을 금세 확인할 수 있을 것입니다. 따라서 latexmath:[f]와 latexmath:[g]는 서로의 역사상이 아니며 동형사상도 아닙니다. 이 책에서 이 용어가 필요하지는 않겠지만, 범주론자들은 latexmath:[f]와 latexmath:[g]가 **수축**(retraction)을 이룬다고 말합니다.
+
+=== 함자, 자연 변환, 그리고 데이터베이스
+
+앞선 절에서 우리는 몇 가지 **데이터베이스 스키마(database schema)**, 즉 경로 방정식을 갖춘 그래프를 살펴보았습니다. 이어서 유한 표시된(finitely-presented) **범주(category)**가 곧 경로 방정식을 갖춘 그래프에 대응한다는 점도 확인했습니다. 이제 **함자(functor)**를 소개하는 방편으로, 데이터베이스 안에 담긴 데이터란 무엇인지 설명해 보겠습니다. 이를 위해 먼저 범주 latexmath:[\mathbf{Set}]의 대상과 사상인 집합과 함수가 매우 단순한 데이터베이스로 포착된다는 사실부터 살펴봅시다.
+
+=== 데이터베이스로서의 집합과 함수
+
+첫 번째 관찰은 어떤 집합이든 ID 열이라는 단 하나의 열만 갖는 표로 이해할 수 있다는 것입니다.
+
+[cols="1",options="header"]
+|===
+| **태양계의 행성(Planet of Sol)**
+| Mercury
+| Venus
+| Earth
+| Mars
+| Jupiter
+| Saturn
+| Uranus
+| Neptune
+|===
+
+[cols="1",options="header"]
+|===
+| **소수(Prime number)**
+| 2
+| 3
+| 5
+| 7
+| 11
+| 13
+| 17
+| latexmath:[\vdots]
+|===
+
+[cols="1",options="header"]
+|===
+| **날아다니는 돼지(Flying pig)**
+|  
+|  
+|  
+|  
+|  
+|  
+|  
+|  
+|===
+
+집합의 원소를 중괄호 사이에 적는 것(예: latexmath:[\{2,3,5,7,11,\ldots\}]) 대신, 표의 행으로 적어 내려간 것입니다.
+
+데이터베이스 분야에서 단일 열 표는 흔히 통제 어휘(controlled vocabulary)나 마스터 데이터(master data)라고 부릅니다. 솔직히 말해, 표의 모든 항목을 빠짐없이 적을 수 있는 것은 행의 집합이 유한할 때뿐입니다. 데이터베이스 실무자라면 소수 표라는 발상을 다소 비현실적으로 여길지도 모릅니다. 하지만 우리는 수학자이므로, 추상적으로 완벽히 말이 되는 이상 계속해서 집합을 단일 열 표로 생각하겠습니다.
+
+위 데이터베이스들의 스키마는 꼭짓점 하나로만 이루어져 있습니다.
+
+image::p102_b01.png[단일 꼭짓점 하나로 이루어진 세 가지 데이터베이스 스키마,width=70%,align=center]
+
+분명히 유일한 꼭짓점에 붙은 라벨을 제외하면 이 스키마들 사이에는 별다른 차이가 없습니다. 따라서 우리는 "집합이란 꼭짓점 하나로 이루어진 스키마의 데이터베이스다"라고 말할 수 있습니다. 이제 함수로 넘어가 봅시다.
+
+함수 latexmath:[f \colon A \to B]는 거의 두 개의 열을 가진 표로 묘사할 수 있습니다.
+
+[cols="1,1",options="header"]
+|===
+| **Beatle** | **Played**
+| George | Lead guitar
+| John | Rhythm guitar
+| Paul | Bass guitar
+| Ringo | Drums
+|===
+
+다만 이 표만으로는 오른쪽 열의 원소들이 latexmath:[B] 전체를 다 채우는지 알 수 없다는 점이 걸립니다. 비틀즈 멤버 중 아무도 연주하지 않은 로큰롤 악기가 있다면 어떨까요? 따라서 함수 latexmath:[f \colon A \to B]에는 두 개의 표가 필요합니다. 하나는 latexmath:[A]와 그 latexmath:[f] 열을 위한 표이고, 다른 하나는 latexmath:[B]를 위한 표입니다.
+
+[cols="1,1",options="header"]
+|===
+| **Beatle** | **Played**
+| George | Lead guitar
+| John | Rhythm guitar
+| Paul | Bass guitar
+| Ringo | Drums
+|   |  
+|===
+
+[cols="1",options="header"]
+|===
+| **Rock-and-roll instrument**
+| Bass guitar
+| Drums
+| Keyboard
+| Lead guitar
+| Rhythm guitar
+|===
+
+그러므로 임의의 함수에 대한 데이터베이스 스키마는 단순히 라벨이 붙은 latexmath:[\mathbf{2}]일 뿐입니다.
+
+image::p102_b04.png[함수의 데이터베이스 스키마,width=60%,align=center]
+
+여기서 얻는 교훈은 데이터베이스의 인스턴스(instance)가 범주의 표시(presentation)를 받아 모든 꼭짓점을 집합으로, 모든 화살표를 함수로 바꾼다는 것입니다. 그런 의미에서 인스턴스는 표시된 범주에서 범주 latexmath:[\mathbf{Set}]으로 가는 사상을 기술합니다. 앞서 우리는 latexmath:[\mathcal{V}]-범주 사이의 사상을 latexmath:[\mathcal{V}]-함자라고 부른다는 것을 보았습니다. 마찬가지로 보통의 범주 사이의 사상을 **함자(functor)**라고 부릅니다.
+
+=== 함자
+
+함자는 범주 사이의 사상입니다. 대상은 대상으로, 사상은 사상으로 보내며, 이 과정에서 항등사상과 합성을 모두 보존합니다. 엄밀한 정의는 다음과 같습니다.
+
+**정의 3.35.** latexmath:[\mathcal{C}]와 latexmath:[\mathcal{D}]를 범주라 하자. **latexmath:[\mathcal{C}]에서 latexmath:[\mathcal{D}]로 가는 함자(functor)** latexmath:[F \colon \mathcal{C} \to \mathcal{D}]를 지정하려면,
+
+. 모든 대상 latexmath:[c \in \mathrm{Ob}(\mathcal{C})]에 대해 대상 latexmath:[F(c) \in \mathrm{Ob}(\mathcal{D})]를 지정하고,
+. latexmath:[\mathcal{C}]의 모든 사상 latexmath:[f \colon c_1 \to c_2]에 대해 latexmath:[\mathcal{D}]의 사상 latexmath:[F(f) \colon F(c_1) \to F(c_2)]를 지정해야 합니다.
+
+이 구성 요소들은 다음 두 가지 성질을 만족해야 합니다.
+
+* (a) 모든 대상 latexmath:[c \in \mathrm{Ob}(\mathcal{C})]에 대해 latexmath:[F(\mathrm{id}_c) = \mathrm{id}_{F(c)}]가 성립합니다.
+* (b) 모든 세 대상 latexmath:[c_1, c_2, c_3 \in \mathrm{Ob}(\mathcal{C})]와 두 사상 latexmath:[f \in \mathcal{C}(c_1, c_2)], latexmath:[g \in \mathcal{C}(c_2, c_3)]에 대해 latexmath:[\mathcal{D}]에서 다음 등식이 성립합니다.
+
+[stem]
+++++
+F(f \,;\, g) = F(f) \,;\, F(g).
+++++
+
+**예제 3.36.** 예를 들어, 여기 세 가지 함자 latexmath:[F \colon \mathbf{2} \to \mathbf{3}]을 그려 보았습니다.
+
+image::p103_b01.png[범주 2에서 3으로 가는 세 가지 함자,width=80%,align=center]
+
+각 경우에서 점선 화살표는 함자 latexmath:[F]가 latexmath:[\mathbf{2}]의 꼭짓점을 어디로 보내는지 보여 줍니다. 이 특수한 경우에는 그 정보만 지정되면 latexmath:[F]가 latexmath:[\mathbf{2}]의 세 경로를 어디로 보내는지 완전히 결정됩니다. 왼쪽 그림에서 latexmath:[F]는 모든 경로를 자명한 경로(trivial path), 즉 latexmath:[n_0] 위의 항등사상으로 보냅니다. 가운데 그림에서는 latexmath:[F(m_0) = n_0], latexmath:[F(f_1) = g_1], latexmath:[F(m_1) = n_1]입니다. 오른쪽 그림에서는 latexmath:[F(m_0) = n_0], latexmath:[F(m_1) = n_2], latexmath:[F(f_1) = g_1 \,;\, g_2]입니다.
+
+**연습문제 3.37.** 위에서는 세 가지 함자 latexmath:[\mathbf{2} \to \mathbf{3}]을 적어 보았습니다. 나머지 모든 함자 latexmath:[\mathbf{2} \to \mathbf{3}]을 찾아 적어 보세요.
+
+**예제 3.38.** 앞서 범주 표시에서 살펴본 ``Free_square``와 ``Comm_square``가 표시하는 범주를 떠올려 봅시다. 두 범주를 구분하기 쉽도록 ``Free_square``의 라벨에 프라임(latexmath:['])을 붙여 다시 나타내면 다음과 같습니다.
+
+image::p104_b01.png[자유 사각형과 가환 사각형 스키마,width=75%,align=center]
+
+자유 사각형 범주(latexmath:[\mathcal{F}]라 부릅시다)에서 가환 사각형 범주(latexmath:[\mathcal{C}]라 부릅시다)로 가는 함자는 아주 많습니다.
+
+하지만 latexmath:[A']을 latexmath:[A]로, latexmath:[B']을 latexmath:[B]로, latexmath:[C']을 latexmath:[C]로, latexmath:[D']을 latexmath:[D]로 보내는 함자 latexmath:[F \colon \mathcal{F} \to \mathcal{C}]는 정확히 하나뿐입니다. 즉, 대상에 대한 latexmath:[F]의 작용을 이렇게 정하고 나면 latexmath:[\mathcal{F}]의 열 개 경로는 각각 latexmath:[\mathcal{C}]의 특정 경로(출발점과 도착점이 맞는 경로)로 보내질 수밖에 없습니다.
+
+**연습문제 3.39.** 예제 3.38의 함자 latexmath:[F]에 의해 latexmath:[\mathcal{F}]의 열 개 사상이 각각 어디로 보내지는지 말하세요.
+
+지금까지 살펴본 예제 함자들은 모두 대상에 대한 작용만으로 완전히 결정되었지만, 일반적으로는 그렇지 않습니다.
+
+**연습문제 3.40.** 자유 범주 latexmath:[\mathcal{C}] (두 꼭짓점 사이에 화살표 하나: latexmath:[\bullet \to \bullet])와 자유 범주 latexmath:[\mathcal{D}] (두 꼭짓점 사이에 평행한 화살표 두 개: latexmath:[\bullet \rightrightarrows \bullet])를 생각해 봅시다. 대상에는 똑같이 작용하지만 사상에는 다르게 작용하는 두 함자 latexmath:[F, G \colon \mathcal{C} \to \mathcal{D}]를 제시하세요.
+
+**예제 3.41.** 가환 사각형 범주 latexmath:[\mathcal{C}]에서 자유 사각형 범주 latexmath:[\mathcal{F}]로 가는 함자도 아주 많지만, latexmath:[A]를 latexmath:[A']으로, latexmath:[B]를 latexmath:[B']으로, latexmath:[C]를 latexmath:[C']으로, latexmath:[D]를 latexmath:[D']으로 보내는 함자는 **하나도 없습니다**. 만약 latexmath:[F]가 그런 함자라면 latexmath:[\mathcal{C}]에서 latexmath:[f \,;\, h = g \,;\, i]이므로 latexmath:[F(f \,;\, h) = F(g \,;\, i)]가 성립해야 하고, 함자의 규칙에 따라 다음과 같이 추론할 수 있기 때문입니다.
+
+[stem]
+++++
+f' \,;\, h' = F(f) \,;\, F(h) = F(f \,;\, h) = F(g \,;\, i) = F(g) \,;\, F(i) = g' \,;\, i'
+++++
+
+결과로 얻은 등식 latexmath:[f' \,;\, h' = g' \,;\, i']은 latexmath:[\mathcal{F}]가 자유 범주("등식 없음")이기 때문에 성립하지 않습니다. 자유 범주에서는 서로 다른 두 경로가 모두 다른 사상으로 간주됩니다. 따라서 우리가 제안한 latexmath:[F]는 함자가 아닙니다.
+
+**예제 3.42 (선순서 사이의 함자는 단조 사상이다).** **선순서(preorder)**는 임의의 두 대상 사이에 사상이 많아야 하나만 존재하는 범주라는 점을 기억합시다. 선순서 사이의 함자는 정확히 **단조 사상(monotone map)**입니다.
+
+예를 들어, 선순서 latexmath:[(\mathbb{N}, \leq)]를 대상이 latexmath:[\mathrm{Ob}(\mathcal{N}) = \mathbb{N}]이고 latexmath:[m \leq n]일 때에만 유일한 사상 latexmath:[m \to n]이 존재하는 범주 latexmath:[\mathcal{N}]으로 봅시다. 함자 latexmath:[F \colon \mathcal{N} \to \mathcal{N}]은 각 대상 latexmath:[n \in \mathbb{N}]을 대상 latexmath:[F(n) \in \mathbb{N}]으로 보냅니다. 또한 latexmath:[\mathcal{N}]의 사상을 latexmath:[\mathcal{N}]의 사상으로 보내야 합니다. 이는 곧 사상 latexmath:[m \to n]이 있으면 사상 latexmath:[F(m) \to F(n)]도 있어야 한다는 뜻입니다. 달리 말해, latexmath:[m \leq n]이면 latexmath:[F(m) \leq F(n)]이어야 합니다. 반대로 latexmath:[m \leq n]이 latexmath:[F(m) \leq F(n)]을 함의하기만 하면 함자가 됩니다.
+
+따라서 함자 latexmath:[F \colon \mathcal{N} \to \mathcal{N}]과 단조 사상 latexmath:[\mathbb{N} \to \mathbb{N}]은 똑같은 것입니다.
+
+**연습문제 3.43 (범주의 범주).** 저 멀리 원시 수프 속에는 **대상 자체가 범주인** 범주 latexmath:[\mathbf{Cat}]가 있습니다. 여기서 여러분이 할 일은 이 범주를 구성하는 것입니다.
+
+. 임의의 범주 latexmath:[\mathcal{C}]가 주어졌을 때, 각 대상을 자기 자신으로, 각 사상을 자기 자신으로 보내는 함자 latexmath:[\mathrm{id}_{\mathcal{C}} \colon \mathcal{C} \to \mathcal{C}]가 존재함을 보이세요. 이를 **latexmath:[\mathcal{C}] 위의 항등 함자(identity functor)**라고 합니다.
+
+함자 latexmath:[\mathcal{C} \to \mathcal{D}]는 latexmath:[\mathrm{Ob}(\mathcal{C})]에서 latexmath:[\mathrm{Ob}(\mathcal{D})]로 가는 함수와, 각 대상의 쌍 latexmath:[c_1, c_2 \in \mathcal{C}]에 대해 latexmath:[\mathcal{C}(c_1, c_2)]에서 latexmath:[\mathcal{D}(F(c_1), F(c_2))]로 가는 함수들로 이루어짐에 주목하세요.
+
+. latexmath:[F \colon \mathcal{C} \to \mathcal{D}]와 latexmath:[G \colon \mathcal{D} \to \mathcal{E}]가 주어졌을 때, 함수를 합성하는 것만으로 새로운 함자 latexmath:[(F \,;\, G) \colon \mathcal{C} \to \mathcal{E}]를 정의할 수 있음을 보이세요.
+. 대상은 범주, 사상은 함자, 항등과 합성은 위와 같이 주어진 범주 latexmath:[\mathbf{Cat}]가 존재함을 보이세요.
+
+=== 집합 값 함자로서의 데이터베이스 인스턴스
+
+latexmath:[\mathcal{C}]를 범주라 하고, 집합의 범주 latexmath:[\mathbf{Set}]을 떠올려 봅시다. 함자 latexmath:[F \colon \mathcal{C} \to \mathbf{Set}]을 latexmath:[\mathcal{C}] 위의 **집합 값 함자(set-valued functor)**라고 합니다. 데이터베이스 이론의 상당 부분(어떻게 빠르게 만들 것인가가 아니라, 그것이 무엇이며 그것으로 무엇을 하는가)을 이 관점에서 다룰 수 있습니다.
+
+실제로 어떤 데이터베이스 스키마든 범주 latexmath:[\mathcal{C}](를 표시하는 것)로 볼 수 있었습니다. 다음으로 주목할 점은 데이터 자체, 즉 데이터베이스의 모든 인스턴스가 집합 값 함자 latexmath:[I \colon \mathcal{C} \to \mathbf{Set}]으로 주어진다는 것입니다. 추가할 세부 사항은 단 하나, latexmath:[\mathtt{string}] 같은 흰색 노드에 대해서는 latexmath:[I]가 반드시 문자열의 집합으로 보내도록 강제한다는 점입니다. 다음 정의에서는 이 세부 사항을 생략하겠습니다.
+
+**정의 3.44.** latexmath:[\mathcal{C}]를 스키마, 즉 유한 표시된 범주라 하자. **latexmath:[\mathcal{C}]-인스턴스(latexmath:[\mathcal{C}]-instance)**는 함자 latexmath:[I \colon \mathcal{C} \to \mathbf{Set}]입니다.footnote:[주의: latexmath:[\mathcal{C}]-인스턴스는 "특정 시점에서의" 데이터베이스 상태입니다. 여기서 "인스턴스"라는 용어는 객체 지향 프로그래밍에서의 용법과 혼동해서는 안 됩니다. 그쪽 용법은 오히려 우리가 행 latexmath:[r \in I(c)]라고 부르는 것에 더 가깝습니다.]
+
+**연습문제 3.45.** latexmath:[\mathbf{1}]을 latexmath:[1]이라는 대상 하나, 항등사상 latexmath:[\mathrm{id}_1] 하나, 그리고 그 밖의 다른 사상은 없는 범주라 하자. 임의의 함자 latexmath:[F \colon \mathbf{1} \to \mathbf{Set}]으로부터 집합 latexmath:[F(1)]을 추출할 수 있습니다. 임의의 집합 latexmath:[S]에 대해 latexmath:[F_S(1) = S]가 되는 함자 latexmath:[F_S \colon \mathbf{1} \to \mathbf{Set}]가 존재함을 보이세요.
+
+위 연습문제는 행성의 집합, 소수의 집합, 날아다니는 돼지의 집합이 모두 스키마 latexmath:[\mathbf{1}] 위의 집합 값 함자, 즉 인스턴스임을 다시 확인시켜 줍니다. 마찬가지로 범주 latexmath:[\mathbf{2}] 위의 집합 값 함자는 함수입니다. 지금까지의 예제는 모두 스키마가 자유 범주(등식이 없는 경우)인 상황이었습니다. 이제 자유 범주가 아닌 범주의 예제를 시도해 봅시다.
+
+**예제 3.46.** 다음과 같은 범주를 생각해 봅시다.
+
+image::p106_b01.png[단일 꼭짓점과 자기 고리 및 멱등 방정식을 갖는 스키마,width=30%,align=center]
+
+집합 값 함자 latexmath:[F \colon \mathcal{C} \to \mathbf{Set}]이란 무엇일까요? 그것은 집합 latexmath:[Z := F(z)]와 함수 latexmath:[S := F(s) \colon Z \to Z]로 이루어지되, latexmath:[S \,;\, S = S]라는 요구 조건을 만족해야 합니다. 몇 가지 예는 다음과 같습니다.
+
+* latexmath:[Z]는 미국 시민의 집합이고, latexmath:[S]는 각 시민을 그 사람의 대통령에게 보냅니다. 대통령의 대통령은 자기 자신입니다.
+* latexmath:[Z = \mathbb{N}]은 자연수의 집합이고, latexmath:[S]는 모든 수를 latexmath:[0]으로 보냅니다. 특히 latexmath:[0]은 자기 자신으로 갑니다.
+* latexmath:[Z]는 정수와 기호 latexmath:[+, -, *, (, )]를 써서 만들 수 있는 모든 적격한 산술식(예: latexmath:[13+(2*4)], latexmath:[-5])의 집합입니다. 함수 latexmath:[S]는 식을 계산해 정수를 돌려주며, 그 정수 자체도 적격한 식입니다. 정수를 계산하면 자기 자신이 나옵니다.
+* latexmath:[Z = \mathbb{N}_{\geq 2}]이고, latexmath:[S]는 latexmath:[n]을 그 가장 작은 소인수로 보냅니다. 소수의 가장 작은 소인수는 자기 자신입니다.
+
+[cols="1,1",options="header"]
+|===
+| latexmath:[\mathbb{N}_{\geq 2}] | **가장 작은 소인수(smallest prime factor)**
+| 2 | 2
+| 3 | 3
+| 4 | 2
+| latexmath:[\vdots] | latexmath:[\vdots]
+| 49 | 7
+| 50 | 2
+| 51 | 3
+| latexmath:[\vdots] | latexmath:[\vdots]
+|===
+
+**연습문제 3.48.** 위에서는 예제 3.46의 스키마에 어울릴 법한 데이터를 생각해 보았습니다. 다음 각 스키마에 어울릴 법한 데이터의 예를 하나씩 제시하세요.
+
+image::p106_b03.png[두 가지 스키마 연습문제,width=75%,align=center]
+
+핵심 아이디어는 이것입니다. 데이터베이스 스키마는 범주이고, 그 스키마 위의 인스턴스(데이터 자체)는 집합 값 함자입니다. 모든 제약 조건이나 비즈니스 규칙은 함자의 규칙, 즉 함자가 합성을 보존한다는 사실에 의해 보장됩니다.footnote:[데이터베이스에 **내장 종속성(embedded dependency)**이라 불리는 더 복잡한 제약 조건을 걸 수도 있습니다. 이는 범주론에서 "리프팅 문제(lifting problem)"라 불리는 것에 대응합니다. 자세한 내용은 Spivak(2014c)을 참고하세요.]
+
+=== 자연 변환
+
+latexmath:[\mathcal{C}]가 스키마, 즉 유한 표시된 범주라면 그 위에는 수많은 데이터베이스 인스턴스가 존재하며, 우리는 이들을 모아 하나의 범주로 조직할 수 있습니다. 하지만 이것은 더 큰 이야기의 일부인데, 바로 **자연 변환(natural transformation)**의 이야기입니다. 머릿속에 떠올려야 할 추상적인 그림은 다음과 같습니다.
+
+image::p107_b01.png[두 함자 사이의 자연 변환 추상 도식,width=35%,align=center]
+
+**정의 3.49.** latexmath:[\mathcal{C}]와 latexmath:[\mathcal{D}]를 범주라 하고, latexmath:[F, G \colon \mathcal{C} \to \mathcal{D}]를 함자라 하자. **자연 변환(natural transformation)** latexmath:[\alpha \colon F \Rightarrow G]를 지정하려면,
+
+. 각 대상 latexmath:[c \in \mathcal{C}]에 대해 latexmath:[\mathcal{D}]의 사상 latexmath:[\alpha_c \colon F(c) \to G(c)]를 지정해야 합니다. 이를 **latexmath:[\alpha]의 latexmath:[c]-성분(latexmath:[c]-component)**이라고 합니다.
+
+이 성분들은 **자연성 조건(naturality condition)**이라 부르는 다음 조건을 만족해야 합니다.
+
+* (a) latexmath:[\mathcal{C}]의 모든 사상 latexmath:[f \colon c \to d]에 대해 다음 등식이 성립해야 합니다.
+
+[stem]
+++++
+F(f) \,;\, \alpha_d = \alpha_c \,;\, G(f).
+++++
+
+모든 성분 latexmath:[\alpha_c]가 latexmath:[\mathcal{D}]에서 동형사상(isomorphism)일 때, 자연 변환 latexmath:[\alpha \colon F \to G]를 **자연 동형(natural isomorphism)**이라고 부릅니다.
+
+자연성 조건은 이른바 **가환 도식(commutative diagram)**으로도 쓸 수 있습니다. 범주 안의 도식(diagram)은 꼭짓점과 화살표에 각각 그 범주의 대상과 사상이 라벨로 붙은 그래프로 그려집니다. 예를 들어, 정의 3.49의 자연성 조건과 관련된 도식은 다음과 같습니다.
+
+image::p107_b02.png[자연성 조건의 가환 사각형 도식,width=40%,align=center]
+
+**정의 3.51.** latexmath:[\mathcal{C}] 안의 **도식(diagram)** latexmath:[D]는 **첨수 범주(indexing category)**라 불리는 어떤 범주 latexmath:[\mathcal{J}]에서 latexmath:[\mathcal{C}]로 가는 함자 latexmath:[D \colon \mathcal{J} \to \mathcal{C}]입니다. latexmath:[\mathcal{J}]의 모든 평행한 사상 쌍 latexmath:[f, f' \colon a \to b]에 대해 latexmath:[D(f) = D(f')]가 성립할 때, latexmath:[D]가 **가환한다(commutes)**고 말합니다.footnote:[이를 엄밀하게 묶어 말하면, latexmath:[D]가 가환한다는 것은 latexmath:[D]가 latexmath:[\mathcal{J}]의 선순서 반사(preorder reflection)를 통해 분해된다는 것과 동치입니다.]
+
+위 자연성 도식의 관점에서 평행한 사상이 나타나는 유일한 경우는 latexmath:[F(c) \rightrightarrows G(d)]뿐이므로, 이 도식이 가환한다고 말하는 것은 곧 latexmath:[F(f) \,;\, \alpha_d = \alpha_c \,;\, G(f)]라고 말하는 것입니다. 이는 정확히 정의 3.49의 자연성 조건입니다.
+
+**예제 3.52.** 대표적인 그림은 다음과 같습니다.
+
+image::p108_b01.png[두 함자와 자연 변환을 나타낸 그림,width=75%,align=center]
+
+파란색과 빨간색으로 각각 두 함자 latexmath:[F, G \colon \mathcal{C} \to \mathcal{D}]를 묘사했습니다. 자연 변환 latexmath:[\alpha \colon F \Rightarrow G]는 성분 latexmath:[\alpha_1 \colon v \to x]와 latexmath:[\alpha_2 \colon w \to y]를 선택함으로써 주어집니다. 각각에 대해 유일한 선택지를 초록색으로 강조해 두었는데, 즉 latexmath:[\alpha_1 = c], latexmath:[\alpha_2 = g]입니다.
+
+핵심은 함자 latexmath:[F]와 latexmath:[G]가 범주 latexmath:[\mathcal{C}]를 범주 latexmath:[\mathcal{D}] 안에 놓여 있는 것으로 바라보는 방식들이라는 점입니다. 그러면 자연 변환 latexmath:[\alpha]는 latexmath:[\mathcal{D}] 안의 사상들을 이용해 이 두 관점을 연관 짓는 방식입니다. 이 설명을 보니 왜 다음과 같은 표기법을 쓰는지 더 잘 보이고 와닿지 않나요?
+
+image::p108_b02.png[자연 변환 표기법,width=45%,align=center]
+
+**예제 3.53.** 앞에서 우리는 함자 latexmath:[\mathbf{1} \to \mathbf{Set}]을 집합과 동일시할 수 있다고 했습니다. 그렇다면 집합 latexmath:[A]와 latexmath:[B]를 함자 latexmath:[A, B \colon \mathbf{1} \to \mathbf{Set}]으로 간주해 봅시다. 이 두 함자 사이의 자연 변환은 그저 두 집합 사이의 함수일 뿐입니다.
+
+**정의 3.54.** latexmath:[\mathcal{C}]와 latexmath:[\mathcal{D}]를 범주라 하자. 대상이 함자 latexmath:[F \colon \mathcal{C} \to \mathcal{D}]이고 사상 latexmath:[\mathcal{D}^{\mathcal{C}}(F, G)]가 자연 변환 latexmath:[\alpha \colon F \to G]인 범주를 latexmath:[\mathcal{D}^{\mathcal{C}}]로 표기합니다. 이 범주 latexmath:[\mathcal{D}^{\mathcal{C}}]를 **함자 범주(functor category)**, 또는 **latexmath:[\mathcal{C}]에서 latexmath:[\mathcal{D}]로 가는 함자의 범주**라고 부릅니다.
+
+**연습문제 3.55.** latexmath:[\mathcal{D}^{\mathcal{C}}]가 어떻게 범주가 되는지 더 깊이 살펴봅시다.
+
+. 자연 변환을 어떻게 합성할지 알아내세요. (힌트: 전문가는 여러분에게 "각 대상 latexmath:[c \in \mathcal{C}]마다 latexmath:[c]-성분을 합성하세요"라고 조언합니다.)
+. 임의의 대상 latexmath:[F \in \mathcal{D}^{\mathcal{C}}] 위의 항등 자연 변환을 제안하고, 그것이 단위원 조건을 만족하는지 확인하세요.
+
+**예제 3.56.** 새로운 언어로 말하면, 예제 3.53은 latexmath:[\mathbf{Set}^{\mathbf{1}}]이 latexmath:[\mathbf{Set}]과 동치(equivalent)라는 뜻입니다.
+
+**예제 3.57.** latexmath:[\mathcal{N}]을 선순서 latexmath:[(\mathbb{N}, \leq)]에 대응하는 범주라 하자. 앞서 함자 latexmath:[F \colon \mathcal{N} \to \mathcal{N}]을 자연수의 비감소 수열 latexmath:[(F_0, F_1, F_2, \ldots)], 즉 latexmath:[F_0 \leq F_1 \leq F_2 \leq \cdots]와 동일시할 수 있음을 기억합니다. latexmath:[G]도 비감소 수열로 간주된 또 다른 함자라면, 자연 변환 latexmath:[\alpha \colon F \to G]란 무엇일까요?
+
+선순서에서는 두 대상 사이에 사상이 많아야 하나뿐이므로, 각 성분 latexmath:[\alpha_n \colon F_n \to G_n]에는 별다른 데이터가 없고 단지 latexmath:[F_n \leq G_n]이라는 사실만 알려 줄 뿐입니다. 그리고 자연성 조건은 공허하게(vacuously) 참이 됩니다. 선순서 안의 모든 사각형은 가환하기 때문입니다. 따라서 latexmath:[F]와 latexmath:[G] 사이의 자연 변환은 각 latexmath:[n]에 대해 latexmath:[F_n \leq G_n]일 때에만 존재하며, 임의의 두 자연 변환 latexmath:[F \Rightarrow G]는 서로 같습니다. 달리 말하면, 범주 latexmath:[\mathcal{N}^{\mathcal{N}}] 자체가 선순서이며, 곧 단조 사상 latexmath:[\mathbb{N} \to \mathbb{N}]들의 선순서입니다.
+
+**연습문제 3.58.** latexmath:[\mathcal{C}]를 임의의 범주, latexmath:[\mathcal{P}]를 범주로 간주한 선순서라 하자. 다음 두 진술을 생각해 봅시다.
+
+. 임의의 두 함자 latexmath:[F, G \colon \mathcal{C} \to \mathcal{P}]에 대해, 자연 변환 latexmath:[F \to G]는 많아야 하나뿐이다.
+. 임의의 두 함자 latexmath:[F, G \colon \mathcal{P} \to \mathcal{C}]에 대해, 자연 변환 latexmath:[F \to G]는 많아야 하나뿐이다.
+
+각각에 대해 참이면 왜 참인지 설명하고, 거짓이면 반례를 제시하세요.
+
+[NOTE]
+====
+**참고 3.59.** 앞서 선순서의 범주가 latexmath:[\mathbb{B}]-범주의 범주와 동치라고 말한 적이 있습니다. 이제 그 문장의 정확한 뜻을 밝힐 수 있습니다. 첫째, 대상이 선순서이고 사상이 단조 사상인 범주 latexmath:[\mathbf{PrO}]가 존재합니다. 둘째, 대상이 latexmath:[\mathbb{B}]-범주이고 사상이 latexmath:[\mathbb{B}]-함자인 범주 latexmath:[\mathbb{B}\textrm{-}\mathbf{Cat}]가 존재합니다. 우리가 이 두 범주를 동치(equivalent)라고 부르는 이유는, 정의 3.49의 의미에서 자연 동형 latexmath:[F \,;\, G \cong \mathrm{id}_{\mathbf{PrO}}] 및 latexmath:[G \,;\, F \cong \mathrm{id}_{\mathbb{B}\textrm{-}\mathbf{Cat}}]가 존재하도록 하는 함자 latexmath:[F \colon \mathbf{PrO} \to \mathbb{B}\textrm{-}\mathbf{Cat}]와 latexmath:[G \colon \mathbb{B}\textrm{-}\mathbf{Cat} \to \mathbf{PrO}]가 존재하기 때문입니다.
+====
+
+=== 스키마 위의 인스턴스 범주
+
+**정의 3.60.** latexmath:[\mathcal{C}]가 데이터베이스 스키마이고 latexmath:[I, J \colon \mathcal{C} \to \mathbf{Set}]가 데이터베이스 인스턴스라 하자. 둘 사이의 **인스턴스 준동형사상(instance homomorphism)**은 자연 변환 latexmath:[\alpha \colon I \to J]입니다. 정의 3.54의 함자 범주를 나타내기 위해 latexmath:[\mathcal{C}\mathrm{-Inst} := \mathbf{Set}^{\mathcal{C}}]로 표기합니다.
+
+우리는 예제 3.56에서 latexmath:[\mathbf{1}\mathrm{-Inst}]가 범주 latexmath:[\mathbf{Set}]과 동치임을 보았습니다. 이번 소절에서는 인스턴스가 그래프이고 인스턴스 준동형사상이 **그래프 준동형사상(graph homomorphism)**인 스키마가 존재함을 보이겠습니다.
+
+==== 확장 예제: 함자 범주로서의 그래프 범주
+
+여러분은 다시 원시 수프 속으로 돌아온 듯한 기분이 들지도 모릅니다. 이전에는 범주를 표시하기 위해 그래프를 사용했는데, 이제는 그래프 자체를 특정 스키마(그 자신도 그래프입니다) 위의 데이터베이스 인스턴스로 얻기 때문입니다.
+
+image::p109_b01.png[그래프 스키마 Gr,width=50%,align=center]
+
+여기에 latexmath:[\mathbf{Gr}]-인스턴스, 즉 집합 값 함자 latexmath:[I \colon \mathbf{Gr} \to \mathbf{Set}]의 예시를 표 형태로 나타내었습니다.
+
+[cols="1,1,1",options="header"]
+|===
+| **Arrow** | **source** | **target**
+| latexmath:[a] | 1 | 2
+| latexmath:[b] | 1 | 3
+| latexmath:[c] | 1 | 3
+| latexmath:[d] | 2 | 2
+| latexmath:[e] | 2 | 3
+|===
+
+[cols="1",options="header"]
+|===
+| **Vertex**
+| 1
+| 2
+| 3
+| 4
+|===
+
+여기서 latexmath:[I(\mathrm{Arrow}) = \{a, b, c, d, e\}]이고 latexmath:[I(\mathrm{Vertex}) = \{1, 2, 3, 4\}]입니다. 인스턴스 latexmath:[I]를 다음과 같이 그래프로 그릴 수 있습니다.
+
+image::p110_b02.png[데이터베이스 인스턴스 I를 그래프로 그린 그림,width=65%,align=center]
+
+Vertex 표의 각 행은 꼭짓점으로 그려지고, Arrow 표의 각 행은 지정된 출발점(source)과 도착점(target)을 잇는 화살표로 그려집니다. 가능한 모든 그래프는 스키마 latexmath:[\mathbf{Gr}] 위의 데이터베이스 인스턴스로 쓸 수 있으며, 가능한 모든 latexmath:[\mathbf{Gr}]-인스턴스는 그래프로 표현할 수 있습니다.
+
+**연습문제 3.62.** 앞서 자유 스키마로 제시했던 그래프를 떠올려 보세요(흰색 노드와 검은색 노드의 구분은 잊으세요). 위 표 형식에 맞추어 그에 대응하는 latexmath:[\mathbf{Gr}]-인스턴스를 적어 보세요. (원시 수프 속에 있다는 점은 걱정하지 마세요.)
+
+따라서 범주 latexmath:[\mathbf{Gr}\mathrm{-Inst}]의 대상은 그래프입니다. latexmath:[\mathbf{Gr}\mathrm{-Inst}]의 사상은 **그래프 준동형사상(graph homomorphism)**이라고 부릅니다. 이것을 자세히 풀어 봅시다. latexmath:[G, H \colon \mathbf{Gr} \to \mathbf{Set}]을 함자(즉 latexmath:[\mathbf{Gr}]-인스턴스), 다시 말해 대상 latexmath:[G, H \in \mathbf{Gr}\mathrm{-Inst}]이라 하자. 사상 latexmath:[G \to H]는 둘 사이의 자연 변환 latexmath:[\alpha \colon G \to H]인데, 이것이 구체적으로 무엇을 뜻할까요?
+
+정의 3.49에 따르면 latexmath:[\mathbf{Gr}]에 대상이 두 개 있으므로 latexmath:[\alpha]는 두 성분으로 이루어집니다.
+
+[stem]
+++++
+\alpha_{\mathsf{Vertex}} \colon G(\mathsf{Vertex}) \to H(\mathsf{Vertex})
+\qquad\text{and}\qquad
+\alpha_{\mathsf{Arrow}} \colon G(\mathsf{Arrow}) \to H(\mathsf{Arrow})
+++++
+
+이 둘은 모두 latexmath:[\mathbf{Set}]의 사상입니다. 달리 말해 latexmath:[\alpha]는 latexmath:[G]의 꼭짓점에서 latexmath:[H]의 꼭짓점으로 가는 함수 하나와 latexmath:[G]의 화살표에서 latexmath:[H]의 화살표로 가는 함수 하나로 이루어집니다. 이 함수들이 그래프 준동형사상을 이루려면 자연성 조건이 성립한다는 정확한 의미에서 "출발점과 도착점을 보존"해야 합니다. 즉, latexmath:[\mathbf{Gr}]의 모든 사상인 ``source``와 ``target``에 대해 다음 두 도식이 가환해야 합니다.
+
+image::p110_b03.png[source와 target에 대한 자연성 가환 도식,width=80%,align=center]
+
+이 도식들은 복잡해 보일 수 있지만, 우리가 원하는 바를 정확히 말해 줍니다. 우리는 함수 latexmath:[\alpha_{\mathsf{Vertex}}]와 latexmath:[\alpha_{\mathsf{Arrow}}]가 latexmath:[G]와 latexmath:[H]의 출발점과 도착점을 보존하기를 원합니다. 왼쪽 도식은 "latexmath:[G]의 화살표에서 출발하세요. 먼저 화살표에 latexmath:[\alpha]를 적용한 뒤 latexmath:[H]에서 출발점을 취할 수도 있고, 먼저 latexmath:[G]에서 출발점을 취한 뒤 그 꼭짓점에 latexmath:[\alpha]를 적용할 수도 있습니다. 어느 쪽으로 가든 똑같은 답을 얻습니다"라고 말합니다. 오른쪽 도식은 도착점에 대해 똑같은 말을 합니다.
+
+**예제 3.63.** 아래 그림에 나타난 그래프 latexmath:[G]와 latexmath:[H]를 생각해 봅시다.
+
+image::p111_b01.png[그래프 G와 H,width=70%,align=center]
+
+두 그래프를 latexmath:[\mathbf{Gr}] 위의 데이터베이스 인스턴스, 즉 집합 값 함자로 쓰면 다음과 같습니다.
+
+**latexmath:[G]:**
+
+[cols="1,1,1",options="header"]
+|===
+| **Arrow** | **source** | **target**
+| latexmath:[a] | 1 | 2
+| latexmath:[b] | 2 | 3
+|===
+
+[cols="1",options="header"]
+|===
+| **Vertex**
+| 1
+| 2
+| 3
+|===
+
+**latexmath:[H]:**
+
+[cols="1,1,1",options="header"]
+|===
+| **Arrow** | **source** | **target**
+| latexmath:[c] | 4 | 5
+| latexmath:[d] | 4 | 5
+| latexmath:[e] | 5 | 5
+|===
+
+[cols="1",options="header"]
+|===
+| **Vertex**
+| 4
+| 5
+|===
+
+위쪽 표 묶음이 latexmath:[G]이고 아래쪽 표 묶음이 latexmath:[H]입니다. 다음 연습문제를 풀기 쉽도록 두 그래프의 인스턴스를 함께 제시해 두었습니다.
+
+**연습문제 3.64.** 예제 3.63의 latexmath:[G, H]에 대해, latexmath:[\alpha_{\mathsf{Arrow}}(a) = d]를 만족하는 그래프 준동형사상 latexmath:[\alpha \colon G \to H]가 정확히 하나뿐이라고 주장해 봅시다.
+
+. latexmath:[\alpha_{\mathsf{Arrow}}]의 나머지 함숫값은 무엇이며, latexmath:[\alpha_{\mathsf{Vertex}}]의 세 함숫값은 무엇인가요?
+. 예제 3.63의 표 사본에, latexmath:[G(\mathsf{Arrow})]의 ID 열 셀과 latexmath:[H(\mathsf{Arrow})]의 ID 열 셀을 잇는 두 선으로 latexmath:[\alpha_{\mathsf{Arrow}}]를 그려 보세요. 마찬가지로 latexmath:[\alpha_{\mathsf{Vertex}}]도 연결 선으로 그려 보세요.
+. ``source`` 열과 ``target`` 열을 확인하여 대응이 자연적인지, 즉 "알파를 취한 뒤 출발점"이 "출발점을 취한 뒤 알파"와 같은지, 그리고 ``target``에 대해서도 마찬가지인지 검증하세요.
+
+[[sec-adjunctions-mig]]
+=== 수반과 데이터 이관
+
+지금까지 스키마 위의 집합 값 함자(set-valued functor)를 그 스키마에 데이터를 채워 넣는 것으로 이해할 수 있다는 이야기를 나누었습니다. 그런데 스키마들 사이에도 함자가 존재합니다. 이 두 종류의 함자를 합성하면 데이터가 이관(migrate)됩니다. 이것이 데이터 이관의 가장 단순한 형태이며, 이보다 더 복잡한 데이터 이관 방식은 수반(adjoint)을 사용하여 얻습니다. 이 절에서 다룰 주제가 바로 이 모든 내용입니다.
+
+[[subsec-pullback-data]]
+==== 함자를 따라 데이터 당겨오기
+
+먼저 아래에 보인 그래프 색인 스키마 latexmath:[\mathbf{Gr}]과 우리가 latexmath:[\mathbf{DDS}]라고 부르는 루프 스키마 사이에서 데이터를 이관해 보겠습니다.
+
+image::p112_b01.png[그래프 색인 스키마 Gr과 이산 동역학계 스키마 DDS,width=80%,align=center]
+
+먼저 이 스키마 위의 예시 인스턴스(instance) latexmath:[I \colon \mathbf{DDS} \to \mathbf{Set}]를 하나 적어 봅시다. (식 3.65)
+
+[cols="1,1",options="header",width="35%",align="center"]
+|===
+| **State** | **next**
+| 1 | 4
+| 2 | 4
+| 3 | 5
+| 4 | 5
+| 5 | 5
+| 6 | 7
+| 7 | 6
+|===
+
+우리가 이 스키마를 latexmath:[\mathbf{DDS}]라고 부르는 이유는 **이산 동역학계(discrete dynamical system)**를 뜻하기 때문입니다. 실제로 위 표의 latexmath:[\mathbf{DDS}]-인스턴스에 담긴 데이터는 결정론적 기계의 상태와 움직임을 나열한 것으로 생각할 수 있습니다. 매 시점마다 기계는 나열된 상태 중 하나에 있으며, 어떤 상태에 있는 기계가 주어지면 다음 순간에 유일하게 결정되는 다음 상태로 이동합니다.
+
+우리의 목표는 위 표의 데이터를 latexmath:[\mathbf{Gr}] 위의 데이터로 이관하는 것입니다. 이렇게 하면 그래프 데이터를 얻게 되어 우리의 기계를 시각화할 수 있습니다.
+
+이 두 스키마 사이에서 데이터를 옮기기 위해 스키마를 연결하는 함자를 사용하겠습니다. 독자 여러분은 원하는 아무 함자나 만들어 볼 수 있지만, 여기서는 저자들 입장에서 자연스럽고 납득이 가는 방식으로 데이터를 이관하는 특정 함자 latexmath:[F \colon \mathbf{Gr} \to \mathbf{DDS}]를 사용하겠습니다. 이해를 돕기 위해 색상을 사용하여 latexmath:[F]를 그려 보았습니다.
+
+image::p112_b03.png[Gr에서 DDS로 가는 함자 F의 대응 도식,width=55%,align=center]
+
+함자 latexmath:[F]는 latexmath:[\mathbf{Gr}]의 두 대상을 모두 latexmath:[\mathbf{DDS}]의 ``State`` 대상으로 보냅니다(그럴 수밖에 없습니다). 사상 위에서는 ``source`` 사상을 ``State`` 위의 항등 사상으로 보내고, ``target`` 사상을 ``next`` 사상으로 보냅니다.
+
+latexmath:[\mathbf{DDS}] 위의 예시 데이터베이스 인스턴스는 식 (3.65)의 표로 주어졌으며, 이것이 함자 latexmath:[I \colon \mathbf{DDS} \to \mathbf{Set}]임을 떠올려 봅시다. 이제 다음과 같이 두 함자를 얻었습니다. (식 3.66)
+
+[stem]
+++++
+\mathbf{Gr} \xrightarrow{F} \mathbf{DDS} \xrightarrow{I} \mathbf{Set}.
+++++
+
+latexmath:[\mathbf{Gr}]의 대상은 latexmath:[F]에 의해 latexmath:[\mathbf{DDS}]의 대상으로 보내지고, 이는 다시 latexmath:[I]에 의해 latexmath:[\mathbf{Set}]의 대상, 즉 집합으로 보내집니다. latexmath:[\mathbf{Gr}]의 사상은 latexmath:[F]에 의해 latexmath:[\mathbf{DDS}]의 사상으로 보내지고, 이는 다시 latexmath:[I]에 의해 latexmath:[\mathbf{Set}]의 사상, 즉 함수로 보내집니다. 이로써 합성 함자 latexmath:[F \,;\, I \colon \mathbf{Gr} \to \mathbf{Set}]가 정의됩니다. latexmath:[F]와 latexmath:[I]가 모두 항등과 합성을 보존하므로 latexmath:[F \,;\, I]도 그렇습니다. 따라서 우리는 latexmath:[\mathbf{Gr}] 위의 인스턴스를 하나 얻게 되었습니다. 즉, 식 (3.65)의 이산 동역학계를 그래프로 변환한 것입니다! 과연 어떤 그래프일까요?
+
+latexmath:[\mathbf{Gr}] 위의 인스턴스를 만들려면 ``Arrow`` 표와 ``Vertex`` 표를 채워야 합니다. 이 둘은 모두 latexmath:[F]에 의해 ``State``로 보내지므로, 두 표 모두 식 (3.65)의 ``State`` 행들로 채워 봅시다. 마찬가지로 latexmath:[F]가 ``source``를 항등 사상으로, ``target``을 ``next``로 보내므로 다음 표들을 얻습니다.
+
+[cols="1,1,1",options="header",width="45%",align="center"]
+|===
+| **Arrow** | **source** | **target**
+| 1 | 1 | 4
+| 2 | 2 | 4
+| 3 | 3 | 5
+| 4 | 4 | 5
+| 5 | 5 | 5
+| 6 | 6 | 7
+| 7 | 7 | 6
+|===
+
+[cols="1",options="header",width="20%",align="center"]
+|===
+| **Vertex**
+| 1
+| 2
+| 3
+| 4
+| 5
+| 6
+| 7
+|===
+
+이제 그래프를 얻었으니 직접 그려 볼 수 있습니다.
+
+image::p113_b02.png[DDS 인스턴스를 함자 F로 당겨와서 얻은 그래프,width=65%,align=center]
+
+각 화살표에는 마치 "내가 다음에 하는 일은 지금의 내가 무엇인지에 따라 결정된다"고 말하는 것처럼 그 화살표의 출발 꼭짓점(source vertex) 라벨이 붙어 있습니다.
+
+**연습문제 3.67.**
+``source``를 ``next``로 보내고 ``target``을 ``State`` 위의 항등 사상으로 보내는 함자 latexmath:[G \colon \mathbf{Gr} \to \mathbf{DDS}]를 생각해 봅시다. 식 (3.65)에서 latexmath:[I]라고 부른 같은 데이터를 함자 latexmath:[G]를 사용하여 이관하세요. 결과 표들을 적고 해당하는 그래프를 그리세요.
+
+우리는 위 절차—기본적으로 식 (3.66)처럼 함자들을 합성하는 것—를 "함자를 따라 데이터를 당겨온다(pulling back data along a functor)"고 부릅니다. 방금 우리는 함자 latexmath:[F]를 따라 데이터 latexmath:[I]를 당겨온 것입니다.
+
+[NOTE]
+====
+**정의 3.68.**
+latexmath:[\mathcal{C}]와 latexmath:[\mathcal{D}]가 범주(category)이고 latexmath:[F \colon \mathcal{C} \to \mathcal{D}]가 함자(functor)라고 합시다. 임의의 집합 값 함자 latexmath:[I \colon \mathcal{D} \to \mathbf{Set}]에 대해, 합성 함자 latexmath:[F \,;\, I \colon \mathcal{C} \to \mathbf{Set}]를 **latexmath:[F]를 따른 latexmath:[I]의 당겨오기(pullback)**라고 부릅니다.
+
+자연 변환(natural transformation) latexmath:[\alpha \colon I \Rightarrow J]가 주어지면, 임의의 latexmath:[c \in \mathrm{Ob}(\mathcal{C})]에 대해 성분(component) latexmath:[(F \,;\, I)(c) \to (F \,;\, J)(c)]가 latexmath:[(\alpha_F)_c := \alpha_{Fc}]로 주어지는 자연 변환 latexmath:[\alpha_F \colon F \,;\, I \Rightarrow F \,;\, J]가 존재합니다.
+
+이것은 latexmath:[F]의 데이터를 사용하여 함자 latexmath:[\Delta_F \colon \mathcal{D}\text{-}\mathbf{Inst} \to \mathcal{C}\text{-}\mathbf{Inst}]를 정의합니다.
+====
+
+image::p114_b01.png[자연 변환 α를 함자 F로 당겨와 자연 변환 α_F를 얻는 도식,width=80%,align=center]
+
+'당겨오기(pullback)'라는 용어는 특정 종류의 극한(limit)을 가리킬 때도 사용된다는 점에 유의하세요.
+
+[[subsec-adjoints-lims-colims]]
+==== 수반
+
+이전 장의 갈루아 연결 절에서는 선순서(preorder) 사이의 수반(adjunction)인 갈루아 연결(Galois connection)을 다루었습니다. 이제 범주와 함자를 정의했으므로 일반적인 수반을 논의할 수 있습니다. 데이터베이스와 관련이 있는 핵심 사실은 정의 3.68의 데이터 이관 함자 latexmath:[\Delta]가 언제나 자체적으로 두 개의 수반을 갖는다는 점입니다. 하나는 latexmath:[\Sigma]로 표기하는 좌 수반(left adjoint)이고, 다른 하나는 latexmath:[\Pi]로 표기하는 우 수반(right adjoint)입니다.
+
+선순서 latexmath:[P]와 latexmath:[Q] 사이의 수반이란 **거의** 역함수인 단조 사상(monotone map) 쌍 latexmath:[f \colon P \to Q]와 latexmath:[g \colon Q \to P]로서 다음을 만족하는 것이었음을 떠올려 봅시다. (식 3.69)
+
+[stem]
+++++
+f(p) \le q \quad \text{if and only if} \quad p \le g(q).
+++++
+
+선순서 latexmath:[P]에서는 latexmath:[a \le b]일 때 옴 집합(hom-set) latexmath:[P(a,b)]가 원소를 하나 가지고, 그렇지 않으면 원소가 하나도 없다는 점도 떠올려 봅시다. 따라서 식 (3.69)는 집합의 동형 사상 latexmath:[Q(f(p),q) \cong P(p,g(q))]로 다시 표현할 수 있습니다. 둘 다 한원소 집합이거나, 둘 다 원소가 0개인 집합입니다. 이 사실은 일반적인 경우의 수반을 어떻게 정의해야 하는지 잘 시사해 줍니다.
+
+[NOTE]
+====
+**정의 3.70.**
+latexmath:[\mathcal{C}]와 latexmath:[\mathcal{D}]가 범주이고 latexmath:[L \colon \mathcal{C} \to \mathcal{D}]와 latexmath:[R \colon \mathcal{D} \to \mathcal{C}]가 함자라고 합시다. 임의의 latexmath:[c \in \mathcal{C}]와 latexmath:[d \in \mathcal{D}]에 대해, latexmath:[c]와 latexmath:[d]에 관해 자연적인(natural) 옴 집합 동형 사상
+
+[stem]
+++++
+\alpha_{c,d} \colon \mathcal{C}(c, R(d)) \xrightarrow{\cong} \mathcal{D}(L(c), d)
+++++
+
+가 존재하면, **latexmath:[L]은 latexmath:[R]의 좌 수반(left adjoint)**이다(그리고 **latexmath:[R]은 latexmath:[L]의 우 수반(right adjoint)**이다)라고 말합니다.footnote:[이 자연성은 함자 latexmath:[\mathcal{C}^{\mathrm{op}} \times \mathcal{D} \to \mathbf{Set}]들 사이의 자연성을 뜻합니다. 즉, latexmath:[\mathcal{C}]의 임의의 사상 latexmath:[f \colon c' \to c]와 latexmath:[\mathcal{D}]의 임의의 사상 latexmath:[g \colon d \to d']에 대해 아래 도식이 가환합니다.]
+
+latexmath:[\mathcal{C}]의 사상 latexmath:[f \colon c \to R(d)]가 주어지면 그 상 latexmath:[g := \alpha_{c,d}(f)]를 **짝(mate)**이라고 부릅니다. 마찬가지로 latexmath:[g \colon L(c) \to d]의 짝은 latexmath:[f]입니다.
+
+수반은 latexmath:[L \dashv R]로 표기하며, 도식에서는 이중 화살표 latexmath:[\Rightarrow]가 좌 수반의 방향을 가리키도록 그립니다.
+====
+
+정의 3.70의 각주에서 언급한 자연성 조건을 나타내는 가환 도식은 다음과 같습니다.
+
+image::p115_b02.png[수반의 자연성을 나타내는 가환 사각형 도식,width=50%,align=center]
+
+[TIP]
+====
+**예제 3.71.**
+모든 선순서(preorder) latexmath:[\mathcal{P}]는 범주로 간주할 수 있음을 떠올려 봅시다. 선순서 사이의 갈루아 연결과 해당하는 범주 사이의 수반은 완전히 똑같은 개념입니다.
+====
+
+[TIP]
+====
+**예제 3.72.**
+임의의 집합 latexmath:[B \in \mathrm{Ob}(\mathbf{Set})]를 잡읍시다. 논리학자 하스켈 커리(Haskell Curry)의 이름을 딴 'latexmath:[B]의 커링(currying)'이라 불리는 수반이 존재합니다.
+
+image::p115_b01.png[집합 범주 위의 커링 수반 도식,width=75%,align=center]
+
+추상적으로는 왼쪽처럼 표기하지만, 이것이 뜻하는 바는 임의의 집합 latexmath:[A, C]에 대해 오른쪽과 같은 자연적 동형 사상이 존재한다는 것입니다.
+
+이를 설명하려면 latexmath:[\mathbf{Set}]에서의 지수 대상(exponential object)을 이야기해야 합니다. latexmath:[B]와 latexmath:[C]가 집합이라고 합시다. 그러면 함수 latexmath:[B \to C]들의 집합 역시 하나의 집합이며, 이를 latexmath:[C^B]로 표기하겠습니다. 이렇게 표기하는 이유는 latexmath:[C]가 latexmath:[10]개의 원소를 갖고 latexmath:[B]가 latexmath:[3]개의 원소를 가지면 latexmath:[C^B]는 latexmath:[10^3]개의 원소를 갖기 때문이며, 더 일반적으로 두 유한 집합에 대해 latexmath:[|C^B| = |C|^{|B|}]가 성립하기 때문입니다.
+
+커링의 아이디어는 집합 latexmath:[A, B, C]가 주어졌을 때 함수 latexmath:[(A \times B) \to C]들과 함수 latexmath:[A \to C^B]들 사이에 일대일 대응이 있다는 것입니다. 직관적으로 두 변수 latexmath:[a, b]의 함수 latexmath:[f]가 있을 때, 두 번째 변수를 입력하는 것을 "미룰" 수 있습니다. 즉, latexmath:[a]만 건네주면 latexmath:[B]의 입력을 기다리는 함수 latexmath:[B \to C]를 돌려주는 것입니다. 이것이 latexmath:[f]의 커링된 버전입니다. 짐작할 수 있듯이 지수 대상과 2장에서 다루었던 옴 원소 latexmath:[b \multimap c] 사이에는 형식적인 연결 관계가 존재합니다.
+====
+
+**연습문제 3.73.**
+예제 3.72에서는 함자 latexmath:[-\times B]와 latexmath:[(-)^B] 사이의 수반을 논의했습니다. 그런데 이 함자들이 대상 위에서 어떻게 작동하는지만 말했습니다. 즉, 임의의 집합 latexmath:[X]에 대해 각각 집합 latexmath:[X \times B]와 latexmath:[X^B]를 돌려준다는 것만 설명했습니다.
+
+1. 사상 latexmath:[f \colon X \to Y]가 주어졌을 때, latexmath:[-\times B \colon X \times B \to Y \times B]는 어떤 사상을 돌려주어야 할까요?
+2. 사상 latexmath:[f \colon X \to Y]가 주어졌을 때, latexmath:[(-)^B \colon X^B \to Y^B]는 어떤 사상을 돌려주어야 할까요?
+3. latexmath:[(a, b) \mapsto a + b]로 보내는 함수 latexmath:[+ \colon \mathbb{N} \times \mathbb{N} \to \mathbb{N}]를 생각해 봅시다. latexmath:[+]를 커링하면 어떤 함수 latexmath:[p \colon \mathbb{N} \to \mathbb{N}^{\mathbb{N}}]를 얻습니다. latexmath:[p(3)]은 무엇인가요?
+
+[TIP]
+====
+**예제 3.74.**
+추상대수학이나 위상수학을 조금 알고 있다면 수반의 다른 예제들도 살펴볼 수 있습니다.
+
+1. **자유 구성(free constructions):** 임의의 집합이 주어지면 자유군(free group), 자유 모노이드(free monoid), 자유환(free ring), 자유 벡터 공간(free vector space) 등을 얻습니다. 이들은 각각 좌 수반입니다. 해당하는 우 수반은 군, 모노이드, 환, 벡터 공간 등에서 대수적 구조를 잊어버리고 바탕 집합(underlying set)을 돌려줍니다.
+2. 마찬가지로 그래프가 주어지면 자유 선순서(free preorder)나 자유 범주(free category)를 얻는데, 이들 역시 각각 좌 수반입니다. 해당하는 우 수반은 선순서나 범주의 바탕 그래프(underlying graph)입니다.
+3. **이산적 대상(discrete things):** 임의의 집합이 주어지면 이산 선순서, 이산 그래프, 이산 거리 공간, 이산 범주, 이산 위상 공간을 얻습니다. 이들은 각각 좌 수반입니다. 해당하는 우 수반은 이번에도 바탕 집합입니다.
+4. **여이산적 대상(codiscrete things):** 임의의 집합이 주어지면 여이산 선순서, 완전 그래프(complete graph), 여이산 범주, 여이산 위상 공간을 얻습니다. 이들은 각각 우 수반입니다. 해당하는 좌 수반은 바탕 집합입니다.
+5. 군이 주어지면 교환자 부분군(commutator subgroup)으로 몫(quotient)을 취해 아벨 군(abelian group)을 얻을 수 있으며, 이는 좌 수반입니다. 우 수반은 아벨 군을 군 안으로 포함시키는 포함 함자입니다.
+====
+
+[[subsec-pushforward-functors]]
+==== 좌 및 우 밀어내기 함자, \Sigma와 \Pi
+
+latexmath:[F \colon \mathcal{C} \to \mathcal{D}]가 주어지면, 데이터 이관 함자 latexmath:[\Delta_F]는 latexmath:[\mathcal{D}]-인스턴스를 latexmath:[\mathcal{C}]-인스턴스로 바꿉니다. 이 함자는 좌 수반과 우 수반을 모두 가집니다.
+
+image::p116_b01.png[데이터 이관 함자 Δ_F의 좌 수반 Σ_F와 우 수반 Π_F를 나타내는 도식,width=50%,align=center]
+
+이런 맥락에서 latexmath:[\Sigma]와 latexmath:[\Pi]라는 이름을 사용하는 것은 범주론에서 꽤 표준적인 관례입니다. 데이터베이스의 경우, 다음과 같은 유용한 기억법을 제공합니다.
+
+[cols="1,1,1.3,1.8",options="header",align="center"]
+|===
+| **이관 함자** | **발음** | **연상되는 단어** | **데이터베이스 아이디어**
+| latexmath:[\Delta] | 델타(Delta) | 복제(Duplicate) 또는 삭제(Destroy) | 표나 열을 복제하거나 삭제
+| latexmath:[\Sigma] | 시그마(Sigma) | 합(Sum) | 데이터의 합집합(합산)
+| latexmath:[\Pi] | 파이(Pi) | 곱(Product) | 데이터를 짝짓기footnote:[데이터베이스 프로그래머들은 이를 보통 "조인(join)"이라고 부릅니다.] 및 질의(query)
+|===
+
+latexmath:[\Delta_F]를 사용해 임의의 이산 동역학계를 latexmath:[F \colon \mathbf{Gr} \to \mathbf{DDS}]를 따라 당겨와 그래프를 얻었던 것과 마찬가지로, 이관 함자 latexmath:[\Sigma_F]와 latexmath:[\Pi_F]를 사용하면 임의의 그래프를 이산 동역학계로 바꿀 수 있습니다. 즉, 인스턴스 latexmath:[J \colon \mathbf{Gr} \to \mathbf{Set}]가 주어지면 latexmath:[\mathbf{DDS}] 위의 인스턴스 latexmath:[\Sigma_F(J)]와 latexmath:[\Pi_F(J)]를 얻을 수 있습니다. 그러나 이는 상당히 기술적이므로, Spivak(2014a)(latexmath:[\Sigma]와 latexmath:[\Pi]의 정의를 상세히 탐구하는 문헌) 등의 도움을 받아 예제를 직접 계산해 보는 일은 모험심 있는 독자에게 맡기겠습니다. 덜 기술적인 지름길은 오픈소스 FQL 소프트웨어에서 계산을 직접 코드로 작성해 보는 것입니다.
+
+기술적인 세부 사항에 파묻히지 않고 기본 아이디어를 전달하기 위해, 여기서는 대신 아주 단순한 예제를 다루겠습니다. 이전에 보았던 항공사 스키마들을 떠올려 봅시다. 검은 점은 검은 점으로, 흰 점은 흰 점으로 보내는 함자를 두 스키마 사이에 다음과 같이 설정할 수 있습니다.
+
+image::p117_b01.png[항공사 스키마 A에서 스키마 B로 가는 함자 F의 도식,width=85%,align=center]
+
+이 함자 latexmath:[F]가 있으면 latexmath:[\Delta_F]를 사용하여 임의의 latexmath:[B]-인스턴스를 latexmath:[A]-인스턴스로 변환할 수 있습니다. 앞서 이산 동역학계를 그래프로 바꾸는 데서 latexmath:[\Delta]가 흥미로웠던 것과 달리, 이번 경우에는 그리 흥미롭지 않습니다. 실제로 이는 단지 ``Airline Seat``의 행들을 ``Economy``와 ``First Class`` 양쪽에 모두 복사—복제(duplicate)의 latexmath:[\Delta]—할 뿐입니다.
+
+latexmath:[\Delta_F]는 두 개의 수반 latexmath:[\Sigma_F]와 latexmath:[\Pi_F]를 가지며, 이들은 모두 임의의 latexmath:[A]-인스턴스 latexmath:[I]를 latexmath:[B]-인스턴스로 변환합니다. 함자 latexmath:[\Sigma_F]는 각 대상의 이름만 읽어도 가장 자연스럽게 기대할 법한 일을 수행합니다. 즉, ``Airline Seat``에 ``Economy``와 ``First Class``의 합집합(서로소 합)을 넣습니다.
+
+[stem]
+++++
+\Sigma_F(I)(\mathrm{Airline\ Seat}) = I(\mathrm{Economy}) \sqcup I(\mathrm{First\ Class}).
+++++
+
+함자 latexmath:[\Pi_F]는 ``Airline Seat``에 latexmath:[e]가 ``Economy`` 좌석이고 latexmath:[f]가 ``First Class`` 좌석이면서 latexmath:[e]와 latexmath:[f]의 가격(Price)과 위치(Position)가 같은 순서쌍 latexmath:[(e, f)]들의 집합을 넣습니다. 이 특정 예제에서는 유효한 인스턴스 latexmath:[I]라면 그런 좌석이 없을 것이라고 상상할 수 있으며, 그 경우 latexmath:[\Pi_F(I)(\mathrm{Airline\ Seat})]는 공집합이 됩니다. 하지만 이와 똑같은 스키마를 다른 용도로 쓰면 latexmath:[\Pi_F]가 유용한 연산이 될 수 있습니다. 예를 들어 스키마 latexmath:[A]에서 ``Economy`` 라벨을 ``Rewards Program``으로 바꾸고, latexmath:[B]에서 ``Airline Seat``을 ``First Class Seats``로 바꾸어 봅시다. 그러면 연산 latexmath:[\Pi_F]는 일등석 좌석이면서 동시에 리워드 프로그램 좌석이기도 한 좌석들을 찾아냅니다. 이 연산은 일종의 데이터베이스 **질의(query)**이며, 질의야말로 데이터베이스가 존재하는 바로 그 이유입니다.
+
+여기서 얻을 수 있는 교훈은 스키마들 사이의 함자 latexmath:[F]를 구성하고 그로부터 "유도된" 함자들인 latexmath:[\Delta_F], latexmath:[\Sigma_F], latexmath:[\Pi_F]를 사용함으로써 복잡한 데이터 이관을 명시할 수 있다는 것입니다. 실제로 현실에서 유용한 거의 모든 이관은 이들로 조립해 만들 수 있습니다. 따라서 범주의 언어는 데이터 이관을 명시하고 추론하기 위한 틀을 제공합니다.
+
+[[subsec-single-set-summaries]]
+==== 데이터베이스의 단일 집합 요약
+
+latexmath:[\Sigma]와 latexmath:[\Pi]의 느낌을 더 강하게 잡기 위해 또 다른 특수한 경우, 즉 공역 범주 latexmath:[\mathcal{D}]가 latexmath:[\mathbf{1}]과 같은 경우를 생각해 봅시다. 이 경우 임의의 latexmath:[\mathcal{C}]에 대해 latexmath:[\mathcal{C} \to \mathbf{1}]인 함자가 정확히 하나 존재합니다. 이를 다음과 같이 표기합시다. (식 3.75)
+
+[stem]
+++++
+! \colon \mathcal{C} \to \mathbf{1}.
+++++
+
+**연습문제 3.76.**
+식 (3.75)의 함자 latexmath:[! \colon \mathcal{C} \to \mathbf{1}]을 설명하세요. 각 대상을 어디로 보내나요? 각 사상은 어디로 보내나요?
+
+우리는 데이터 이관 함자 latexmath:[\Sigma_! \colon \mathcal{C}\text{-}\mathbf{Inst} \to \mathbf{1}\text{-}\mathbf{Inst}]와 latexmath:[\Pi_! \colon \mathcal{C}\text{-}\mathbf{Inst} \to \mathbf{1}\text{-}\mathbf{Inst}]를 고찰하고자 합니다. 앞서 latexmath:[\mathbf{1}] 위의 인스턴스가 집합과 같다는 것을 보았습니다. 그러니 latexmath:[\mathbf{1}\text{-}\mathbf{Inst}]를 latexmath:[\mathbf{Set}]과 동일시하고, 따라서 다음 두 함자를 논의해 봅시다.
+
+[stem]
+++++
+\Sigma_! \colon \mathcal{C}\text{-}\mathbf{Inst} \to \mathbf{Set}
+\qquad \text{and} \qquad
+\Pi_! \colon \mathcal{C}\text{-}\mathbf{Inst} \to \mathbf{Set}.
+++++
+
+임의의 스키마 latexmath:[\mathcal{C}]와 인스턴스 latexmath:[I \colon \mathcal{C} \to \mathbf{Set}]가 주어지면, 우리는 집합 latexmath:[\Sigma_!(I)]와 latexmath:[\Pi_!(I)]를 얻습니다. 이 집합들을 데이터베이스 인스턴스로 생각하면, 각각은 스키마 latexmath:[\mathcal{C}] 위의 전체 데이터베이스 인스턴스를 요약하는 단일 열 표—즉, 통제 어휘집(controlled vocabulary)—에 해당합니다.
+
+다음 스키마를 생각해 봅시다. (식 3.77)
+
+image::p118_b01.png[이메일과 주소 사이의 스키마 G,width=55%,align=center]
+
+여기에 예시 인스턴스 latexmath:[I \colon \mathcal{G} \to \mathbf{Set}]가 있습니다.
+
+[cols="1,1,1",options="header",width="50%",align="center"]
+|===
+| **Email** | **sent_by** | **received_by**
+| Em_1 | Bob | Grace
+| Em_2 | Grace | Pat
+| Em_3 | Bob | Emmy
+| Em_4 | Sue | Doug
+| Em_5 | Doug | Sue
+| Em_6 | Bob | Bob
+|===
+
+[cols="1",options="header",width="22%",align="center"]
+|===
+| **Address**
+| Bob
+| Doug
+| Emmy
+| Grace
+| Pat
+| Sue
+|===
+
+**연습문제 3.78.**
+식 (3.77)의 latexmath:[\mathcal{G}]가 스키마 latexmath:[\mathbf{Gr}]과 동형이라는 점에 주목하세요. 앞서 우리는 latexmath:[\mathbf{Gr}] 위의 인스턴스가 그래프임을 보았습니다. 위 인스턴스 latexmath:[I]를 그래프로 그리세요.
+
+이제 유일한 함자 latexmath:[! \colon \mathcal{G} \to \mathbf{1}]이 있으며, 우리는 latexmath:[\Sigma_!(I)]와 latexmath:[\Pi_!(I)]가 단일 집합 요약으로서 우리에게 무엇을 알려 주는지 말하고자 합니다. 첫째, latexmath:[\Sigma_!(I)]는 latexmath:[I] 안의 모든 이메일 그룹—즉, "연결 성분(connected components)"—을 알려 줍니다.
+
+[cols="1",options="header",width="38%",align="center"]
+|===
+| **1**
+| Bob-Grace-Pat-Emmy
+| Sue-Doug
+|===
+
+항목들을 공통 그룹으로 동일시하거나 몫(quotient)을 취하는 이러한 형태의 요약은 latexmath:[\Sigma]-연산의 전형적인 특징입니다.
+
+함자 latexmath:[\Pi_!(I)]는 latexmath:[I]에서 어떤 사람이 자기 자신에게 보낸 이메일들을 나열합니다.
+
+[cols="1",options="header",width="22%",align="center"]
+|===
+| **1**
+| Em_6
+|===
+
+이것은 다시 일종의 질의로서, 자기 자신에게 보낸 이메일이라는 기준에 맞는 항목들을 선택해 냅니다. 이 역시 latexmath:[\Pi]-연산의 전형적인 특징입니다.
+
+latexmath:[\Pi_!]와 latexmath:[\Sigma_!]가 우리가 말한 대로 작동한다는 사실들은 어디에서 나올까요? 모든 것은 수반 함자의 정의(정의 3.70)에서 비롯됩니다. 실제로 이 사실이 예제 3.74에 주어진 예제들과 함께 수반이 수학과 데이터베이스 이론 모두에서 얼마나 일반적이고 유용한지 독자 여러분께 어느 정도 감을 전해 주었기를 바랍니다.
+
+한 가지 더 덧붙이자면, 세부 사항을 일일이 풀지는 않겠지만 이 연산들은 latexmath:[\mathbf{Set}]에서의 **여극한(colimit)**과 **극한(limit)**이라 불리는 구성들의 예이기도 합니다. 이 장의 끝에서는 보너스 자료로 이러한 핵심적인 범주론적 구성을 탐구할 것입니다. 독자 여러분께서는 latexmath:[\mathbf{1}]로 가는 함자만이 아니라 일반적인 경우에도 latexmath:[\Sigma]-연산은 latexmath:[\mathbf{Set}]의 여극한으로, latexmath:[\Pi]-연산은 latexmath:[\mathbf{Set}]의 극한으로 만들어진다는 점을 염두에 두시기 바랍니다.
+
+=== 보너스: 극한과 여극한 입문
+
+집합의 곱(product), 데이터베이스 인스턴스에 대한 latexmath:[\Pi_!]-연산의 결과, 그리고 선순서(preorder)의 만남(meet)은 모두 어떤 공통점을 가지고 있을까요? 앞으로 살펴보겠지만, 답은 이들이 모두 **극한(limit)**의 예라는 것입니다. 마찬가지로 집합의 서로소 합집합(disjoint union), 데이터베이스 인스턴스에 대한 latexmath:[\Sigma_!]-연산의 결과, 그리고 선순서의 이음(join)은 모두 **여극한(colimit)**입니다. 먼저 극한부터 시작해 보겠습니다.
+
+latexmath:[\Pi_!]는 데이터베이스 인스턴스 latexmath:[I \colon \mathcal{C} \to \mathbf{Set}]를 받아 집합 latexmath:[\Pi_!(I)]로 바꾼다는 점을 기억하세요. 더 일반적으로, 극한은 함자(functor) latexmath:[F \colon \mathcal{C} \to \mathcal{D}]를 받아 latexmath:[\mathcal{D}]의 대상 하나로 바꿉니다.
+
+==== 종대상과 곱
+
+종대상(terminal object)과 곱(product)은 각각 일종의 극한입니다. 이 둘을 차례대로 살펴봅시다.
+
+**종대상(terminal object).** 가장 기본적인 극한은 종대상입니다.
+
+**정의.** latexmath:[\mathcal{C}]를 범주(category)라고 하자. latexmath:[\mathcal{C}]의 모든 대상 latexmath:[C]에 대해 유일한 사상(morphism) latexmath:[! \colon C \to Z]가 존재할 때, latexmath:[\mathcal{C}]의 대상 latexmath:[Z]를 **종대상(terminal object)**이라 한다.
+
+이 **유일한** 사상이 latexmath:[\mathcal{C}]의 **모든** 대상에 대해 존재하므로, 종대상은 **보편 성질(universal property)**을 갖는다고 말합니다.
+
+**예제.** latexmath:[\mathbf{Set}]에서는 원소가 정확히 하나인 모든 집합이 종대상입니다. 왜 그럴까요? 그러한 집합 latexmath:[\{\bullet\}]을 하나 생각해 봅시다. 그러면 다른 어떤 집합 latexmath:[C]에 대해서도 함수 latexmath:[! \colon C \to \{\bullet\}]가 정확히 하나 존재함을 확인해야 합니다. 이 유일한 함수는 할 수 있는 유일한 일, 즉 모든 원소 latexmath:[c \in C]를 원소 latexmath:[\bullet \in \{\bullet\}]로 대응시키는 함수입니다.
+
+**연습문제.** latexmath:[(P, \le)]를 선순서라 하고 latexmath:[z \in P]를 한 원소라 하며, latexmath:[\mathcal{P}]를 이에 대응하는 범주라 하자. latexmath:[z]가 latexmath:[\mathcal{P}]의 종대상일 필요충분조건은 latexmath:[z]가 latexmath:[P]의 **최대 원소(top element)**인 것, 즉 모든 latexmath:[c \in P]에 대해 latexmath:[c \le z]인 것임을 보이시오.
+
+**연습문제.** 범주 latexmath:[\mathbf{Cat}]의 종대상을 하나 말하시오. (힌트: 앞선 예제를 떠올려 보세요.)
+
+**연습문제.** 모든 범주가 종대상을 갖는 것은 아닙니다. 종대상을 갖지 않는 범주를 하나 찾으시오.
+
+**명제.** 범주 latexmath:[\mathcal{C}]의 모든 종대상은 서로 동형(isomorphic)이다.
+
+**증명.** 이것은 단순하지만 강력한 표준 논증입니다. latexmath:[Z]와 latexmath:[Z']가 모두 어떤 범주 latexmath:[\mathcal{C}]의 종대상이라고 가정해 봅시다. 그러면 (유일한) 사상 latexmath:[a \colon Z \to Z']와 latexmath:[b \colon Z' \to Z]가 존재합니다. 이들을 합성하면 사상 latexmath:[a \,;\, b \colon Z \to Z]를 얻습니다. 그런데 latexmath:[Z]는 종대상이므로 latexmath:[Z \to Z]로 가는 사상은 유일해야 합니다. 하지만 항등 사상 latexmath:[\mathrm{id}_Z] 역시 그러한 사상입니다. 따라서 latexmath:[a \,;\, b = \mathrm{id}_Z]여야 합니다. 마찬가지로 latexmath:[b \,;\, a = \mathrm{id}_{Z'}]임을 알 수 있습니다. 그러므로 latexmath:[a]는 역 사상으로 latexmath:[b]를 갖는 동형사상(isomorphism)입니다. □
+
+[NOTE]
+====
+**"그 극한" 대 "한 극한".** 모든 종대상은 서로 동형일 뿐만 아니라, 임의의 두 종대상 사이에는 **유일한** 동형사상이 존재합니다. 따라서 우리는 "종대상은 유일한 동형사상까지 유일하다(unique up to unique isomorphism)"라고 말합니다. 범주론자에게 이는 "모든 종대상은 같다"고 말하는 것과 거의 다를 바 없습니다. 그래서 우리는 종종 용어를 느슨하게 사용하여 "한(a)" 종대상이라고 말하기보다 **"그(the)"** 종대상이라고 부릅니다. 어떤 종류의 극한이나 여극한에 대해서도 마찬가지입니다. 예를 들어 두 집합의 "한 곱"이라기보다 "그 곱"이라고 말합니다. 우리는 만남과 이음의 정의에서도 비슷한 현상을 보았습니다.
+====
+
+**곱(product).** 곱은 종대상보다 형식화하기가 조금 더 복잡하지만, 실제로는 매우 친숙한 개념입니다.
+
+**정의.** latexmath:[\mathcal{C}]를 범주라 하고 latexmath:[X, Y]를 latexmath:[\mathcal{C}]의 대상이라 하자. latexmath:[X]와 latexmath:[Y]의 **곱(product)**은 대상 latexmath:[X \times Y]와 두 사상 latexmath:[p_X \colon X \times Y \to X], latexmath:[p_Y \colon X \times Y \to Y]의 짝으로, 사상 latexmath:[f \colon C \to X]와 latexmath:[g \colon C \to Y]를 갖춘 모든 대상 latexmath:[C]에 대해 다음 도식이 가환이 되게 하는 유일한 사상 latexmath:[\langle f, g \rangle \colon C \to X \times Y]가 존재하는 것이다.
+
+image::p121_b01.png[곱의 보편 성질 가환 도식,width=45%,align=center]
+
+다음 예제에서 이 정의를 좀 더 구체적으로 이해해 보겠습니다. 그전에 latexmath:[X \times Y]가 latexmath:[X]와 latexmath:[Y]로 가는 사상을 갖춘 대상이라는 점에 주목하세요. 대략 말하면, 이것은 latexmath:[\mathcal{C}] 전체에서 "latexmath:[X]와 latexmath:[Y]로 가는 사상을 갖춘 가장 좋은 대상"과 같습니다. 즉, latexmath:[X]와 latexmath:[Y]로 가는 사상을 갖춘 다른 모든 대상이 그 대상으로 유일하게 사상화됩니다. 이것을 **보편 성질(universal property)**이라 부릅니다. 어떤 보편 성질 때문에 존재하는 유일한 사상은 관례적으로 점선 화살표로 표시합니다.
+
+**예제.** latexmath:[\mathbf{Set}]에서 두 집합 latexmath:[X]와 latexmath:[Y]의 곱은 보통의 데카르트 곱(Cartesian product)
+
+[stem]
+++++
+X \times Y := \{(x, y) \mid x \in X,\; y \in Y\}
+++++
+
+이며, 여기에는 latexmath:[p_X(x, y) := x]와 latexmath:[p_Y(x, y) := y]로 정의되는 두 사영(projection) latexmath:[p_X \colon X \times Y \to X]와 latexmath:[p_Y \colon X \times Y \to Y]가 딸려 있습니다.
+
+함수 latexmath:[f \colon C \to X]와 latexmath:[g \colon C \to Y]를 갖춘 임의의 집합 latexmath:[C]가 주어졌을 때, 요구되는 도식이 가환이 되게 하는 latexmath:[C]에서 latexmath:[X \times Y]로의 유일한 함수는 latexmath:[\langle f, g \rangle(c) := (f(c), g(c))]로 주어집니다.
+
+아래 그림은 집합 latexmath:[\underline{6}]과 latexmath:[\underline{4}]의 곱 latexmath:[\underline{6} \times \underline{4}]를 나타냅니다.
+
+image::p121_b02.png[집합 6과 4의 데카르트 곱과 보편 성질 그림,width=70%,align=center]
+
+**연습문제.** latexmath:[(P, \le)]를 선순서라 하고 latexmath:[x, y \in P]를 두 원소라 하며, latexmath:[\mathcal{P}]를 이에 대응하는 범주라 하자. latexmath:[\mathcal{P}]에서의 곱 latexmath:[x \times y]가 latexmath:[P]에서의 만남 latexmath:[x \wedge y]와 일치함을 보이시오.
+
+**예제.** 두 범주 latexmath:[\mathcal{C}]와 latexmath:[\mathcal{D}]가 주어졌을 때, 이들의 곱 latexmath:[\mathcal{C} \times \mathcal{D}]는 다음과 같이 정의할 수 있습니다. 이 범주의 대상은 latexmath:[c]가 latexmath:[\mathcal{C}]의 대상이고 latexmath:[d]가 latexmath:[\mathcal{D}]의 대상인 순서쌍 latexmath:[(c, d)]입니다. 마찬가지로 사상 latexmath:[(c, d) \to (c', d')]는 latexmath:[f \colon c \to c']가 latexmath:[\mathcal{C}]의 사상이고 latexmath:[g \colon d \to d']가 latexmath:[\mathcal{D}]의 사상인 순서쌍 latexmath:[(f, g)]입니다. 사상의 합성은 순서쌍의 각 성분을 따로 합성하여 정의합니다. 즉, latexmath:[(f, g) \,;\, (f', g') = (f \,;\, f', g \,;\, g')]입니다.
+
+**연습문제.**
+. 곱 범주 latexmath:[\mathcal{C} \times \mathcal{D}]의 항등 사상은 무엇인가?
+. 곱 범주에서의 합성은 왜 결합 법칙을 만족하는가?
+. 곱 범주 latexmath:[\mathbf{1} \times \mathbf{2}]는 무엇인가?
+. latexmath:[P]와 latexmath:[Q]가 선순서이고 latexmath:[\mathcal{P}]와 latexmath:[\mathcal{Q}]가 이에 대응하는 범주일 때, 곱 범주 latexmath:[\mathcal{P} \times \mathcal{Q}]는 무엇인가?
+
+종대상과 곱이라는 이 두 구성은 **극한(limit)**이라는 개념으로 통합됩니다.
+
+==== 극한
+
+이제 조금 추상적인 이야기로 들어가 보겠습니다. 곱의 정의를 생각해 보세요. 이 정의는 어떤 사상의 쌍 latexmath:[X \xleftarrow{f} C \xrightarrow{g} Y]가 주어지더라도 특정 도식이 가환이 되게 하는 유일한 사상 latexmath:[C \to X \times Y]가 존재한다고 말합니다. 이것은 latexmath:[X \times Y]로 가는 유일한 사상이 존재한다는 점에서 종대상의 분위기를 풍기지만, 조금 더 복잡해 보입니다. 두 아이디어는 어떻게 관련되어 있을까요?
+
+사실 곱은 정말로 종대상입니다. 다만 다른 범주에서의 종대상일 뿐입니다. 우리는 이 범주를 latexmath:[\mathbf{Cone}(X, Y)], 즉 **latexmath:[\mathcal{C}]에서 latexmath:[X]와 latexmath:[Y] 위의 뿔들의 범주(category of cones over latexmath:[X] and latexmath:[Y] in latexmath:[\mathcal{C}])**라고 부릅니다. 아래 연습문제에서 latexmath:[X \xleftarrow{p_X} X \times Y \xrightarrow{p_Y} Y]가 latexmath:[\mathbf{Cone}(X, Y)]의 종대상임을 확인하게 될 것입니다.
+
+latexmath:[\mathbf{Cone}(X, Y)]의 대상은 단순히 사상의 쌍 latexmath:[X \xleftarrow{f} C \xrightarrow{g} Y]입니다. latexmath:[\mathbf{Cone}(X, Y)]에서 latexmath:[X \xleftarrow{f} C \xrightarrow{g} Y]로부터 latexmath:[X \xleftarrow{f'} C' \xrightarrow{g'} Y]로 가는 사상은 다음 도식이 가환이 되게 하는 latexmath:[\mathcal{C}]의 사상 latexmath:[a \colon C \to C']입니다.
+
+image::p122_b01.png[뿔의 범주 Cone(X, Y)에서의 사상 가환 도식,width=45%,align=center]
+
+**연습문제.** 곱 latexmath:[X \xleftarrow{p_X} X \times Y \xrightarrow{p_Y} Y]가 latexmath:[\mathbf{Cone}(X, Y)]의 종대상과 정확히 같은 개념임을 확인하시오.
+
+이제 추상적인 정의를 내릴 준비가 되었습니다. 세부 사항이 당장 명확하지 않더라도 걱정하지 마세요. 핵심은 종대상, 최대 원소, 만남, 집합·선순서·범주의 곱, 그리고 그 밖의 많은 친숙한 개념들을 단 하나의 정의 아래에 통합할 수 있다는 점입니다. 사실 이들은 모두 서로 다른 범주에서의 종대상일 뿐입니다.
+
+앞의 정의에서 보았듯이 형식적으로 말해 latexmath:[\mathcal{C}] 안의 도식(diagram)은 그저 함자 latexmath:[D \colon \mathcal{J} \to \mathcal{C}]라는 점을 기억하세요. 여기서 latexmath:[\mathcal{J}]를 도식 latexmath:[D]의 **인덱싱 범주(indexing category)**라 부릅니다.
+
+**정의.** latexmath:[D \colon \mathcal{J} \to \mathcal{C}]를 도식이라 하자. latexmath:[D] 위의 **뿔(cone)** latexmath:[(C, c_\ast)]는 다음으로 구성된다.
+
+. 대상 latexmath:[C \in \mathcal{C}];
+. 각 대상 latexmath:[j \in \mathcal{J}]에 대한 사상 latexmath:[c_j \colon C \to D(j)].
+
+뿔이 되려면 이들은 다음 성질을 만족해야 한다.
+
+* latexmath:[\mathcal{J}]의 각 사상 latexmath:[f \colon j \to k]에 대해 latexmath:[c_k = c_j \,;\, D(f)]이다.
+
+**뿔의 사상(morphism of cones)** latexmath:[(C, c_\ast) \to (C', c'_\ast)]는 모든 latexmath:[j \in \mathcal{J}]에 대해 latexmath:[c_j = a \,;\, c'_j]를 만족하는 latexmath:[\mathcal{C}]의 사상 latexmath:[a \colon C \to C']이다. latexmath:[D] 위의 뿔들과 그 사상들은 하나의 범주 latexmath:[\mathbf{Cone}(D)]를 이룬다.
+
+latexmath:[D]의 **극한(limit)** latexmath:[\lim(D)]는 범주 latexmath:[\mathbf{Cone}(D)]의 종대상이다. 극한이 뿔 latexmath:[\lim(D) = (C, c_\ast)]라고 하자. 우리는 latexmath:[C]를 **극한 대상(limit object)**이라 부르고, 임의의 latexmath:[j \in \mathcal{J}]에 대해 사상 latexmath:[c_j]를 **latexmath:[j]번째 사영 사상(projection map)**이라 부른다.
+
+시각적으로 이해하기 위해, latexmath:[\mathcal{J}]가 다섯 개의 대상과 항등 사상이 아닌 다섯 개의 사상을 가진 다음 그래프 위의 자유 범주(free category)라고 해 봅시다.
+
+image::p123_b01.png[다섯 개의 꼭짓점과 다섯 개의 화살표를 가진 그래프 J,width=50%,align=center]
+
+그러면 범주 latexmath:[\mathcal{C}] 안의 도식 latexmath:[D \colon \mathcal{J} \to \mathcal{C}]는 아래 왼쪽 그림처럼, 그리고 그 위의 뿔은 아래 오른쪽 그림처럼 그릴 수 있습니다.
+
+image::p123_b02.png[범주 C 안의 도식 D와 그 위의 뿔 비교 도식,width=85%,align=center]
+
+여기서 latexmath:[C]에서 출발하는 임의의 두 평행한 경로는 같은 것으로 간주합니다. 이 두 그림 모두 범주 latexmath:[\mathcal{C}] 내부의 대상과 사상들의 모음을 묘사한다는 점에 주의하세요.
+
+**예제.** 종대상은 인덱싱 범주가 빈 범주 latexmath:[\mathcal{J} = \varnothing]일 때의 극한입니다.
+
+**예제.** 곱은 인덱싱 범주가 두 대상 latexmath:[v, w]와 화살표가 없는 범주 latexmath:[\mathcal{J} = \boxed{\overset{v}{\bullet} \quad \overset{w}{\bullet}}]일 때의 극한입니다.
+
+==== Set에서의 유한 극한
+
+이 논의가 latexmath:[\Pi]-연산, 특히 latexmath:[\Pi_!]를 이해하고 싶어서 시작되었다는 점을 기억하세요. 이제 우리는 데이터베이스 인스턴스 latexmath:[I \colon \mathcal{C} \to \mathbf{Set}]가 latexmath:[\mathbf{Set}] 안의 도식이라는 것을 알 수 있습니다. 함자 latexmath:[\Pi_!]는 바로 이 도식의 극한을 취하는 것입니다. 이 소절에서는 그 결과를 기술하는 공식을 제시합니다. 이 공식은 **latexmath:[\mathbf{Set}]의 모든 유한 극한**을 포착합니다.
+
+데이터베이스 이론에서 우리는 유한 그래프와 방정식으로 표현되는 범주 latexmath:[\mathcal{C}]를 다룹니다. 세부 사항을 설명하지는 않겠지만, 극한에 관한 한 그래프 부분만 다루면 충분합니다. 즉, latexmath:[\mathcal{C}] 안의 방정식들은 중요하지 않습니다. 이 절의 나머지 부분과의 일관성을 위해 데이터베이스 스키마(database schema)를 latexmath:[\mathcal{C}] 대신 latexmath:[\mathcal{J}]로 표기하겠습니다.
+
+**정리.** latexmath:[\mathcal{J}]를 유한 그래프 latexmath:[(V, A, s, t)]와 몇 개의 방정식으로 표현되는 범주라 하고, latexmath:[D \colon \mathcal{J} \to \mathbf{Set}]를 집합 값 함자라 하자. latexmath:[V = \{v_1, \ldots, v_n\}]이라 쓰자. 집합
+
+[stem]
+++++
+\lim_{\mathcal{J}} D := \{(d_1, \ldots, d_n) \mid d_i \in D(v_i) \;\; (1 \le i \le n),\; \forall\, a \colon v_i \to v_j \in A,\; D(a)(d_i) = d_j\}
+++++
+
+와 latexmath:[p_i(d_1, \ldots, d_n) := d_i]로 정의되는 사영 사상 latexmath:[p_i \colon (\lim_{\mathcal{J}} D) \to D(v_i)]의 쌍은 latexmath:[D]의 극한이다.
+
+**예제.** latexmath:[J]가 빈 그래프 latexmath:[\boxed{\quad}]이면 latexmath:[n = 0], 즉 꼭짓점이 없습니다. 조건을 공허하게(vacuously) 만족하는 빈 튜플(empty tuple) latexmath:[(\,)]가 정확히 하나 존재하므로, 우리는 극한을 빈 튜플 하나만으로 이루어진 한원소 집합 latexmath:[\{(\,)\}]로 구성했습니다. 따라서 빈 도식의 극한, 즉 latexmath:[\mathbf{Set}]의 종대상은 한원소 집합입니다. 앞선 참고를 떠올려 보세요.
+
+**연습문제.** 앞선 정리의 극한 공식이 곱에 대해서도 잘 작동함을 보이시오. 곱을 극한으로 다룬 앞선 예제를 참고하세요.
+
+**연습문제.** latexmath:[D \colon \mathbf{1} \to \mathbf{Set}]가 함자일 때, latexmath:[D]의 극한은 무엇인가? 앞선 정리로 이를 계산하고, 극한의 정의와 대조하여 답을 확인하시오.
+
+**당김(pullback).** 특히 latexmath:[D \colon \mathcal{J} \to \mathbf{Set}]의 극한이 latexmath:[\mathcal{J}]의 각 사상 latexmath:[a \colon i \to j]에 대해 latexmath:[D(a)(d_i) = d_j]를 만족하는 튜플 latexmath:[(d_1, \ldots, d_n)]을 골라낸다는 조건 덕분에, 우리는 극한을 사용하여 특정 방정식이나 제약 조건을 만족하는 데이터를 선택할 수 있습니다. 바로 이 때문에 질의(query)를 극한의 관점에서 표현할 수 있습니다. 예를 하나 들어 보겠습니다.
+
+**예제.** latexmath:[J]가 **코스팬(cospan)** 그래프 latexmath:[\boxed{\overset{x}{\bullet} \xrightarrow{f} \overset{a}{\bullet} \xleftarrow{g} \overset{y}{\bullet}}]으로 표현된다면, 그 극한은 **당김(pullback)**이라 알려져 있습니다. 도식 latexmath:[X \xrightarrow{f} A \xleftarrow{g} Y]가 주어졌을 때, 당김은 아래 왼쪽 그림의 뿔입니다.
+
+image::p125_b01.png[당김(pullback)의 뿔 도식과 축약 표기,width=70%,align=center]
+
+도식이 가환이라는 사실은 대각선 화살표 latexmath:[c_a]가 어떤 의미에서 불필요하다는 뜻이므로, 일반적으로 당김은 대각선 화살표를 생략하고 뿔의 꼭짓점 이름을 latexmath:[X \times_A Y]로 적으며 위 오른쪽 그림처럼 직각 기호 latexmath:[\lrcorner]를 덧붙여 표기합니다.
+
+latexmath:[\mathbf{Set}]에서 이 정의를 풀어 이해하는 데 도움이 되는 그림을 봅시다. latexmath:[X = \underline{6}], latexmath:[Y = \underline{4}], 그리고 latexmath:[A]를 색깔 집합 latexmath:[\{\mathrm{red}, \mathrm{blue}, \mathrm{black}\}]으로 놓습니다.
+
+image::p125_b02.png[집합 6과 4를 색깔 집합 A 위로 당긴 당김 그림,width=70%,align=center]
+
+함수 latexmath:[f \colon \underline{6} \to A]와 latexmath:[g \colon \underline{4} \to A]는 점들의 색칠로 표현됩니다. 예를 들어 latexmath:[g(2) = g(4) = \mathrm{red}]이고 latexmath:[f(5) = \mathrm{black}]입니다. 당김은 latexmath:[f(i)]와 latexmath:[g(j)]가 같은 색을 갖는 순서쌍 latexmath:[(i, j) \in \underline{6} \times \underline{4}]들을 골라냅니다.
+
+[NOTE]
+====
+앞선 당김 정의 뒤에서 언급했듯이, 이 당김의 정의는 함자를 따라가는 집합 값 함자의 당김(pullback along a functor)과 혼동해서는 안 됩니다. 지금은 우연히 이름이 같은 서로 다른 개념으로 생각하는 것이 가장 좋습니다. 하지만 태고의 수프(primordial ooze)의 힘 덕분에, 함자를 따라가는 당김은 사실 코스팬의 극한으로서의 당김의 특수한 경우입니다. 즉, latexmath:[\mathbf{Cat}] 안에서 어떤 코스팬의 당김으로 이해할 수 있습니다. 하지만 이를 자세히 풀어내려면 원소 범주(category of elements)와 이산 여올올(discrete opfibration) 개념이 필요합니다. 여러분 동네의 친절한 범주론자에게 물어보세요.
+====
+
+==== 여극한에 관한 간략한 메모
+
+상계(upper bound)에 쌍대 개념, 즉 하계(lower bound)가 있듯이 극한(limit)에도 쌍대 개념인 **여극한(colimit)**이 있습니다. 독자 여러분께 이 개념을 소개하기 위해 반대 범주(opposite category)와 반대 함자(opposite functor)를 사용하여 여극한을 간결하게 정의해 보겠습니다. 다만 여기서는 맛보기만 할 뿐이며, 하이퍼그래프 범주(hypergraph category)를 다루는 장에서 여극한을 자세히 탐구하겠습니다.
+
+**연습문제.** 모든 범주 latexmath:[\mathcal{C}]가 반대 범주 latexmath:[\mathcal{C}^{\mathrm{op}}]를 갖는다는 점을 기억하자. latexmath:[F \colon \mathcal{C} \to \mathcal{D}]를 함자라 하자. 그 반대 함자 latexmath:[F^{\mathrm{op}} \colon \mathcal{C}^{\mathrm{op}} \to \mathcal{D}^{\mathrm{op}}]는 어떻게 정의해야 하는가? 즉, latexmath:[F^{\mathrm{op}}]는 대상과 사상에 각각 어떻게 작용해야 하는가?
+
+**정의.** 범주 latexmath:[\mathcal{C}]가 주어졌을 때, latexmath:[\mathcal{C}]에서의 **여뿔(cocone)**은 latexmath:[\mathcal{C}^{\mathrm{op}}]에서의 뿔이다.
+
+도식 latexmath:[D \colon \mathcal{J} \to \mathcal{C}]가 주어졌을 때, 함자 latexmath:[D^{\mathrm{op}} \colon \mathcal{J}^{\mathrm{op}} \to \mathcal{C}^{\mathrm{op}}]의 극한을 취할 수 있다. 이것은 latexmath:[\mathcal{C}^{\mathrm{op}}]에서의 뿔이므로 정의에 따라 latexmath:[\mathcal{C}]에서의 여뿔이다. latexmath:[D]의 **여극한(colimit)**은 바로 이 여뿔이다.
+
+이 정의는 마치 압축 파일과 같습니다. 빠르게 전송할 때는 유용하지만, 성공적으로 압축을 풀기 전까지는 실제로 작업하는 데 전혀 쓸모가 없습니다. 나중에 전기 회로를 다루는 장에서 이 압축을 풀어 보겠습니다.
+
+=== 요약 및 더 읽을거리
+
+이 책에서 가장 긴 장 중 하나를 완주하신 것을 축하드립니다! 분량이 길었던 점 죄송하지만, 이 장은 할 일이 아주 많았습니다. 즉 범주론의 "빅 쓰리"인 범주(category), 함자(functor), 자연 변환(natural transformation)을 소개하고, 수반(adjunction), 극한(limit), 그리고 아주 간략하게 여극한(colimit)까지 다루었습니다.
+
+정말 상당한 양의 내용이지요. 이 모든 주제에 대해 더 알고 싶다면 범주론의 표준 교과서들을 참고할 수 있는데, 그 종류는 매우 많습니다. 오래되었고 중요하며 기념비적이지만(설명해 줄 사제가 필요하다는 평이 있는) 바이블은 Mac Lane(1998)이며, 또 다른 철저한 입문서로는 Borceux(1994)가 있습니다. 논리학적 관점은 Awodey(2010), 컴퓨터 과학적 관점은 Barr & Wells(1990), Pierce(1991), Walters(1992)에서 찾아볼 수 있습니다. 수학을 전공하는 학생이라면 Leinster(2014), Riehl(2017), Grandis(2018)를 읽는 것이 좋을 것이며, 일반 독자는 Spivak(2014)으로 시작할 수 있습니다.
+
+우리는 데이터가 우리 세계 어디에나 존재한다는 이유로 데이터베이스 관점에서 범주를 소개했습니다. 데이터베이스 스키마(database schema), 즉 서로 맞물린 테이블들의 체계는 범주 latexmath:[\mathcal{C}]로 포착할 수 있고, 거기에 데이터를 채워 넣는 일은 함자 latexmath:[\mathcal{C} \to \mathbf{Set}]에 대응합니다. 여기서 latexmath:[\mathbf{Set}]은 집합들의 범주로, 어쩌면 수학자들에게 가장 중요한 범주일 것입니다.
+
+범주론을 이용해 데이터베이스를 모델링한다는 관점은 여러 차례 재발견되었습니다. 최초로 논의된 것은 1990년대 중반쯤 여러 저자에 의해서였던 것으로 보입니다(Islam & Phoa 1994; Cadish & Diskin 1995; Piessens & Steegmans 1995; Tuijn & Gyssens 1996). Bob Rosebrugh와 공동 연구자들은 일련의 논문(Fleming, Gunther & Rosebrugh 2003; Johnson & Rosebrugh 2002; Rosebrugh & Wood 1992 등)에서 이 아이디어를 훨씬 더 발전시켰습니다. 이 저자들의 대부분은 범주보다 표현력이 더 높은 스케치(sketch)에 초점을 맞추는 경향이 있습니다. Spivak은 그보다 훨씬 뒤에 이 아이디어를 다시 재발견했지만, 세 가지 데이터 이동 함자 latexmath:[\Delta, \Sigma, \Pi]를 모두 갖기 위해 스케치 대신 범주에 초점을 맞추었습니다(Spivak 2012; Spivak & Wisnesky 2015 참고). 스키마 안의 흰 노드와 검은 노드를 포함하여 이 장에서 제시한 이야기의 버전은 Java나 Haskell 같은 프로그래밍 언어를 데이터베이스에 붙이는 더 큰 대수적 데이터베이스(algebraic database) 이론의 일부입니다. 기술적인 세부 사항은 Schultz, Spivak, Vasilakopoulou & Wisnesky(2017)에 정리되어 있으며, 데이터베이스 통합 프로젝트에서의 활용 사례는 Schultz & Wisnesky(2015)와 Wisnesky, Spivak, Schultz & Subrahmanian(2015)에서 찾을 수 있습니다.
+
+이 장을 마무리하기 전에 두 가지를 강조하고 싶습니다. 바로 **일관성 조건(coherence condition)**과 **보편 구성(universal construction)**입니다.
+
+**일관성 조건(coherence condition).** 범주, 함자, 자연 변환의 정의에서 우리는 특정 성질(들)을 만족해야 하는 데이터를 가지고 있었습니다. 실제로 범주에서는 합성의 결합 법칙과 항등 법칙, 함자에서는 합성과 항등 사상의 보존, 자연 변환에서는 자연성 조건(naturality condition)이 그것이었습니다. 이러한 조건들은 종종 **일관성 조건(coherence condition)**이라 불립니다. 우리는 다양한 구조들이 헐겁게 따로 놀지 않고 서로 잘 어우러져 일관되게 작동하기를 원하기 때문입니다.
+
+왜 하필 이 특정한 구조들과 일관성 조건들이 "올바른 것들"인지를 이해하는 일은 수학이라기보다 과학에 가깝습니다. 어떤 조합들이 널리 적용 가능하면서도 강하게 합성적(compositional)인 아이디어로 이어지는지를 우리가 경험적으로 관찰하는 것입니다. 즉, 일관성 조건이 나중에 아름다운 수학으로 결실을 맺을 때 우리는 비로소 그것에 만족하게 됩니다.
+
+**보편 구성(universal construction).** 보편 구성은 범주론에서 가장 중요한 주제 중 하나입니다. 대략 말하면, 범주 안에 어떤 특정한 모양을 주고 "가장 좋은 해법을 찾아 줘!"라고 요청합니다. 그러면 범주론이 돌아와서 "왼쪽에서 근사할까요, 오른쪽에서 근사할까요(여극한 아니면 극한)?"라고 되묻습니다. 여러분이 대답하면, 가장 좋은 해법이 존재하거나 존재하지 않거나 둘 중 하나입니다. 만약 존재한다면 그것을 (여)극한이라 부르고, 존재하지 않는다면 "(여)극한이 존재하지 않는다"고 말합니다.
+
+심지어 데이터 이동(data migration)도 이 형태에 들어맞습니다. 우리는 "나의 함자 latexmath:[F \colon \mathcal{C} \to \mathcal{D}]를 써서, 내 latexmath:[\mathcal{C}]-인스턴스에 맞는 가장 가까운 것을 latexmath:[\mathcal{D}]에서 찾아 줘"라고 말합니다. 사실 **칸 확장(Kan extension)**이라 알려진 이 접근법은 다른 모든 것들을 포괄합니다. 범주론의 두 창시자 중 한 명인 Saunders Mac Lane은 자신의 저서(Mac Lane 1998)에 "모든 개념은 칸 확장이다(All concepts are Kan extensions)"라는 절을 두고 있는데, 참 거창한 선언이지요?

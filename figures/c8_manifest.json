@@ -1,0 +1,933 @@
+[
+  {
+    "file": "p271_b01.png",
+    "pdf_page": 271,
+    "w_px": 1011,
+    "h_px": 247,
+    "ctx": "Solution to Exercise 1.4. Here is the join of the two systems:"
+  },
+  {
+    "file": "p271_b02.png",
+    "pdf_page": 271,
+    "w_px": 243,
+    "h_px": 184,
+    "ctx": "Solution to Exercise 1.6. 1. Here is the Hasse diagram for partitions of the two element set {•, ∗}:"
+  },
+  {
+    "file": "p272_b01.png",
+    "pdf_page": 272,
+    "w_px": 957,
+    "h_px": 468,
+    "ctx": "XERCISE SOLUTIONS 2. Here is a picture (using text, rather than circles) for partitions of the set 1, 2, 3, 4:"
+  },
+  {
+    "file": "p273_b01.png",
+    "pdf_page": 273,
+    "w_px": 849,
+    "h_px": 173,
+    "ctx": "is surjective but not injective. 3. The second and third are not functions; the ﬁrst and fourth are functions."
+  },
+  {
+    "file": "p274_b01.png",
+    "pdf_page": 274,
+    "w_px": 1058,
+    "h_px": 146,
+    "ctx": "Solution to Exercise 1.27. Below each partition, we draw a corresponding surjection out of {•, ∗, ◦}:"
+  },
+  {
+    "file": "p274_b02.png",
+    "pdf_page": 274,
+    "w_px": 1028,
+    "h_px": 93,
+    "ctx": "• ∗ ◦ • ∗ ◦ • ∗ ◦ • ∗ ◦ • ∗ ◦"
+  },
+  {
+    "file": "p274_b03.png",
+    "pdf_page": 274,
+    "w_px": 951,
+    "h_px": 228,
+    "ctx": "◦ p3 ◦ ◦ ◦ ◦ Solution to Exercise 1.38."
+  },
+  {
+    "file": "p275_b01.png",
+    "pdf_page": 275,
+    "w_px": 459,
+    "h_px": 295,
+    "ctx": "A.1. SOLUTIONS FOR CHAPTER 1 263 Solution to Exercise 1.46."
+  },
+  {
+    "file": "p275_b02.png",
+    "pdf_page": 275,
+    "w_px": 531,
+    "h_px": 229,
+    "ctx": "ery a, b ∈R either a ≤b or b ≤a. Solution to Exercise 1.51. The Hasse diagrams for P(), P{1}, and P{1, 2} are"
+  },
+  {
+    "file": "p275_b03.png",
+    "pdf_page": 275,
+    "w_px": 1069,
+    "h_px": 491,
+    "ctx": "ly the power set, U(X) \u0003 P(X). Solution to Exercise 1.57. The product preorder and its upper set preorder are:"
+  },
+  {
+    "file": "p276_b01.png",
+    "pdf_page": 276,
+    "w_px": 904,
+    "h_px": 336,
+    "ctx": "ercise 1.63. With X \u0003 {0, 1, 2}, the Hasse diagram for P(X), the preorder 0 ≤· · · ≤3, and the cardinality map"
+  },
+  {
+    "file": "p276_b02.png",
+    "pdf_page": 276,
+    "w_px": 952,
+    "h_px": 260,
+    "ctx": " 0"
+  },
+  {
+    "file": "p276_b03.png",
+    "pdf_page": 276,
+    "w_px": 707,
+    "h_px": 234,
+    "ctx": " always have p′ ∈↑(p′), but if p ≰p′, then p′ < ↑(p), so ↑(p′) ⊈↑(p). 4. The map ↑: Pop →U(P) can be depicted:"
+  },
+  {
+    "file": "p278_b01.png",
+    "pdf_page": 278,
+    "w_px": 441,
+    "h_px": 149,
+    "ctx": " pairs {(p, q) | 1 ≤p ≤3 and 1 ≤q ≤3} we have f (p) ≤q iﬀ p ≤1(q), where f and 1 are the functions shown here:"
+  },
+  {
+    "file": "p278_b02.png",
+    "pdf_page": 278,
+    "w_px": 787,
+    "h_px": 163,
+    "ctx": "lds: f (p) ≰q and p ≰1(q). But that’s ﬁne, we still have f (p) ≤q iﬀ p ≤1(q) in all nine cases, as desired. 2."
+  },
+  {
+    "file": "p278_b03.png",
+    "pdf_page": 278,
+    "w_px": 1011,
+    "h_px": 111,
+    "ctx": "→T the “obvious” function between them; see Example 1.102. Take c1, c2, c3, c4 to be the following partitions:"
+  },
+  {
+    "file": "p279_b01.png",
+    "pdf_page": 279,
+    "w_px": 1015,
+    "h_px": 112,
+    "ctx": "A.1. SOLUTIONS FOR CHAPTER 1 267 Then the induced partitions 1!(c1), 1!(c2), 1!(c3), and 1!(c4) on T are:"
+  },
+  {
+    "file": "p279_b02.png",
+    "pdf_page": 279,
+    "w_px": 878,
+    "h_px": 111,
+    "ctx": "cise 1.105. Here are the partitions on S \u0003 {1, 2, 3, 4} induced via 1∗by the ﬁve partitions on T \u0003 {12, 3, 4}:"
+  },
+  {
+    "file": "p279_b03.png",
+    "pdf_page": 279,
+    "w_px": 577,
+    "h_px": 111,
+    "ctx": "Solution to Exercise 1.106. 1. We choose the following partition c on S and compute its pushforward 1!(c):"
+  },
+  {
+    "file": "p279_b04.png",
+    "pdf_page": 279,
+    "w_px": 161,
+    "h_px": 112,
+    "ctx": "• • • • 2. Let d be the partition as shown, which was chosen to be coarser than 1!(c)."
+  },
+  {
+    "file": "p279_b05.png",
+    "pdf_page": 279,
+    "w_px": 180,
+    "h_px": 111,
+    "ctx": "• 3. Let e be the partition as shown, which was chosen to not be coarser than 1!(c)."
+  },
+  {
+    "file": "p279_b06.png",
+    "pdf_page": 279,
+    "w_px": 532,
+    "h_px": 112,
+    "ctx": "• • 4. Here are 1∗(d) and 1∗(e):"
+  },
+  {
+    "file": "p280_b01.png",
+    "pdf_page": 280,
+    "w_px": 670,
+    "h_px": 275,
+    "ctx": "d. Solution to Exercise 1.114. We want to show that in the following picture, 1 is really right adjoint to f :"
+  },
+  {
+    "file": "p280_b02.png",
+    "pdf_page": 280,
+    "w_px": 627,
+    "h_px": 473,
+    "ctx": "9 to 4. There are twelve tiny things to check: for each p ∈P and q ∈Q, we need to see that f (p) ≤q iﬀp ≤1(q)."
+  },
+  {
+    "file": "p280_b03.png",
+    "pdf_page": 280,
+    "w_px": 346,
+    "h_px": 290,
+    "ctx": " 4 yes yes yes! Solution to Exercise 1.118. Consider the function shown below, which “projects straight down”:"
+  },
+  {
+    "file": "p281_b01.png",
+    "pdf_page": 281,
+    "w_px": 1022,
+    "h_px": 383,
+    "ctx": " tuples (a, b) by ab for space reasons. So the relation {(1, 1), (1, 2), (2, 1)} will be denoted {11, 12, 21}."
+  },
+  {
+    "file": "p282_b01.png",
+    "pdf_page": 282,
+    "w_px": 803,
+    "h_px": 189,
+    "ctx": "Solution to Exercise 2.33. This proposal is not monotonic: we have 1|1 and 1|2, but (1 + 1) ∤(1 + 2)."
+  },
+  {
+    "file": "p284_b01.png",
+    "pdf_page": 284,
+    "w_px": 744,
+    "h_px": 255,
+    "ctx": "istances are not allowed between points. You might thus call the latter a ﬁnite-distance Lawvere metric space."
+  },
+  {
+    "file": "p284_b02.png",
+    "pdf_page": 284,
+    "w_px": 736,
+    "h_px": 224,
+    "ctx": "C D 11 9 6 0 Solution to Exercise 2.60."
+  },
+  {
+    "file": "p285_b01.png",
+    "pdf_page": 285,
+    "w_px": 792,
+    "h_px": 295,
+    "ctx": "A.2. SOLUTIONS FOR CHAPTER 2 273"
+  },
+  {
+    "file": "p285_b02.png",
+    "pdf_page": 285,
+    "w_px": 600,
+    "h_px": 193,
+    "ctx": "• C • D {foot, car} 2. The corresponding M-category, call it X, has hom-objects:"
+  },
+  {
+    "file": "p285_b03.png",
+    "pdf_page": 285,
+    "w_px": 759,
+    "h_px": 226,
+    "ctx": "we ensure that X(x, y) ∩X(y, z) ⊆X(x, z) for all x, y, z. 3. The person’s interpretation looks right to us."
+  },
+  {
+    "file": "p285_b04.png",
+    "pdf_page": 285,
+    "w_px": 668,
+    "h_px": 181,
+    "ctx": "• B • C 6 10 2. The matrix M with (x, y)th entry equal to the maximum, taken over all paths p from x to y, of"
+  },
+  {
+    "file": "p285_b05.png",
+    "pdf_page": 285,
+    "w_px": 773,
+    "h_px": 127,
+    "ctx": "to z. (It is ‘at least’ this much because there may be some other, better route that does not pass through y.)"
+  },
+  {
+    "file": "p286_b01.png",
+    "pdf_page": 286,
+    "w_px": 637,
+    "h_px": 75,
+    "ctx": "be equal to u. 2. Let X be the Lawvere metric space with two objects A and B, such that d(A, B) \u0003 d(B, A) \u0003 5."
+  },
+  {
+    "file": "p287_b01.png",
+    "pdf_page": 287,
+    "w_px": 709,
+    "h_px": 147,
+    "ctx": "ercise 2.84. We need to ﬁnd the hom-element. This is given by implication. That is, deﬁne the function x ⇒y by"
+  },
+  {
+    "file": "p289_b01.png",
+    "pdf_page": 289,
+    "w_px": 551,
+    "h_px": 282,
+    "ctx": " does not make sense (i.e. when the target of the ﬁrst morphism does not agree with the source of the second)."
+  },
+  {
+    "file": "p289_b02.png",
+    "pdf_page": 289,
+    "w_px": 396,
+    "h_px": 104,
+    "ctx": "iangle numbers,’ so we could guess that the number of morphisms in n, the free category on the following graph"
+  },
+  {
+    "file": "p290_b01.png",
+    "pdf_page": 290,
+    "w_px": 709,
+    "h_px": 261,
+    "ctx": "ating a path of length m with a path of length n results in a path of length m + n. Solution to Exercise 3.16."
+  },
+  {
+    "file": "p290_b02.png",
+    "pdf_page": 290,
+    "w_px": 274,
+    "h_px": 177,
+    "ctx": "# i. Solution to Exercise 3.19. There are four morphisms in D, shown below, namely z, s, s # s, and s # s # s:"
+  },
+  {
+    "file": "p290_b03.png",
+    "pdf_page": 290,
+    "w_px": 1022,
+    "h_px": 240,
+    "ctx": "s # s # s \u0003 s # s Solution to Exercise 3.21. The equations that make the graphs into preorders are shown below"
+  },
+  {
+    "file": "p291_b01.png",
+    "pdf_page": 291,
+    "w_px": 1046,
+    "h_px": 283,
+    "ctx": "ase the length of p (or q) must be 0. Solution to Exercise 3.37. The other three functors 2 →3 are shown here:"
+  },
+  {
+    "file": "p292_b01.png",
+    "pdf_page": 292,
+    "w_px": 615,
+    "h_px": 181,
+    "ctx": "\u0003 S as desired. Solution to Exercise 3.48. We are asked what sort of data “makes sense” for the schemas below?"
+  },
+  {
+    "file": "p292_b02.png",
+    "pdf_page": 292,
+    "w_px": 704,
+    "h_px": 132,
+    "ctx": ") →D(z), such that applying that function twice is the identity. This sort of function is called an involution"
+  },
+  {
+    "file": "p293_b01.png",
+    "pdf_page": 293,
+    "w_px": 366,
+    "h_px": 156,
+    "ctx": "nner squares of the following diagram commute because α and β are natural; hence the outer rectangle does too:"
+  },
+  {
+    "file": "p293_b02.png",
+    "pdf_page": 293,
+    "w_px": 241,
+    "h_px": 160,
+    "ctx": " a functor F : C →D has as its c-component the morphism (idF)c B idF(c) in D, for any c. The naturality square"
+  },
+  {
+    "file": "p293_b03.png",
+    "pdf_page": 293,
+    "w_px": 1039,
+    "h_px": 118,
+    "ctx": "reorder—considered as a category—is that it has at most one morphism between any two objects. Thus αc \u0003 βc, as"
+  },
+  {
+    "file": "p294_b01.png",
+    "pdf_page": 294,
+    "w_px": 601,
+    "h_px": 239,
+    "ctx": "Solution to Exercise 3.62. We need to write down the following"
+  },
+  {
+    "file": "p294_b02.png",
+    "pdf_page": 294,
+    "w_px": 845,
+    "h_px": 228,
+    "ctx": "string ◦ FName DName as a Gr-instance, as in Eq. (3.61). The answer is as follows:"
+  },
+  {
+    "file": "p294_b03.png",
+    "pdf_page": 294,
+    "w_px": 924,
+    "h_px": 131,
+    "ctx": "Solution to Exercise 3.64."
+  },
+  {
+    "file": "p294_b04.png",
+    "pdf_page": 294,
+    "w_px": 759,
+    "h_px": 287,
+    "ctx": "tex(3) \u0003 5. 2. We roughly copy the tables and then draw the lines (shown in black; ignore the dashed lines for"
+  },
+  {
+    "file": "p294_b05.png",
+    "pdf_page": 294,
+    "w_px": 670,
+    "h_px": 324,
+    "ctx": "ng at a end at 5? Solution to Exercise 3.67. We just need to write out the composite of the following functors"
+  },
+  {
+    "file": "p295_b01.png",
+    "pdf_page": 295,
+    "w_px": 1060,
+    "h_px": 313,
+    "ctx": ". SOLUTIONS FOR CHAPTER 3 283 in the form of a database, and then draw the graph. The results are given below."
+  },
+  {
+    "file": "p295_b02.png",
+    "pdf_page": 295,
+    "w_px": 735,
+    "h_px": 262,
+    "ctx": " 1. Solution to Exercise 3.78. We want to draw the graph corresponding to the instance I : G →Set shown below:"
+  },
+  {
+    "file": "p295_b03.png",
+    "pdf_page": 295,
+    "w_px": 573,
+    "h_px": 172,
+    "ctx": "oug Em_5 Doug Sue Em_6 Bob Bob Grace Pat Sue Here it is, with names and emails shortened (e.g. B=Bob, 3=Em_3):"
+  },
+  {
+    "file": "p296_b01.png",
+    "pdf_page": 296,
+    "w_px": 384,
+    "h_px": 78,
+    "ctx": "ere is a unique morphism Z′ →Z in Cone(X, Y). This is exactly the deﬁnition of Z being terminal in Cone(X, Y)."
+  },
+  {
+    "file": "p298_b01.png",
+    "pdf_page": 298,
+    "w_px": 1039,
+    "h_px": 357,
+    "ctx": "s for Chapter 4. Solution to Exercise 4.4. 1. The Hasse diagram for Xop × Y is shown here (ignore the colors):"
+  },
+  {
+    "file": "p298_b02.png",
+    "pdf_page": 298,
+    "w_px": 815,
+    "h_px": 224,
+    "ctx": "he deﬁnition of Bool-profunctor and that of feasibility relation line up perfectly! Solution to Exercise 4.12."
+  },
+  {
+    "file": "p299_b01.png",
+    "pdf_page": 299,
+    "w_px": 679,
+    "h_px": 224,
+    "ctx": "A.4. SOLUTIONS FOR CHAPTER 4 Solution to Exercise 4.15."
+  },
+  {
+    "file": "p299_b02.png",
+    "pdf_page": 299,
+    "w_px": 724,
+    "h_px": 213,
+    "ctx": "through the bridges from D to y and y to r, so in this case (Φ # Ψ)(−, −) \u0003 X(−, D) + 9 + Z(r, −). This gives:"
+  },
+  {
+    "file": "p300_b01.png",
+    "pdf_page": 300,
+    "w_px": 912,
+    "h_px": 289,
+    "ctx": "se 4.26. We choose the Cost-category X from Eq. (2.56). The unit profunctor UX on X is described by the bridge"
+  },
+  {
+    "file": "p301_b01.png",
+    "pdf_page": 301,
+    "w_px": 543,
+    "h_px": 255,
+    "ctx": "id. Solution to Exercise 4.44. The Hasse diagram for the collage of the given profunctor is quite simply this:"
+  },
+  {
+    "file": "p302_b01.png",
+    "pdf_page": 302,
+    "w_px": 432,
+    "h_px": 254,
+    "ctx": " of the unit corelation  →3 ⊔3, where we have drawn the empty set with an empty dotted rectangle on the left:"
+  },
+  {
+    "file": "p303_b01.png",
+    "pdf_page": 303,
+    "w_px": 432,
+    "h_px": 276,
+    "ctx": "A.4. SOLUTIONS FOR CHAPTER 4 291 2. Here is a picture of the counit corelation 3 ⊔3 →:"
+  },
+  {
+    "file": "p303_b02.png",
+    "pdf_page": 303,
+    "w_px": 870,
+    "h_px": 383,
+    "ctx": "3. Here is a picture of the snake equation on the left of Eq. (4.59)."
+  },
+  {
+    "file": "p303_b03.png",
+    "pdf_page": 303,
+    "w_px": 1100,
+    "h_px": 92,
+    "ctx": " if y1 can be obtained given x1 AND y2 can be obtained given x2, then (y1, y2) can be obtained given (x1, x2)."
+  },
+  {
+    "file": "p303_b04.png",
+    "pdf_page": 303,
+    "w_px": 805,
+    "h_px": 104,
+    "ctx": "unctor, we have (α−1 # α)(x, z) \u0003 Ü (y,1)∈X×1 α(x, (y, 1)) ⊗α−1((y, 1), z) \u0003 Ü y∈X X(x, y) ⊗X(y, z) \u0003 X(x, z)."
+  },
+  {
+    "file": "p305_b01.png",
+    "pdf_page": 305,
+    "w_px": 633,
+    "h_px": 166,
+    "ctx": "r Chapter 5. Solution to Exercise 5.5. 1. Below we draw a morphism f : 3 →2 and a morphism 1 : 2 →4 in FinSet:"
+  },
+  {
+    "file": "p305_b02.png",
+    "pdf_page": 305,
+    "w_px": 760,
+    "h_px": 196,
+    "ctx": "• • 2 • • • • 4 f 1"
+  },
+  {
+    "file": "p305_b03.png",
+    "pdf_page": 305,
+    "w_px": 886,
+    "h_px": 166,
+    "ctx": " 1 ≤i ≤m. 4. The identity idm : m →m is given by idm(i) \u0003 i for all 1 ≤i ≤m. Here is a picture of id2 and id8:"
+  },
+  {
+    "file": "p305_b04.png",
+    "pdf_page": 305,
+    "w_px": 444,
+    "h_px": 166,
+    "ctx": "• • 2 • • • • • • • • 8 5. Here is a picture of the symmetry σ3,5 : 8 →8:"
+  },
+  {
+    "file": "p306_b01.png",
+    "pdf_page": 306,
+    "w_px": 618,
+    "h_px": 65,
+    "ctx": "+ n and |i −j| \u0003 n. 4. Composition of an equivalence relation ∼on m + n and an equivalence relation Û∼on n + p"
+  },
+  {
+    "file": "p306_b02.png",
+    "pdf_page": 306,
+    "w_px": 910,
+    "h_px": 172,
+    "ctx": "r boxes, and adding a new outer box. For example, suppose we want to compose the following in the order shown:"
+  },
+  {
+    "file": "p307_b01.png",
+    "pdf_page": 307,
+    "w_px": 941,
+    "h_px": 178,
+    "ctx": "A.5. SOLUTIONS FOR CHAPTER 5 295"
+  },
+  {
+    "file": "p307_b02.png",
+    "pdf_page": 307,
+    "w_px": 635,
+    "h_px": 221,
+    "ctx": "raphs. For this problem, we just stack the left-hand picture on top of itself to obtain the righthand picture:"
+  },
+  {
+    "file": "p309_b01.png",
+    "pdf_page": 309,
+    "w_px": 831,
+    "h_px": 168,
+    "ctx": "is a picture of ( f + id1 + id1) # (σ + id1) # (id1 + h) # σ # 1, in the free prop on generators G \u0003 { f : 1 →"
+  },
+  {
+    "file": "p309_b02.png",
+    "pdf_page": 309,
+    "w_px": 513,
+    "h_px": 169,
+    "ctx": "not equal. Solution to Exercise 5.43. Semantically, if we apply the ﬂow graph below to the input signal (x, y)"
+  },
+  {
+    "file": "p310_b01.png",
+    "pdf_page": 310,
+    "w_px": 567,
+    "h_px": 100,
+    "ctx": "Solution to Exercise 5.55. 1. The signal ﬂow graph on the left represents the matrix on the right:"
+  },
+  {
+    "file": "p310_b02.png",
+    "pdf_page": 310,
+    "w_px": 814,
+    "h_px": 129,
+    "ctx": "\u0010 1 1 1 \u0011 2. The signal ﬂow graph on the left represents the matrix on the right:"
+  },
+  {
+    "file": "p310_b03.png",
+    "pdf_page": 310,
+    "w_px": 736,
+    "h_px": 163,
+    "ctx": "3. They are equal. Solution to Exercise 5.58."
+  },
+  {
+    "file": "p310_b04.png",
+    "pdf_page": 310,
+    "w_px": 910,
+    "h_px": 254,
+    "ctx": "©­­ « 2 ª®® ¬ 2 2. \u00120 0 0 0 \u0013 ∼"
+  },
+  {
+    "file": "p311_b01.png",
+    "pdf_page": 311,
+    "w_px": 748,
+    "h_px": 178,
+    "ctx": "ution to Exercise 5.62. 1. The matrices in Exercise 5.58 may also be drawn as the following signal ﬂow graphs:"
+  },
+  {
+    "file": "p311_b02.png",
+    "pdf_page": 311,
+    "w_px": 912,
+    "h_px": 225,
+    "ctx": "©­­ « 2 ª®® ¬ b) \u00120 0 0 0 \u0013 ∼ 0"
+  },
+  {
+    "file": "p311_b03.png",
+    "pdf_page": 311,
+    "w_px": 955,
+    "h_px": 188,
+    "ctx": "fs that the representations we chose in our solution to Exercise 5.58 agree with those chosen in Part 1 above."
+  },
+  {
+    "file": "p311_b04.png",
+    "pdf_page": 311,
+    "w_px": 952,
+    "h_px": 476,
+    "ctx": "1 2 b) 0 \u0003 \u0003"
+  },
+  {
+    "file": "p311_b05.png",
+    "pdf_page": 311,
+    "w_px": 1038,
+    "h_px": 201,
+    "ctx": "6 6 Solution to Exercise 5.63."
+  },
+  {
+    "file": "p312_b01.png",
+    "pdf_page": 312,
+    "w_px": 128,
+    "h_px": 88,
+    "ctx": "zero natural numbers is always nonzero. 2. Replacing each of the 3s with 0 allows us to rewrite the diagram to"
+  },
+  {
+    "file": "p312_b02.png",
+    "pdf_page": 312,
+    "w_px": 902,
+    "h_px": 152,
+    "ctx": "upper left of each diagram below, the result in the lower right is the same regardless of which path you take:"
+  },
+  {
+    "file": "p312_b03.png",
+    "pdf_page": 312,
+    "w_px": 896,
+    "h_px": 153,
+    "ctx": "b ∗c µ (a, 1) a µ a ∗b and this is true for (R, ∗, 1). 2. The same reasoning works for (R, +, 0), shown below:"
+  },
+  {
+    "file": "p315_b01.png",
+    "pdf_page": 315,
+    "w_px": 987,
+    "h_px": 81,
+    "ctx": "A.6. SOLUTIONS FOR CHAPTER 6 A.6 Solutions for Chapter 6."
+  },
+  {
+    "file": "p316_b01.png",
+    "pdf_page": 316,
+    "w_px": 691,
+    "h_px": 261,
+    "ctx": "e equation [ f , 1]#h \u0003 [ f #h, 1#h] follows from the universal property of the coproduct. Indeed, the diagram"
+  },
+  {
+    "file": "p316_b02.png",
+    "pdf_page": 316,
+    "w_px": 263,
+    "h_px": 163,
+    "ctx": " we must have [ f , 1] # h \u0003 [ f # h, 1 # h]. 4. Similarly, to show [ιA, ιB] \u0003 idA+B, observe that the diagram"
+  },
+  {
+    "file": "p317_b01.png",
+    "pdf_page": 317,
+    "w_px": 485,
+    "h_px": 235,
+    "ctx": "e complicated version of the argument in Exercise 6.17 3. It follows from the fact the diagram below commutes:"
+  },
+  {
+    "file": "p318_b01.png",
+    "pdf_page": 318,
+    "w_px": 817,
+    "h_px": 460,
+    "ctx": "cise 6.26. The pushout is the set 4, as depicted in the top right in the diagram below, equipped also with the"
+  },
+  {
+    "file": "p318_b02.png",
+    "pdf_page": 318,
+    "w_px": 225,
+    "h_px": 185,
+    "ctx": "f we denote elements of 5 as {1, . . . , 5} and those of 3 as {1′, 2′, 3′}, we can redraw the functions f , 1:"
+  },
+  {
+    "file": "p318_b03.png",
+    "pdf_page": 318,
+    "w_px": 608,
+    "h_px": 159,
+    "ctx": " and y : Y →T. 3. Suppose X + Y exists. By the universal property of , given any pair of arrows x : X →T and"
+  },
+  {
+    "file": "p318_b04.png",
+    "pdf_page": 318,
+    "w_px": 907,
+    "h_px": 230,
+    "ctx": " 6.35. We have to check that the colimit of the diagram shown left really is given by taking three pushouts as"
+  },
+  {
+    "file": "p319_b01.png",
+    "pdf_page": 319,
+    "w_px": 236,
+    "h_px": 198,
+    "ctx": "and Z, has the required universal property. So suppose given an object T with two commuting diagrams as shown:"
+  },
+  {
+    "file": "p319_b02.png",
+    "pdf_page": 319,
+    "w_px": 729,
+    "h_px": 451,
+    "ctx": " such that x \u0003 f (n) and y \u0003 1(n). This is exactly the description of Example 6.25. Solution to Exercise 6.48."
+  },
+  {
+    "file": "p320_b01.png",
+    "pdf_page": 320,
+    "w_px": 1070,
+    "h_px": 208,
+    "ctx": "unction depictions above, and the wiring depictions below. Note that we depict the empty set with blank space."
+  },
+  {
+    "file": "p320_b02.png",
+    "pdf_page": 320,
+    "w_px": 228,
+    "h_px": 145,
+    "ctx": "id −→X [id,id] ←−−−−−X + X [id,id] −−−−−→X id ←−X is the identity. This comes down to checking that the square"
+  },
+  {
+    "file": "p320_b03.png",
+    "pdf_page": 320,
+    "w_px": 677,
+    "h_px": 158,
+    "ctx": "X X id is a pushout square. It is trivial to see that the square commutes. Suppose now that we have maps"
+  },
+  {
+    "file": "p320_b04.png",
+    "pdf_page": 320,
+    "w_px": 255,
+    "h_px": 202,
+    "ctx": "e, we have f \u0003 ι1 # [id, id] # f \u0003 ι1 # [id, id] # 1 \u0003 1. This means that f : X →T is the unique map such that"
+  },
+  {
+    "file": "p320_b05.png",
+    "pdf_page": 320,
+    "w_px": 715,
+    "h_px": 115,
+    "ctx": "commutes, and so (A.2) is a pushout square. Solution to Exercise 6.67."
+  },
+  {
+    "file": "p321_b01.png",
+    "pdf_page": 321,
+    "w_px": 425,
+    "h_px": 158,
+    "ctx": "e (V, A, s, t, ℓ) where V \u0003 {ul, ur, dl, dr}, A \u0003 {r1, r2, r3, c1, i1}, and s, t, and ℓare deﬁned by the table"
+  },
+  {
+    "file": "p321_b02.png",
+    "pdf_page": 321,
+    "w_px": 502,
+    "h_px": 65,
+    "ctx": "Solution to Exercise 6.82. The circuit ψ2,2(b, s) is the disjoint union of the two labelled graphs b and s:"
+  },
+  {
+    "file": "p322_b01.png",
+    "pdf_page": 322,
+    "w_px": 573,
+    "h_px": 176,
+    "ctx": "it C′ B (V′, A′, s′, t′, ℓ′), where V′ \u0003 {l, r, d}, A′ \u0003 {r1′, r2′}, and the functions are given by the tables"
+  },
+  {
+    "file": "p322_b02.png",
+    "pdf_page": 322,
+    "w_px": 571,
+    "h_px": 157,
+    "ctx": "1) \u0003 r and k(2) \u0003 m. The new circuit is given by (V,′′ A + A′, s,′′ t,′′ ℓ′′) where the functions are given by"
+  },
+  {
+    "file": "p322_b03.png",
+    "pdf_page": 322,
+    "w_px": 943,
+    "h_px": 365,
+    "ctx": "ℓ′′(−) 1Ω 2Ω 1Ω 3F 1H 5Ω 8Ω This is exactly what is depicted in Eq. (6.74). Solution to Exercise 6.88."
+  },
+  {
+    "file": "p322_b04.png",
+    "pdf_page": 322,
+    "w_px": 786,
+    "h_px": 334,
+    "ctx": "\u0003  and composing the result of ϵ gives"
+  },
+  {
+    "file": "p322_b05.png",
+    "pdf_page": 322,
+    "w_px": 831,
+    "h_px": 189,
+    "ctx": "Solution to Exercise 6.96. 1. The cospan shown left corresponds to the wiring diagram shown right:"
+  },
+  {
+    "file": "p323_b01.png",
+    "pdf_page": 323,
+    "w_px": 839,
+    "h_px": 219,
+    "ctx": "is exactly what the cospan says to do. 2. The cospan shown left corresponds to the wiring diagram shown right:"
+  },
+  {
+    "file": "p323_b02.png",
+    "pdf_page": 323,
+    "w_px": 924,
+    "h_px": 221,
+    "ctx": "outer circle’s ports 3. The composite 1 ◦1 f has arity (2, 2, 2, 2; 0); there is a depiction on the left:"
+  },
+  {
+    "file": "p324_b01.png",
+    "pdf_page": 324,
+    "w_px": 270,
+    "h_px": 153,
+    "ctx": ". Solution to Exercise 7.4. In the commutative diagram below, suppose the (B, C, B′, C′) square is a pullback:"
+  },
+  {
+    "file": "p324_b02.png",
+    "pdf_page": 324,
+    "w_px": 315,
+    "h_px": 206,
+    "ctx": " pullback. Suppose ﬁrst that (A, B, A′, B′) is a pullback, and take any (X, p, q) as in the following diagram:"
+  },
+  {
+    "file": "p324_b03.png",
+    "pdf_page": 324,
+    "w_px": 790,
+    "h_px": 206,
+    "ctx": "rty of the (B, C, B′, C′) pullback, we get a unique dotted arrow r making the left-hand diagram below commute:"
+  },
+  {
+    "file": "p324_b04.png",
+    "pdf_page": 324,
+    "w_px": 315,
+    "h_px": 199,
+    "ctx": "1 \u0003 r # 1 \u0003 p. To see uniqueness, suppose given another morphisms r0 such that r0 # f # 1 \u0003 p and r0 # h1 \u0003 q:"
+  },
+  {
+    "file": "p324_b05.png",
+    "pdf_page": 324,
+    "w_px": 315,
+    "h_px": 205,
+    "ctx": "(A, C, A′, C′) and (B, C, B′, C′) are pullbacks and suppose given a commutative diagram of the following form:"
+  },
+  {
+    "file": "p325_b01.png",
+    "pdf_page": 325,
+    "w_px": 315,
+    "h_px": 196,
+    "ctx": ", C, A′, C′) pullback, there is a unique morphism r′: X →A such that r′ # f # 1 \u0003 p and r0 # h1 \u0003 q, as shown:"
+  },
+  {
+    "file": "p325_b02.png",
+    "pdf_page": 325,
+    "w_px": 219,
+    "h_px": 196,
+    "ctx": " # f then 11 \u0003 12. Indeed, this comes directly from the universal property of the pullback from Deﬁnition 7.5,"
+  },
+  {
+    "file": "p325_b03.png",
+    "pdf_page": 325,
+    "w_px": 155,
+    "h_px": 152,
+    "ctx": "12(x) as desired. Solution to Exercise 7.7. 1. Suppose we have a pullback as shown, where i is an isomorphism:"
+  },
+  {
+    "file": "p325_b04.png",
+    "pdf_page": 325,
+    "w_px": 132,
+    "h_px": 152,
+    "ctx": "part of the universal property, (i′ # j′) \u0003 idA′. 2. We need to show that the following diagram is a pullback:"
+  },
+  {
+    "file": "p326_b01.png",
+    "pdf_page": 326,
+    "w_px": 747,
+    "h_px": 242,
+    "ctx": "Solution to Exercise 7.8. Consider the diagram shown left, in which all three squares are pullbacks:"
+  },
+  {
+    "file": "p326_b02.png",
+    "pdf_page": 326,
+    "w_px": 377,
+    "h_px": 149,
+    "ctx": "left-hand face is also a pullback. Solution to Exercise 7.9. The following is an epi-mono factorization of f :"
+  },
+  {
+    "file": "p326_b03.png",
+    "pdf_page": 326,
+    "w_px": 452,
+    "h_px": 278,
+    "ctx": "osed preorder that is missing some joins—takes some ingenuity, but it can be done. Here’s one we came up with:"
+  },
+  {
+    "file": "p327_b01.png",
+    "pdf_page": 327,
+    "w_px": 783,
+    "h_px": 223,
+    "ctx": "s “what is A?” The answer is {false} ⊆B. Solution to Exercise 7.20. 1. Here is the truth table for P \u0003 (P ∧Q):"
+  },
+  {
+    "file": "p328_b01.png",
+    "pdf_page": 328,
+    "w_px": 332,
+    "h_px": 302,
+    "ctx": "et of dots and some arrows between them, each labeled by an open set U ⊆Op. It might look something like this:"
+  },
+  {
+    "file": "p329_b01.png",
+    "pdf_page": 329,
+    "w_px": 818,
+    "h_px": 364,
+    "ctx": " take their meet. But we can go along any path, so we take the join over all paths. Solution to Exercise 7.38."
+  },
+  {
+    "file": "p329_b02.png",
+    "pdf_page": 329,
+    "w_px": 561,
+    "h_px": 329,
+    "ctx": " of f over d is . 4. A function f ′: X →Y for which every ﬁber has either one or two elements is shown below."
+  },
+  {
+    "file": "p329_b03.png",
+    "pdf_page": 329,
+    "w_px": 966,
+    "h_px": 299,
+    "ctx": "Solution to Exercise 7.40. Refer to Eq. (A.4). 1. Here is a drawing of all six sections over V1 \u0003 {a, b, c}:"
+  },
+  {
+    "file": "p330_b01.png",
+    "pdf_page": 330,
+    "w_px": 909,
+    "h_px": 128,
+    "ctx": "s the top row (six-element set) and bottom row (two-element set) below, and the restriction map is also shown:"
+  },
+  {
+    "file": "p330_b02.png",
+    "pdf_page": 330,
+    "w_px": 1047,
+    "h_px": 434,
+    "ctx": "se do not agree on the overlap. 2. No, there’s no section 1 ∈Sec f (U1 ∪U2) for which 1 U1 \u0003 11 and 1 U2 \u0003 12."
+  },
+  {
+    "file": "p331_b01.png",
+    "pdf_page": 331,
+    "w_px": 903,
+    "h_px": 212,
+    "ctx": "tor; the above check is enough. Solution to Exercise 7.55. We need a graph homomorphism of the following form:"
+  }
+]
