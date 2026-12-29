@@ -1,0 +1,191 @@
+[bibliography]
+== 참고문헌
+
+원서의 참고문헌 전체를 수록했습니다. 검색과 식별을 위해 저자명과 문헌 제목은 원문 표기를 유지합니다. 대괄호 안의 인용 키는 원서의 키이며, 본문의 저자·연도 표기와 함께 사용할 수 있습니다.
+
+* [Ada17] Elie M. Adam. “Systems, Generativity and Interactional Effects”. Available online: http://www.mit.edu/~eadam/eadam_PhDThesis.pdf. PhD thesis. Massachusetts Institute of Technology, July 2017.
+
+* [AGV71] Michael Artin, Alexander Grothendieck, and Jean-Louis Verdier. Theorie de Topos et Cohomologie Etale des Schemas I, II, III. Vol. 269, 270, 305. Lecture Notes in Mathematics. Springer, 1971.
+
+* [AJ94] Samson Abramsky and Achim Jung. “Domain theory”. In: Handbook of logic in computer science. Oxford University Press. 1994.
+
+* [AS05] Aaron D. Ames and Shankar Sastry. “Characterization of Zeno behavior in hybrid systems using homological methods”. In: American Control Conference, 2005. Proceedings of the 2005. IEEE. 2005, pp. 1160–1165.
+
+* [AV93] Samson Abramsky and Steven Vickers. “Quantales, observational logic and process semantics”. In: Mathematical Structures in Computer Science 3.2 (1993), pp. 161–227.
+
+* [Awo10] Steve Awodey. Category theory. Second. Vol. 52. Oxford Logic Guides. Oxford University Press, Oxford, 2010, pp. xvi+311.
+
+* [BD98] John C Baez and James Dolan. Categorification. 1998. eprint: math/9802029.
+
+* [BE15] John C. Baez and Jason Erbele. “Categories in control”. In: Theory and Applications of Categories 30 (2015), Paper No. 24, 836–881.
+
+* [BF15] John C. Baez and Brendan Fong. “A compositional framework for passive linear networks”. In: (2015). url: https://arxiv.org/abs/1504.05625.
+
+* [BFP16] John C. Baez, Brendan Fong, and Blake S Pollard. “A compositional framework for Markov processes”. In: Journal of Mathematical Physics 57.3 (2016).
+
+* [BH08] Philip A Bernstein and Laura M Haas. “Information integration in the enterprise”. In: Communications of the ACM 51.9 (2008), pp. 72–79.
+
+* [Bor94] Francis Borceux. Handbook of categorical algebra 1. Vol. 50. Encyclopedia of Mathematics and its Applications. Basic category theory. Cambridge University Press, Cambridge, 1994.
+
+* [BP17] John C Baez and Blake S Pollard. “A compositional framework for reaction networks”. In: Reviews in Mathematical Physics 29.09 (2017).
+
+* [Bro61] Ronnie Brown. “Some problems of algebraic topology: a study of function spaces, function complexes, and FD-complexes”. PhD thesis. University of Oxford, 1961.
+
+* [BS17] Filippo Bonchi and Fabio Sobociński Pawełand Zanasi. “The calculus of signal flow diagrams I: Linear relations on streams”. In: Information and Computation 252 (2017), pp. 2–29.
+
+* [BSZ14] Filippo Bonchi, Paweł Sobociński, and Fabio Zanasi. “A categorical semantics of signal flow graphs”. In: International Conference on Concurrency Theory. 2014, pp. 435–450.
+
+* [BSZ15] Filippo Bonchi, Pawel Sobocinski, and Fabio Zanasi. “Full abstraction for signal flow graphs”. In: ACM SIGPLAN Notices. Vol. 50. 1. ACM. 2015, pp. 515–526.
+
+* [BW90] Michael Barr and Charles Wells. Category theory for computing science. Vol. 49. Prentice Hall New York, 1990.
+
+* [Car91] Aurelio Carboni. “Matrices, relations, and group representations”. In: Journal of Algebra 136.2 (1991), pp. 497–529. url: http://www.sciencedirect. com/science/article/pii/002186939190057F.
+
+* [CD95] Boris Cadish and Zinovy Diskin. “Algebraic graph-based approach to management of multibase systems, I: Schema integration via sketches and equations”. In: proceedings of Next Generation of Information Technologies and Systems, NGITS. Vol. 95. 1995.
+
+* [Cen15] Andrea Censi. A mathematical theory of co-design. 2015. eprint: arXiv:1512. 08055.
+
+* [Cen17] Andrea Censi. “Uncertainty in Monotone Co-Design Problems”. In: IEEE Robotics and Automation Letters (Feb. 2017). url: https://arxiv.org/abs/ 1609.03103.
+
+* [CFS16] Bob Coecke, Tobias Fritz, and Robert W. Spekkens. “A mathematical theory of resources”. In: Information and Computation 250 (2016), pp. 59–86.
+
+* [CK17] Bob Coecke and Aleks Kissinger. Picturing quantum processes. Cambridge University Press, 2017.
+
+* [CP10] Bob Coecke and Eric Oliver Paquette. “Categories for the practising physicist”. In: New Structures for Physics. Springer, 2010, pp. 173–286.
+
+* [CW87] A. Carboni and R.F.C. Walters. “Cartesian bicategories I”. In: Journal of Pure and Applied Algebra49.1(1987),pp. 11–32. url: http://www.sciencedirect. com/science/article/pii/0022404987901216.
+
+* [CY96] Louis Crane and David N Yetter. Examples of categorification. 1996. eprint: q-alg/9607028.
+
+* [FGR03] Michael Fleming, Ryan Gunther, and Robert Rosebrugh. “A database of categories”. In: Journal of Symbolic Computation 35 (2003), Paper No. 2, 127– 135.
+
+* [Fon15] Brendan Fong. “Decorated cospans”. In: Theory and Applications of Categories 30.33 (2015), pp. 1096–1120.
+
+* [Fon16] Brendan Fong. “The Algebra of Open and Interconnected Systems”. PhD thesis. University of Oxford, 2016.
+
+* [Fon18] Brendan Fong. “Decorated corelations”. In: Theory and Applications of Categories 33.22 (2018), pp. 608–643.
+
+* [Fra67] John B. Fraleigh. A first course in abstract algebra. Addison-Wesley Publishing Co., Reading, Mass.-London-Don Mills, Ont., 1967, pp. xvi+447.
+
+* [Fri17] Tobias Fritz. “Resource convertibility and ordered commutative monoids”. In: Mathematical Structures in Computer Science 27.6 (2017), pp. 850–938.
+
+* [FS18a] Brendan Fong and Maru Sarazola. A recipe for black box functors. 2018.
+
+* [FS18b] Brendan Fong and David I Spivak. Hypergraph Categories. 2018. eprint: arXiv:1806.08304.
+
+* [FSR16] Brendan Fong, Paweł Sobociński, and Paolo Rapisarda. “A categorical approach to open and interconnected dynamical systems”. In: Proceedings of the 31st Annual ACM/IEEE Symposium on Logic in Computer Science. ACM. 2016, pp. 495–504.
+
+* [Gie+03] G. Gierz, K. H. Hofmann, K. Keimel, J. D. Lawson, M. Mislove, and D. S. Scott. Continuous lattices and domains. Vol. 93. Encyclopedia of Mathematics and its Applications. Cambridge University Press, Cambridge, 2003, pp. xxxvi+591.
+
+* [Gla13] K Glazek. A Guide to the Literature on Semirings and their Applications in Mathematics and Information Sciences: With Complete Bibliography. Springer Science & Business Media, 2013.
+
+* [Gra18] Marco Grandis. Category Theory and Applications. World Scientific, 2018.
+
+* [HMP98] Claudio Hermida, Michael Makkai, and John Power. “Higher-dimensional multigraphs”. In: Thirteenth Annual IEEE Symposium on Logic in Computer Science (Indianapolis, IN, 1998). IEEE Computer Soc., Los Alamitos, CA, 1998, pp. 199–206.
+
+* [HTP03] Esfandiar Haghverdi, Paulo Tabuada, and George Pappas. “Bisimulation relations for dynamical and control systems”. In: Electronic Notes in Theoretical Computer Science 69 (2003), pp. 120–136.
+
+* [IP94] Amitavo Islam and WesleyPhoa. “Categoricalmodelsofrelationaldatabases I: Fibrational formulation, schema integration”. In: International Symposium on Theoretical Aspects of Computer Software. Springer. 1994, pp. 618–641.
+
+* [Jac99] Bart Jacobs. Categorical logic and type theory. Vol. 141. Studies in Logic and the Foundations of Mathematics. North-Holland Publishing Co., Amsterdam, 1999, pp. xviii+760.
+
+* [JNW96] André Joyal, Mogens Nielsen, and Glynn Winskel. “Bisimulation from open maps”. In: Information and Computation 127.2 (1996), pp. 164–185.
+
+* [Joh02] Peter T. Johnstone. Sketches of an elephant: a topos theory compendium. Vol. 43. Oxford Logic Guides. New York: The Clarendon Press Oxford University Press, 2002, pp. xxii+468+71.
+
+* [Joh77] P. T. Johnstone. Topos theory. London Mathematical Society Monographs, Vol. 10. Academic Press [Harcourt Brace Jovanovich, Publishers], London- New York, 1977, pp. xxiii+367.
+
+* [JR02] Michael Johnson and Robert Rosebrugh. “Sketch Data Models, Relational Schema and Data Specifications”. In: Electronic Notes in Theoretical Computer Science 61 (2002). CATS’02, Computing, pp. 51–63.
+
+* [JS93] André Joyal and Ross Street. “Braided tensor categories”. In: Advances in Mathematics 102.1 (1993), pp. 20–78.
+
+* [JSV96] André Joyal, Ross Street,and DominicVerity. “Traced monoidalcategories”. In: Mathematical Proceedings of the Cambridge Philosophical Society 119 (1996), Paper No. 3, 447–468.
+
+* [Kel05] G. M. Kelly. “Basic concepts of enriched category theory”. In: Reprints in Theory and Applications of Categories (2005), Paper No. 10. url: http: //www.tac.mta.ca/tac/reprints/articles/10/tr10abs.html.
+
+* [Law04] F William Lawvere. “Functorial Semantics of Algebraic Theories and Some Algebraic Problems in the context of Functorial Semantics of Algebraic Theories”. In: Reprints in Theory and Applications of Categories 5 (2004), pp. 1– 121.
+
+* [Law73] F William Lawvere. “Metric spaces, generalized logic, and closed categories”. In: Rendiconti del seminario matématico e fisico di Milano 43.1 (1973), pp. 135–166.
+
+* [Law86] Bill Lawvere. “State categories and response functors”. 1986.
+
+* [Lei04] Tom Leinster. Higher operads, higher categories. London Mathematical Society Lecture Note Series 298. Cambridge University Press, Cambridge, 2004.
+
+* [Lei14] Tom Leinster. Basic category theory. Vol. 143. Cambridge University Press, 2014.
+
+* [LS88] J. Lambek and P. J. Scott. Introduction to higher order categorical logic. Vol. 7. Cambridge Studies in Advanced Mathematics. Reprint of the 1986 original. Cambridge University Press, Cambridge, 1988, pp. x+293.
+
+* [Mac98] Saunders Mac Lane. Categories for the working mathematician. 2nd ed. Graduate Texts in Mathematics 5. New York: Springer-Verlag, 1998.
+
+* [May72] J Peter May. The geometry of iterated loop spaces, volume 271 of Lecture Notes in Mathematics. 1972.
+
+* [McL90] Colin McLarty. “The uses and abuses of the history of topos theory”. In: The British Journal for the Philosophy of Science 41.3 (1990), pp. 351–375.
+
+* [McL92] Colin McLarty. Elementary categories, elementary toposes. Clarendon Press, 1992.
+
+* [MM92] Saunders MacLane and Ieke Moerdijk. Sheaves in Geometry and Logic: A First Introduction to Topos Theory. Springer, 1992.
+
+* [nLa18] Contributors To nLab. Symmetric monoidal category. 2018. url: https:// ncatlab.org/nlab/revision/symmetric+monoidal+category/30.
+
+* [NNH99] Flemming Nielson, Hanne R. Nielson, and Chris Hankin. Principles of Program Analysis. Secaucus, NJ, USA: Springer-Verlag New York, Inc., 1999.
+
+* [Pie91] Benjamin C. Pierce. Basic Category Theory for Computer Scientists. MIT Press, 1991.
+
+* [PS95] Frank Piessens and Eric Steegmans. “Categorical data specifications”. In: Theory and Applications of Categories 1.8 (1995), pp. 156–173.
+
+* [Rie17] Emily Riehl. Category theory in context. Courier Dover Publications, 2017.
+
+* [Ros90] Kimmo I Rosenthal. Quantales and their applications. Vol. 234. Longman Scientific and Technical, 1990.
+
+* [RS13] Dylan Rupel and David I. Spivak. The operad of temporal wiring diagrams: formalizing a graphical language for discrete-time processes. 2013. eprint: arXiv: 1307.6894.
+
+* [RW92] Robert Rosebrugh and R. J. Wood. “Relational Databases and Indexed Categories”. In: Canadian Mathematical Society Conference Procedings. International Summer Category Theory Meeting. (June 23–30, 1991). Ed. by R. A. G. Seely. Vol. 13. American Mathematical Society, 1992, pp. 391–407.
+
+* [S+15] Eswaran Subrahmanian, Christopher Lee, Helen Granger, et al. “Managing and supporting product life cycle through engineering change management for a complex product”. In: Research in Engineering Design 26.3 (2015), pp. 189–217.
+
+* [Sch+17] Patrick Schultz, David I. Spivak, Christina Vasilakopoulou, and Ryan Wisnesky. “Algebraic Databases”. In: Theory and Applications of Categories 32 (2017), Paper No. 16, 547–619.
+
+* [Sel10] Peter Selinger. “A survey of graphical languages for monoidal categories”. In: New structures for physics. Springer, 2010, pp. 289–355.
+
+* [Shu08] Michael Shulman. “Framed bicategories and monoidal fibrations”. In: Theory and Applications of Categories 20 (2008), Paper No. 18, 650–738.
+
+* [Shu10] Michael Shulman. Constructing symmetric monoidal bicategories. 2010. eprint: arXiv:1004.0993.
+
+* [Sob] Graphical Linear Algebra. url: https://graphicallinearalgebra.net/ (visited on 03/11/2018).
+
+* [Spi+16] David I. Spivak, Magdalen R. C. Dobson, Sapna Kumari, and Lawrence Wu. Pixel Arrays: A fast and elementary method for solving nonlinear systems. 2016. eprint: arXiv:1609.00061.
+
+* [Spi12] David I. Spivak. “Functorial data migration”. In: Information and Computation 217 (2012), pp. 31–51.
+
+* [Spi13] David I. Spivak. The operad of wiring diagrams: formalizing a graphical language for databases, recursion, and plug-and-play circuits. 2013. eprint: arXiv:1305. 0297.
+
+* [Spi14a] David I Spivak. Category theory for the sciences. MIT Press, 2014.
+
+* [Spi14b] David I. Spivak. “Database queries and constraints via lifting problems”. In: Mathematical Structures in Computer Science 24.6 (2014), e240602, 55. url: http://dx.doi.org/10.1017/S0960129513000479.
+
+* [SS18] Patrick Schultz and David I. Spivak. Temporal Type Theory: A topos-theoretic approach to systems and behavior. Springer, Berkhäuser, To appear, 2018.
+
+* [SSV18] Alberto Speranzon, David I. Spivak, and Srivatsan Varadarajan. Abstraction, Composition and Contracts: A Sheaf Theoretic Approach. 2018. eprint: arXiv: 1802.03080.
+
+* [SVS16] David I. Spivak, Christina Vasilakopoulou, and Patrick Schultz. Dynamical Systems and Sheaves. 2016. eprint: arXiv:1609.08086.
+
+* [SW15a] Patrick Schultz and Ryan Wisnesky. Algebraic Data Integration. 2015. eprint: arXiv:1503.03571.
+
+* [SW15b] David I. Spivak and Ryan Wisnesky. “Relational Foundations for Functorial Data Migration”. In: Proceedings of the 15th Symposium on Database Programming Languages. DBPL. Pittsburgh, PA: ACM, 2015, pp. 21–28.
+
+* [TG96] Chris Tuijn and Marc Gyssens. “CGOOD, a categorical graph-oriented object data model”. In: Theoretical Computer Science 160.1-2 (1996), pp. 217–239.
+
+* [Vig03] Sebastiano Vigna. A Guided Tour in the Topos of Graphs. 2003. eprint: arXiv: math/0306394.
+
+* [VSL15] Dmitry Vagner, David I. Spivak, and Eugene Lerman. “Algebras of open dynamical systems on the operad of wiring diagrams”. In: Theory and Applications of Categories 30 (2015), Paper No. 51, 1793–1822.
+
+* [Wal92] R. F. C. Walters. Categories and Computer Science. Cambridge University Press, 1992.
+
+* [Wik18] Contributors To Wikipedia. Symmetric monoidal category — Wikipedia, The Free Encyclopedia. [Online; accessed 22-February-2018]. 2018. url: https: / / en . wikipedia . org / wiki / Symmetric _ monoidal _ category.
+
+* [Wil07] Jan C Willems. “The behavioral approach to open and interconnected systems”. In: IEEE Control Systems 27.6 (2007), pp. 46–99.
+
+* [Wis+15] Ryan Wisnesky, David I. Spivak, Patrick Schultz, and Eswaran Subrahmanian. Functorial Data Migration: From Theory to Practice. Report G2015-1701. National Institute of Standards and Technology, 2015. arXiv: 1502.05947v2.
+
+* [Zan15] Fabio Zanasi. “Interacting Hopf Algebras- the Theory of Linear Systems”. Theses. Ecole normale supérieure de lyon - ENS LYON, Oct. 2015. url: https://tel.archives-ouvertes.fr/tel-01218015.
+

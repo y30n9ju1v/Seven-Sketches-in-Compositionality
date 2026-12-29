@@ -32,7 +32,7 @@ image::p052_b02.png[파이 준비와 굽기 과정을 결합한 배선도,width=
 
 앞에서 말했듯이, 이 장의 첫 번째 목표는 모노이달 선순서와 그에 대응하는 배선도를 기존 레시피로부터 새로운 레시피를 만드는 형식 언어로 사용하는 것입니다. 두 번째 목표는 다양한 모노이달 선순서 latexmath:[\mathcal{V}]에 대한 latexmath:[\mathcal{V}]-범주(latexmath:[\mathcal{V}]-category)라는 개념을 논의하는 것입니다.
 
-latexmath:[\mathcal{V}]-범주는 대상(object)들의 집합으로, 지도의 점들로 생각할 수 있으며, 여기서 latexmath:[\mathcal{V}]는 점 latexmath:[a]에서 점 latexmath:[b]로 가는 질문에 어떤 식으로든 "구조를 부여합니다". 우리가 가장 관심을 가질 모노이달 선순서 latexmath:[\mathcal{V}]의 예제는 latexmath:[\mathbb{B}]와 latexmath:[\mathbf{Cost}]입니다. 대략적으로 말해, latexmath:[\mathbb{B}]-범주는 점 latexmath:[a]에서 점 latexmath:[b]로 갈 수 있는가 하는 질문에 latexmath:[\mathrm{true}] / latexmath:[\mathrm{false}]라는 답이 주어지는 점들의 집합입니다. latexmath:[\mathbf{Cost}]-범주는 latexmath:[a]에서 latexmath:[b]로 가는 질문에 비용을 나타내는 값 latexmath:[d \in [0, \infty\]]이 답으로 주어지는 점들의 집합입니다.
+latexmath:[\mathcal{V}]-범주는 대상(object)들의 집합으로, 지도의 점들로 생각할 수 있으며, 여기서 latexmath:[\mathcal{V}]는 점 latexmath:[a]에서 점 latexmath:[b]로 가는 질문에 어떤 식으로든 "구조를 부여합니다". 우리가 가장 관심을 가질 모노이달 선순서 latexmath:[\mathcal{V}]의 예제는 latexmath:[\mathbb{B}]와 latexmath:[\mathbf{Cost}]입니다. 대략적으로 말해, latexmath:[\mathbb{B}]-범주는 점 latexmath:[a]에서 점 latexmath:[b]로 갈 수 있는가 하는 질문에 latexmath:[\mathrm{true}] / latexmath:[\mathrm{false}]라는 답이 주어지는 점들의 집합입니다. latexmath:[\mathbf{Cost}]-범주는 latexmath:[a]에서 latexmath:[b]로 가는 질문에 비용을 나타내는 값 latexmath:[d \in \lbrack 0, \infty\rbrack ]이 답으로 주어지는 점들의 집합입니다.
 
 이 이야기는 모노이달 선순서보다 더 일반적인 상황에서도 성립합니다. 실제로 협업 설계를 다루는 장에서는 모노이달 선순서를 일반화하는 개념인 모노이달 범주(monoidal category)를 논의하고, 이에 맞춰 latexmath:[\mathcal{V}]-범주의 정의도 일반화할 것입니다. 이 더 일반적인 설정에서 latexmath:[\mathcal{V}]-범주는 위에서 던진 세 번째 질문에도 답할 수 있는데, 즉 두 점 사이를 이동하는 **방법**을 기술할 수 있습니다. 예를 들어 latexmath:[\mathbf{Set}]-범주는 점 latexmath:[a]에서 점 latexmath:[b]로 가는 질문에 대한 답의 집합(그 원소를 방법이라 부를 수 있음)이 주어지는 점들의 집합입니다.
 
@@ -48,7 +48,7 @@ latexmath:[\mathcal{V}]-범주는 대상(object)들의 집합으로, 지도의 �
 
 대칭 모노이달 선순서의 형식적인 정의부터 시작하겠습니다.
 
-**정의 2.1.** 선순서 latexmath:[(X, \leq)] 위의 **대칭 모노이달 구조(symmetric monoidal structure)**는 다음 두 구성 요소로 이루어집니다.
+**정의 2.2.** 선순서 latexmath:[(X, \leq)] 위의 **대칭 모노이달 구조(symmetric monoidal structure)**는 다음 두 구성 요소로 이루어집니다.
 
 . **모노이달 단위원(monoidal unit)**이라 불리는 원소 latexmath:[I \in X], 그리고
 . **모노이달 곱(monoidal product)**이라 불리는 함수 latexmath:[\otimes \colon X \times X \to X].
@@ -62,22 +62,23 @@ latexmath:[\mathcal{V}]-범주는 대상(object)들의 집합으로, 지도의 �
 
 이 조건들을 각각 **단조성(monotonicity)**, **단위성(unitality)**, **결합성(associativity)**, **대칭성(symmetry)**이라고 부릅니다. 대칭 모노이달 구조가 갖추어진 선순서 latexmath:[(X, \leq, I, \otimes)]를 **대칭 모노이달 선순서(symmetric monoidal preorder)**라고 부릅니다.
 
-누구나 집합 latexmath:[X], latexmath:[X] 위의 순서 latexmath:[\leq], latexmath:[X]의 원소 latexmath:[I], 그리고 latexmath:[X] 위의 이항 연산 latexmath:[\otimes]을 제안하고, latexmath:[(X, \leq, I, \otimes)]가 대칭 모노이달 선순서인지 물을 수 있습니다. 그리고 정의 2.1의 규칙 (a), (b), (c), (d)를 만족하기만 하면 실제로 대칭 모노이달 선순서가 됩니다.
+누구나 집합 latexmath:[X], latexmath:[X] 위의 순서 latexmath:[\leq], latexmath:[X]의 원소 latexmath:[I], 그리고 latexmath:[X] 위의 이항 연산 latexmath:[\otimes]을 제안하고, latexmath:[(X, \leq, I, \otimes)]가 대칭 모노이달 선순서인지 물을 수 있습니다. 그리고 정의 2.2의 규칙 (a), (b), (c), (d)를 만족하기만 하면 실제로 대칭 모노이달 선순서가 됩니다.
 
 [NOTE]
 ====
-정의 2.1 전체에서 latexmath:[=]를 latexmath:[\cong]로 바꾸는 것이 유용한 경우가 많습니다. 그 결과 얻어지는 것도 훌륭한 개념이며, **약한 모노이달 구조(weak monoidal structure)**라고 부릅니다. 우리가 등호를 선택한 이유는 등식이 더 단순해 보여서 처음 읽는 독자들에게 도움이 되기를 바랐기 때문입니다.
+정의 2.2 전체에서 latexmath:[=]를 latexmath:[\cong]로 바꾸는 것이 유용한 경우가 많습니다. 그 결과 얻어지는 것도 훌륭한 개념이며, **약한 모노이달 구조(weak monoidal structure)**라고 부릅니다. 우리가 등호를 선택한 이유는 등식이 더 단순해 보여서 처음 읽는 독자들에게 도움이 되기를 바랐기 때문입니다.
 ====
 
 모노이달 단위원과 모노이달 곱의 표기법은 달라질 수 있습니다. 지금까지 살펴보았거나 앞으로 볼 모노이달 단위원으로는 latexmath:[I](정의에서 사용한 것), latexmath:[0], latexmath:[1], latexmath:[\mathrm{true}], latexmath:[\mathrm{false}], latexmath:[\{*\}] 등이 있습니다. 모노이달 곱으로는 latexmath:[\otimes](정의에서 사용한 것), latexmath:[+], latexmath:[*], latexmath:[\wedge], latexmath:[\vee], latexmath:[\times] 등이 있습니다. 주어진 상황에서 **선호되는 표기법**은 우리가 하려는 일을 가장 잘 기억하도록 도와주는 표기법이며, latexmath:[I]와 latexmath:[\otimes]라는 이름은 단지 기본값일 뿐입니다.
 
-**예제 2.2.** 실수 집합 latexmath:[\mathbb{R}] 위에는 잘 알려진 선순서 구조 latexmath:[\leq]가 있습니다(예: latexmath:[-5 \leq \sqrt{2}]). 모노이달 단위원으로 latexmath:[0]을, 모노이달 곱으로 latexmath:[+ \colon \mathbb{R} \times \mathbb{R} \to \mathbb{R}]을 제안해 봅시다. latexmath:[(\mathbb{R}, \leq, 0, +)]는 정의 2.1의 조건들을 만족할까요?
+**예제 2.4.** 실수 집합 latexmath:[\mathbb{R}] 위에는 잘 알려진 선순서 구조 latexmath:[\leq]가 있습니다(예: latexmath:[-5 \leq \sqrt{2}]). 모노이달 단위원으로 latexmath:[0]을, 모노이달 곱으로 latexmath:[+ \colon \mathbb{R} \times \mathbb{R} \to \mathbb{R}]을 제안해 봅시다. latexmath:[(\mathbb{R}, \leq, 0, +)]는 정의 2.1의 조건들을 만족할까요?
 
 latexmath:[x_1 \leq y_1]이고 latexmath:[x_2 \leq y_2]이면 latexmath:[x_1 + x_2 \leq y_1 + y_2]가 성립합니다. 또한 latexmath:[0 + x = x]와 latexmath:[x + 0 = x], latexmath:[(x + y) + z = x + (y + z)], 그리고 latexmath:[x + y = y + x]도 모두 성립합니다. 따라서 latexmath:[(\mathbb{R}, \leq, 0, +)]는 대칭 모노이달 선순서의 조건을 만족합니다.
 
-**연습문제 2.3.** 예제 2.2의 선순서 latexmath:[(\mathbb{R}, \leq)]를 다시 생각해 봅시다. 누군가 모노이달 단위원으로 latexmath:[1]을, 모노이달 곱으로 latexmath:[*](보통의 곱셈)를 제안합니다. 그런데 지나가던 전문가가 "그건 안 될 겁니다"라고 말합니다. 왜 안 되는지 알아내거나, 전문가가 틀렸음을 증명하세요!
+[[exercise-2-5]]
+**연습문제 2.5.** 예제 2.2의 선순서 latexmath:[(\mathbb{R}, \leq)]를 다시 생각해 봅시다. 누군가 모노이달 단위원으로 latexmath:[1]을, 모노이달 곱으로 latexmath:[*](보통의 곱셈)를 제안합니다. 그런데 지나가던 전문가가 "그건 안 될 겁니다"라고 말합니다. 왜 안 되는지 알아내거나, 전문가가 틀렸음을 증명하세요!
 
-**예제 2.4.** **모노이드(monoid)**는 집합 latexmath:[M], **모노이드 곱셈(monoid multiplication)**이라 불리는 함수 latexmath:[* \colon M \times M \to M], 그리고 **모노이드 단위원(monoid unit)**이라 불리는 원소 latexmath:[e \in M]으로 구성되며, 중위 표기법을 사용하여 latexmath:[*(m, n)]을 latexmath:[m * n]으로 쓸 때 다음 등식들
+**예제 2.6.** **모노이드(monoid)**는 집합 latexmath:[M], **모노이드 곱셈(monoid multiplication)**이라 불리는 함수 latexmath:[* \colon M \times M \to M], 그리고 **모노이드 단위원(monoid unit)**이라 불리는 원소 latexmath:[e \in M]으로 구성되며, 중위 표기법을 사용하여 latexmath:[*(m, n)]을 latexmath:[m * n]으로 쓸 때 다음 등식들
 
 [stem]
 ++++
@@ -88,13 +89,14 @@ m * e = m, \qquad e * m = m, \qquad (m * n) * p = m * (n * p)
 
 모든 집합 latexmath:[S]는 이산 선순서(discrete preorder) latexmath:[\mathbf{Disc}_S]를 결정합니다(여기서 latexmath:[m \leq n]인 것은 latexmath:[m = n]일 때뿐입니다). 그리고 latexmath:[(M, e, *)]가 가환 모노이드이면 latexmath:[(\mathbf{Disc}_M, =, e, *)]가 대칭 모노이달 선순서가 된다는 것을 쉽게 확인할 수 있습니다.
 
-**연습문제 2.5.** 방금 latexmath:[(M, *, e)]가 가환 모노이드이면 latexmath:[(\mathbf{Disc}_M, =, *, e)]가 대칭 모노이달 선순서가 된다는 것을 쉽게 확인할 수 있다고 말했습니다. 우리가 사실을 말한 것일까요?
+[[exercise-2-8]]
+**연습문제 2.8.** 방금 latexmath:[(M, *, e)]가 가환 모노이드이면 latexmath:[(\mathbf{Disc}_M, =, *, e)]가 대칭 모노이달 선순서가 된다는 것을 쉽게 확인할 수 있다고 말했습니다. 우리가 사실을 말한 것일까요?
 
-**예제 2.6.** 다음은 "스탠다드 포커" 게임을 아는 사람들을 위한 반례(non-example)입니다. latexmath:[H]를 모든 포커 패(hand)의 집합이라고 하자. 여기서 패란 표준 52장 카드 덱에서 다섯 장을 선택한 것입니다. 순서로는 포커에서 latexmath:[h']가 latexmath:[h]를 이기거나 같으면 latexmath:[h \leq h']라고 정합니다.
+**예제 2.9.** 다음은 "스탠다드 포커" 게임을 아는 사람들을 위한 반례(non-example)입니다. latexmath:[H]를 모든 포커 패(hand)의 집합이라고 하자. 여기서 패란 표준 52장 카드 덱에서 다섯 장을 선택한 것입니다. 순서로는 포커에서 latexmath:[h']가 latexmath:[h]를 이기거나 같으면 latexmath:[h \leq h']라고 정합니다.
 
 latexmath:[h_1 \otimes h_2]를 "latexmath:[h_1]과 latexmath:[h_2]에 있는 열 장의 카드로 만들 수 있는 가장 좋은 패"로 배정하여 모노이달 곱 latexmath:[\otimes \colon H \times H \to H]를 제안해 볼 수 있습니다. 어떤 카드가 latexmath:[h_1]과 latexmath:[h_2] 모두에 들어 있다면, 중복된 카드는 그냥 버립니다. 예를 들어 latexmath:[\{2\heartsuit, 3\heartsuit, 4\heartsuit, 6\spadesuit, 7\spadesuit\} \otimes \{2\heartsuit, 5\heartsuit, 6\heartsuit, 6\spadesuit, 7\spadesuit\} = \{2\heartsuit, 3\heartsuit, 4\heartsuit, 5\heartsuit, 6\heartsuit\}]인데, 뒤쪽 패가 앞의 두 패로 만들 수 있는 가장 좋은 패이기 때문입니다.
 
-이 모노이달 구조 제안은 정의 2.1의 조건 (a)를 만족하지 못합니다. latexmath:[h_1 \leq i_1]이고 latexmath:[h_2 \leq i_2]이지만 latexmath:[h_1 \otimes h_2 \leq i_1 \otimes i_2]는 성립하지 **않는** 경우가 생길 수 있기 때문입니다. 예를 들어 다음 경우를 생각해 봅시다.
+이 모노이달 구조 제안은 정의 2.2의 조건 (a)를 만족하지 못합니다. latexmath:[h_1 \leq i_1]이고 latexmath:[h_2 \leq i_2]이지만 latexmath:[h_1 \otimes h_2 \leq i_1 \otimes i_2]는 성립하지 **않는** 경우가 생길 수 있기 때문입니다. 예를 들어 다음 경우를 생각해 봅시다.
 
 [stem]
 ++++
@@ -135,7 +137,7 @@ image::p056_b02.png[다양한 범주론적 구조에 대응하는 배선도 스�
 
 답은 모노이달 선순서 latexmath:[(X, \leq, I, \otimes)]에 원소(latexmath:[x \in X]), 관계(latexmath:[\leq]), 그리고 결합(추이성과 latexmath:[\otimes] 사용)의 개념이 있듯이, 배선도에도 같은 개념들이 있기 때문입니다. 선은 원소를 나타내고, 상자는 관계를 나타내며, 배선도 자체는 관계들이 어떻게 결합될 수 있는지를 보여줍니다. 우리는 상자와 선을 **아이콘(icon)**이라고 부릅니다. 이 장과 책 전체에서 몇 가지 아이콘을 더 만나게 될 것입니다.
 
-이 연결 관계를 조금 더 엄밀하게 살펴보기 위해, 정의 2.1에서처럼 모노이달 선순서 latexmath:[(X, \leq, I, \otimes)]로 시작해 봅시다. 배선도에는 왼쪽과 오른쪽에 선들이 있습니다. 각 원소 latexmath:[x \in X]는 선의 라벨이 될 수 있습니다. 두 대상 latexmath:[x, y]가 주어졌을 때, 우리는 하나에는 latexmath:[x], 다른 하나에는 latexmath:[y]가 표시된 두 개의 선을 병렬로 그릴 수도 있고, 아니면 latexmath:[x \otimes y]가 표시된 하나의 선을 그릴 수도 있습니다.
+이 연결 관계를 조금 더 엄밀하게 살펴보기 위해, 정의 2.2에서처럼 모노이달 선순서 latexmath:[(X, \leq, I, \otimes)]로 시작해 봅시다. 배선도에는 왼쪽과 오른쪽에 선들이 있습니다. 각 원소 latexmath:[x \in X]는 선의 라벨이 될 수 있습니다. 두 대상 latexmath:[x, y]가 주어졌을 때, 우리는 하나에는 latexmath:[x], 다른 하나에는 latexmath:[y]가 표시된 두 개의 선을 병렬로 그릴 수도 있고, 아니면 latexmath:[x \otimes y]가 표시된 하나의 선을 그릴 수도 있습니다.
 
 우리는 병렬로 놓인 선들을 그 라벨들의 모노이달 곱을 나타내는 것으로 간주하므로, 두 경우 모두 원소 latexmath:[x \otimes y]를 나타내는 것으로 봅니다. 또한 latexmath:[I]가 표시된 선이나 선이 아예 없는 것(빈 공간)도 모두 모노이달 단위원 latexmath:[I]를 나타낸다는 점에 유의하세요. 이를 생각하는 또 다른 방법은 단위원이 빈 모노이달 곱(empty monoidal product)이라는 것입니다.
 
@@ -143,9 +145,9 @@ image::p056_b02.png[다양한 범주론적 구조에 대응하는 배선도 스�
 
 image::p057_b01.png[단일 입출력 상자와 다중 입출력 상자의 유효성,width=70%,align=center]
 
-두 번째 상자의 유효성은 부등식 latexmath:[x_1 \otimes x_2 \leq y_1 \otimes y_2 \otimes y_3]에 해당합니다. 정의 2.1의 성질들로 넘어가기 전에, 지금까지 논의한 내용의 예제를 잠시 살펴봅시다.
+두 번째 상자의 유효성은 부등식 latexmath:[x_1 \otimes x_2 \leq y_1 \otimes y_2 \otimes y_3]에 해당합니다. 정의 2.2의 성질들로 넘어가기 전에, 지금까지 논의한 내용의 예제를 잠시 살펴봅시다.
 
-**예제 2.7.** 예제 2.2의 대칭 모노이달 선순서 latexmath:[(\mathbb{R}, \leq, 0, +)]를 떠올려 봅시다. 이에 대한 배선도는 실수로 라벨링된 선들을 허용합니다. 선을 병렬로 그리는 것은 라벨들을 더하는 것에 해당하며, latexmath:[0]으로 라벨링된 선은 선이 전혀 없는 것과 동등합니다.
+**예제 2.14.** 예제 2.2의 대칭 모노이달 선순서 latexmath:[(\mathbb{R}, \leq, 0, +)]를 떠올려 봅시다. 이에 대한 배선도는 실수로 라벨링된 선들을 허용합니다. 선을 병렬로 그리는 것은 라벨들을 더하는 것에 해당하며, latexmath:[0]으로 라벨링된 선은 선이 전혀 없는 것과 동등합니다.
 
 image::p057_b02.png[실수 모노이달 선순서에서 병렬 선과 0 라벨 선의 동등성,width=70%,align=center]
 
@@ -155,7 +157,7 @@ image::p057_b03.png[4 ≤ 7과 2+5 ≤ -1+5+3을 표현한 배선도,width=70%,a
 
 이제 대칭 모노이달 선순서의 성질들이 이러한 배선도의 성질과 어떻게 대응되는지 다시 살펴봅시다. 먼저 순서 구조, 즉 선순서 정의의 조건 (a)인 반사성(reflexivity)과 조건 (b)인 추이성(transitivity)부터 이야기해 보겠습니다. 반사성은 latexmath:[x \leq x]임을 말하며, 이는 단순히 하나의 선으로만 이루어진 다이어그램(라벨이 latexmath:[x]인 선)이 항상 유효하다는 뜻입니다. 추이성은 사실들을 서로 연결할 수 있게 해줍니다. 즉 latexmath:[x \leq y]이고 latexmath:[y \leq z]이면 latexmath:[x \leq z]임을 말합니다. 이는 latexmath:[x \leq y]를 나타내는 다이어그램과 latexmath:[y \leq z]를 나타내는 다이어그램이 모두 유효하면, 이들을 이어 붙여 latexmath:[x]에서 latexmath:[y]를 거쳐 latexmath:[z]로 가는 유효한 다이어그램을 얻을 수 있다는 뜻입니다.
 
-다음으로 대칭 모노이달 구조의 정의(정의 2.1)에 나오는 성질 (a)–(d)를 이야기해 봅시다. 성질 (a)는 latexmath:[x_1 \leq y_1]이고 latexmath:[x_2 \leq y_2]이면 latexmath:[x_1 \otimes x_2 \leq y_1 \otimes y_2]임을 말합니다. 이는 임의의 유효한 두 상자를 병렬로 쌓아 올려도 여전히 유효하다는 생각에 대응됩니다.
+다음으로 대칭 모노이달 구조의 정의(정의 2.2)에 나오는 성질 (a)–(d)를 이야기해 봅시다. 성질 (a)는 latexmath:[x_1 \leq y_1]이고 latexmath:[x_2 \leq y_2]이면 latexmath:[x_1 \otimes x_2 \leq y_1 \otimes y_2]임을 말합니다. 이는 임의의 유효한 두 상자를 병렬로 쌓아 올려도 여전히 유효하다는 생각에 대응됩니다.
 
 image::p058_b01.png[두 유효한 상자를 병렬로 쌓아 올리는 단조성,width=70%,align=center]
 
@@ -208,13 +210,14 @@ t + u \;\leq\; v + w + u \;\leq\; v + x + z \;\leq\; y + z.
 
 실제로 여기 있는 각 부등식은 배선도의 수직 단면(vertical slice)이며, 이러한 부등식들의 추이성은 수직 단면들을 서로 연결하는 것으로 표현됩니다.
 
-**예제 2.8.** 앞에서 본 레몬 머랭 파이 배선도를 떠올려 봅시다. 이 배선도에는 "달걀 분리하기(separate egg)"와 "크러스트 채우기(fill crust)" 같은 다섯 개의 안쪽 상자가 있고, "레몬 머랭 파이 준비하기(prepare lemon meringue pie)"라는 하나의 바깥쪽 상자가 있습니다. 각 상자는 왼쪽의 자원 모음(예: 달걀)이 주어졌을 때 이를 오른쪽의 자원 모음(예: 달걀 흰자와 노른자)으로 변환할 수 있다는 주장입니다. 전체 끈 다이어그램은 안쪽의 각 주장이 참이라면—즉 실제로 달걀을 분리하고, 레몬 필링을 만들고, 머랭을 만들고, 크러스트를 채우고, 머랭을 올릴 줄 안다면—바깥쪽 주장도 참이라는, 즉 레몬 머랭 파이를 준비할 수 있다는 증명입니다.
+**예제 2.19.** 앞에서 본 레몬 머랭 파이 배선도를 떠올려 봅시다. 이 배선도에는 "달걀 분리하기(separate egg)"와 "크러스트 채우기(fill crust)" 같은 다섯 개의 안쪽 상자가 있고, "레몬 머랭 파이 준비하기(prepare lemon meringue pie)"라는 하나의 바깥쪽 상자가 있습니다. 각 상자는 왼쪽의 자원 모음(예: 달걀)이 주어졌을 때 이를 오른쪽의 자원 모음(예: 달걀 흰자와 노른자)으로 변환할 수 있다는 주장입니다. 전체 끈 다이어그램은 안쪽의 각 주장이 참이라면—즉 실제로 달걀을 분리하고, 레몬 필링을 만들고, 머랭을 만들고, 크러스트를 채우고, 머랭을 올릴 줄 안다면—바깥쪽 주장도 참이라는, 즉 레몬 머랭 파이를 준비할 수 있다는 증명입니다.
 
-**연습문제 2.9.** 앞서 제시한 부등식 사슬 latexmath:[t + u \leq v + w + u \leq v + x + z \leq y + z]는 엄밀히 말하면 완전한 증명이 아닌데, 기술적으로는 예를 들어 latexmath:[v + w + u] 같은 것이 존재하지 않기 때문입니다. 대신 latexmath:[(v + w) + u]와 latexmath:[v + (w + u)] 같은 것들이 존재합니다.
+[[exercise-2-20]]
+**연습문제 2.20.** 앞서 제시한 부등식 사슬 latexmath:[t + u \leq v + w + u \leq v + x + z \leq y + z]는 엄밀히 말하면 완전한 증명이 아닌데, 기술적으로는 예를 들어 latexmath:[v + w + u] 같은 것이 존재하지 않기 때문입니다. 대신 latexmath:[(v + w) + u]와 latexmath:[v + (w + u)] 같은 것들이 존재합니다.
 
-. 대칭 모노이달 선순서의 규칙(정의 2.1)만을 사용하여, 안쪽의 세 주장으로부터 결론 latexmath:[t + u \leq y + z]가 따라 나온다는 것을 형식적으로 증명하세요.
+. 대칭 모노이달 선순서의 규칙(정의 2.2)만을 사용하여, 안쪽의 세 주장으로부터 결론 latexmath:[t + u \leq y + z]가 따라 나온다는 것을 형식적으로 증명하세요.
 . 증명 과정에서 반사성과 추이성이 등장해야 합니다. 어디에서 사용되는지 명확히 드러내세요.
-. 배선도를 보고 대칭성 공리(정의 2.1(d))를 호출할 필요가 없음을 어떻게 알 수 있나요?
+. 배선도를 보고 대칭성 공리(정의 2.2(d))를 호출할 필요가 없음을 어떻게 알 수 있나요?
 
 다음으로 대칭 모노이달 선순서의 몇 가지 예제를 논의하겠습니다. 먼저 과학, 상업, 정보학에서 가져온 더 구체적인 응용 예제들로 시작하고, 이어서 순수 수학에서 나오는 예제들을 살펴보겠습니다. 이 중 일부는 나중에(예를 들어 협업 설계 장에서) 아주 유용하게 쓰일 것입니다.
 
@@ -227,7 +230,8 @@ t + u \;\leq\; v + w + u \;\leq\; v + x + z \;\leq\; y + z.
 
 저자들은 우리보다 훨씬 더 깊이 나아가는 Coecke, Fritz, Spekkens(2016)와 Fritz(2017)에게서 자원 이론을 배웠습니다. 자세한 내용은 자원 이론의 더 읽을거리 절을 참고하십시오. 이 절에서는 핵심 아이디어에만 집중하겠습니다. 추상적 예제 소절에서 보게 되겠지만 대칭 모노이달 선순서(symmetric monoidal preorder)에는 아름다운 수학적 예제들이 많이 있습니다. 동시에 삶의 경험에서 비롯된 목적 맞춤형(ad hoc) 예제들도 있습니다. 다음 장인 데이터베이스에서도 같은 주제를 보게 될 것입니다. 아름다운 수학적 범주(category)들도 많이 있지만, 데이터베이스 스키마(database schema)는 정보를 조직하는 **임시변통적(ad hoc)** 패턴입니다. 무언가를 "ad hoc"이라고 부르는 것은 종종 부정적으로 받아들여지지만, 실제로는 "특정 목적을 위해서만 형성·배열·수행된"이라는 뜻일 뿐입니다. 특정 목적을 위해 무언가를 하는 것은 전혀 나쁜 일이 아니며, 순수 수학과 순수 예술 밖에서는 흔한 일입니다. 이제 본격적으로 들어가 봅시다.
 
-==== 화학
+[discrete]
+===== 화학
 
 고등학교 화학에서는 다음과 같은 물질 모음을 다루며 화학 반응식을 배웁니다.
 
@@ -249,7 +253,8 @@ t + u \;\leq\; v + w + u \;\leq\; v + x + z \;\leq\; y + z.
 
 집합 latexmath:[\mathsf{Mat}]에는 latexmath:[\to] 기호로 표기하는 선순서(preorder) 구조가 있는데, 이는 화학 맥락에서 선호하는 기호입니다. 분명히 말해 두자면, latexmath:[\to]는 대칭 모노이달 구조 정의의 순서 관계 latexmath:[\leq] 자리를 대신합니다. 기호 latexmath:[+]는 화학 맥락에서 모노이달 곱으로 선호하는 표기로, latexmath:[\otimes] 자리를 대신합니다. 실제 화학에서는 잘 등장하지 않지만, 모노이달 단위원(monoidal unit)을 나타내기 위해 latexmath:[0]을 사용합니다.
 
-**연습문제.**
+[[exercise-2-21]]
+**연습문제 2.21.**
 반응식에 익숙한 분들을 위한 연습문제입니다. 대칭 모노이달 선순서 정의의 조건 (a), (b), (c), (d)가 성립하는지 확인해 보십시오.
 
 화학에서 중요한 개념 가운데 하나는 **촉매 작용(catalysis)**입니다. 어떤 화합물이 특정 반응을 **촉매(catalyze)**한다는 뜻입니다. 예를 들어 다음과 같은 반응 집합이 있을 수 있습니다.
@@ -272,7 +277,8 @@ x+y+k \to x+y'+k' \to z'+k' \to z+k.
 
 image::p061_b01.png[촉매 반응의 배선도: 안쪽의 세 상자가 세 개의 반응에 대응하고 바깥쪽 상자가 합성 반응 x+y+k -> z+k에 대응한다,width=70%,align=center]
 
-==== 제조
+[discrete]
+===== 제조
 
 파이를 굽든, 스마트폰을 만들든, 제약 공정의 레시피를 따르든, 제조업체는 기본 레시피를 저장하고 파이 굽기 배선도나 촉매 반응 배선도와 같은 방식으로 더 단순한 레시피들을 결합해 새로운 레시피를 만들어야 합니다.
 
@@ -305,7 +311,8 @@ image::p062_b02.png[폐기 아이콘을 사용한 배선도,width=65%,align=cent
 
 앞서 배선도에는 여러 가지 스타일이 있다고 말했던 것을 기억해 보십시오. 이제 폐기 공리를 추가하면 배선이 끝날 수 있게 해 주는 새로운 폐기 아이콘이 더해지므로 배선도의 스타일이 달라진다고 말할 수 있습니다. 정보학에서는 배선도 스타일을 또 한 번 바꾸게 됩니다.
 
-==== 정보학
+[discrete]
+===== 정보학
 
 정보와 물리적 물체의 큰 차이점은 **정보는 복사할 수 있다**는 점입니다. 버터 한 컵이 두 컵이 되는 일은 결코 없지만, 이메일 한 통을 두 사람에게 보내는 일은 아주 쉽습니다. CD를 복사하는 것보다 음악 파일을 복사하는 것이 훨씬 쉽습니다. 여기서 말하는 것은 "한 콤팩트 디스크의 정보를 다른 콤팩트 디스크로 복사한다"—물론 그건 쉽습니다—는 뜻이 아니라, 물리적 디스크 자체를 복사해서 두 번째 물리적 디스크를 만들어 내는 일이 매우 어렵다는 뜻입니다. 다이어그램으로 보면, 그 차이는 다음 관계
 
@@ -335,15 +342,16 @@ image::p064_b01.png[복사한 이메일을 각각 앨리스와 밥에게 보내�
 
 이제 모노이달 선순서의 구체적인 예제들을 익혔으니, 멋진 수학적 예제 몇 가지를 살펴봅시다.
 
-=== 추상적 예제
+==== 추상적 예제
 
 이 절에서는 선순서 위의 대칭 모노이달 구조에 대한 여러 수학적 예제를 살펴봅니다.
 
-==== 불리언
+[discrete]
+===== 불리언
 
 자명하지 않은 가장 단순한 선순서는 **불리언(booleans)**입니다. latexmath:[\mathtt{false} \leq \mathtt{true}]인 집합 latexmath:[\mathbb{B} = \{\mathtt{true}, \mathtt{false}\}]입니다. 이 위에는 서로 다른 두 가지 대칭 모노이달 구조가 있습니다.
 
-**예제 (AND가 있는 불리언).**
+**예제 2.27 (AND가 있는 불리언).**
 모노이달 단위원을 latexmath:[\mathtt{true}], 모노이달 곱을 latexmath:[\wedge] (AND)로 두어 latexmath:[\mathbb{B}] 위에 모노이달 구조를 정의할 수 있습니다. latexmath:[\mathtt{false} = 0], latexmath:[\mathtt{true} = 1]로 생각하면, latexmath:[\wedge]는 보통의 곱셈 연산 latexmath:[*]에 대응합니다. 즉 이 대응 아래에서 아래 두 표가 정확히 일치합니다.
 
 [cols="^1,^1,^1",options="header",width="45%"]
@@ -368,10 +376,12 @@ latexmath:[\mathbf{Bool}]은 풍부화(enrichment) 개념으로 들어갈 때 �
 
 latexmath:[\mathbf{Cost}]라 불리는 모노이달 선순서를 정의한 뒤에는 다른 모노이달 선순서들로도 같은 놀이를 해 볼 수 있을 것입니다.
 
-==== 그 밖의 모노이달 선순서
+[discrete]
+===== 그 밖의 모노이달 선순서
 
 latexmath:[\mathbf{Bool}]을 "그" 불리언 모노이달 선순서라고 부르는 것은 약간 부정확합니다. 아래 연습문제에서 설명하듯 latexmath:[(\mathbb{B}, \leq)] 위에는 또 다른 모노이달 구조가 있기 때문입니다. 다만 첫 번째 구조가 두 번째 구조보다 실제로 더 유용한 듯합니다.
 
+[[exercise-2-29]]
 **연습문제 2.29.**
 latexmath:[(\mathbb{B}, \leq)]를 위와 같이 두되, 이제 모노이달 곱을 latexmath:[\vee] (OR)로 생각해 봅시다.
 
@@ -393,21 +403,24 @@ latexmath:[(\mathbb{B}, \leq)]를 위와 같이 두되, 이제 모노이달 곱�
 
 다음 예제와 연습문제에서는 보통의 순서(latexmath:[0 \leq 1], latexmath:[5 \leq 16])를 가진 자연수의 선순서 latexmath:[(\mathbb{N}, \leq)] 위에 서로 다른 두 가지 모노이달 구조를 줍니다.
 
-**예제 (덧셈이 있는 자연수).**
+**예제 2.30 (덧셈이 있는 자연수).**
 latexmath:[(\mathbb{N}, \leq)] 위에는 모노이달 단위원이 latexmath:[0]이고 모노이달 곱이 latexmath:[+]인(예: latexmath:[6+4=10]) 모노이달 구조가 있습니다. latexmath:[x_1 \leq y_1]이고 latexmath:[x_2 \leq y_2]이면 latexmath:[x_1+x_2 \leq y_1+y_2]라는 사실과 함께, 대칭 모노이달 선순서 정의의 나머지 모든 조건도 쉽게 확인할 수 있습니다.
 
-**연습문제.**
+[[exercise-2-31]]
+**연습문제 2.31.**
 모노이달 곱이 latexmath:[*]인(예: latexmath:[6*4=24]) 모노이달 구조가 latexmath:[(\mathbb{N}, \leq)] 위에 있음을 보이십시오. 모노이달 단위원은 무엇이어야 합니까?
 
-**예제 (가분성과 곱셈).**
+**예제 2.32 (가분성과 곱셈).**
 앞서 배웠듯 latexmath:[\mathbb{N}] 위에는 "가분성(divisibility)" 순서가 있습니다. latexmath:[m]이 나머지 없이 latexmath:[n]을 나눈다는 뜻으로 latexmath:[m \mid n]이라 씁니다. 따라서 모든 latexmath:[m]에 대해 latexmath:[1 \mid m]이고 latexmath:[4 \mid 12]입니다.
 
 latexmath:[(\mathbb{N}, \mid)] 위에는 모노이달 단위원이 latexmath:[1]이고 모노이달 곱이 latexmath:[*]인(예: latexmath:[6*4=24]) 모노이달 구조가 있습니다. 그러면 latexmath:[x_1 \mid y_1]이고 latexmath:[x_2 \mid y_2]일 때 latexmath:[(x_1*x_2) \mid (y_1*y_2)]입니다. 실제로 latexmath:[x_1*p_1 = y_1]이고 latexmath:[x_2*p_2 = y_2]인 어떤 latexmath:[p_1, p_2 \in \mathbb{N}]이 존재한다면, latexmath:[(p_1*p_2)*(x_1*x_2) = y_1*y_2]이기 때문입니다.
 
-**연습문제.**
+[[exercise-2-33]]
+**연습문제 2.33.**
 다시 가분성 순서 latexmath:[(\mathbb{N}, \mid)]를 생각해 봅시다. 누군가가 모노이달 단위원으로 latexmath:[0], 모노이달 곱으로 latexmath:[+]를 제안했습니다. 이 제안은 대칭 모노이달 선순서 정의의 조건들을 만족합니까? 왜 그렇거나 왜 그렇지 않습니까?
 
-**연습문제.**
+[[exercise-2-34]]
+**연습문제 2.34.**
 하세 도표(Hasse diagram)가 latexmath:[\mathtt{no} \to \mathtt{maybe} \to \mathtt{yes}]인 선순서 latexmath:[(P, \leq)]를 생각해 봅시다. 모노이달 단위원을 latexmath:[\mathtt{yes}], 모노이달 곱을 "min"으로 하는 모노이달 구조를 제안합니다.
 
 . 곱셈표의 빈칸을 latexmath:[P]의 원소로 채워 "latexmath:[\min]"의 의미를 정하십시오.
@@ -421,57 +434,63 @@ latexmath:[(\mathbb{N}, \mid)] 위에는 모노이달 단위원이 latexmath:[1]
 |===
 . 정의한 latexmath:[\min]에 대해 대칭 모노이달 선순서 정의의 공리들이 latexmath:[\mathbf{NMY} := (P, \leq, \mathtt{yes}, \min)]에서 성립하는지 확인하십시오. 성립하지 않는다면 latexmath:[\min]의 정의를 고치십시오.
 
-**연습문제.**
+[[exercise-2-35]]
+**연습문제 2.35.**
 latexmath:[S]를 집합이라 하고, latexmath:[\mathsf{P}(S)]를 latexmath:[S]의 멱집합(power set), 즉 공집합 latexmath:[\varnothing \subseteq S]와 "전체" 부분집합 latexmath:[S \subseteq S]를 포함한 latexmath:[S]의 모든 부분집합의 집합이라 합시다. 부분집합 관계 latexmath:[A \subseteq B]로 latexmath:[\mathsf{P}(S)]에 순서 latexmath:[A \leq B]를 줄 수 있습니다. 모노이달 단위원을 latexmath:[S], 모노이달 곱을 교집합 latexmath:[A \cap B]로 하는 대칭 모노이달 구조를 latexmath:[\mathsf{P}(S)] 위에 제안합니다.
 
 이 구조는 대칭 모노이달 선순서 정의의 조건들을 만족합니까?
 
-**연습문제.**
+[[exercise-2-36]]
+**연습문제 2.36.**
 latexmath:[\mathsf{Prop}^{\mathbb{N}}]을 자연수에 대해 말할 수 있는 모든 수학적 명제의 집합이라 합시다. 이때 한 명제가 참일 때 그리고 오직 그때 다른 명제가 참이라면 두 명제를 같은 것으로 여깁니다. 예를 들어 "latexmath:[n]은 소수이다"는 latexmath:[\mathsf{Prop}^{\mathbb{N}}]의 원소이며, "latexmath:[n=2]"와 "latexmath:[n \geq 11]"도 마찬가지입니다. "latexmath:[n+2=5]"와 "latexmath:[n]은 가장 작은 홀수 소수이다"는 같은 명제로 봅니다. latexmath:[P, Q \in \mathsf{Prop}^{\mathbb{N}}]이 주어졌을 때, 모든 latexmath:[n \in \mathbb{N}]에 대해 latexmath:[P(n)]이 참일 때마다 latexmath:[Q(n)]도 참이면 latexmath:[P \leq Q]라 씁니다.
 
 대칭 모노이달 선순서 정의의 조건들을 만족하는 모노이달 단위원과 모노이달 곱을 latexmath:[\mathsf{Prop}^{\mathbb{N}}] 위에 정의하십시오.
 
-==== 모노이달 선순서 Cost
+[discrete]
+===== 모노이달 선순서 Cost
 
 위에서 말했듯, 모노이달 선순서로 풍부화할 때 우리는 모노이달 선순서를 "여기서 저기로 가는" 문제를 구조화하는 여러 가지 방법으로 봅니다. 이에 대해서는 풍부화 절에서 더 자세히 설명하겠습니다. 다음 모노이달 선순서는 결국 여기서 저기로 가는 데 드는 거리나 비용의 개념을 구조화할 것입니다.
 
-**예제 (로비어의 모노이달 선순서, latexmath:[\mathbf{Cost}]).**
-latexmath:[[0, \infty\]]를 latexmath:[0], latexmath:[1], latexmath:[15.33\overline{3}], latexmath:[2\pi] 같은 음이 아닌 실수들과 latexmath:[\infty]를 함께 모은 집합이라 합시다. 물론 모든 latexmath:[x \in [0, \infty\]]에 대해 latexmath:[\infty \geq x]가 성립하는 보통의 순서 latexmath:[\geq]를 갖춘 선순서 latexmath:[([0, \infty\], \geq)]를 생각해 봅시다.
+**예제 2.37 (로비어의 모노이달 선순서, latexmath:[\mathbf{Cost}]).**
+latexmath:[\lbrack 0, \infty\rbrack ]를 latexmath:[0], latexmath:[1], latexmath:[15.33\overline{3}], latexmath:[2\pi] 같은 음이 아닌 실수들과 latexmath:[\infty]를 함께 모은 집합이라 합시다. 물론 모든 latexmath:[x \in \lbrack 0, \infty\rbrack ]에 대해 latexmath:[\infty \geq x]가 성립하는 보통의 순서 latexmath:[\geq]를 갖춘 선순서 latexmath:[(\lbrack 0, \infty\rbrack , \geq)]를 생각해 봅시다.
 
-이 선순서 위에는 모노이달 단위원이 latexmath:[0]이고 모노이달 곱이 latexmath:[+]인 모노이달 구조가 있습니다. 특히 어떤 latexmath:[x \in [0, \infty\]]에 대해서도 latexmath:[x + \infty = \infty]입니다. 이 모노이달 선순서를
+이 선순서 위에는 모노이달 단위원이 latexmath:[0]이고 모노이달 곱이 latexmath:[+]인 모노이달 구조가 있습니다. 특히 어떤 latexmath:[x \in \lbrack 0, \infty\rbrack ]에 대해서도 latexmath:[x + \infty = \infty]입니다. 이 모노이달 선순서를
 
 [stem]
 ++++
 \mathbf{Cost} := ([0, \infty], \geq, 0, +)
 ++++
 
-라 부릅시다. latexmath:[[0, \infty\]]의 원소들을 비용으로 생각할 수 있기 때문입니다. "여기서 저기로 가는" 문제를 구조화하는 관점에서, latexmath:[\mathbf{Cost}]는 "latexmath:[a]에서 latexmath:[b]로 가는 것은 비용의 문제다"라고 말하는 듯합니다. 모노이달 단위원이 latexmath:[0]이라는 사실은 언제나 비용 없이 latexmath:[a]에서 latexmath:[a]로 갈 수 있다는 뜻으로 번역됩니다. 모노이달 곱이 latexmath:[+]라는 사실은 latexmath:[a]에서 latexmath:[c]로 가는 비용이 latexmath:[a]에서 latexmath:[b]로 가는 비용 **더하기** latexmath:[b]에서 latexmath:[c]로 가는 비용 이하라는 뜻으로 번역됩니다. 마지막으로 앞 문장의 "이하"는 순서 관계 latexmath:[\geq]에서 옵니다.
+라 부릅시다. latexmath:[\lbrack 0, \infty\rbrack ]의 원소들을 비용으로 생각할 수 있기 때문입니다. "여기서 저기로 가는" 문제를 구조화하는 관점에서, latexmath:[\mathbf{Cost}]는 "latexmath:[a]에서 latexmath:[b]로 가는 것은 비용의 문제다"라고 말하는 듯합니다. 모노이달 단위원이 latexmath:[0]이라는 사실은 언제나 비용 없이 latexmath:[a]에서 latexmath:[a]로 갈 수 있다는 뜻으로 번역됩니다. 모노이달 곱이 latexmath:[+]라는 사실은 latexmath:[a]에서 latexmath:[c]로 가는 비용이 latexmath:[a]에서 latexmath:[b]로 가는 비용 **더하기** latexmath:[b]에서 latexmath:[c]로 가는 비용 이하라는 뜻으로 번역됩니다. 마지막으로 앞 문장의 "이하"는 순서 관계 latexmath:[\geq]에서 옵니다.
 
-==== 모노이달 선순서의 반대
+[discrete]
+===== 모노이달 선순서의 반대
 
 순서를 뒤집기만 하면 어떤 선순서의 반대(opposite)든 만들 수 있습니다: latexmath:[(X, \leq)^{\mathrm{op}} := (X, \geq)]. 다음 명제는 원래 선순서에 대칭 모노이달 구조가 있었다면 그 반대 선순서에도 대칭 모노이달 구조가 있음을 말합니다.
 
-**명제.**
+**명제 2.38.**
 latexmath:[\mathcal{X} = (X, \leq)]가 선순서이고 latexmath:[\mathcal{X}^{\mathrm{op}} = (X, \geq)]가 그 반대라 합시다. latexmath:[(X, \leq, I, \otimes)]가 대칭 모노이달 선순서라면 그 반대인 latexmath:[(X, \geq, I, \otimes)]도 대칭 모노이달 선순서입니다.
 
 **증명.**
 먼저 단조성을 확인합시다. latexmath:[\mathcal{X}^{\mathrm{op}}]에서 latexmath:[x_1 \geq y_1]이고 latexmath:[x_2 \geq y_2]라 가정합시다. 보여야 할 것은 latexmath:[x_1 \otimes x_2 \geq y_1 \otimes y_2]입니다. 그런데 반대 순서의 정의에 의해 latexmath:[\mathcal{X}]에서 latexmath:[y_1 \leq x_1]이고 latexmath:[y_2 \leq x_2]이며, 따라서 latexmath:[\mathcal{X}]에서 latexmath:[y_1 \otimes y_2 \leq x_1 \otimes x_2]입니다. 그러므로 실제로 latexmath:[\mathcal{X}^{\mathrm{op}}]에서 latexmath:[x_1 \otimes x_2 \geq y_1 \otimes y_2]가 성립합니다. 나머지 세 조건은 더욱 쉽습니다. 아래 연습문제를 참고하십시오.
 
-**연습문제.**
+[[exercise-2-39]]
+**연습문제 2.39.**
 대칭 모노이달 선순서 정의의 나머지 세 조건이 만족됨을 증명하여 위 명제의 증명을 완성하십시오.
 
-**연습문제.**
+[[exercise-2-40]]
+**연습문제 2.40.**
 latexmath:[\mathbf{Cost}]가 대칭 모노이달 선순서이므로, 위 명제에 의해 latexmath:[\mathbf{Cost}^{\mathrm{op}}]도 대칭 모노이달 선순서입니다.
 
 . 선순서로서 latexmath:[\mathbf{Cost}^{\mathrm{op}}]는 무엇입니까?
 . 그 모노이달 단위원은 무엇입니까?
 . 그 모노이달 곱은 무엇입니까?
 
-=== 모노이달 단조 사상
+==== 모노이달 단조 사상
 
 어떤 선순서 latexmath:[(X, \leq)]에서든, latexmath:[x \leq x']이고 latexmath:[x' \leq x]일 때 그리고 오직 그때 latexmath:[x \cong x']로 정의되는 유도된 동치 관계(equivalence relation) latexmath:[\cong]가 latexmath:[X] 위에 있음을 기억해 보십시오.
 
-**정의.**
+**정의 2.41.**
 latexmath:[\mathcal{P} = (P, \leq_P, I_P, \otimes_P)]와 latexmath:[\mathcal{Q} = (Q, \leq_Q, I_Q, \otimes_Q)]가 모노이달 선순서라 합시다. latexmath:[\mathcal{P}]에서 latexmath:[\mathcal{Q}]로 가는 **모노이달 단조 사상(monoidal monotone)**은 다음 두 조건을 만족하는 단조 사상(monotone map) latexmath:[f \colon (P, \leq_P) \to (Q, \leq_Q)]입니다.
 
 * (a) latexmath:[I_Q \leq_Q f(I_P)], 그리고
@@ -489,24 +508,26 @@ latexmath:[\mathcal{P} = (P, \leq_P, I_P, \otimes_P)]와 latexmath:[\mathcal{Q} 
 
 모노이달 단조 사상은 이 책 전체에 걸쳐 다양한 모습으로 만나게 될 **모노이달 함자(monoidal functor)**의 예입니다. 우리가 모노이달 단조 사상이라 부르는 것은 **느슨한 모노이달 단조 사상(lax monoidal monotone)**이라 부를 수도 있으며, (a)와 (b)의 부등호 방향을 뒤집은 쌍대 개념인 **오플랙스 모노이달 단조 사상(oplax monoidal monotone)**도 있습니다. 이 책에서는 오플랙스성은 사용하지 않습니다.
 
-**예제.**
+**예제 2.42.**
 모든 latexmath:[n \in \mathbb{N}]에 대해 latexmath:[i(n) = n]으로 정의되는 모노이달 단조 사상 latexmath:[i \colon (\mathbb{N}, \leq, 0, +) \to (\mathbb{R}, \leq, 0, +)]가 있습니다. latexmath:[m \leq n]이면 latexmath:[i(m) \leq i(n)]이므로 분명 단조입니다. 게다가 latexmath:[i(0) = 0]이고 latexmath:[i(m+n) = i(m)+i(n)]이므로 엄격 모노이달이기도 합니다.
 
 반대 방향으로 가는 모노이달 단조 사상 latexmath:[f \colon (\mathbb{R}, \leq, 0, +) \to (\mathbb{N}, \leq, 0, +)]도 있습니다. 여기서 latexmath:[f(x) := \lfloor x \rfloor]는 바닥 함수(floor function), 예컨대 latexmath:[f(3.14) = 3]입니다. latexmath:[x \leq y]이면 latexmath:[f(x) \leq f(y)]이므로 단조입니다. 또한 latexmath:[f(0) = 0]이고 latexmath:[f(x)+f(y) \leq f(x+y)]이므로 모노이달 단조 사상입니다. 하지만 latexmath:[f(0.5)+f(0.5) \neq f(0.5+0.5)]이므로 엄격 모노이달도, 심지어 강 모노이달도 아닙니다.
 
-앞서의 latexmath:[\mathbf{Bool} = (\mathbb{B}, \leq, \mathtt{true}, \wedge)]와 latexmath:[\mathbf{Cost} = ([0, \infty\], \geq, 0, +)]를 떠올려 봅시다. latexmath:[g(\mathtt{false}) := \infty], latexmath:[g(\mathtt{true}) := 0]으로 주어지는 모노이달 단조 사상 latexmath:[g \colon \mathbf{Bool} \to \mathbf{Cost}]가 있습니다.
+앞서의 latexmath:[\mathbf{Bool} = (\mathbb{B}, \leq, \mathtt{true}, \wedge)]와 latexmath:[\mathbf{Cost} = (\lbrack 0, \infty\rbrack , \geq, 0, +)]를 떠올려 봅시다. latexmath:[g(\mathtt{false}) := \infty], latexmath:[g(\mathtt{true}) := 0]으로 주어지는 모노이달 단조 사상 latexmath:[g \colon \mathbf{Bool} \to \mathbf{Cost}]가 있습니다.
 
-**연습문제.**
+[[exercise-2-43]]
+**연습문제 2.43.**
 
-. 위에 제시된 사상 latexmath:[g \colon (\mathbb{B}, \leq, \mathtt{true}, \wedge) \to ([0, \infty\], \geq, 0, +)]가 실제로
+. 위에 제시된 사상 latexmath:[g \colon (\mathbb{B}, \leq, \mathtt{true}, \wedge) \to (\lbrack 0, \infty\rbrack , \geq, 0, +)]가 실제로
 ** 단조인지,
 ** 모노이달 단조 사상 정의의 조건 (a)를 만족하는지, 그리고
 ** 모노이달 단조 사상 정의의 조건 (b)를 만족하는지
 확인하십시오.
 . latexmath:[g]는 엄격합니까?
 
-**연습문제.**
-latexmath:[\mathbf{Bool}]과 latexmath:[\mathbf{Cost}]를 위와 같이 두고, 다음과 같이 정의된 두 준역함수(quasi-inverse functions) latexmath:[d, u \colon [0, \infty\] \to \mathbb{B}]를 생각해 봅시다.
+[[exercise-2-44]]
+**연습문제 2.44.**
+latexmath:[\mathbf{Bool}]과 latexmath:[\mathbf{Cost}]를 위와 같이 두고, 다음과 같이 정의된 두 준역함수(quasi-inverse functions) latexmath:[d, u \colon \lbrack 0, \infty\rbrack  \to \mathbb{B}]를 생각해 봅시다.
 
 [stem]
 ++++
@@ -522,7 +543,8 @@ u(x) := \begin{cases} \mathtt{false} & \text{if } x = \infty \\ \mathtt{true} & 
 . latexmath:[u]는 모노이달 단조 사상 정의의 조건 (a)와 (b)를 만족합니까?
 . latexmath:[u]는 엄격합니까?
 
-**연습문제.**
+[[exercise-2-45]]
+**연습문제 2.45.**
 
 . latexmath:[*]가 자연수의 보통 곱셈일 때 latexmath:[(\mathbb{N}, \leq, 1, *)]는 모노이달 선순서입니까?
 . 아니라면 왜 아닙니까? 그렇다면 모노이달 단조 사상 latexmath:[(\mathbb{N}, \leq, 0, +) \to (\mathbb{N}, \leq, 1, *)]가 존재합니까? 존재하지 않는다면 왜 그렇지 않습니까? 존재한다면 하나 찾아 보십시오.
@@ -538,7 +560,7 @@ latexmath:[\mathcal{V}]-범주는 latexmath:[\mathcal{V}]가 대칭적이지 않
 
 [NOTE]
 ====
-**정의 (latexmath:[\mathcal{V}]-범주).**
+**정의 2.46 (latexmath:[\mathcal{V}]-범주).**
 latexmath:[\mathcal{V}=(V,\leq,I,\otimes)]를 대칭 모노이달 선순서라고 하자. **latexmath:[\mathcal{V}]-범주** latexmath:[\mathcal{X}]는 두 가지 성질(property)을 만족하는 두 가지 구성요소(constituent)로 이루어진다. latexmath:[\mathcal{X}]를 지정하려면 다음을 정해야 한다.
 
 * (i) 집합 latexmath:[\mathrm{Ob}(\mathcal{X})]. 이 집합의 원소를 **대상(object)**이라 부른다.
@@ -552,7 +574,7 @@ latexmath:[\mathcal{V}=(V,\leq,I,\otimes)]를 대칭 모노이달 선순서라�
 이때 latexmath:[\mathcal{V}]를 latexmath:[\mathcal{X}]에 대한 **풍부화의 기저(base of the enrichment)**라 부르거나, latexmath:[\mathcal{X}]가 latexmath:[\mathcal{V}] 위에 **풍부화되어 있다(enriched)**고 말한다.
 ====
 
-**예제.**
+**예제 2.47.**
 다음 소절에서 보겠지만, 모든 선순서로부터 latexmath:[\mathbb{B}]-범주를 구성할 수 있고 그 역도 성립합니다. 먼저 latexmath:[\mathcal{V}]-범주에 대한 감을 잡기 위해, 다음 하세 도표(Hasse diagram)로 생성되는 선순서를 생각해 봅시다.
 
 image::p070_b01.png[다섯 개의 원소 p, q, r, s, t로 이루어진 하세 도표,width=70%,align=center]
@@ -571,11 +593,11 @@ image::p070_b01.png[다섯 개의 원소 p, q, r, s, t로 이루어진 하세 �
 | latexmath:[t] | latexmath:[\mathtt{false}] | latexmath:[\mathtt{false}] | latexmath:[\mathtt{false}] | latexmath:[\mathtt{false}] | latexmath:[\mathtt{true}]
 |===
 
-==== \mathbb{B}-범주로서의 선순서
+==== 불리언-범주로서의 선순서
 
 우리의 동료 피터 게이츠(Peter Gates)는 범주론(category theory)을 “원시 수프(primordial ooze)”라고 불렀습니다. 범주론의 수많은 개념이 다른 개념들로 정의될 수 있기 때문입니다. 어떤 시작점도 다른 무언가로 정의될 수 있기에, 이곳이야말로 진정한 출발점이라고 부를 만한 곳이 딱히 없습니다. 그래도 괜찮습니다. 이것이 바로 범주론의 재미 중 하나입니다.
 
-**정리.**
+**정리 2.49.**
 선순서와 latexmath:[\mathbb{B}]-범주 사이에는 일대일 대응(one-to-one correspondence)이 존재한다.
 
 여기서 우리는 바로 그 “원시 수프” 한가운데에 놓여 있습니다. 선순서가 latexmath:[\mathbb{B}]-범주와 같다고 말하고 있는데, latexmath:[\mathbb{B}] 자체가 하나의 선순서이기 때문입니다. “그럼 latexmath:[\mathbb{B}]는 자기 자신 위에 풍부화되어 있는 셈인가요?” 그렇습니다. 이제 보겠지만, latexmath:[\mathbb{B}]를 포함한 모든 선순서는 latexmath:[\mathbb{B}] 위에 풍부화되어 있습니다.
@@ -595,7 +617,8 @@ latexmath:[b\in\mathbb{B}]에 대해 latexmath:[\mathtt{true}\leq b]이면 latex
 
 앞선 예제에서는 선순서로부터 latexmath:[\mathbb{B}]-범주를 구성했습니다. 이 예제를 일반화하고 두 구성이 서로 역관계임을 보이는 일은 독자에게 맡깁니다(다음 연습문제 참조). □
 
-**연습문제.**
+[[exercise-2-50]]
+**연습문제 2.50.**
 
 1. 선순서 latexmath:[(P,\leq)]에서 출발하여, 앞선 예제에서 한 것처럼 그것을 이용해 latexmath:[\mathbb{B}]-범주를 정의하세요. 위 정리의 증명에서는 그 latexmath:[\mathbb{B}]-범주를 다시 선순서로 되돌리는 방법을 보였습니다. 이렇게 하면 처음에 출발했던 선순서를 그대로 얻게 됨을 보이세요.
 2. 마찬가지로, 위 증명을 이용해 latexmath:[\mathbb{B}]-범주를 선순서로 바꾼 다음, 여러분의 방법으로 그 선순서를 다시 latexmath:[\mathbb{B}]-범주로 바꾸면 처음에 출발했던 latexmath:[\mathbb{B}]-범주를 그대로 얻게 됨을 보이세요.
@@ -608,7 +631,7 @@ latexmath:[b\in\mathbb{B}]에 대해 latexmath:[\mathtt{true}\leq b]이면 latex
 
 [NOTE]
 ====
-**정의 (거리 공간 / 확장된 거리 공간).**
+**정의 2.51 (거리 공간 / 확장된 거리 공간).**
 **거리 공간(metric space)** latexmath:[(X,d)]는 다음으로 이루어진다.
 
 * (i) 집합 latexmath:[X]. 이 집합의 원소를 **점(point)**이라 부른다.
@@ -623,7 +646,7 @@ latexmath:[b\in\mathbb{B}]에 대해 latexmath:[\mathtt{true}\leq b]이면 latex
 
 네 번째 성질은 **삼각 부등식(triangle inequality)**이라 부른다.
 
-만약 (ii)에서 공역을 latexmath:[d\colon X\times X\to\[0,\infty\]=\mathbb{R}_{\geq 0}\cup\{\infty\}]로 요구한다면, latexmath:[(X,d)]를 **확장된 거리 공간(extended metric space)**이라 부른다.
+만약 (ii)에서 공역을 latexmath:[d\colon X\times X\to\lbrack 0,\infty\rbrack =\mathbb{R}_{\geq 0}\cup\{\infty\}]로 요구한다면, latexmath:[(X,d)]를 **확장된 거리 공간(extended metric space)**이라 부른다.
 ====
 
 삼각 부등식은 latexmath:[x]에서 latexmath:[z]로 가는 경로를 잡을 때, 중간 지점 latexmath:[y]를 하나 골라 latexmath:[x\to y\to z]로 가는 것보다 거리가 항상 작거나 같음을 말해 줍니다.
@@ -638,7 +661,8 @@ image::p072_b01.png[세 점 x, y, z와 변 길이 3, 5, 7.2로 이루어진 삼�
 
 대칭 공리가 깨지는 또 다른 모델을 떠올려 봅시다. latexmath:[X]의 원소가 점이 아니라 미국(US), 스페인(Spain), 보스턴(Boston) 같은 지역 전체라고 상상해 보세요. 지역 latexmath:[A]에서 지역 latexmath:[B]까지의 거리를 다음과 같은 설정으로 이해한다고 합시다. “내가 당신을 latexmath:[A]의 아무 곳에나 내려놓을 테니, 당신은 latexmath:[B]의 어디든 들어가기만 하면 됩니다. 최악의 경우 거리는 얼마일까요?” 그렇다면 latexmath:[d(\mathrm{US},\mathrm{Spain})]은 미국 서부의 어느 곳에서 스페인 서쪽 끝까지의 거리입니다. 스페인 안에 들어가기만 하면 되지만, 그러기 위해 미국에서 최악의 위치에서 출발하는 것입니다.
 
-**연습문제.**
+[[exercise-2-52]]
+**연습문제 2.52.**
 위 설명에 따르면 latexmath:[d(\mathrm{Spain},\mathrm{US})]와 latexmath:[d(\mathrm{US},\mathrm{Spain})] 중 어느 거리가 더 클까요?
 
 **하우스도르프 거리(Hausdorff distance)**footnote:[하우스도르프 거리는 주어진 거리 공간 latexmath:[(X,d)]의 모든 부분집합 latexmath:[U\subseteq X]들의 집합 위에 거리를 정의합니다. 먼저
@@ -647,20 +671,20 @@ latexmath:[d_L(U,V) := \sup_{u\in U}\inf_{v\in V} d(u,v)]
 
 마지막으로, 유한하지 않은 거리가 유용할 때도 얼마든지 상상할 수 있습니다. 제가 들여야 하는 수고 면에서 이곳부터 명왕성(Pluto)까지의 거리는 latexmath:[\infty]이며, 명왕성이 여전히 행성이었더라도 별반 나아지지 않았을 것입니다. 마찬가지로 위에서 논의한 하우스도르프 거리에서는 두 지역 사이의 거리가 종종 무한대입니다. 예를 들어 latexmath:[(\mathbb{R},d)]의 부분집합인 latexmath:[\{r\in\mathbb{R}\mid r<0\}]와 latexmath:[\{0\}] 사이의 거리는 무한대입니다.
 
-조건 (b)와 (c)를 버리고 무한대 거리까지 허용하면, 로비어(Lawvere)가 처음 제안한 다음과 같은 완화된 거리 공간 개념을 얻습니다. 앞서 배운 대칭 모노이달 선순서 latexmath:[\mathbf{Cost}=(\[0,\infty\],\geq,0,+)]를 떠올려 봅시다.
+조건 (b)와 (c)를 버리고 무한대 거리까지 허용하면, 로비어(Lawvere)가 처음 제안한 다음과 같은 완화된 거리 공간 개념을 얻습니다. 앞서 배운 대칭 모노이달 선순서 latexmath:[\mathbf{Cost}=(\lbrack 0,\infty\rbrack ,\geq,0,+)]를 떠올려 봅시다.
 
 [NOTE]
 ====
-**정의 (로비어 거리 공간).**
+**정의 2.53 (로비어 거리 공간).**
 **로비어 거리 공간(Lawvere metric space)**은 latexmath:[\mathbf{Cost}]-범주이다.
 ====
 
 매우 간결한 정의이지만 강력한 힘을 지니고 있습니다. 이 정의가 보통의 거리 공간 정의와 어떻게 이어지는지 풀어 봅시다. latexmath:[\mathcal{V}]-범주 정의에 따라, latexmath:[\mathbf{Cost}]-범주 latexmath:[\mathcal{X}]는 다음으로 이루어집니다.
 
 * (i) 집합 latexmath:[\mathrm{Ob}(\mathcal{X})].
-* (ii) 모든 latexmath:[x,y\in\mathrm{Ob}(\mathcal{X})]에 대한 원소 latexmath:[\mathcal{X}(x,y)\in\[0,\infty\]].
+* (ii) 모든 latexmath:[x,y\in\mathrm{Ob}(\mathcal{X})]에 대한 원소 latexmath:[\mathcal{X}(x,y)\in\lbrack 0,\infty\rbrack ].
 
-여기서 집합 latexmath:[\mathrm{Ob}(\mathcal{X})]는 점들의 집합 역할을 하고, latexmath:[\mathcal{X}(x,y)\in\[0,\infty\]]는 거리 역할을 하므로 간단한 번역표를 적어 봅시다.
+여기서 집합 latexmath:[\mathrm{Ob}(\mathcal{X})]는 점들의 집합 역할을 하고, latexmath:[\mathcal{X}(x,y)\in\lbrack 0,\infty\rbrack ]는 거리 역할을 하므로 간단한 번역표를 적어 봅시다.
 
 [stem]
 ++++
@@ -672,17 +696,18 @@ latexmath:[\mathbf{Cost}] 위에 풍부화된 범주의 성질은 다음과 같�
 * (a) 모든 latexmath:[x\in X]에 대해 latexmath:[0\geq d(x,x)]이다.
 * (b) 모든 latexmath:[x,y,z\in X]에 대해 latexmath:[d(x,y)+d(y,z)\geq d(x,z)]이다.
 
-latexmath:[d(x,x)\in\[0,\infty\]]이므로 latexmath:[0\geq d(x,x)]이면 latexmath:[d(x,x)=0]입니다. 따라서 첫 번째 조건은 보통 거리 공간 정의의 첫 번째 조건인 latexmath:[d(x,x)=0]과 동치입니다. 두 번째 조건은 바로 삼각 부등식입니다.
+latexmath:[d(x,x)\in\lbrack 0,\infty\rbrack ]이므로 latexmath:[0\geq d(x,x)]이면 latexmath:[d(x,x)=0]입니다. 따라서 첫 번째 조건은 보통 거리 공간 정의의 첫 번째 조건인 latexmath:[d(x,x)=0]과 동치입니다. 두 번째 조건은 바로 삼각 부등식입니다.
 
-**예제.**
+**예제 2.54.**
 실수 집합 latexmath:[\mathbb{R}]에는 거리 공간 구조, 따라서 로비어 거리 공간 구조를 줄 수 있습니다. 즉 latexmath:[d(x,y) := |y-x|], 두 수의 차의 절댓값으로 정의합니다. 예를 들어 latexmath:[d(3,7)=4]입니다.
 
-**연습문제.**
+[[exercise-2-55]]
+**연습문제 2.55.**
 대칭 모노이달 선순서 latexmath:[(\mathbb{R}_{\geq 0},\geq,0,+)]를 생각해 봅시다. 이것은 latexmath:[\infty]를 포함하지 않는다는 점만 빼면 latexmath:[\mathbf{Cost}]와 거의 같습니다. 로비어 거리 공간과 latexmath:[\mathcal{V}]-범주 정의의 의미에서의 latexmath:[(\mathbb{R}_{\geq 0},\geq,0,+)]-범주 사이의 차이를 어떻게 특징지을 수 있을까요?
 
 .가중 그래프로 거리 공간 표현하기
 
-하세 도표를 선순서로 바꿀 수 있는 것과 마찬가지로, 간선(edge)에 수 latexmath:[w\geq 0]가 표시된 **가중 그래프(weighted graph)**는 모두 로비어 거리 공간으로 바꿀 수 있습니다. 사실 우리는 간선에 latexmath:[\[0,\infty\]]의 원소가 표시된 그래프를 생각할 것이며, 더 정확히는 이것을 **latexmath:[\mathbf{Cost}]-가중 그래프**라고 부르겠습니다.footnote:[이것은 하세 도표를 일반화합니다. 하세 도표는 latexmath:[\mathbb{B}]-가중 그래프라고 부를 수 있는데, 하세 도표의 간선은 latexmath:[\mathtt{true}] 가중치가 붙은 것으로 생각하고, latexmath:[\mathtt{false}] 가중치가 붙은 간선은 단순히 무시해서 아예 그리지 않는 것입니다!]
+하세 도표를 선순서로 바꿀 수 있는 것과 마찬가지로, 간선(edge)에 수 latexmath:[w\geq 0]가 표시된 **가중 그래프(weighted graph)**는 모두 로비어 거리 공간으로 바꿀 수 있습니다. 사실 우리는 간선에 latexmath:[\lbrack 0,\infty\rbrack ]의 원소가 표시된 그래프를 생각할 것이며, 더 정확히는 이것을 **latexmath:[\mathbf{Cost}]-가중 그래프**라고 부르겠습니다.footnote:[이것은 하세 도표를 일반화합니다. 하세 도표는 latexmath:[\mathbb{B}]-가중 그래프라고 부를 수 있는데, 하세 도표의 간선은 latexmath:[\mathtt{true}] 가중치가 붙은 것으로 생각하고, latexmath:[\mathtt{false}] 가중치가 붙은 간선은 단순히 무시해서 아예 그리지 않는 것입니다!]
 
 latexmath:[\mathbf{Cost}]-가중 그래프는 일방통행 도로들이 있는 도시(양방향 도로는 일방통행 도로 두 개로 모델링합니다)를 묘사하는 것으로 생각할 수 있고, 각 도로는 지나가는 데 드는 어떤 수고를 가지는데, 간단히 **길이(length)**라고 부르겠습니다. 예를 들어 다음 가중 그래프들을 살펴봅시다.
 
@@ -698,7 +723,8 @@ image::p074_b01.png[네 꼭짓점 A, B, C, D를 가진 가중 그래프 X와 세
 | latexmath:[z] | latexmath:[7] | latexmath:[4] | latexmath:[0]
 |===
 
-**연습문제.**
+[[exercise-2-58]]
+**연습문제 2.58.**
 위 가중 그래프 latexmath:[X]에서의 거리표를 채워 넣으세요.
 
 [cols="1,1,1,1,1",options="header"]
@@ -727,7 +753,8 @@ M_Y :=
 
 우리가 이 작업을 어떻게 했는지 한눈에 보면, 가중 그래프 latexmath:[G]를 이런 방식으로 행렬 latexmath:[M_G]로 바꾸는 데에는 아무런 고민이 들지 않는다는 것을 알 수 있습니다. 나중에 볼 행렬 곱셈 논의에서는, 더 구하기 어려운 “거리 행렬” latexmath:[d_Y]를 쉬운 그래프 행렬 latexmath:[M_Y]에 어떤 종류의 “행렬 곱셈”을 반복 적용하여 얻을 수 있음을 살펴보겠습니다.
 
-**연습문제.**
+[[exercise-2-60]]
+**연습문제 2.60.**
 위 가중 그래프 latexmath:[X]에 대응하는 행렬 latexmath:[M_X]를 채워 넣으세요.
 
 [stem]
@@ -746,12 +773,14 @@ M_X =
 
 우리는 latexmath:[\mathbb{B}]와 latexmath:[\mathbf{Cost}]의 이야기를 들려드렸습니다. 하지만 앞서 순수 수학 속 대칭 모노이달 선순서들을 다루면서 다른 많은 모노이달 선순서 예제를 제시했고, 그것들 각각도 일종의 풍부화된 범주를 위한 풍부화 기저 역할을 합니다. 그중 어떤 것들이 유용할까요? 무언가는 누군가 그것의 쓰임새를 찾아낼 때 비로소 유용해집니다. 우리는 그중 일부의 쓰임새는 다루고 다른 일부는 다루지 않겠지만, 독자 여러분께서도 앞에서 논의한 여러 모노이달 범주 위에 풍부화한다는 것이 무엇을 뜻하는지 생각해 보시길 권합니다. 어쩌면 우리가 탐구하지 않은 쓰임새를 찾으실지도 모릅니다.
 
-**연습문제.**
+[[exercise-2-61]]
+**연습문제 2.61.**
 앞서 살펴본 모노이달 선순서 latexmath:[\mathbf{NMY} := (P,\leq,\mathtt{yes},\min)]을 떠올려 봅시다. latexmath:[\mathbf{NMY}]-범주가 무엇인지 해석해 보세요.
 
 다음 두 연습문제에서는 latexmath:[\mathcal{V}]-가중 그래프를 사용해 latexmath:[\mathcal{V}]-범주를 구성합니다. 이것이 가능한 이유는 여기서 사용할 선순서들이 latexmath:[\mathbb{B}]나 latexmath:[\mathbf{Cost}]처럼 이음(join)을 갖기 때문입니다.
 
-**연습문제.**
+[[exercise-2-62]]
+**연습문제 2.62.**
 latexmath:[M]을 집합이라 하고, latexmath:[\mathcal{M} := (\mathsf{P}(M),\subseteq,M,\cap)]을 latexmath:[M]의 부분집합들을 원소로 갖는 모노이달 선순서라고 하자.
 
 누군가 다음과 같이 해석했습니다. “임의의 집합 latexmath:[M]을 교통수단들의 집합(예: 자동차, 배, 도보)이라고 상상해 보세요. 그러면 latexmath:[\mathcal{M}]-범주 latexmath:[\mathcal{X}]는 임의의 두 지점 latexmath:[a,b\in\mathrm{Ob}(\mathcal{X})]에 대해 latexmath:[a]에서 latexmath:[b]까지 끝까지 갈 수 있게 해 주는 모든 교통수단을 알려 줍니다.”
@@ -760,7 +789,8 @@ latexmath:[M]을 집합이라 하고, latexmath:[\mathcal{M} := (\mathsf{P}(M),\
 2. 이 그래프로부터 다음과 같이 홈-대상을 계산하여 latexmath:[\mathcal{M}]-범주를 구성할 수 있을까요? latexmath:[x]에서 latexmath:[y]로 가는 각 경로 latexmath:[p]에 대해, latexmath:[p]의 간선들에 붙은 집합들의 교집합을 취합니다. 그런 다음 latexmath:[x]에서 latexmath:[y]로 가는 모든 경로 latexmath:[p]에 걸쳐 이 집합들의 합집합을 취합니다. 이에 대응하는 latexmath:[4\times 4] 홈-대상 행렬을 적어 보고, 이것이 실제로 latexmath:[\mathcal{M}]-범주임을 스스로 납득해 보세요.
 3. 위 사람의 해석이 맞는 것 같나요, 아니면 어딘가 미묘하게 잘못되었나요?
 
-**연습문제.**
+[[exercise-2-63]]
+**연습문제 2.63.**
 모노이달 선순서 latexmath:[\mathcal{W} := (\mathbb{N}\cup\{\infty\},\leq,\infty,\min)]을 생각해 봅시다.
 
 1. latexmath:[\mathbb{N}\cup\{\infty\}]의 원소로 라벨이 붙은 작은 그래프를 하나 그리세요.
@@ -778,7 +808,7 @@ latexmath:[M]을 집합이라 하고, latexmath:[\mathcal{M} := (\mathsf{P}(M),\
 
 [NOTE]
 ====
-**구성 (기저 변경).**
+**구성 2.64 (기저 변경).**
 latexmath:[f\colon\mathcal{V}\to\mathcal{W}]를 모노이달 단조 사상이라고 하자. latexmath:[\mathcal{V}]-범주 latexmath:[\mathcal{C}]가 주어지면, 다음과 같이 이에 대응하는 latexmath:[\mathcal{W}]-범주 latexmath:[\mathcal{C}_f]를 만든다.
 
 * (i) 대상은 그대로 둔다. 즉 latexmath:[\mathrm{Ob}(\mathcal{C}_f) := \mathrm{Ob}(\mathcal{C})]이다.
@@ -811,8 +841,8 @@ latexmath:[f\colon\mathcal{V}\to\mathcal{W}]를 모노이달 단조 사상이라
 \end{aligned}
 ++++
 
-**예제.**
-예제로, 다음과 같이 정의된 함수 latexmath:[f\colon\[0,\infty\]\to\{\mathtt{true},\mathtt{false}\}]를 생각해 봅시다.
+**예제 2.65.**
+예제로, 다음과 같이 정의된 함수 latexmath:[f\colon\lbrack 0,\infty\rbrack \to\{\mathtt{true},\mathtt{false}\}]를 생각해 봅시다.
 
 [stem]
 ++++
@@ -827,10 +857,12 @@ latexmath:[f]가 단조적이고 모노이달 곱과 모노이달 항등원을 �
 
 따라서 latexmath:[f]를 이용하면 로비어 거리 공간을 선순서로 바꿀 수 있습니다.
 
-**연습문제.**
+[[exercise-2-67]]
+**연습문제 2.67.**
 앞서 다룬 “세계의 지역들” 로비어 거리 공간을 떠올려 봅시다. 방금 우리는 위 식의 모노이달 단조 사상 latexmath:[f]를 써서 이 공간을 선순서로 바꿀 수 있음을 배웠습니다. 미국(US), 스페인(Spain), 보스턴(Boston) 지역에 대응하는 선순서의 하세 도표를 그리세요. 이 선순서 관계를 어떻게 해석할 수 있을까요?
 
-**연습문제.**
+[[exercise-2-68]]
+**연습문제 2.68.**
 
 1. 위 식에서 정의한 것과 다른 모노이달 단조 사상 latexmath:[g\colon\mathbf{Cost}\to\mathbb{B}]를 하나 찾으세요.
 2. 기저 변경 구성을 이용하면, 여러분이 찾은 모노이달 단조 사상 latexmath:[g]와 위 식의 모노이달 단조 사상 latexmath:[f] 모두 로비어 거리 공간을 선순서로 바꾸는 데 사용할 수 있습니다. 두 사상이 서로 다른 결과를 내는, 즉 latexmath:[\mathcal{X}_f\neq\mathcal{X}_g]가 되는 로비어 거리 공간 latexmath:[\mathcal{X}]를 하나 찾으세요.
@@ -841,7 +873,7 @@ latexmath:[f]가 단조적이고 모노이달 곱과 모노이달 항등원을 �
 
 [NOTE]
 ====
-**정의 (latexmath:[\mathcal{V}]-함자).**
+**정의 2.69 (latexmath:[\mathcal{V}]-함자).**
 latexmath:[\mathcal{X}]와 latexmath:[\mathcal{Y}]를 latexmath:[\mathcal{V}]-범주라고 하자. latexmath:[F\colon\mathcal{X}\to\mathcal{Y}]로 표기하는 **latexmath:[\mathcal{X}]에서 latexmath:[\mathcal{Y}]로 가는 latexmath:[\mathcal{V}]-함자**는 다음 하나의 구성요소로 이루어진다.
 
 * (i) 함수 latexmath:[F\colon\mathrm{Ob}(\mathcal{X})\to\mathrm{Ob}(\mathcal{Y})]
@@ -851,7 +883,7 @@ latexmath:[\mathcal{X}]와 latexmath:[\mathcal{Y}]를 latexmath:[\mathcal{V}]-�
 * (a) 모든 latexmath:[x_1,x_2\in\mathrm{Ob}(\mathcal{X})]에 대해 latexmath:[\mathcal{X}(x_1,x_2)\leq\mathcal{Y}(F(x_1),F(x_2))]이다.
 ====
 
-**예제.**
+**예제 2.70.**
 예를 들어 우리는 앞선 정리 등에서 선순서가 곧 latexmath:[\mathbb{B}]-범주이며 latexmath:[\mathcal{X}(x_1,x_2)=\mathtt{true}]를 latexmath:[x_1\leq x_2]로 쓴다고 여러 번 말했습니다. 그렇다면 선순서 사이의 단조 사상이 정확히 latexmath:[\mathbb{B}]-함자에 대응되기를 바라게 될 텐데, 실제로 그렇습니다. 단조 사상 latexmath:[(X,\leq_X)\to(Y,\leq_Y)]는 모든 latexmath:[x_1,x_2\in X]에 대해 latexmath:[x_1\leq_X x_2]이면 latexmath:[F(x_1)\leq_Y F(x_2)]가 되게 하는 함수 latexmath:[F\colon X\to Y]입니다. 다시 말해,
 
 [stem]
@@ -866,10 +898,11 @@ latexmath:[\mathcal{X}]와 latexmath:[\mathcal{Y}]를 latexmath:[\mathcal{V}]-�
 사실 선순서의 범주와 latexmath:[\mathbb{B}]-범주의 범주 사이에는 범주의 **동치(equivalence)**라 불리는 관계가 성립합니다. 다음 장에서 이것이 정확히 무슨 뜻인지 서술하는 데 필요한 아이디어를 전개하겠습니다.
 ====
 
-**예제.**
+**예제 2.72.**
 로비어 거리 공간은 latexmath:[\mathbf{Cost}]-범주입니다. latexmath:[\mathbf{Cost}]-함자의 정의가 거리 공간 이론에서 반가운 개념, 즉 “친구”를 돌려주면 좋겠는데, 실제로 그렇습니다. 바로 **립시츠 함수(Lipschitz function)** 개념을 복원합니다. 립시츠(더 정확히는 1-립시츠) 함수는 임의의 두 점 사이의 거리를 늘리지 않는 함수입니다. 즉 로비어 거리 공간 latexmath:[(X,d_X)]와 latexmath:[(Y,d_Y)]가 주어졌을 때, 둘 사이의 latexmath:[\mathbf{Cost}]-함자는 모든 latexmath:[x_1,x_2\in X]에 대해 latexmath:[d_X(x_1,x_2)\geq d_Y(F(x_1),F(x_2))]를 만족하는 함수 latexmath:[F\colon X\to Y]입니다.
 
-**연습문제.**
+[[exercise-2-73]]
+**연습문제 2.73.**
 반대(opposite), 대거(dagger), 뼈대(skeleton) 개념은 선순서에서 latexmath:[\mathcal{V}]-범주로 확장됩니다. latexmath:[\mathcal{V}]-범주 latexmath:[\mathcal{X}]의 **반대**는 latexmath:[\mathcal{X}^{\mathrm{op}}]로 표기하며 다음과 같이 정의됩니다.
 
 * (i) latexmath:[\mathrm{Ob}(\mathcal{X}^{\mathrm{op}}) := \mathrm{Ob}(\mathcal{X})]
@@ -886,7 +919,7 @@ latexmath:[\mathcal{X}]와 latexmath:[\mathcal{Y}]를 latexmath:[\mathcal{V}]-�
 
 latexmath:[\mathcal{V}=(V,\leq,I,\otimes)]가 대칭 모노이달 선순서(symmetric monoidal preorder)이고 latexmath:[\mathcal{X}]와 latexmath:[\mathcal{Y}]가 latexmath:[\mathcal{V}]-범주라고 합시다. 그러면 두 범주로부터 새로운 latexmath:[\mathcal{V}]-범주인 **latexmath:[\mathcal{V}]-곱**을 정의할 수 있습니다.
 
-**정의 (latexmath:[\mathcal{V}]-범주의 곱).** latexmath:[\mathcal{X}]와 latexmath:[\mathcal{Y}]를 latexmath:[\mathcal{V}]-범주라고 합시다. 이들의 **latexmath:[\mathcal{V}]-곱(latexmath:[\mathcal{V}]-product)**, 또는 간단히 **곱(product)**은 다음을 만족하는 latexmath:[\mathcal{V}]-범주 latexmath:[\mathcal{X}\times\mathcal{Y}]로 정의합니다.
+**정의 2.74 (latexmath:[\mathcal{V}]-범주의 곱).** latexmath:[\mathcal{X}]와 latexmath:[\mathcal{Y}]를 latexmath:[\mathcal{V}]-범주라고 합시다. 이들의 **latexmath:[\mathcal{V}]-곱(latexmath:[\mathcal{V}]-product)**, 또는 간단히 **곱(product)**은 다음을 만족하는 latexmath:[\mathcal{V}]-범주 latexmath:[\mathcal{X}\times\mathcal{Y}]로 정의합니다.
 
 (i) latexmath:[\mathrm{Ob}(\mathcal{X}\times\mathcal{Y}) \coloneqq \mathrm{Ob}(\mathcal{X})\times\mathrm{Ob}(\mathcal{Y})],
 
@@ -899,7 +932,8 @@ latexmath:[\mathcal{V}=(V,\leq,I,\otimes)]가 대칭 모노이달 선순서(symm
 
 곱 latexmath:[\mathcal{V}]-범주는 실제로 latexmath:[\mathcal{V}]-범주입니다. 이에 대한 확인은 다음 연습문제에 남겨 둡니다.
 
-**연습문제.** latexmath:[\mathcal{X}\times\mathcal{Y}]를 위 정의의 latexmath:[\mathcal{V}]-곱이라고 합시다.
+[[exercise-2-75]]
+**연습문제 2.75.** latexmath:[\mathcal{X}\times\mathcal{Y}]를 위 정의의 latexmath:[\mathcal{V}]-곱이라고 합시다.
 
 1. 모든 대상 latexmath:[(x,y)\in\mathrm{Ob}(\mathcal{X}\times\mathcal{Y})]에 대해 latexmath:[I\leq(\mathcal{X}\times\mathcal{Y})\big((x,y),(x,y)\big)]임을 확인하세요.
 2. 세 대상 latexmath:[(x_1,y_1)], latexmath:[(x_2,y_2)], latexmath:[(x_3,y_3)]에 대해 다음이 성립함을 확인하세요.
@@ -915,7 +949,7 @@ latexmath:[\mathcal{V}=(V,\leq,I,\otimes)]가 대칭 모노이달 선순서(symm
 
 두 선순서 latexmath:[(P,\leq_P)\times(Q,\leq_Q)]의 곱을 취할 때는 latexmath:[p_1\leq p_2]이고(AND) latexmath:[q_1\leq q_2]일 때에만 latexmath:[(p_1,q_1)\leq(p_2,q_2)]라고 합니다. 여기서 AND는 latexmath:[\mathbb{B}]의 모노이달 곱 latexmath:[\otimes]입니다. 따라서 선순서의 곱은 latexmath:[\mathbb{B}]-곱의 한 예입니다.
 
-**예제.** latexmath:[\mathcal{X}]와 latexmath:[\mathcal{Y}]를 다음과 같은 가중 그래프로 정의되는 로비어 거리 공간(즉, latexmath:[\mathbf{Cost}]-범주)이라고 합시다.
+**예제 2.76.** latexmath:[\mathcal{X}]와 latexmath:[\mathcal{Y}]를 다음과 같은 가중 그래프로 정의되는 로비어 거리 공간(즉, latexmath:[\mathbf{Cost}]-범주)이라고 합시다.
 
 image::p079_b01.png[두 로비어 거리 공간 X와 Y를 정의하는 가중 그래프,width=70%,align=center]
 
@@ -925,7 +959,8 @@ image::p079_b01.png[두 로비어 거리 공간 X와 Y를 정의하는 가중 �
 
 image::p080_b01.png[곱 공간 X x Y의 가중 그래프,width=70%,align=center]
 
-**연습문제.** latexmath:[\mathbb{R}]을 로비어 거리 공간, 즉 latexmath:[\mathbf{Cost}]-범주로 생각해 봅시다. latexmath:[\mathbf{Cost}]-곱 latexmath:[\mathbb{R}\times\mathbb{R}]을 구성했을 때, latexmath:[(5,6)]에서 latexmath:[(-1,4)]까지의 거리는 얼마입니까? 힌트: latexmath:[\mathcal{V}]-범주의 곱 정의를 적용하세요. 답은 latexmath:[\sqrt{40}]이 아닙니다.
+[[exercise-2-78]]
+**연습문제 2.78.** latexmath:[\mathbb{R}]을 로비어 거리 공간, 즉 latexmath:[\mathbf{Cost}]-범주로 생각해 봅시다. latexmath:[\mathbf{Cost}]-곱 latexmath:[\mathbb{R}\times\mathbb{R}]을 구성했을 때, latexmath:[(5,6)]에서 latexmath:[(-1,4)]까지의 거리는 얼마입니까? 힌트: latexmath:[\mathcal{V}]-범주의 곱 정의를 적용하세요. 답은 latexmath:[\sqrt{40}]이 아닙니다.
 
 행렬의 관점에서도 latexmath:[\mathcal{V}]-곱은 매우 직관적입니다. 이는 행렬의 크로네커 곱(Kronecker product)으로 알려진 연산을 일반화한 것입니다. 위 가중 그래프에서의 latexmath:[\mathcal{X}]와 latexmath:[\mathcal{Y}]에 대한 행렬은 다음과 같습니다.
 
@@ -970,7 +1005,7 @@ image::p080_b01.png[곱 공간 X x Y의 가중 그래프,width=70%,align=center]
 
 latexmath:[\mathcal{V}]-범주의 정의는 임의의 대칭 모노이달 선순서 latexmath:[\mathcal{V}]에 대해 말이 됩니다. 하지만 그렇다고 해서 모든 풍부화의 기반(base of enrichment) latexmath:[\mathcal{V}]가 똑같이 유용한 것은 아닙니다. 이 절에서는 닫힌 모노이달 선순서를 정의하는데, 이는 특히 자기 자신을 풍부화합니다! "다른 이를 진정으로 풍부하게 하기 전에, 먼저 스스로를 풍부하게 해야 합니다."
 
-**정의 (대칭 모노이달 닫힌 선순서).** 대칭 모노이달 선순서 latexmath:[\mathcal{V}=(V,\leq,I,\otimes)]가 임의의 두 원소 latexmath:[v,w\in V]에 대해 모든 latexmath:[a,v,w\in V]에 관하여
+**정의 2.79 (대칭 모노이달 닫힌 선순서).** 대칭 모노이달 선순서 latexmath:[\mathcal{V}=(V,\leq,I,\otimes)]가 임의의 두 원소 latexmath:[v,w\in V]에 대해 모든 latexmath:[a,v,w\in V]에 관하여
 
 [stem]
 ++++
@@ -986,14 +1021,15 @@ latexmath:[\mathcal{V}]-범주의 정의는 임의의 대칭 모노이달 선순
 홈-원소 latexmath:[v\multimap w]는 일종의 "일회용 latexmath:[v]-대-latexmath:[w] 변환기"로 생각할 수 있습니다. 따라서 위 식은 latexmath:[a]와 latexmath:[v]가 latexmath:[w]를 얻기에 충분한 것은, latexmath:[a]가 일회용 latexmath:[v]-대-latexmath:[w] 변환기를 얻기에 충분한 것과 동치임을 말해 줍니다.
 ====
 
-**연습문제.** 모노이달 닫힘의 조건은 정확히 갈루아 연결(Galois connection)이 존재한다는 말과 같습니다. 이 사실을 증명해 봅시다. 구체적으로, 모노이달 선순서가 모노이달 닫혀 있을 필요충분조건은 임의의 latexmath:[v\in V]에 대해 latexmath:[v]를 곱하는 사상 latexmath:[(-\otimes v)\colon V\to V]가 우 수반(right adjoint)을 갖는 것임을 증명합니다. 이 우 수반을 latexmath:[(v\multimap -)\colon V\to V]로 표기합니다.
+[[exercise-2-82]]
+**연습문제 2.82.** 모노이달 닫힘의 조건은 정확히 갈루아 연결(Galois connection)이 존재한다는 말과 같습니다. 이 사실을 증명해 봅시다. 구체적으로, 모노이달 선순서가 모노이달 닫혀 있을 필요충분조건은 임의의 latexmath:[v\in V]에 대해 latexmath:[v]를 곱하는 사상 latexmath:[(-\otimes v)\colon V\to V]가 우 수반(right adjoint)을 갖는 것임을 증명합니다. 이 우 수반을 latexmath:[(v\multimap -)\colon V\to V]로 표기합니다.
 
 1. 대칭 모노이달 구조의 정의를 이용하여 latexmath:[(-\otimes v)]가 단조임을 보이세요.
 2. latexmath:[\mathcal{V}]가 닫혀 있다고 가정하고, 모든 latexmath:[v,w\in V]에 대해 latexmath:[\big((v\multimap w)\otimes v\big)\leq w]임을 보이세요.
 3. 2번을 이용하여 latexmath:[(v\multimap -)]가 단조임을 보이세요.
 4. 대칭 모노이달 선순서가 닫혀 있을 필요충분조건은 단조 사상 latexmath:[(-\otimes v)]가 우 수반을 갖는 것임을 결론지으세요.
 
-**예제.** 모노이달 선순서 latexmath:[\mathbf{Cost}=([0,\infty\],\geq,0,+)]는 모노이달 닫혀 있습니다. 실제로 임의의 latexmath:[x,y\in[0,\infty\]]에 대해 latexmath:[x\multimap y\coloneqq\max(0,y-x)]로 정의합시다. 그러면 임의의 latexmath:[a,x,y\in[0,\infty\]]에 대해
+**예제 2.83.** 모노이달 선순서 latexmath:[\mathbf{Cost}=(\lbrack 0,\infty\rbrack ,\geq,0,+)]는 모노이달 닫혀 있습니다. 실제로 임의의 latexmath:[x,y\in\lbrack 0,\infty\rbrack ]에 대해 latexmath:[x\multimap y\coloneqq\max(0,y-x)]로 정의합시다. 그러면 임의의 latexmath:[a,x,y\in\lbrack 0,\infty\rbrack ]에 대해
 
 [stem]
 ++++
@@ -1010,11 +1046,12 @@ a\geq (x\multimap y)
 
 이전에 latexmath:[\mathbf{Cost}]에서 뺄셈을 다룬 적이 없다는 점에 주목하세요. 사실 모노이달 닫힘을 이용하면 순서와 모노이달 구조만으로 뺄셈을 **정의**할 수 있습니다!
 
-**연습문제.** latexmath:[\mathbb{B}=(\mathbb{B},\leq,\mathtt{true},\wedge)]가 모노이달 닫혀 있음을 보이세요.
+[[exercise-2-84]]
+**연습문제 2.84.** latexmath:[\mathbb{B}=(\mathbb{B},\leq,\mathtt{true},\wedge)]가 모노이달 닫혀 있음을 보이세요.
 
-**예제.** 반례 하나는 latexmath:[(\mathbb{B},\leq,\mathtt{false},\vee)]입니다. 실제로 모노이달 닫힘 정의와 같은 연산자 latexmath:[\multimap]가 존재한다고 가정해 봅시다. latexmath:[\mathtt{false}]는 모든 것보다 작거나 같으므로, latexmath:[\multimap]가 무엇이든 상관없이 임의의 latexmath:[p,q]에 대해 latexmath:[\mathtt{false}\leq p\multimap q]가 성립합니다. 하지만 latexmath:[a=\mathtt{false}], latexmath:[p=\mathtt{true}], latexmath:[q=\mathtt{false}]로 두면 모순이 발생합니다. latexmath:[(a\vee p)\not\leq q]이면서도 latexmath:[a\leq(p\multimap q)]이기 때문입니다.
+**예제 2.85.** 반례 하나는 latexmath:[(\mathbb{B},\leq,\mathtt{false},\vee)]입니다. 실제로 모노이달 닫힘 정의와 같은 연산자 latexmath:[\multimap]가 존재한다고 가정해 봅시다. latexmath:[\mathtt{false}]는 모든 것보다 작거나 같으므로, latexmath:[\multimap]가 무엇이든 상관없이 임의의 latexmath:[p,q]에 대해 latexmath:[\mathtt{false}\leq p\multimap q]가 성립합니다. 하지만 latexmath:[a=\mathtt{false}], latexmath:[p=\mathtt{true}], latexmath:[q=\mathtt{false}]로 두면 모순이 발생합니다. latexmath:[(a\vee p)\not\leq q]이면서도 latexmath:[a\leq(p\multimap q)]이기 때문입니다.
 
-**예제.** 우리는 이 장을 자원 이론 이야기로 시작했습니다. 자원 이론의 관점에서 닫힌 구조는 어떤 모습일까요? 예를 들어 화학에서는 임의의 두 물질 모음 latex:[c,d]에 대해 새로운 물질 모음 latex:[c\multimap d]를 만들 수 있으며, 임의의 latex:[a]에 대해 다음이 성립한다는 뜻이 됩니다.
+**예제 2.86.** 우리는 이 장을 자원 이론 이야기로 시작했습니다. 자원 이론의 관점에서 닫힌 구조는 어떤 모습일까요? 예를 들어 화학에서는 임의의 두 물질 모음 latex:[c,d]에 대해 새로운 물질 모음 latex:[c\multimap d]를 만들 수 있으며, 임의의 latex:[a]에 대해 다음이 성립한다는 뜻이 됩니다.
 
 [stem]
 ++++
@@ -1032,7 +1069,7 @@ a+c\to d \quad\Longleftrightarrow\quad a\to(c\multimap d).
 
 하지만 아주 터무니없는 생각은 아닙니다. 가상의 새 물질 latexmath:[\mathrm{(2Na\multimap(2NaOH+H_2))}]는 사실 물질이라기보다 잠재적 반응, 즉 나트륨을 수산화나트륨과 수소로 변환하는 능력입니다. 물 분자 두 개가 그 잠재력을 열어 주는 셈입니다.
 
-**명제 (닫힌 모노이달 선순서의 성질).** latexmath:[\mathcal{V}=(V,\leq,I,\otimes,\multimap)]가 닫힌 대칭 모노이달 선순서라고 가정합시다. 그러면 다음이 성립합니다.
+**명제 2.87 (닫힌 모노이달 선순서의 성질).** latexmath:[\mathcal{V}=(V,\leq,I,\otimes,\multimap)]가 닫힌 대칭 모노이달 선순서라고 가정합시다. 그러면 다음이 성립합니다.
 
 (a) 모든 latexmath:[v\in V]에 대해 단조 사상 latexmath:[-\otimes v\colon(V,\leq)\to(V,\leq)]는 latexmath:[v\multimap-\colon(V,\leq)\to(V,\leq)]의 좌 수반(left adjoint)입니다.
 
@@ -1072,38 +1109,41 @@ a+c\to d \quad\Longleftrightarrow\quad a\to(c\multimap d).
 
 모노이달 선순서 위에서 행렬 곱셈을 수행하려면 한 가지가 더 필요합니다. 바로 앞서 정의했던 이음(join)입니다.
 
-**정의 (단위적 가환 콴탈).** **단위적 가환 콴탈(unital commutative quantale)**은 모든 이음을 가지는 대칭 모노이달 닫힌 선순서 latexmath:[\mathcal{V}=(V,\leq,I,\otimes,\multimap)]입니다. 즉 모든 latexmath:[A\subseteq V]에 대해 latexmath:[\bigvee A]가 존재합니다. 특히 빈 집합의 이음은 종종 latexmath:[0\coloneqq\bigvee\varnothing]으로 표기합니다.
+**정의 2.90 (단위적 가환 콴탈).** **단위적 가환 콴탈(unital commutative quantale)**은 모든 이음을 가지는 대칭 모노이달 닫힌 선순서 latexmath:[\mathcal{V}=(V,\leq,I,\otimes,\multimap)]입니다. 즉 모든 latexmath:[A\subseteq V]에 대해 latexmath:[\bigvee A]가 존재합니다. 특히 빈 집합의 이음은 종종 latexmath:[0\coloneqq\bigvee\varnothing]으로 표기합니다.
 
 이 책에서 콴탈(quantale)이라고 부를 때는 항상 단위적 가환 콴탈을 의미합니다. 이 점은 계속 상기시켜 드리겠습니다. 비가환 콴탈(noncommutative quantale)에도 매우 흥미로운 응용이 있는데, 이에 대해서는 이 장의 끝부분(요약 및 더 읽을거리)을 참고하세요.
 
-**예제.** 앞선 예제에서 latexmath:[\mathbf{Cost}]가 모노이달 닫혀 있음을 보았습니다. latexmath:[\mathbf{Cost}]가 콴탈인지 확인하려면 임의의 부분집합 latexmath:[A\subseteq[0,\infty\]]를 택해 그 이음 latexmath:[\bigvee A]가 존재하는지 물어야 합니다. 이음이 되려면 다음 두 성질을 만족해야 합니다.
+**예제 2.91.** 앞선 예제에서 latexmath:[\mathbf{Cost}]가 모노이달 닫혀 있음을 보았습니다. latexmath:[\mathbf{Cost}]가 콴탈인지 확인하려면 임의의 부분집합 latexmath:[A\subseteq\lbrack 0,\infty\rbrack ]를 택해 그 이음 latexmath:[\bigvee A]가 존재하는지 물어야 합니다. 이음이 되려면 다음 두 성질을 만족해야 합니다.
 
 a. 모든 latexmath:[a\in A]에 대해 latexmath:[a\geq\bigvee A]이고,
-b. 모든 latexmath:[a\in A]에 대해 latexmath:[a\geq b]를 만족하는 임의의 원소 latexmath:[b\in[0,\infty\]]가 있다면 latexmath:[\bigvee A\geq b]입니다.
+b. 모든 latexmath:[a\in A]에 대해 latexmath:[a\geq b]를 만족하는 임의의 원소 latexmath:[b\in\lbrack 0,\infty\rbrack ]가 있다면 latexmath:[\bigvee A\geq b]입니다.
 
-실제로 이런 이음을 정의할 수 있으며, 이는 보통 latexmath:[A]의 **하한(infimum)** 또는 최대 하계라고 부릅니다.footnote:[여기서 부분집합 latexmath:[A\subseteq[0,\infty\]]의 하한이란 latexmath:[[0,\infty\]]의 통상적인 순서에서의 하한, 즉 latexmath:[A]의 모든 원소보다 latexmath:[\leq]인 가장 큰 수를 뜻합니다. 예를 들어 latexmath:[\{3.1, 3.01, 3.001, \ldots\}]의 하한은 latexmath:[3]입니다. 하지만 이는 latexmath:[\mathbf{Cost}]의 반대 순서인 latexmath:[\geq]에서는 **상한(supremum)**임에 주의하세요.] 예를 들어 latexmath:[A=\{2,3\}]이면 latexmath:[\bigvee A=2]입니다. 무한 집합의 이음도 존재합니다. 예를 들어 latexmath:[B=\{2.5, 2.05, 2.005, \ldots\}]의 하한은 latexmath:[2]입니다. 마지막으로 latexmath:[([0,\infty\],\geq)]가 모든 이음을 갖는다고 말하려면 빈 집합 latexmath:[A=\varnothing]에 대해서도 이음이 존재해야 합니다. 첫 번째 조건은 공허하게 참이 되고(latexmath:[A]에 속하는 latexmath:[a]가 없기 때문), 두 번째 조건은 임의의 latexmath:[b\in[0,\infty\]]에 대해 latexmath:[\bigvee\varnothing\geq b]여야 함을 말합니다. 이는 latexmath:[\bigvee\varnothing=\infty]임을 뜻합니다.
+실제로 이런 이음을 정의할 수 있으며, 이는 보통 latexmath:[A]의 **하한(infimum)** 또는 최대 하계라고 부릅니다.footnote:[여기서 부분집합 latexmath:[A\subseteq\lbrack 0,\infty\rbrack ]의 하한이란 latexmath:[\lbrack 0,\infty\rbrack ]의 통상적인 순서에서의 하한, 즉 latexmath:[A]의 모든 원소보다 latexmath:[\leq]인 가장 큰 수를 뜻합니다. 예를 들어 latexmath:[\{3.1, 3.01, 3.001, \ldots\}]의 하한은 latexmath:[3]입니다. 하지만 이는 latexmath:[\mathbf{Cost}]의 반대 순서인 latexmath:[\geq]에서는 **상한(supremum)**임에 주의하세요.] 예를 들어 latexmath:[A=\{2,3\}]이면 latexmath:[\bigvee A=2]입니다. 무한 집합의 이음도 존재합니다. 예를 들어 latexmath:[B=\{2.5, 2.05, 2.005, \ldots\}]의 하한은 latexmath:[2]입니다. 마지막으로 latexmath:[(\lbrack 0,\infty\rbrack ,\geq)]가 모든 이음을 갖는다고 말하려면 빈 집합 latexmath:[A=\varnothing]에 대해서도 이음이 존재해야 합니다. 첫 번째 조건은 공허하게 참이 되고(latexmath:[A]에 속하는 latexmath:[a]가 없기 때문), 두 번째 조건은 임의의 latexmath:[b\in\lbrack 0,\infty\rbrack ]에 대해 latexmath:[\bigvee\varnothing\geq b]여야 함을 말합니다. 이는 latexmath:[\bigvee\varnothing=\infty]임을 뜻합니다.
 
-따라서 latexmath:[([0,\infty\],\geq)]는 실제로 모든 이음을 가지므로 latexmath:[\mathbf{Cost}]는 콴탈입니다.
+따라서 latexmath:[(\lbrack 0,\infty\rbrack ,\geq)]는 실제로 모든 이음을 가지므로 latexmath:[\mathbf{Cost}]는 콴탈입니다.
 
-**연습문제.**
+[[exercise-2-92]]
+**연습문제 2.92.**
 
 1. 보통 latexmath:[0]으로 표기하는 latexmath:[\bigvee\varnothing]은 다음 각 경우에서 무엇입니까?
    a. latexmath:[\mathcal{V}=\mathbb{B}=(\mathbb{B},\leq,\mathtt{true},\wedge)]
-   b. latexmath:[\mathcal{V}=\mathbf{Cost}=([0,\infty\],\geq,0,+)]
+   b. latexmath:[\mathcal{V}=\mathbf{Cost}=(\lbrack 0,\infty\rbrack ,\geq,0,+)]
 2. 이음 latexmath:[x\vee y]는 다음 각 경우에서 무엇입니까?
    a. latexmath:[\mathcal{V}=\mathbb{B}]이고 latexmath:[x,y\in\mathbb{B}]가 불리언일 때
-   b. latexmath:[\mathcal{V}=\mathbf{Cost}]이고 latexmath:[x,y\in[0,\infty\]]가 거리일 때
+   b. latexmath:[\mathcal{V}=\mathbf{Cost}]이고 latexmath:[x,y\in\lbrack 0,\infty\rbrack ]가 거리일 때
 
-**연습문제.** latexmath:[\mathbb{B}=(\mathbb{B},\leq,\mathtt{true},\wedge)]가 콴탈임을 보이세요.
+[[exercise-2-93]]
+**연습문제 2.93.** latexmath:[\mathbb{B}=(\mathbb{B},\leq,\mathtt{true},\wedge)]가 콴탈임을 보이세요.
 
-**연습문제.** latexmath:[S]를 집합이라 하고, 앞서 살펴본 멱집합 모노이달 선순서 latexmath:[(\mathsf{P}(S),\subseteq,S,\cap)]를 떠올려 보세요. 이것은 콴탈입니까?
+[[exercise-2-94]]
+**연습문제 2.94.** latexmath:[S]를 집합이라 하고, 앞서 살펴본 멱집합 모노이달 선순서 latexmath:[(\mathsf{P}(S),\subseteq,S,\cap)]를 떠올려 보세요. 이것은 콴탈입니까?
 
 [NOTE]
 ====
 단위적 가환 콴탈의 개념은 일종의 **항법사(navigator)**로 의인화할 수 있습니다. 항법사는 "한 장소에서 다른 장소로 이동하는 것"을 이해하는 사람입니다. 항법사에 따라 관심을 두거나 이해하는 측면은 다를 수 있습니다. 즉 latexmath:[A]에서 latexmath:[B]로 갈 수 있는지 여부, 시간이 얼마나 걸리는지, 어떤 교통수단이 작동하는지 등이 다를 수 있지만, 분명 공통점이 있습니다. 무엇보다 항법사는 지도를 읽을 줄 알아야 합니다. 즉 latexmath:[A]에서 latexmath:[B]로 가는 경로와 latexmath:[B]에서 latexmath:[C]로 가는 경로가 주어지면 latexmath:[A]에서 latexmath:[C]로 가는 경로를 얻는 법을 이해합니다. 또한 latexmath:[A]에서 latexmath:[C]로 가기 위해 경유지 공간을 탐색하는 법을 압니다. 이 두 가지가 각각 모노이달 곱과 이음 연산에 대응합니다.
 ====
 
-**명제.** latexmath:[\mathcal{P}=(P,\leq)]를 선순서라고 합시다. latexmath:[\mathcal{P}]가 모든 이음을 가질 필요충분조건은 모든 만남(meet)을 갖는 것입니다.
+**명제 2.96.** latexmath:[\mathcal{P}=(P,\leq)]를 선순서라고 합시다. latexmath:[\mathcal{P}]가 모든 이음을 가질 필요충분조건은 모든 만남(meet)을 갖는 것입니다.
 
 **증명.** latexmath:[\mathcal{P}]에서의 이음(각각 만남)은 latexmath:[\mathcal{P}^{\mathrm{op}}]에서의 만남(각각 이음)이므로 두 주장은 쌍대적(dual)입니다. 따라서 latexmath:[\mathcal{P}]가 모든 이음을 가지면 모든 만남을 갖는다는 것만 보이면 충분합니다.
 
@@ -1127,7 +1167,7 @@ d(U,V)\coloneqq\sup_{u\in U}\inf_{v\in V}d(u,v)
 예를 들어 latexmath:[\mathcal{V}=\mathbb{B}]일 때, 부분 선순서 latexmath:[U]와 latexmath:[V] 사이의 하우스도르프 거리는 "모든 latexmath:[u\in U]에서 latexmath:[V] 안으로 갈 수 있는가?", 즉 latexmath:[\forall_{u\in U}.\exists_{v\in V}.\,u\leq v]라는 질문에 답합니다. 또 다른 예로 교통수단으로 해석되는 latexmath:[\mathcal{V}=\mathsf{P}(M)]을 사용해 보세요. 그러면 하우스도르프 거리 latexmath:[d(U,V)\in\mathsf{P}(M)]는 latexmath:[U]의 모든 점에서 latexmath:[V] 안으로 우리를 데려다줄 수 있는 교통수단들을 알려 줍니다.
 ====
 
-**명제.** latexmath:[\mathcal{V}=(V,\leq,I,\otimes)]가 모든 이음을 갖는 임의의 대칭 모노이달 선순서라고 합시다. 그러면 latexmath:[\mathcal{V}]가 닫혀 있을(즉 latexmath:[\multimap] 연산을 가지고 따라서 콴탈일) 필요충분조건은 latexmath:[\otimes]가 이음에 대해 분배법칙을 만족하는 것입니다. 즉 모든 latexmath:[v\in V]와 latexmath:[A\subseteq V]에 대해
+**명제 2.98.** latexmath:[\mathcal{V}=(V,\leq,I,\otimes)]가 모든 이음을 갖는 임의의 대칭 모노이달 선순서라고 합시다. 그러면 latexmath:[\mathcal{V}]가 닫혀 있을(즉 latexmath:[\multimap] 연산을 가지고 따라서 콴탈일) 필요충분조건은 latexmath:[\otimes]가 이음에 대해 분배법칙을 만족하는 것입니다. 즉 모든 latexmath:[v\in V]와 latexmath:[A\subseteq V]에 대해
 
 [stem]
 ++++
@@ -1154,7 +1194,7 @@ v\multimap w \coloneqq \bigvee_{\{a\in V\mid a\otimes v\leq w\}} a. \quad \squar
 
 이제 덧셈 연산 latexmath:[\sum] 자리에 이음(join)이 들어가고, 곱셈 연산 latexmath:[*] 자리에 latexmath:[\otimes]가 들어가는 공식을 얻게 됩니다. latexmath:[0\coloneqq\bigvee\varnothing]으로 표기하는 우리의 관례를 기억해 두세요.
 
-**정의 (latexmath:[\mathcal{V}]-행렬).** latexmath:[\mathcal{V}=(V,\leq,\otimes,I)]를 콴탈이라고 합시다. 집합 latexmath:[X]와 latexmath:[Y]가 주어졌을 때, **성분이 latexmath:[\mathcal{V}]에 속하는 행렬**, 또는 간단히 **latexmath:[\mathcal{V}]-행렬**은 함수 latexmath:[M\colon X\times Y\to V]입니다. 임의의 latexmath:[x\in X]와 latexmath:[y\in Y]에 대해 latexmath:[M(x,y)]를 **latexmath:[(x,y)]-성분**이라고 부릅니다.
+**정의 2.100 (latexmath:[\mathcal{V}]-행렬).** latexmath:[\mathcal{V}=(V,\leq,\otimes,I)]를 콴탈이라고 합시다. 집합 latexmath:[X]와 latexmath:[Y]가 주어졌을 때, **성분이 latexmath:[\mathcal{V}]에 속하는 행렬**, 또는 간단히 **latexmath:[\mathcal{V}]-행렬**은 함수 latexmath:[M\colon X\times Y\to V]입니다. 임의의 latexmath:[x\in X]와 latexmath:[y\in Y]에 대해 latexmath:[M(x,y)]를 **latexmath:[(x,y)]-성분**이라고 부릅니다.
 
 latexmath:[\mathcal{V}]-행렬 latexmath:[M\colon X\times Y\to V]와 latexmath:[N\colon Y\times Z\to V]는 다음과 같이 곱합니다. 두 행렬의 곱은 행렬 latexmath:[(M*N)\colon X\times Z\to V]로 정의되며, 그 성분은 다음 공식으로 주어집니다.
 
@@ -1165,7 +1205,7 @@ latexmath:[\mathcal{V}]-행렬 latexmath:[M\colon X\times Y\to V]와 latexmath:[
 
 이 공식이 통상적인 행렬 곱셈 공식과 얼마나 비슷한지 눈여겨보세요.
 
-**예제.** latexmath:[\mathcal{V}=\mathbb{B}]라고 합시다. 다음은 행렬 곱셈 latexmath:[M*N]의 한 예입니다. 여기서 latexmath:[X=\{1,2,3\}], latexmath:[Y=\{1,2\}], latexmath:[Z=\{1,2,3\}]이며, 행렬 latexmath:[M\colon X\times Y\to\mathbb{B}]와 latexmath:[N\colon Y\times Z\to\mathbb{B}]가 아래 왼쪽에, 그 곱이 오른쪽에 나타나 있습니다.
+**예제 2.102.** latexmath:[\mathcal{V}=\mathbb{B}]라고 합시다. 다음은 행렬 곱셈 latexmath:[M*N]의 한 예입니다. 여기서 latexmath:[X=\{1,2,3\}], latexmath:[Y=\{1,2\}], latexmath:[Z=\{1,2,3\}]이며, 행렬 latexmath:[M\colon X\times Y\to\mathbb{B}]와 latexmath:[N\colon Y\times Z\to\mathbb{B}]가 아래 왼쪽에, 그 곱이 오른쪽에 나타나 있습니다.
 
 [stem]
 ++++
@@ -1204,9 +1244,11 @@ I_X(x,y)\coloneqq
 \end{cases}
 ++++
 
-**연습문제.** latexmath:[(\mathbb{N},\leq,1,*)], latexmath:[\mathbb{B}=(\mathbb{B},\leq,\mathtt{true},\wedge)], 그리고 latexmath:[\mathbf{Cost}=([0,\infty\],\geq,0,+)]의 세 콴탈 각각에 대해 latexmath:[2\times 2] 항등 행렬을 적어 보세요.
+[[exercise-2-103]]
+**연습문제 2.103.** latexmath:[(\mathbb{N},\leq,1,*)], latexmath:[\mathbb{B}=(\mathbb{B},\leq,\mathtt{true},\wedge)], 그리고 latexmath:[\mathbf{Cost}=(\lbrack 0,\infty\rbrack ,\geq,0,+)]의 세 콴탈 각각에 대해 latexmath:[2\times 2] 항등 행렬을 적어 보세요.
 
-**연습문제.** latexmath:[\mathcal{V}=(V,\leq,I,\otimes,\multimap)]를 콴탈이라고 합시다. 콴탈 행렬 곱셈 공식과 닫힌 모노이달 선순서의 성질 명제를 이용하여 다음을 증명하세요.
+[[exercise-2-104]]
+**연습문제 2.104.** latexmath:[\mathcal{V}=(V,\leq,I,\otimes,\multimap)]를 콴탈이라고 합시다. 콴탈 행렬 곱셈 공식과 닫힌 모노이달 선순서의 성질 명제를 이용하여 다음을 증명하세요.
 
 1. **항등 법칙**을 증명하세요. 임의의 집합 latexmath:[X,Y]와 latexmath:[V]-행렬 latexmath:[M\colon X\times Y\to V]에 대해 latexmath:[I_X*M=M]입니다.
 2. **결합 법칙**을 증명하세요. 임의의 행렬 latexmath:[M\colon W\times X\to V], latexmath:[N\colon X\times Y\to V], latexmath:[P\colon Y\times Z\to V]에 대해 latexmath:[(M*N)*P=M*(N*P)]입니다.
@@ -1242,7 +1284,8 @@ M_Y^3=
 
 거듭제곱이 안정화되어 latexmath:[M_Y^2=M_Y^3]가 된 것을 볼 수 있습니다. 이렇게 안정화가 일어나자마자 거리 행렬 latexmath:[d_Y]를 얻게 됩니다. 실제로 latexmath:[M_Y^n]은 간선 latexmath:[n]개 이하를 지나는 최단 경로의 길이를 기록하며, 꼭짓점 집합이 유한하다면 거듭제곱은 항상 안정화됩니다. 한 꼭짓점에서 다른 꼭짓점으로 가는 최단 경로는 같은 꼭짓점을 두 번 이상 방문하지 않기 때문입니다.footnote:[이 방법은 무한한 경우에도 작동합니다. 모든 거듭제곱 latexmath:[M_Y^n]의 하한을 취하면 그 결과는 항상 로비어 거리 공간을 정의합니다.]
 
-**연습문제.** 앞선 연습문제에서 구했던 그래프 latexmath:[X]의 행렬 latexmath:[M_X]를 떠올려 보세요. latexmath:[M_X^2], latexmath:[M_X^3], latexmath:[M_X^4]를 계산하세요. 그리고 latexmath:[M_X^4]가 앞서 구한 latexmath:[X]의 거리 행렬과 일치하는지 확인하세요.
+[[exercise-2-105]]
+**연습문제 2.105.** 앞선 연습문제에서 구했던 그래프 latexmath:[X]의 행렬 latexmath:[M_X]를 떠올려 보세요. latexmath:[M_X^2], latexmath:[M_X^3], latexmath:[M_X^4]를 계산하세요. 그리고 latexmath:[M_X^4]가 앞서 구한 latexmath:[X]의 거리 행렬과 일치하는지 확인하세요.
 
 이 절차는 임의의 latexmath:[\mathcal{V}]-가중 그래프로 표현되는 latexmath:[\mathcal{V}]-범주를 행렬 곱셈을 이용해 계산하는 알고리즘을 제공합니다.
 

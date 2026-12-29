@@ -72,12 +72,15 @@ latexmath:[\mathcal{C}]를 범주라 하자. latexmath:[\mathcal{C}]에서의 **
 **예제 6.2.**
 선순서(preorder)의 시작 대상은 바닥 원소(bottom element), 즉 다른 모든 원소보다 작거나 같은 원소입니다. 예를 들어 latexmath:[(\mathbb{N},\leq)]에서 latexmath:[0]은 시작 대상이지만, latexmath:[(\mathbb{R},\leq)]에는 시작 대상이 없습니다.
 
+[[exercise-6-3]]
 **연습문제 6.3.**
 집합 latexmath:[A=\{a,b\}]를 생각하자. 다음 조건을 만족하는 latexmath:[A] 위의 선순서 관계 latexmath:[\leq]를 각각 찾으시오.
 
-1. latexmath:[(A,\leq)]에 시작 대상이 없다.
-2. latexmath:[(A,\leq)]에 정확히 하나의 시작 대상이 있다.
-3. latexmath:[(A,\leq)]에 두 개의 시작 대상이 있다.
+1.:: latexmath:[(A,\leq)]에 시작 대상이 없다.
+
+2.:: latexmath:[(A,\leq)]에 정확히 하나의 시작 대상이 있다.
+
+3.:: latexmath:[(A,\leq)]에 두 개의 시작 대상이 있다.
 
 **예제 6.4.**
 latexmath:[\mathbf{FinSet}]에서의 시작 대상은 공집합입니다. 어떤 유한 집합 latexmath:[T]가 주어지더라도 latexmath:[\varnothing]에는 원소가 없으므로 함수 latexmath:[\varnothing \to T]는 유일하게 존재합니다.
@@ -89,17 +92,21 @@ image::p197_b01.png[두 대상 A, B와 두 평행한 사상 f, g로 이루어진
 
 만약 시작 대상 latexmath:[\varnothing]이 있다면, 그것은 latexmath:[A]이거나 latexmath:[B]일 것입니다. 어느 쪽이든 모든 대상 latexmath:[T\in\mathrm{Ob}(\mathcal{C})](즉 latexmath:[T=A]와 latexmath:[T=B] 모두)에 대해 유일한 사상 latexmath:[\varnothing\to T]가 존재함을 보여야 합니다. latexmath:[\varnothing =^? A]로 시도하면 latexmath:[T=B]일 때 조건이 실패합니다. latexmath:[A\to B]인 사상이 하나가 아니라 둘이기 때문입니다. latexmath:[\varnothing =^? B]로 시도하면 latexmath:[T=A]일 때 조건이 실패합니다. latexmath:[B\to A]인 사상이 하나가 아니라 영 개이기 때문입니다.
 
+[[exercise-6-6]]
 **연습문제 6.6.**
 아래의 각 그래프에 대해 그 그래프 위의 자유 범주(free category)를 생각하고, 시작 대상이 존재하는지 말하시오.
 
 image::p197_b02.png[연습문제 6.6의 네 가지 그래프 (a), (b), (c), (d),width=85%,align=center]
 
+[[exercise-6-7]]
 **연습문제 6.7.**
 5장의 리그(rig) 개념을 떠올려 보자. latexmath:[(R,0_R,+_R,1_R,*_R)]에서 latexmath:[(S,0_S,+_S,1_S,*_S)]로 가는 **리그 준동형사상(rig homomorphism)**은 latexmath:[f(0_R)=0_S], latexmath:[f(r_1+_Rr_2)=f(r_1)+_Sf(r_2)] 등을 만족하는 함수 latexmath:[f\colon R\to S]이다.
 
-1. 방금 "등"이라고 적었습니다. latexmath:[f]가 리그 준동형사상이 되기 위한 나머지 조건들을 추측해 보시오.
-2. 리그들을 대상으로 하고 리그 준동형사상들을 사상으로 하는 범주를 latexmath:[\mathbf{Rig}]라 하자. latexmath:[\mathbf{Rig}]에는 시작 대상이 있다고 주장한다. 그것은 무엇인가?
+1.:: 방금 "등"이라고 적었습니다. latexmath:[f]가 리그 준동형사상이 되기 위한 나머지 조건들을 추측해 보시오.
 
+2.:: 리그들을 대상으로 하고 리그 준동형사상들을 사상으로 하는 범주를 latexmath:[\mathbf{Rig}]라 하자. latexmath:[\mathbf{Rig}]에는 시작 대상이 있다고 주장한다. 그것은 무엇인가?
+
+[[exercise-6-8]]
 **연습문제 6.8.**
 정의 6.1의 맥락에서 "보편성의 특징은 비교 가능한 다른 모든 대상으로 가는 유일한 사상이 존재한다는 것이다"라는 진술을 설명하시오. 특히 정의 6.1에서 보편적인 것은 무엇이며, "비교 가능한 대상"은 무엇인가?
 
@@ -108,6 +115,7 @@ image::p197_b02.png[연습문제 6.6의 네 가지 그래프 (a), (b), (c), (d),
 **참고 6.9.** 3장에서 언급했듯이, 우리는 시작 대상 조건을 만족하는 서로 다른 대상들이 여럿 존재할 수 있음에도 불구하고 흔히 '그(the) 시작 대상'처럼 보편 성질을 만족하는 대상을 정관사로 부릅니다. 그 이유는 시작 대상이 유일한 동형사상까지 유일하기 때문입니다. 어떤 두 시작 대상이든 보편 성질을 여러 번 적용해 찾을 수 있는 표준적인 동형사상을 사이에 가집니다.
 ====
 
+[[exercise-6-10]]
 **연습문제 6.10.**
 latexmath:[\mathcal{C}]를 범주라 하고, latexmath:[c_1]과 latexmath:[c_2]가 시작 대상이라고 하자. 정의 6.1의 보편 성질을 사용하여 두 대상 사이의 동형사상을 찾으시오.
 
@@ -116,12 +124,13 @@ latexmath:[\mathcal{C}]를 범주라 하고, latexmath:[c_1]과 latexmath:[c_2]�
 **여곱(coproduct)**은 선순서에서의 이음(join)과 집합의 서로소 합집합(disjoint union)을 모두 일반화합니다.
 
 **정의 6.11.**
-latexmath:[A]와 latexmath:[B]를 범주 latexmath:[\mathcal{C}]의 대상이라 하자. latexmath:[A]와 latexmath:[B]의 **여곱(coproduct)**은 latexmath:[A+B]로 표기하는 대상과 한 쌍의 사상 latexmath:[(\iota_A \colon A \to A+B, \iota_B \colon B \to A+B)]로서, 모든 대상 latexmath:[T]와 모든 사상 쌍 latexmath:[(f\colon A \to T, g \colon B \to T)]에 대하여 다음 다이어그램을 가환하게 만드는 유일한 사상 latexmath:[ [f,g\]\colon A+B \to T]가 존재하는 것이다.
+latexmath:[A]와 latexmath:[B]를 범주 latexmath:[\mathcal{C}]의 대상이라 하자. latexmath:[A]와 latexmath:[B]의 **여곱(coproduct)**은 latexmath:[A+B]로 표기하는 대상과 한 쌍의 사상 latexmath:[(\iota_A \colon A \to A+B, \iota_B \colon B \to A+B)]로서, 모든 대상 latexmath:[T]와 모든 사상 쌍 latexmath:[(f\colon A \to T, g \colon B \to T)]에 대하여 다음 다이어그램을 가환하게 만드는 유일한 사상 latexmath:[ \lbrack f,g\rbrack \colon A+B \to T]가 존재하는 것이다.
 
 image::p198_b01.png[여곱의 보편 성질을 나타내는 가환 다이어그램 (6.12),width=70%,align=center]
 
-우리는 latexmath:[ [f,g\]]를 latexmath:[f]와 latexmath:[g]의 **여쌍(copairing)**이라고 부릅니다.
+우리는 latexmath:[ \lbrack f,g\rbrack ]를 latexmath:[f]와 latexmath:[g]의 **여쌍(copairing)**이라고 부릅니다.
 
+[[exercise-6-13]]
 **연습문제 6.13.**
 선순서에서 여곱이 이음(join)과 같은 이유를 설명하시오.
 
@@ -130,7 +139,7 @@ image::p198_b01.png[여곱의 보편 성질을 나타내는 가환 다이어그�
 
 image::p199_b01.png[두 집합 A와 B의 서로소 합집합 예시 (6.15),width=75%,align=center]
 
-어떤 다른 집합 latexmath:[T](그림에는 없음)에 대해 함수 latexmath:[f\colon A \to T]와 latexmath:[g\colon B \to T]가 있다고 가정합시다. 여곱의 보편 성질에 따르면 latexmath:[\iota_A \,;\, [f,g\] = f]이고 latexmath:[\iota_B \,;\, [f,g\] = g]를 만족하는 유일한 함수 latexmath:[ [f,g\]\colon A\sqcup B \to T]가 존재합니다. 이 함수는 무엇일까요? latexmath:[A\sqcup B]의 임의의 원소 latexmath:[x]는 'latexmath:[A]에서 온 것'이거나 'latexmath:[B]에서 온 것'입니다. 즉, latexmath:[x=\iota_A(a)]인 latexmath:[a\in A]가 존재하거나 latexmath:[x=\iota_B(b)]인 latexmath:[b\in B]가 존재합니다. 다이어그램 (6.12)에 의해 다음을 반드시 만족해야 합니다.
+어떤 다른 집합 latexmath:[T](그림에는 없음)에 대해 함수 latexmath:[f\colon A \to T]와 latexmath:[g\colon B \to T]가 있다고 가정합시다. 여곱의 보편 성질에 따르면 latexmath:[\iota_A \,;\, \lbrack f,g\rbrack  = f]이고 latexmath:[\iota_B \,;\, \lbrack f,g\rbrack  = g]를 만족하는 유일한 함수 latexmath:[ \lbrack f,g\rbrack \colon A\sqcup B \to T]가 존재합니다. 이 함수는 무엇일까요? latexmath:[A\sqcup B]의 임의의 원소 latexmath:[x]는 'latexmath:[A]에서 온 것'이거나 'latexmath:[B]에서 온 것'입니다. 즉, latexmath:[x=\iota_A(a)]인 latexmath:[a\in A]가 존재하거나 latexmath:[x=\iota_B(b)]인 latexmath:[b\in B]가 존재합니다. 다이어그램 (6.12)에 의해 다음을 반드시 만족해야 합니다.
 
 [stem]
 ++++
@@ -141,23 +150,31 @@ image::p199_b01.png[두 집합 A와 B의 서로소 합집합 예시 (6.15),width
 \end{cases}
 ++++
 
+[[exercise-6-16]]
 **연습문제 6.16.**
-latexmath:[T=\{a,b,c,\ldots,z\}]가 알파벳 글자들의 집합이라 하고, latexmath:[A]와 latexmath:[B]를 그림 (6.15)의 집합들이라고 하자. latexmath:[A]의 각 원소를 이름의 첫 글자로 보내는 함수 latexmath:[f\colon A\to T](예: latexmath:[f(\mathrm{apple})=a])를 생각하자. latexmath:[B]의 각 원소를 이름의 마지막 글자로 보내는 함수 latexmath:[g\colon B\to T](예: latexmath:[g(\mathrm{apple})=e])를 두자. latexmath:[A\sqcup B]의 여덟 원소 모두에 대한 함수값 latexmath:[ [f,g\](x)]를 적으시오.
+latexmath:[T=\{a,b,c,\ldots,z\}]가 알파벳 글자들의 집합이라 하고, latexmath:[A]와 latexmath:[B]를 그림 (6.15)의 집합들이라고 하자. latexmath:[A]의 각 원소를 이름의 첫 글자로 보내는 함수 latexmath:[f\colon A\to T](예: latexmath:[f(\mathrm{apple})=a])를 생각하자. latexmath:[B]의 각 원소를 이름의 마지막 글자로 보내는 함수 latexmath:[g\colon B\to T](예: latexmath:[g(\mathrm{apple})=e])를 두자. latexmath:[A\sqcup B]의 여덟 원소 모두에 대한 함수값 latexmath:[ \lbrack f,g\rbrack (x)]를 적으시오.
 
+[[exercise-6-17]]
 **연습문제 6.17.**
 latexmath:[f \colon A \to C], latexmath:[g \colon B \to C], latexmath:[h\colon C \to D]를 여곱을 가지는 범주 latexmath:[\mathcal{C}]의 사상들이라 하자. 다음을 보이시오.
 
-1. latexmath:[\iota_A \,;\, [f,g\] = f].
-2. latexmath:[\iota_B \,;\, [f,g\] = g].
-3. latexmath:[ [f,g\] \,;\, h = [f \,;\, h, g \,;\, h\]].
-4. latexmath:[ [\iota_A,\iota_B\] = \mathrm{id}_{A+B}].
+1.:: latexmath:[\iota_A \,;\, \lbrack f,g\rbrack  = f].
 
+2.:: latexmath:[\iota_B \,;\, \lbrack f,g\rbrack  = g].
+
+3.:: latexmath:[ \lbrack f,g\rbrack  \,;\, h = \lbrack f \,;\, h, g \,;\, h\rbrack ].
+
+4.:: latexmath:[ \lbrack \iota_A,\iota_B\rbrack  = \mathrm{id}_{A+B}].
+
+[[exercise-6-18]]
 **연습문제 6.18.**
 범주 latexmath:[\mathcal{C}]에 latexmath:[+]로 표기하는 여곱과 latexmath:[\varnothing]으로 표기하는 시작 대상이 있다고 하자. 그러면 latexmath:[(\mathcal{C},+,\varnothing)]은 대칭 모노이드 범주가 된다. 이 연습문제에서는 이 사실과 관련된 데이터를 구성해 본다.
 
-1. latexmath:[+]가 함자 latexmath:[\mathcal{C} \times \mathcal{C} \to \mathcal{C}]로 확장됨을 보이시오. 특히 latexmath:[\mathcal{C}\times\mathcal{C}]의 사상들 위에서 어떻게 작용하는가?
-2. 시작 대상과 여곱의 보편 성질을 사용하여 동형사상 latexmath:[A+\varnothing \to A]와 latexmath:[\varnothing +A \to A]가 존재함을 보이시오.
-3. 여곱의 보편 성질을 사용하여 다음 사상들을 적으시오.
+1.:: latexmath:[+]가 함자 latexmath:[\mathcal{C} \times \mathcal{C} \to \mathcal{C}]로 확장됨을 보이시오. 특히 latexmath:[\mathcal{C}\times\mathcal{C}]의 사상들 위에서 어떻게 작용하는가?
+
+2.:: 시작 대상과 여곱의 보편 성질을 사용하여 동형사상 latexmath:[A+\varnothing \to A]와 latexmath:[\varnothing +A \to A]가 존재함을 보이시오.
+
+3.:: 여곱의 보편 성질을 사용하여 다음 사상들을 적으시오.
    a. latexmath:[(A+B)+C \to A+(B+C)].
    b. latexmath:[A+B \to B+A].
    원한다면 이 사상들이 동형사상인지 확인해 보시오.
@@ -209,17 +226,20 @@ image::p201_b03.png[동형사상을 따라간 푸시아웃의 보편 성질 다�
 
 왜냐하면 latexmath:[f' \,;\, x' = i^{-1} \,;\, f \,;\, j \,;\, j^{-1} \,;\, x = i^{-1} \,;\, i \,;\, a = a]이기 때문입니다.
 
+[[exercise-6-24]]
 **연습문제 6.24.**
 임의의 집합 latexmath:[S]에 대해, latexmath:[S]를 대상으로 하고 항등사상만 가지는 이산 범주 latexmath:[\mathbf{Disc}_S]가 있다.
 
-1. 임의의 집합 latexmath:[S]에 대해 latexmath:[\mathbf{Disc}_S]에 모든 푸시아웃이 존재함을 보이시오.
-2. 어떤 집합 latexmath:[S]에 대해 latexmath:[\mathbf{Disc}_S]가 시작 대상을 가지는가?
+1.:: 임의의 집합 latexmath:[S]에 대해 latexmath:[\mathbf{Disc}_S]에 모든 푸시아웃이 존재함을 보이시오.
+
+2.:: 어떤 집합 latexmath:[S]에 대해 latexmath:[\mathbf{Disc}_S]가 시작 대상을 가지는가?
 
 **예제 6.25.**
 범주 latexmath:[\mathbf{FinSet}]에는 항상 푸시아웃이 존재합니다. 함수 latexmath:[f\colon A \to X]와 latexmath:[g \colon A \to Y]의 푸시아웃은 관계 latexmath:[\{f(a)\sim g(a)\mid a\in A\}]에 의해 생성된 동치 관계 — 즉 그 관계의 반사적, 추이적, 대칭적 폐포(closure) — 에 대한 latexmath:[X \sqcup Y]의 동치류(equivalence class)들의 집합입니다.
 
 이것도 상호연결의 관점에서 생각할 수 있습니다. 각 원소 latexmath:[a\in A]는 latexmath:[X]의 latexmath:[f(a)]와 latexmath:[Y]의 latexmath:[g(a)] 사이의 연결을 제공합니다. 푸시아웃은 latexmath:[X \sqcup Y]의 연결 성분(connected component)들의 집합입니다.
 
+[[exercise-6-26]]
 **연습문제 6.26.**
 아래 그림에 주어진 함수 latexmath:[f\colon \underline{4} \to \underline{5}]와 latexmath:[g\colon \underline{4} \to \underline{3}]의 푸시아웃은 무엇인가?
 
@@ -238,12 +258,15 @@ image::p202_b02.png[시작 대상과 여곱의 푸시아웃 사각형 및 T로�
 
 마찬가지로 푸시아웃 latexmath:[X+_\varnothing Y]가 존재하면, 그것은 여곱의 보편 성질을 만족합니다(왜일까요?³).
 
+[[exercise-6-28]]
 **연습문제 6.28.**
 예제 6.27에서 우리는 "왜일까요?"라고 세 번 물었습니다.
 
-1. "왜일까요?¹"에 대한 정당화를 제시하시오.
-2. "왜일까요?²"에 대한 정당화를 제시하시오.
-3. "왜일까요?³"에 대한 정당화를 제시하시오.
+1.:: "왜일까요?¹"에 대한 정당화를 제시하시오.
+
+2.:: "왜일까요?²"에 대한 정당화를 제시하시오.
+
+3.:: "왜일까요?³"에 대한 정당화를 제시하시오.
 
 **예제 6.29.**
 latexmath:[A=X=Y=\mathbb{N}]이라 하자. '내림(floor)' 함수 latexmath:[f(a) := \lfloor a/2 \rfloor]와 latexmath:[g(a) := \lfloor (a+1)/2 \rfloor]로 주어지는 두 함수 latexmath:[f\colon A\to X]와 latexmath:[g\colon A\to Y]를 생각해 봅시다.
@@ -284,9 +307,11 @@ latexmath:[\mathbf{0}]에는 유한 개의 대상(영 개)이 있음에 주목�
 **명제 6.32.**
 latexmath:[\mathcal{C}]를 범주라 하자. 다음 조건들은 서로 동치이다.
 
-1. latexmath:[\mathcal{C}]는 모든 유한 여극한을 가진다.
-2. latexmath:[\mathcal{C}]는 시작 대상과 모든 푸시아웃을 가진다.
-3. latexmath:[\mathcal{C}]는 모든 여등화자(coequalizer)와 모든 유한 여곱을 가진다.
+1.:: latexmath:[\mathcal{C}]는 모든 유한 여극한을 가진다.
+
+2.:: latexmath:[\mathcal{C}]는 시작 대상과 모든 푸시아웃을 가진다.
+
+3.:: latexmath:[\mathcal{C}]는 모든 여등화자(coequalizer)와 모든 유한 여곱을 가진다.
 
 **증명.**
 여기서는 엄밀한 세부 사항을 다루지 않겠지만, 핵심 아이디어는 귀납적인 것입니다. 몇 가지 기본 구성 블록을 사용하여 임의의 유한 다이어그램을 쌓아 올릴 수 있습니다. 자세한 증명은 Borceux(1994), Proposition 2.8.2에서 찾아볼 수 있습니다.
@@ -302,6 +327,7 @@ image::p204_b02.png[푸시아웃을 차례로 취하여 S를 얻는 두 다이�
 
 이렇게 얻은 결과 — 대상 latexmath:[S]와 원래 다이어그램에서 latexmath:[S]로 가는 모든 사상들 — 가 원래 다이어그램의 여극한일까요? 실제로 올바른 보편 성질을 만족하며 따라서 여극한임을 확인할 수 있습니다.
 
+[[exercise-6-35]]
 **연습문제 6.35.**
 예제 6.33에서 푸시아웃의 푸시아웃으로 얻은 결과가 원래 다이어그램 (6.34)의 여극한 보편 성질을 만족함을 확인하시오.
 
@@ -335,6 +361,9 @@ latexmath:[\mathcal{J}]가 유한 그래프 latexmath:[(V,A,s,t)]와 몇몇 등�
 
 다시 말해, 예상대로 두 집합 latexmath:[X]와 latexmath:[Y]의 여곱은 그들의 서로소 합집합 latexmath:[X \sqcup Y]입니다.
 
+**예제 6.40.**
+latexmath:[\mathcal{J}]가 대상 latexmath:[v] 하나와 그 항등 사상만을 갖는 범주 latexmath:[\mathbf{1}]이라면, 정리 6.37의 공식은 다음 집합을 줍니다.
+
 [stem]
 ++++
 \{(v,d) \mid d \in D(v)\}
@@ -342,6 +371,7 @@ latexmath:[\mathcal{J}]가 유한 그래프 latexmath:[(V,A,s,t)]와 몇몇 등�
 
 이는 집합 latexmath:[D(v)]와 동형(isomorphic)입니다. 다시 말해, 집합 latexmath:[X]를 다이어그램 latexmath:[X \colon \mathbf{1} \to \mathbf{Set}]으로 간주할 때, 그것의 여극한(colimit)은 (극한(limit)과 마찬가지로) 그냥 다시 latexmath:[X]입니다.
 
+[[exercise-6-41]]
 **연습문제 6.41.**
 앞선 정리의 공식을 사용하여, 다이어그램 latexmath:[X \xleftarrow{f} N \xrightarrow{g} Y] 위의 여극한인 푸시아웃(pushout)이 예제 6.25에서 제시한 설명과 일치함을 보이세요.
 
@@ -358,7 +388,7 @@ image::p206_b02.png[회로 상호연결 다이어그램: 빨간색과 파란색 
 
 그것은 새로 연결된 latexmath:[\bullet] 쌍마다 하나씩의 원소로 이루어진, 원소 3개짜리 집합입니다. 따라서 여극한은 상호연결 연산을 수행한 뒤의 단자(terminal)들의 집합을 나타냅니다. 장식된 코스팬(decorated cospan)을 다루는 절에서는 회로 부품들도 함께 추적하는 방법을 살펴볼 것입니다.
 
-=== 코스팬
+==== 코스팬
 
 범주(category) latexmath:[\mathcal{C}]가 유한 여극한(finite colimit)을 모두 가질 때, 그것들을 묶어 다루는 매우 유용한 방법은 latexmath:[\mathcal{C}]에서의 **코스팬(cospan)** 범주를 생각하는 것입니다.
 
@@ -407,9 +437,11 @@ image::p209_b01.png[화살표 표기법으로 표현한 코스팬 합성 예제,
 
 모노이드 곱은 단순히 두 코스팬의 서로소 합집합(disjoint union)으로 주어집니다. 그림으로 보면 단순히 한 코스팬 위에 다른 코스팬을 쌓아 결합하는 것입니다.
 
+[[exercise-6-48]]
 **연습문제 6.48.**
 식 (6.47)에서 우리는 latexmath:[\mathbf{Cospan}_{\mathbf{FinSet}}]의 사상 latexmath:[A \to B]와 latexmath:[B \to C]를 보였습니다. 이 둘의 모노이드 곱을 latexmath:[\mathbf{Cospan}_{\mathbf{FinSet}}]에서의 사상 latexmath:[A+B \to B+C]로 그려 보세요.
 
+[[exercise-6-49]]
 **연습문제 6.49.**
 식 (6.47)의 코스팬 합성을 도선 표기법으로 그리면 다음과 같습니다. (식 6.50)
 
@@ -421,7 +453,7 @@ image::p209_b02.png[도선 표기법으로 표현한 코스팬 합성 예제,wid
 
 **하이퍼그래프 범주(hypergraph category)**는 배선도(wiring diagram)가 네트워크(network)인 대칭 모노이드 범주의 일종입니다. 곧 전기 회로가 하이퍼그래프 범주로 조직될 수 있음을 보게 될 것이며, 바로 이것이 지금까지 우리가 쌓아 온 목표입니다. 하지만 하이퍼그래프 범주를 정의하기 전에 먼저 프로베니우스 모노이드(Frobenius monoid)를 소개하는 것이 유용합니다.
 
-=== 프로베니우스 모노이드
+==== 프로베니우스 모노이드
 
 위에서 본 코스팬 그림들(예를 들어 식 (6.50))은 신호 흐름 그래프(signal flow graph)의 아이콘들과 꽤 닮아 있습니다. 여러 도선이 합쳐지고 갈라지며, 시작되고 끝납니다. 그리고 이것들은 이전에 연습문제에서 간단히 다루었던 선형 관계(linear relation)에서와 같은 규칙을 따릅니다. 혼동할 여지가 많으니, 처음부터 다시 차근차근 쌓아 올려 봅시다.
 
@@ -474,34 +506,36 @@ latexmath:[(X, \mu, \eta, \delta, \epsilon)]이 모노이드 범주 latexmath:[(
 
 image::p211_b03.png[두 거미 합성 다이어그램이 하나의 (4,4) 거미와 같음을 보이는 그림,width=45%,align=center]
 
+[[exercise-6-57]]
 **연습문제 6.57.**
 latexmath:[X]가 프로베니우스 구조를 갖춘 대상이라고 합시다. 다음 목록의 사상 latexmath:[X \otimes X \to X \otimes X \otimes X] 중 반드시 같은 것은 어느 것들인가요?
 
-1. 항목 1
+1.:: 항목 1
 
 image::p211_b04.png[연습문제 6.57 항목 1,width=65%,align=center]
 
-2. 항목 2
+2.:: 항목 2
 
 image::p212_b01.png[연습문제 6.57 항목 2,width=65%,align=center]
 
-3. 항목 3
+3.:: 항목 3
 
 image::p212_b02.png[연습문제 6.57 항목 3,width=65%,align=center]
 
-4. 항목 4
+4.:: 항목 4
 
 image::p212_b03.png[연습문제 6.57 항목 4,width=65%,align=center]
 
-5. 항목 5
+5.:: 항목 5
 
 image::p212_b04.png[연습문제 6.57 항목 5,width=65%,align=center]
 
-6. 항목 6
+6.:: 항목 6
 
 image::p212_b05.png[연습문제 6.57 항목 6,width=65%,align=center]
 
-==== 다시 코스팬으로
+[discrete]
+===== 다시 코스팬으로
 
 프로베니우스 모노이드를 이해하는 또 다른 방법은 그것을 코스팬과 연관 짓는 것입니다. 이전 장의 프롭 표시(prop presentation) 개념을 기억하세요.
 
@@ -520,7 +554,7 @@ latexmath:[E]를 프로베니우스 공리들의 집합, 즉 정의 6.52의 9개
 
 이로써 우리는 이상적인 도선, 연결성, 코스팬, 그리고 프로베니우스 구조를 갖춘 대상들이 모두 긴밀하게 연관되어 있음을 알게 되었습니다. 우리는 회로 다이어그램의 문법을 포착하는 방법으로 프로베니우스 구조(도선을 가르고, 합치고, 시작하고, 끝내는 그 모든 것)를 사용합니다.
 
-=== 하이퍼그래프 범주를 위한 배선도
+==== 하이퍼그래프 범주를 위한 배선도
 
 하이퍼그래프 범주(hypergraph category)를 배선도를 통해 소개해 보겠습니다. 모노이드 범주에서와 마찬가지로, 형식적 정의는 이러한 다이어그램을 모호함 없이 해석하는 데 필요한 바로 그 구조입니다.
 
@@ -532,21 +566,24 @@ image::p213_b01.png[하이퍼그래프 범주에서의 합성 배선도 예제,w
 
 가독성을 위해 일부 대상/도선 라벨을 생략했습니다. 모든 유형은 라벨이 붙은 것들로부터 추론할 수 있기 때문입니다.
 
+[[exercise-6-59]]
 **연습문제 6.59.**
 
-1. latexmath:[h]의 입력에는 어떤 라벨이 붙어야 할까요?
-2. latexmath:[g]의 출력에는 어떤 라벨이 붙어야 할까요?
-3. 합성 결과의 네 번째 출력 도선에는 어떤 라벨이 붙어야 할까요?
+1.:: latexmath:[h]의 입력에는 어떤 라벨이 붙어야 할까요?
+
+2.:: latexmath:[g]의 출력에는 어떤 라벨이 붙어야 할까요?
+
+3.:: 합성 결과의 네 번째 출력 도선에는 어떤 라벨이 붙어야 할까요?
 
 따라서 하이퍼그래프 범주는 회로 다이어그램 같은 모든 네트워크 스타일의 다이어그램 언어를 다루기에 충분히 일반적입니다.
 
-=== 하이퍼그래프 범주의 정의
+==== 하이퍼그래프 범주의 정의
 
 이제 하이퍼그래프 범주를 형식적으로 정의할 준비가 되었습니다. 하이퍼그래프 범주의 배선도는 대칭
 
 몇 가지 기호를 더한 모노이드 범주로 생각하면, 정의 자체는 비교적 간단합니다. 모든 대상 위에 프로베니우스 구조를 하나씩 두기만 하면 됩니다. 유일한 일관성(coherence) 조건은 이 구조들이 모노이드 곱과 잘 어울린다는 것입니다.
 
-.정의 (하이퍼그래프 범주)
+.정의 6.60 (하이퍼그래프 범주)
 ****
 **하이퍼그래프 범주(hypergraph category)**란 대칭 모노이드 범주 latexmath:[(\mathcal{C}, I, \otimes)]로서, 각 대상 latexmath:[X]에 프로베니우스 구조(Frobenius structure) latexmath:[(X, \mu_X, \delta_X, \eta_X, \epsilon_X)]가 주어져 있으며, 모든 대상 latexmath:[X, Y]에 대해 다음 등식들이 성립하고
 
@@ -559,7 +596,7 @@ latexmath:[\eta_I = \mathrm{id}_I = \epsilon_I]를 만족하는 것입니다.
 **하이퍼그래프 프롭(hypergraph prop)**은 프롭이기도 한 하이퍼그래프 범주(예: latexmath:[\mathrm{Ob}(\mathcal{C}) = \mathbb{N}] 등)를 말합니다.
 ****
 
-.예제 (코스팬의 하이퍼그래프 범주)
+.예제 6.61 (코스팬의 하이퍼그래프 범주)
 ****
 유한 여극한을 갖는 임의의 범주 latexmath:[\mathcal{C}]에 대하여, latexmath:[\mathbf{Cospan}_{\mathcal{C}}]는 하이퍼그래프 범주입니다. 각 대상 latexmath:[X]에 대한 프로베니우스 사상 latexmath:[\mu_X, \delta_X, \eta_X, \epsilon_X]는 여극한의 보편 성질을 이용해 다음과 같이 구성됩니다.
 
@@ -586,24 +623,26 @@ latexmath:[\eta_I = \mathrm{id}_I = \epsilon_I]를 만족하는 것입니다.
 ++++
 ****
 
-.연습문제
+[[exercise-6-62]]
+.연습문제 6.62
 ****
 앞의 예제에 따라 범주 latexmath:[\mathbf{Cospan}_{\mathbf{FinSet}}]은 하이퍼그래프 범주입니다. (실제로 이는 하이퍼그래프 프롭과 동치입니다.) latexmath:[\mathbf{Cospan}_{\mathbf{FinSet}}]의 대상 latexmath:[\underline{1}]에 대한 프로베니우스 사상들을 앞선 코스팬 예제에서와 같이 함수 표현과 배선도(wiring diagram) 표현 두 가지로 모두 그려 보십시오.
 ****
 
-.연습문제
+[[exercise-6-63]]
+.연습문제 6.63
 ****
 여극한에 대한 지식을 활용하여, 앞의 예제에서 정의한 사상들이 실제로 특수 법칙(special law)을 만족함을 보이십시오.
 ****
 
-.예제 (상호관계의 하이퍼그래프 범주)
+.예제 6.64 (상호관계의 하이퍼그래프 범주)
 ****
 앞에서 살펴본 모노이드 범주 latexmath:[(\mathbf{Corel}, \varnothing, \sqcup)]를 떠올려 봅시다. 이 범주의 대상은 유한 집합이고 사상은 상호관계(corelation)입니다. 유한 집합 latexmath:[X]가 주어졌을 때, 상호관계 latexmath:[\mu_X \colon X \sqcup X \to X]를 latexmath:[X \sqcup X \sqcup X]의 두 원소가 같은 기저 원소(underlying element) latexmath:[x \in X]에서 올 때 그리고 오직 그때만 동치인 것으로 정의합니다. latexmath:[\delta_X \colon X \to X \sqcup X]도 같은 방식으로 정의하고, latexmath:[\eta_X \colon \varnothing \to X]와 latexmath:[\epsilon_X \colon X \to \varnothing]는 latexmath:[X = \varnothing \sqcup X = X \sqcup \varnothing]의 어떤 두 서로 다른 원소도 동치가 아닌 것으로 정의합니다.
 
 이 사상들은 특수 가환 프로베니우스 모노이드(special commutative Frobenius monoid) latexmath:[(X, \mu_X, \eta_X, \delta_X, \epsilon_X)]를 이루며, 실제로 latexmath:[\mathbf{Corel}]에 하이퍼그래프 범주의 구조를 부여합니다.
 ****
 
-.예제 (선형 관계의 하이퍼그래프 범주)
+.예제 6.65 (선형 관계의 하이퍼그래프 범주)
 ****
 앞선 연습문제에서 잠시 언급했던 선형 관계(linear relations)의 프롭도 하이퍼그래프 범주입니다. 사실 이 프롭은 두 가지 방식으로 하이퍼그래프 범주가 됩니다. 검은색 '복사(copy)'와 '버리기(discard)' 생성자를 프로베니우스 사상으로 선택하거나, 흰색 '덧셈(add)'과 '영(zero)' 생성자를 선택하면 됩니다.
 ****
@@ -621,7 +660,8 @@ image::p215_b01.png[하이퍼그래프 범주의 컵과 캡 정의,width=70%,ali
 
 image::p215_b02.png[하이퍼그래프 범주가 자기쌍대 콤팩트 닫힌 범주임의 증명,width=70%,align=center]
 
-.연습문제
+[[exercise-6-67]]
+.연습문제 6.67
 ****
 앞의 결합법칙, 단위성, 교환법칙 등식과 그 반대(opposite) 등식, 그리고 프로베니우스 법칙을 사용하여 명제 6.66의 증명에서 비어 있는 중간 다이어그램을 채우십시오.
 ****
@@ -655,7 +695,8 @@ latexmath:[(\mathcal{C}, I_{\mathcal{C}}, \otimes_{\mathcal{C}})]와 latexmath:[
 이제 latexmath:[\mathbf{Set}] 위의 대칭 모노이드 구조 latexmath:[(\{1\}, \times)]를 생각해 봅시다. latexmath:[\mathsf{P}]를 대칭 모노이드 함자로 만들려면 함수 latexmath:[\varphi_I \colon \{1\} \to \mathsf{P}(\{1\})]와, 모든 집합 latexmath:[S, T]에 대한 사상 latexmath:[\varphi_{S,T} \colon \mathsf{P}(S) \times \mathsf{P}(T) \to \mathsf{P}(S \times T)]를 지정해야 합니다. 한 가지 방법은 latexmath:[\varphi_I(1)]을 최대 부분집합 latexmath:[\{1\} \subseteq \{1\}]로 정의하고, 부분집합 latexmath:[A \subseteq S]와 latexmath:[B \subseteq T]에 대해 latexmath:[\varphi_{S,T}(A, B)]를 곱 부분집합 latexmath:[A \times B \subseteq S \times T]로 정의하는 것입니다. 이렇게 정의하면 latexmath:[(\mathsf{P}, \varphi)]는 대칭 모노이드 함자가 됩니다.
 ****
 
-.연습문제
+[[exercise-6-70]]
+.연습문제 6.70
 ****
 예제 6.69에서 정의한 사상 latexmath:[\varphi_{S,T}]가 latexmath:[S]와 latexmath:[T]에 대해 자연스러움을 확인하십시오. 다시 말해, latexmath:[f \colon S \to S']와 latexmath:[g \colon T \to T']가 주어졌을 때 아래 다이어그램이 가환(commute)임을 보이십시오.
 
@@ -692,7 +733,7 @@ image::p218_b02.png[두 회로를 푸시아웃으로 접합하여 얻은 합성 
 
 이런 종류의 접합은 앞서 대칭 모노이드 코스팬 범주에서 코스팬의 합성을 정의할 때 이미 본 적이 있습니다. 하지만 이제는 '장식'이라는 요소가 더해졌으므로, 우리의 목표는 이를 형식화하는 것입니다.
 
-.정의 (장식된 코스팬)
+.정의 6.75 (장식된 코스팬)
 ****
 latexmath:[\mathcal{C}]를 유한 여극한을 갖는 범주라 하고, latexmath:[(F, \varphi) \colon (\mathcal{C}, +) \longrightarrow (\mathbf{Set}, \times)]를 대칭 모노이드 함자라 합시다. **latexmath:[F]-장식된 코스팬(latexmath:[F]-decorated cospan)**은 latexmath:[\mathcal{C}] 안의 코스팬 latexmath:[A \xrightarrow{i} N \xleftarrow{o} B]와 원소 latexmath:[s \in F(N)]의 순서쌍입니다.footnote:[대칭 모노이드 코스팬 범주를 정의할 때와 마찬가지로, 엄밀하게는 코스팬의 동치류(equivalence class)를 사용해야 합니다. 큰 아이디어를 전달하기 위해 이 지점은 생략하겠습니다.] 이때 latexmath:[(F, \varphi)]를 **장식 함자(decoration functor)**라 부르고, latexmath:[s]를 **장식(decoration)**이라 부릅니다.
 ****
@@ -712,14 +753,15 @@ F([\iota_N, \iota_P])(\varphi_{N,P}(s, t))
 
 꽤 압축적이죠! 바로 다음에 구체적인 사례에서 이 식을 하나씩 풀어 보겠습니다. 먼저 정리를 하나 기록해 둡시다.
 
-.정리
+.정리 6.77
 ****
 유한 여극한을 갖는 범주 latexmath:[\mathcal{C}]와 대칭 모노이드 함자 latexmath:[(F, \varphi) \colon (\mathcal{C}, +) \longrightarrow (\mathbf{Set}, \times)]가 주어지면, 대상이 latexmath:[\mathcal{C}]의 대상이고 사상이 latexmath:[F]-장식된 코스팬의 동치류인 하이퍼그래프 범주 latexmath:[\mathbf{Cospan}_{F}]가 존재합니다.
 
 이 범주의 대칭 모노이드 구조와 하이퍼그래프 구조는 latexmath:[\mathbf{Cospan}_{\mathcal{C}}]의 구조로부터 유도됩니다.
 ****
 
-.연습문제
+[[exercise-6-78]]
+.연습문제 6.78
 ****
 latexmath:[\mathbf{Cospan}_{\mathcal{C}}]라는 표기가 latexmath:[\mathbf{Cospan}_{F}]라는 표기와 겉모습이 비슷해서 헷갈린다고 해 봅시다. 사실 두 대상은 꽤 다른데 말이죠. 그런데 한 전문가가 이렇게 말합니다. "그렇게 다르지 않습니다. 하나가 다른 하나의 특수한 경우예요. 그냥 상수 함자 latexmath:[F(c) \coloneqq \{*\}]를 쓰면 됩니다." 이 전문가는 무슨 뜻으로 말한 것일까요?
 ****
@@ -745,7 +787,8 @@ C \coloneqq \{\mathrm{light}, \mathrm{switch}, \mathrm{battery}\} \sqcup \{x\Ome
 
 우리가 선택한 형식주의에서는 변의 방향을 명시적으로 고르기 때문에, 어떤 회로든 여러 가지 방식으로 표현할 수 있다는 점에 유의하십시오. 위의 저항기는 변의 방향을 반대로 뒤집은 그래프, 즉 latexmath:[V = \{1, 2\}], latexmath:[A = \{e\}], latexmath:[s(e) = 2], latexmath:[t(e) = 1], latexmath:[\ell(e) = 3\Omega]의 데이터로도 표현할 수 있습니다.
 
-.연습문제
+[[exercise-6-79]]
+.연습문제 6.79
 ****
 이 절 앞부분에 등장한 네 포트 예제 회로를 나타내는 튜플 latexmath:[(V, A, s, t, \ell)]을 적어 보십시오.
 ****
@@ -778,7 +821,8 @@ C \coloneqq \{\mathrm{light}, \mathrm{switch}, \mathrm{battery}\} \sqcup \{x\Ome
 
 이것은 하나의 함자를 정의합니다. 연습문제를 통해 조금 더 탐색해 봅시다.
 
-.연습문제
+[[exercise-6-80]]
+.연습문제 6.80
 ****
 이 함자를 더 잘 이해하기 위해, latexmath:[c \in \mathbf{Circ}(\underline{4})]를 꼭짓점 latexmath:[1, 2] 사이에 전구가 연결되고 꼭짓점 latexmath:[3, 4] 사이에 latexmath:[3\Omega] 저항기가 연결된 회로라 하고, latexmath:[f \colon \underline{4} \to \underline{3}]을 다음 함수라 합시다.
 
@@ -799,6 +843,7 @@ image::p220_b01.png[집합 4에서 3으로 가는 함수 f의 다이어그램,wi
 
 이것은 겉보기보다 훨씬 단순합니다. latexmath:[V] 위의 회로와 latexmath:[V'] 위의 회로를 가져다가, 그저 서로소 합집합(disjoint union) 꼭짓점 집합 latexmath:[V + V'] 위의 하나의 회로로 함께 보는 것뿐입니다.
 
+[[exercise-6-82]]
 .연습문제 6.82
 ****
 latexmath:[\mathbf{Circ}(\underline{2})]에 다음 두 회로가 있다고 가정해 봅시다.
@@ -818,20 +863,22 @@ image::p220_b02.png[배터리 회로 b와 스위치 회로 s,width=65%,align=cen
 
 image::p221_b01.png[노드 1과 2를 잇는 배터리 장식 코스팬,width=50%,align=center]
 
-.연습문제
+[[exercise-6-84]]
+.연습문제 6.84
 ****
 latexmath:[\mathbf{Cospan}_{\mathbf{Circ}}]의 사상은 정의에서 살펴본 latexmath:[\mathbf{Circ}]-장식된 코스팬입니다. 이는 바로 위 그림이 어떤 코스팬과 함께 **장식**, 즉 어떤 latexmath:[C]-회로 latexmath:[(V, A, s, t, \ell) \in \mathbf{Circ}(\underline{2})]를 묘사하고 있다는 뜻입니다. 그 회로는 무엇입니까?
 ****
 
 이제 latexmath:[\mathbf{Cospan}_{\mathbf{Circ}}]의 하이퍼그래프 연산을 사용해 전기 회로를 어떻게 구성하는지 살펴봅시다.
 
-==== \mathbf{Cospan}_{\mathbf{Circ}}에서의 합성
+[discrete]
+===== Cospan_Circ에서의 합성
 
 먼저 합성을 살펴봅시다. latexmath:[\underline{1}]에서 latexmath:[\underline{1}]로 가는 다음과 같은 장식된 코스팬(decorated cospan)을 생각해 봅시다.
 
 image::p221_b02.png[스위치가 연결된 1에서 1로 가는 장식된 코스팬,width=45%,align=center]
 
-이 회로와 앞선 장식된 코스팬의 전지 회로는 모두 latexmath:[\underline{1} \to \underline{1}]인 사상이므로, 둘을 합성해 또 다른 사상 latexmath:[\underline{1} \to \underline{1}]을 얻을 수 있습니다. 어떻게 합성할까요? 두 부분으로 나뉩니다. 새 코스팬을 얻으려면 두 회로의 코스팬을 단순히 합성하면 되고, 새 장식을 얻으려면 합성 장식 공식 latexmath:[\mathbf{Circ}([\iota_N,\iota_P\])(\psi_{N,P}(s,t))]를 사용합니다. 역시나 꽤 함축적인 식이네요! 함께 하나씩 풀어 봅시다.
+이 회로와 앞선 장식된 코스팬의 전지 회로는 모두 latexmath:[\underline{1} \to \underline{1}]인 사상이므로, 둘을 합성해 또 다른 사상 latexmath:[\underline{1} \to \underline{1}]을 얻을 수 있습니다. 어떻게 합성할까요? 두 부분으로 나뉩니다. 새 코스팬을 얻으려면 두 회로의 코스팬을 단순히 합성하면 되고, 새 장식을 얻으려면 합성 장식 공식 latexmath:[\mathbf{Circ}(\lbrack \iota_N,\iota_P\rbrack )(\psi_{N,P}(s,t))]를 사용합니다. 역시나 꽤 함축적인 식이네요! 함께 하나씩 풀어 봅시다.
 
 코스팬부터 시작하겠습니다. 합성하려는 두 코스팬은 다음과 같습니다.
 
@@ -849,7 +896,7 @@ image::p222_b02.png[합성된 코스팬,width=45%,align=center]
 
 image::p222_b03.png[두 장식을 서로소로 합친 회로,width=60%,align=center]
 
-이것이 바로 latexmath:[\psi_{N,P}(s,t)] 부분의 의미입니다. 그러면 latexmath:[\[\iota_N,\iota_P\]]는 무엇을 뜻할까요? 집합의 여곱과 푸시아웃 예제에서 설명했듯이, 이는 푸시아웃 사상들의 여쌍(copairing)입니다. 지금 경우의 푸시아웃 정사각형은 바로 위 그림에 나와 있고, latexmath:[\[\iota_N,\iota_P\]]는 실제로 앞선 연습문제의 함수 latexmath:[f]입니다! 따라서 합성 코스팬 위의 장식은 다음과 같습니다.
+이것이 바로 latexmath:[\psi_{N,P}(s,t)] 부분의 의미입니다. 그러면 latexmath:[\lbrack \iota_N,\iota_P\rbrack ]는 무엇을 뜻할까요? 집합의 여곱과 푸시아웃 예제에서 설명했듯이, 이는 푸시아웃 사상들의 여쌍(copairing)입니다. 지금 경우의 푸시아웃 정사각형은 바로 위 그림에 나와 있고, latexmath:[\lbrack \iota_N,\iota_P\rbrack ]는 실제로 앞선 연습문제의 함수 latexmath:[f]입니다! 따라서 합성 코스팬 위의 장식은 다음과 같습니다.
 
 image::p222_b04.png[합성 코스팬 위의 회로 장식,width=45%,align=center]
 
@@ -857,10 +904,12 @@ image::p222_b04.png[합성 코스팬 위의 회로 장식,width=45%,align=center
 
 image::p222_b05.png[전지 와 스위치가 직렬로 합성된 열린 회로,width=60%,align=center]
 
-**연습문제 6.87.**
+[[exercise-6-86]]
+**연습문제 6.86.**
 장식된 코스팬 절 시작 부분의 예제로 다시 돌아가 봅시다. 특히 그곳의 회로 합성 도식을 살펴보세요. 이 도식에 나오는 두 회로를 latexmath:[\mathbf{Cospan}_{\mathbf{Circ}}]의 사상으로 표현하고, 그 합성을 계산해 보세요. 앞에서 본 합성 회로 그림과 일치하나요?
 
-==== \mathbf{Cospan}_{\mathbf{Circ}}에서의 모노이달 곱
+[discrete]
+===== Cospan_Circ에서의 모노이달 곱
 
 latexmath:[\mathbf{Cospan}_{\mathbf{Circ}}]에서의 모노이달 곱은 합성보다 훨씬 단순합니다. 대상에서는 다시 latexmath:[\mathbf{FinSet}]에서와 똑같이 유한 집합들의 서로소 합집합을 취합니다. 사상 역시 코스팬과 장식을 하나씩 가집니다. 코스팬에 대해서는 다시 latexmath:[\mathbf{Cospan}_{\mathbf{FinSet}}]에서 작업하면 됩니다. 두 코스팬 latexmath:[A \to M \leftarrow B]와 latexmath:[C \to N \leftarrow D]가 주어지면 그 여곱 코스팬 latexmath:[A+C \to M+N \leftarrow B+D]를 취합니다. 그리고 장식에 대해서는 사상 latexmath:[\psi_{M,N}\colon \mathbf{Circ}(M) \times \mathbf{Circ}(N) \to \mathbf{Circ}(M+N)]을 사용합니다.
 
@@ -878,6 +927,7 @@ image::p223_b02.png[두 열린 회로의 모노이달 곱,width=65%,align=center
 
 간단하죠? 이제 여러분이 직접 두 가지 합성을 해 보시길 바랍니다.
 
+[[exercise-6-88]]
 **연습문제 6.88.**
 위 모노이달 곱 도식의 열린 회로를 latexmath:[x]라고 씁시다. 또한 코스팬 latexmath:[\eta\colon 0 \to 2]와 latexmath:[\epsilon\colon 2 \to 0]을 다음과 같이 정의합니다.
 
@@ -895,7 +945,7 @@ latexmath:[\mathbf{Cospan}_{\mathbf{Circ}}]에서 합성 latexmath:[\eta \,;\, x
 
 그래서 합성 구조에 관한 논의를 마무리하면서, 일종의 메타 합성 구조로 사용할 수 있는 **오퍼래드(operad)**를 간단히 스케치해 보려 합니다. 앞 절에서는 대칭 모노이달 함자 latexmath:[\mathbf{FinSet} \to \mathbf{Set}]로부터 전기 회로를 만들 수 있음을 보았습니다. 이와 비슷하게 오퍼래드 함자 latexmath:[\mathcal{O} \to \mathbf{Set}]로부터 새로운 대수 구조의 예시들을 만들 수 있음을 살펴볼 것입니다.
 
-=== 오퍼래드는 배선도를 설계합니다
+==== 오퍼래드는 배선도를 설계합니다
 
 회로가 하이퍼그래프 범주의 사상임을 이해하는 것은 유용합니다. 전기 회로를 이해하는 데 범주론의 도구를 동원할 수 있기 때문입니다. 예를 들어 회로 의미론의 합성성, 즉 부분들의 기능과 상호작용 패턴으로부터 전체의 기능을 어떻게 도출하는지를 표현하는 함자를 만들 수 있습니다. 혹은 범주론적 토대를 이용해 회로를 신호 흐름 그래프(signal flow graph) 같은 다른 종류의 네트워크 시스템과 연결할 수 있습니다. 마지막으로 모노이달 범주와 컴팩트 닫힌 범주의 기본 일관성 정리(coherence theorem)들은 이 맥락에서 배선도가 건전하고 완전한(sound and complete) 추론을 제공함을 알려 줍니다.
 
@@ -943,18 +993,18 @@ image::p226_b01.png[오퍼래드에서의 대입 연산 직관적 그림,width=8
 
 그러면 타입은 각 함수가 받는 인자들(입력들)의 타입을 지정할 수 있게 해 줍니다. 예를 들어 차를 끓이는 것은 항수 2인 연산입니다. 두 가지를 입력으로 받기 때문이지요. 차를 끓이려면 따뜻한 물과 찻잎이 필요합니다.
 
-**예제 6.91.**
+**예제 6.92.**
 문맥 자유 문법(context-free grammar)과 오퍼래드의 관계는 그래프와 범주의 관계와 같습니다. 이것이 무슨 뜻인지 스케치해 봅시다. 먼저 문맥 자유 문법은 어떤 기호 집합으로부터 만들 수 있는 특정 '통사 범주(syntactic category)' 집합을 기술하는 방법입니다. 예를 들어 영어에는 명사, 한정사, 형용사, 동사, 명사구, 전치사구, 문장 같은 통사 범주가 있습니다. 기호는 cat, dog, the, chases 같은 단어들입니다.
 
 어떤 알파벳 위에서 문맥 자유 문법을 정의하려면, 다른 통사 범주들의 엔티티 여러 개로부터 특정 통사 범주의 엔티티를 만드는 방법을 말해 주는 **생성 규칙(production rule)**을 몇 가지 지정합니다. 예를 들어 한정사(the), 형용사(happy), 명사(boy)로부터 명사구를 만들 수 있습니다. 문맥 자유 문법은 언어학과 컴퓨터 과학 모두에서 중요합니다. 언어학에서는 자연어 문장의 구조를 논하는 기본 방법이며, 컴퓨터 과학에서는 프로그래밍 언어의 파서를 설계할 때 핵심적입니다.
 
 따라서 그래프가 자유 범주를 표시(presentation)하듯, 문맥 자유 문법은 자유 오퍼래드를 표시합니다. 이 아이디어는 [Hermida–Makkai–Power, 1998]에서 처음 주목되었습니다.
 
-=== 대칭 모노이달 범주로부터 얻는 오퍼래드
+==== 대칭 모노이달 범주로부터 얻는 오퍼래드
 
 곧 볼 정의에서 많은 오퍼래드가 대칭 모노이달 범주로부터 나온다는 사실을 확인하게 됩니다. 이를 설명하기 전에 예제 몇 개를 살펴봅시다. 아마 가장 중요한 오퍼래드는 집합의 오퍼래드일 것입니다.
 
-**예제 6.92.**
+**예제 6.93.**
 집합의 오퍼래드 latexmath:[\mathbf{Set}]은 다음과 같이 구성됩니다.
 
 (i) 집합 latexmath:[X]를 타입으로 가집니다.
@@ -978,7 +1028,7 @@ image::p226_b01.png[오퍼래드에서의 대입 연산 직관적 그림,width=8
 
 다음으로 이 모든 오퍼래드 이야기가 원래 무엇 때문이었는지 상기시켜 주는 예제, 즉 배선도를 살펴봅시다.
 
-**예제 6.93.**
+**예제 6.94.**
 유한 집합 코스팬의 오퍼래드 latexmath:[\mathbf{Cospan}]은 다음과 같이 구성됩니다.
 
 (i) 자연수 latexmath:[a \in \mathbb{N}]을 타입으로 가집니다.
@@ -998,19 +1048,21 @@ image::p227_b01.png[코스팬 오퍼래드의 연산 예시,width=55%,align=cent
 
 이처럼 오퍼래드 latexmath:[\mathbf{Cospan}]의 각 연산을 배선도로 그릴 수 있습니다. 오퍼래드를 배선도 문법을 기술하는 것으로 생각하면 도움이 될 때가 많습니다. 오퍼래드의 대입 연산은 한 배선도를 다른 배선도의 원이나 상자 안에 끼워 넣는 것을 뜻합니다.
 
+[[exercise-6-96]]
 **연습문제 6.96.**
-1. 다음 코스팬 latexmath:[f \in \mathbf{Cospan}(2,2;2)]를 생각해 봅시다.
+1.:: 다음 코스팬 latexmath:[f \in \mathbf{Cospan}(2,2;2)]를 생각해 봅시다.
 
 image::p228_b01.png[코스팬 f 예시,width=35%,align=center]
 
 이것을 각각 포트가 2개인 안쪽 원 두 개와 포트가 2개인 바깥 원 하나를 가진 배선도로 그려 보세요.
 
-2. 다음 코스팬 latexmath:[g \in \mathbf{Cospan}(2,2,2;0)]에 대응하는 배선도를 그려 보세요.
+2.:: 다음 코스팬 latexmath:[g \in \mathbf{Cospan}(2,2,2;0)]에 대응하는 배선도를 그려 보세요.
 
 image::p228_b02.png[코스팬 g 예시,width=40%,align=center]
 
-3. 코스팬 latexmath:[g \circ_1 f]를 계산해 보세요. 그 항수는 무엇인가요?
-4. 코스팬 latexmath:[g \circ_1 f]를 그려 보세요. 이것이 대입으로 보이시나요?
+3.:: 코스팬 latexmath:[g \circ_1 f]를 계산해 보세요. 그 항수는 무엇인가요?
+
+4.:: 코스팬 latexmath:[g \circ_1 f]를 그려 보세요. 이것이 대입으로 보이시나요?
 
 위 두 예제를 일반화하는 방식으로 어떤 대칭 모노이달 범주든 오퍼래드로 바꿀 수 있습니다.
 
@@ -1031,7 +1083,7 @@ image::p228_b02.png[코스팬 g 예시,width=40%,align=center]
 
 또한 어떤 모노이달 함자든 오퍼래드 함자라고 부르는 것으로 바꿀 수 있습니다.
 
-=== 하이퍼그래프 프롭을 위한 오퍼래드
+==== 하이퍼그래프 프롭을 위한 오퍼래드
 
 오퍼래드 함자는 한 오퍼래드의 타입을 다른 오퍼래드의 타입으로 보내고, 첫 번째 오퍼래드의 연산을 이 대응과 어울리게 두 번째 오퍼래드의 연산으로 보냅니다.
 

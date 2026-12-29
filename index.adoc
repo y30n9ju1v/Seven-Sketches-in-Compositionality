@@ -1,5 +1,5 @@
 = 합성성의 일곱 스케치: 응용 범주론으로의 초대
-Brendan Fong, David I. Spivak (CC BY 4.0 한국어 완역본)
+Brendan Fong, David I. Spivak
 :doctype: book
 :encoding: utf-8
 :lang: ko
@@ -31,3 +31,7 @@ include::06-electric-circuits.adoc[]
 include::07-logic-of-behavior.adoc[]
 
 include::08-solutions.adoc[]
+
+include::09-bibliography.adoc[]
+
+include::10-index.adoc[]

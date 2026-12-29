@@ -2,51 +2,100 @@
   {
     "file": "p234_b01.png",
     "pdf_page": 234,
-    "w_px": 860,
-    "h_px": 202,
-    "ctx": "A. This in turn aﬀects the real distance S, so there is a feedback loop. Consider the following model diagram:"
+    "w_px": 862,
+    "h_px": 173,
+    "ctx": "A. This in turn aﬀects the real distance S, so there is a feedback loop. Consider the following model diagram:",
+    "dpi": 200,
+    "rect": [
+      150.0,
+      127.0,
+      460.0,
+      189.0
+    ]
   },
   {
     "file": "p234_b02.png",
     "pdf_page": 234,
     "w_px": 633,
-    "h_px": 273,
-    "ctx": "uld imagine opening up the ‘sensor’ component box in Eq. (7.1) and seeing an interaction between subcomponents"
+    "h_px": 267,
+    "ctx": "uld imagine opening up the ‘sensor’ component box in Eq. (7.1) and seeing an interaction between subcomponents",
+    "dpi": 200,
+    "rect": [
+      191.16,
+      366.0449523925781,
+      419.04,
+      461.88
+    ]
   },
   {
     "file": "p236_b01.png",
     "pdf_page": 236,
     "w_px": 1011,
-    "h_px": 191,
-    "ctx": "224 CHAPTER 7. LOGIC OF BEHAVIOR: SHEAVES, TOPOSES, LANGUAGES"
+    "h_px": 161,
+    "ctx": "224 CHAPTER 7. LOGIC OF BEHAVIOR: SHEAVES, TOPOSES, LANGUAGES",
+    "dpi": 200,
+    "rect": [
+      95.76,
+      85.160888671875,
+      459.72,
+      142.92000000000002
+    ]
   },
   {
     "file": "p237_b01.png",
     "pdf_page": 237,
-    "w_px": 736,
-    "h_px": 138,
-    "ctx": " we have discussed so far, so let’s begin there. Suppose that C is a category and consider the diagrams below:"
+    "w_px": 739,
+    "h_px": 143,
+    "ctx": " we have discussed so far, so let’s begin there. Suppose that C is a category and consider the diagrams below:",
+    "dpi": 200,
+    "rect": [
+      172.18800354003906,
+      440.28000000000003,
+      437.8453674316406,
+      491.6935119628906
+    ]
   },
   {
     "file": "p237_b02.png",
     "pdf_page": 237,
-    "w_px": 732,
-    "h_px": 164,
-    "ctx": "-hand square is a pullback. Proposition 7.3. In the commutative diagram below, suppose that the (B, C, B′, C′)"
+    "w_px": 734,
+    "h_px": 147,
+    "ctx": "-hand square is a pullback. Proposition 7.3. In the commutative diagram below, suppose that the (B, C, B′, C′)",
+    "dpi": 200,
+    "rect": [
+      96.12,
+      612.1221313476562,
+      360.0851135253906,
+      664.8756103515625
+    ]
   },
   {
     "file": "p238_b01.png",
     "pdf_page": 238,
-    "w_px": 490,
-    "h_px": 176,
-    "ctx": "hism (resp. epimorphism) if the square to the left is a pullback (resp. the square to the right is a pushout):"
+    "w_px": 493,
+    "h_px": 177,
+    "ctx": "hism (resp. epimorphism) if the square to the left is a pullback (resp. the square to the right is a pushout):",
+    "dpi": 200,
+    "rect": [
+      216.31100463867188,
+      200.01853942871094,
+      393.19915771484375,
+      263.52
+    ]
   },
   {
     "file": "p238_b02.png",
     "pdf_page": 238,
-    "w_px": 181,
-    "h_px": 176,
-    "ctx": "′ →B is an isomorphism and f : A →B is any morphism. Show that i′ is an isomorphism, in the following diagram:"
+    "w_px": 183,
+    "h_px": 182,
+    "ctx": "′ →B is an isomorphism and f : A →B is any morphism. Show that i′ is an isomorphism, in the following diagram:",
+    "dpi": 200,
+    "rect": [
+      284.8110046386719,
+      405.4952392578125,
+      350.58270263671875,
+      470.88
+    ]
   },
   {
     "file": "p238_b03.png",
@@ -59,22 +108,43 @@
     "file": "p238_b04.png",
     "pdf_page": 238,
     "w_px": 192,
-    "h_px": 166,
-    "ctx": "A B f Exercise 7.8. Suppose the following diagram is a pullback in a category C:"
+    "h_px": 174,
+    "ctx": "A B f Exercise 7.8. Suppose the following diagram is a pullback in a category C:",
+    "dpi": 200,
+    "rect": [
+      270.36,
+      595.0003051757812,
+      339.48,
+      657.0031127929688
+    ]
   },
   {
     "file": "p239_b01.png",
     "pdf_page": 239,
     "w_px": 695,
-    "h_px": 188,
-    "ctx": "unique up to isomorphism. Exercise 7.9. Factor the following function f : 3 →3 as an epimorphism followed by a"
+    "h_px": 158,
+    "ctx": "unique up to isomorphism. Exercise 7.9. Factor the following function f : 3 →3 as an epimorphism followed by a",
+    "dpi": 200,
+    "rect": [
+      96.12,
+      228.23330688476562,
+      346.32,
+      284.76
+    ]
   },
   {
     "file": "p240_b01.png",
     "pdf_page": 240,
-    "w_px": 774,
-    "h_px": 199,
-    "ctx": " in E, there is a unique morphism ⌜m⌝: Y →Ωsuch that the diagram on the left of Eq. (7.13) is a pullback in E:"
+    "w_px": 776,
+    "h_px": 203,
+    "ctx": " in E, there is a unique morphism ⌜m⌝: Y →Ωsuch that the diagram on the left of Eq. (7.13) is a pullback in E:",
+    "dpi": 200,
+    "rect": [
+      165.65599060058594,
+      413.3495178222656,
+      444.835205078125,
+      486.36
+    ]
   },
   {
     "file": "p242_b01.png",
@@ -100,9 +170,16 @@
   {
     "file": "p245_b01.png",
     "pdf_page": 245,
-    "w_px": 685,
-    "h_px": 144,
-    "ctx": "7.3. SHEAVES If P and Q are presheaves, a morphism α: P →Q between them is a natural trans-"
+    "w_px": 688,
+    "h_px": 123,
+    "ctx": "7.3. SHEAVES If P and Q are presheaves, a morphism α: P →Q between them is a natural trans-",
+    "dpi": 200,
+    "rect": [
+      96.12,
+      101.6420669555664,
+      343.4562683105469,
+      145.8
+    ]
   },
   {
     "file": "p245_b02.png",
@@ -121,9 +198,16 @@
   {
     "file": "p245_b04.png",
     "pdf_page": 245,
-    "w_px": 1002,
-    "h_px": 191,
-    "ctx": "ction 3.3.5; there we showed that database instances on Gr—i.e. presheaves on ArShp— are just directed graphs,"
+    "w_px": 1004,
+    "h_px": 204,
+    "ctx": "ction 3.3.5; there we showed that database instances on Gr—i.e. presheaves on ArShp— are just directed graphs,",
+    "dpi": 200,
+    "rect": [
+      95.89898681640625,
+      411.5629577636719,
+      456.88873291015625,
+      484.92
+    ]
   },
   {
     "file": "p247_b01.png",
@@ -142,44 +226,86 @@
   {
     "file": "p251_b01.png",
     "pdf_page": 251,
-    "w_px": 1082,
-    "h_px": 361,
-    "ctx": "answer this, let’s clip the picture (7.37) and look only at the relevant part:"
+    "w_px": 1144,
+    "h_px": 381,
+    "ctx": "answer this, let’s clip the picture (7.37) and look only at the relevant part:",
+    "dpi": 200,
+    "rect": [
+      102.60000000000001,
+      103.39141082763672,
+      514.3523864746094,
+      240.26608276367188
+    ]
   },
   {
     "file": "p251_b02.png",
     "pdf_page": 251,
-    "w_px": 755,
-    "h_px": 275,
-    "ctx": "as in Eq. (7.39), we get a section over V by ‘restricting’ our attention to what s does on {a}."
+    "w_px": 756,
+    "h_px": 287,
+    "ctx": "as in Eq. (7.39), we get a section over V by ‘restricting’ our attention to what s does on {a}.",
+    "dpi": 200,
+    "rect": [
+      172.75502014160156,
+      463.8343505859375,
+      444.6,
+      567.0
+    ]
   },
   {
     "file": "p252_b01.png",
     "pdf_page": 252,
-    "w_px": 420,
-    "h_px": 433,
-    "ctx": "So consider s1 ∈Sec f (U1) and s2 ∈Sec f (U2) shown below."
+    "w_px": 433,
+    "h_px": 443,
+    "ctx": "So consider s1 ∈Sec f (U1) and s2 ∈Sec f (U2) shown below.",
+    "dpi": 200,
+    "rect": [
+      227.4322967529297,
+      93.98298645019531,
+      382.82135009765625,
+      253.27757263183594
+    ]
   },
   {
     "file": "p252_b02.png",
     "pdf_page": 252,
-    "w_px": 224,
-    "h_px": 433,
-    "ctx": "th send b to b2—the two sections shown in Eq. (7.43) can be glued to form a single section over U \u0003 {a, b, e}:"
+    "w_px": 238,
+    "h_px": 449,
+    "ctx": "th send b to b2—the two sections shown in Eq. (7.43) can be glued to form a single section over U \u0003 {a, b, e}:",
+    "dpi": 200,
+    "rect": [
+      262.4662780761719,
+      293.8729553222656,
+      347.78656005859375,
+      455.40000000000003
+    ]
   },
   {
     "file": "p253_b01.png",
     "pdf_page": 253,
-    "w_px": 504,
-    "h_px": 262,
-    "ctx": " it. Here’s a picture of one tangent plane—all the tangent vectors emanating from some ﬁxed point—on a sphere:"
+    "w_px": 505,
+    "h_px": 255,
+    "ctx": " it. Here’s a picture of one tangent plane—all the tangent vectors emanating from some ﬁxed point—on a sphere:",
+    "dpi": 200,
+    "rect": [
+      214.20000000000002,
+      333.9739074707031,
+      395.756103515625,
+      425.52000000000004
+    ]
   },
   {
     "file": "p257_b01.png",
     "pdf_page": 257,
-    "w_px": 869,
-    "h_px": 236,
-    "ctx": "7.4. TOPOSES 245"
+    "w_px": 579,
+    "h_px": 204,
+    "ctx": "7.4. TOPOSES 245",
+    "dpi": 200,
+    "rect": [
+      201.0,
+      82.0,
+      409.0,
+      155.0
+    ]
   },
   {
     "file": "p257_b02.png",
@@ -191,15 +317,29 @@
   {
     "file": "p261_b01.png",
     "pdf_page": 261,
-    "w_px": 249,
-    "h_px": 172,
-    "ctx": "y speaking, the universally-quantiﬁed predicate corresponds to the sub- sheaf given by the following pullback:"
+    "w_px": 250,
+    "h_px": 180,
+    "ctx": "y speaking, the universally-quantiﬁed predicate corresponds to the sub- sheaf given by the following pullback:",
+    "dpi": 200,
+    "rect": [
+      261.1180114746094,
+      492.33270263671875,
+      351.0,
+      556.9200000000001
+    ]
   },
   {
     "file": "p262_b01.png",
     "pdf_page": 262,
-    "w_px": 330,
-    "h_px": 156,
-    "ctx": " : S × T →S as on the upper right; then take the epi-mono factorization of the composite as on the lower left:"
+    "w_px": 332,
+    "h_px": 161,
+    "ctx": " : S × T →S as on the upper right; then take the epi-mono factorization of the composite as on the lower left:",
+    "dpi": 200,
+    "rect": [
+      245.36399841308594,
+      245.43695068359375,
+      364.68,
+      303.12
+    ]
   }
 ]

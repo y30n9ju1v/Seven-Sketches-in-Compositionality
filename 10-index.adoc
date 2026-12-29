@@ -1,0 +1,785 @@
+[discrete]
+== 찾아보기: 원문 용어·쪽수
+
+이 찾아보기는 원서의 영문 색인을 보존한 대조용 색인입니다. 아래 숫자는 **번역본 쪽수가 아니라 원서의 인쇄 쪽수**입니다. 함께 보관된 원문 PDF에서 아라비아 숫자 쪽수에 12를 더하면 PDF 페이지 번호가 됩니다. 번역본에서는 해당 개념의 한국어 용어나 병기된 영문 용어를 검색하세요.
+
+* adjoint, → adjunction 참고
+* adjoint functor theorem, 32, 73
+* adjunction, 35, 69, 99–107
+** examples of, 27, 28, 35, 86, 102, 104
+** from closure operator, 34
+** Galois connection as, 27
+** of preorders, 26–36
+** preservation of meets and joins, 31
+** relationship to companions and conjoints, 131
+* algebraic theory, 172
+* AND operation, 230, 245
+* applied category theory, 1–257
+* associativity, 82, 83, 125, 135
+** as coherence condition, 115
+** in enriched categories, 139
+** in product category, 110
+** in wiring diagrams, 46
+** of composition in an operad, 213
+** of function composition, 87
+** of monoid operation, wiring diagram for, 198
+** of monoidal product, 42
+** of morphism composition, 81
+** of profunctor composition, 129
+** of quantale matrix multiplication, 74
+** property vs. structure, 136
+** weak, 130
+* behavior, 221–225
+** contract, 255
+** properties of, 224
+** topos for, 252
+* behavioral approach, 174
+* Beyoncé, 51
+* bicategory, 130
+* binary relation, → relation, binary 참고, 150
+* booleans, 4
+** alternative monoidal structure, 53
+** and feasibility, 119
+** as base of enrichment for preorders, 58, 236
+** as monoidal closed, 70, 231
+** as preorder, 13, 22
+** as quantale, 72
+** as rig, 160
+** as set, 6, 7
+** as subobject classifier, 229, 244
+** meets and joins in, 25
+** usual monoidal structure, 52
+* cardinality, 19
+** and isomorphisms, 88
+* categorification, 129, 132–134
+* category, 81–89
+** as database schema, 89
+** codiscrete, 104
+** compact closed, → compact closed category 참고
+** composition in, 81
+** discrete, 104
+** examples of, 87
+** finitely presented, → presentation of 참고
+** free, 82, 104, 154
+** having finite colimits, 192, 206
+** hypergraph structure on, 201
+** identity in, 81
+** indexing, 95, 111
+** monoidal structure on, 136
+** morphism in, 81
+** object in, 81
+** of algebras for an operad, 218
+** of bijections, 150
+** of categories, 93
+** of cocones, 191
+** of cones, 110
+** of cospans, 195
+** of database instances, 232
+** of finite sets, 87, 150, 205
+** of functors, 96
+** of graphs, 97
+** of instances on a database schema, 97
+** of operads, 218
+** of preorders, 21
+** of presheaves, 233
+** of sets, 87, 224
+** of sheaves, 223, 237
+** opposite of, 88
+** preorder reflection of, 86
+** presentation of, 84, 93, 158
+* category of categories, → category, of categories 참고
+* category theory
+** as central hub of mathematics, iii
+** books on, iv
+* ceiling function, 27
+* change of base, → enrichment, change of base 참고
+* chemistry, 39, 70, 219
+** catalysis, 49
+** monoidal preorder of, 48
+* closed category
+** cartesian, 76, 225, 227
+** compact, → compact closed category 참고
+** compact implies monoidal, 142
+** hom object in, → hom object 참고
+** monoidal, → monoidal closed category 참고, 76
+* closure operator, 33–35, 250
+* co-design, → feasibility도 참고, 117–146
+** diagram, 118, 124
+** problem, 119
+* cocone, 114
+* codomain, → morphism, codomain 참고
+* coequalizer, 194
+* coherence, v, 114, 204
+** as bookkeeping, 136
+** conditions, 136
+** Mac Lane's theorem, 137
+* colimit, 113, 182–194, 224, 225, 231
+** and interconnection, 194
+** coequalizer as, 194
+** coproduct as, 186
+** finite, 191–194
+** formula for finite colimits in , 193
+** initial object as, 184
+** presheaves form colimit completion, 233
+** pushout as, 188
+* collage, 122, 131–132
+* collection, 81
+* commutative diagram, 95
+* commutative square, 84, 91, 95
+* comonoid, 198
+* compact closed category, 139–145, 150, 178
+** duals in, 141
+** hypergraph category as, 203
+* companion profunctor, 130
+* comparable, 15
+* completeness
+** of proof system, 170
+* composition
+** in a category, → category, composition in 참고
+** in enriched categories, → enriched categories, composition in 참고
+* compositionality, 1, 222, 257
+* cone, 111
+* conjoint profunctor, 130
+* connected, 10
+* connectedness, 3
+* connection
+** as colimit, 183
+* context free grammar, 214
+* continuous function, 234
+* control theory, 149, 178
+* cooking, iv
+* coproduct, 186–188
+* corelation, 142, 150
+* corelations
+** hypergraph category of, → hypergraph category, of corelations 참고
+* cospan, 194–197
+** apex of, 194
+** decorated, 206
+** foot of, 194
+* cospans
+** as theory of Frobenius monoids, 200
+** category of, 196
+** composition of, 195
+** decorated, 203
+** hypergraph category of, → hypergraph category, of cospans 참고
+* , 54, 69, 71
+* counit, 141
+* cover, 234, 237
+** empty, 237
+* cowlick
+** inevitability of, 242
+* cross section, → section 참고
+* currying, 103, 227, 249
+* cyber-physical system, 147
+* dagger, 21, 66
+* data migration, 99, 104
+** adjoints, 102
+** left pushforward, 104
+** pullback, 100, 102
+** right pushforward, 104
+* database, 77–81, 224
+** as interlocking tables, 77
+** communication between, 79
+** constraints, 79, 94
+** data migration, 80
+** foreign key, 78
+** ID columns of, 77
+** instance, 93–94, 97
+** instance homomorphism, 97
+** instances form a topos, 232
+** query, 106, 112
+** schema, → database schema 참고, 158
+* database schema, 78, 93
+** as category presentation, 79, 85
+** free, 78
+** mapping between, 80
+* design, 117
+* diagram
+** as functor, 95
+** commutative, 95
+* differential equation, 162
+* discrete dynamical system, 100
+** induced graph of, 105
+* disjoint union, → union, disjoint 참고
+* divides relation, 8, 25
+** as preorder, 15
+* domain, → morphism, domain 참고
+* dual, → properties, dual도 참고
+** as opposite, 72
+** category as opposite, in , 145
+** double, 142
+** object, 141
+** of lax monoidal monotone, 56
+** self, 143, 178, 203
+* dual notions
+** colimits and limits as, 113
+** subobjects and quotients, 193
+* dynamical system, 257
+** continuous, 211
+** discrete, 101, → discrete dynamical system 참고
+** hybrid, 254
+* effort
+** as metric, 60
+* electric circuit, 181
+* electrical circuit, 182, 194, 204–211
+** closed, 211
+** via cospans, 209
+* enriched categories, 139
+* enriched category
+** composition in, 139
+** general definition, 138
+** identity in, 139
+** metric space as, 61
+** preorders as, 57
+** vs category, 87
+* enriched functor, 65
+* enrichment, 57–69
+** base of, 57
+** change of base, 64
+* epi-mono factorization, 28, 225, 227, 243
+** and existential quantification, 250
+* epimorphism, 225, 226
+** surjection as, 227
+* equivalence of categories, 66, 97
+* equivalence relation, 9, 193, 194
+** and partition, 8–10, 16
+** as corelation, 142
+** as binary relation, 9
+** as symmetric preorder, 13
+** generated by a preorder, 13, 55
+* feasibility relation, 119–125
+** as -profunctor, 121, 127
+** compact closed category of, 143–145
+* feedback, 174
+* fiber, → preimage 참고
+* flip-flop, 181
+* floor function, 27
+* foreign key, → database, foreign key 참고
+* free
+** category, 82, 89, 154
+** monoid, 155
+** preorder, 153
+** prop, 155
+** schema, 78
+* Frobenius
+** algebra, 172
+** law, 198
+** monoid, 198
+** structure, 197–201
+* function, 2, 10
+** as database instance, 90
+** as relation, 10
+** bijective, 10, 150, 156
+** composite, 12
+** identity, 11
+** injective, 10, 226
+** structure preserving, 2
+** surjective, 10
+* functor, 91–93
+** data migration, → data migration 참고
+** diagram as, 95
+** enriched, → enriched functor 참고
+** operad, 217
+** presheaf as, 232
+** prop, 151
+** -valued, 98, 99, 102, 112, 217
+* functorial query language, FQL, 79
+* functorial semantics, 168
+* future
+** as not yet arrived, 183
+* Galois connection, 26–36
+* generative effect, 2, 4, 6, 26, 37, 242
+* generators and relations, → presentation 참고
+* gluing, 237
+* graph, 14
+** arrow, 14
+** as -valued functor, 97
+** complete, 104
+** discrete, 104
+** free category on, 82
+** homomorphism, 98
+** paths in, 14
+** vertex, 14
+** weighted, 62
+* graphs
+** database schema for, 97–102
+** homomorphism of, 97
+** topos of, 233
+* graphs
+** homomorphism of, 99
+* greatest common divisor, 25
+* greatest lower bound, 23
+* group, 84, 88
+** commutator subgroup, 104
+** free, 104
+* Hasse diagram, 5, 14, 16–18, 35, 54
+** database schema as, 78
+** for metric spaces, 62
+** for preorders, 5
+** for profunctors, 132
+** weighted graph as, 62
+* Hausdorff distance, 60, 73
+* hom object, 57, 58, 64, 128, 138, 139
+** matrix of, 64
+* hom-set, 81
+* hypergraph category, 197–203
+** of corelations, 202
+** of cospans, 202
+** of linear relations, 203
+* hypergraph prop
+** operad for, 216
+** theory of, 218
+* icon, 44, 140, 157, 160–163, 183, 197
+** copy, 51
+** crossing wires, 46
+** cup and cap, 140
+** discard, 50
+** spider, 184, 199
+* identity
+** function, 11, → function, identity도 참고
+** functor, 93
+** in enriched categories, → enriched category, identity in 참고
+** in wiring diagrams, 135
+** matrix, 74, 166
+** morphism, 81, 82
+** natural transformation, 96
+** port graph, 153
+** profunctor, → unit도 참고
+* iff, 14
+* IMPLIES operation, 231, 245
+* induction, 166, 191
+* infimum, 25
+* infix notation, 8, 9, 13, 42, 230
+* informatics
+** discarding in, 52
+** duplication in, 52
+** monoidal preorder of, 51
+* initial object, 184–186
+** as colimit, 192
+** empty set as, 185
+* interaction, 221
+* interconnection, 182
+** as variable sharing, 147
+** network-type, 183
+** via Frobenius structures, 197
+* interface, 182, 222
+* intersection, 8, 54, 224
+** as meet, 25
+* interval domain, , 252–255
+* involution, 280
+* isomorphism, 88–89
+** adjunction as relaxed version of, 27
+** as stable under pullback, 226
+** as stable under pushout, 189
+** bijection as, 88
+** of preorders, 21
+* join, 4, 23–25, 73
+** as coproduct, 186
+* joins
+** preservation of, 5, 31
+** required in a quantale, 71
+* Kan extension, 115
+* language, 223
+** internal, 223, 251
+* Lawvere metric space, 59–65
+** as -category, 59
+** of regions, 60
+* least common multiple, 25
+* least upper bound, 23
+* level shift, 18, 35, → primordial ooze도 참고
+* lifting problems, 94
+* limit, 107–113, 224, 225, 231
+** formula for finite limits in , 112
+** product as, 108
+** pullback as, 112
+** terminal object as, 107
+* linear relation, 177
+* linear relations
+** hypergraph category of, → hypergraph category, of linear relations 참고
+* logic, 34, 224, 230–232
+** implication in, 6
+** in a topos, 243
+* manufacturing, 39
+** discard operation in, 50
+** monoidal preorder of, 49
+* map
+** monotone, → monotone map도 참고, 18–22
+** order-preserving, → map, monotone 참고
+** structure preserving, 1, 18
+* mapping object
+** see hom object, 57
+* matching family, 237
+* matrices
+** multiplication of, 74
+** rig of, 160
+* matrix, 63, 73, 123
+** associated to a signal flow graph, 165–168
+** feasibility, 122
+** identity, 74
+** of distances, 62
+* meet, 23–25, 109
+* meets
+** preservation of, 26, 31
+* metric space, 66
+** as -category, 61
+** as topological space, 235
+** discrete, 104
+** extended, 59
+** ordinary, 59
+** presentation of, 62
+* mirror image, → transpose 참고
+* modal operator, 250
+* modes of transport, 63
+* monoid, 42, 83, → monoidal category, monoid object in도 참고
+** as one-object category, 83
+** free, 104, 155
+** group as, 88
+* monoidal category, iv, 136–138
+** monoid object in, 172–173
+* monoidal closed category, 69
+** booleans as, 70
+** , → Cost 참고
+* monoidal functor, 173, 204, 206, 209, 213
+** monoidal monotone as, 56
+* monoidal monotone, 55–57
+* monoidal preorder, 41–57
+** opposite of, 55
+* monoidal product, 41
+** as stacking, 197, 211
+* monoidal structure, 41
+** weak, 42
+* monoidal unit, 41
+** drawn as nothing, 45
+* monomorphism, 225, 226
+** as stable under pullback, 226
+** injection as, 226
+* monotone map, → map, monotone도 참고
+** as -functor, 66
+** as functor, 92
+* morphism, v
+** codomain, 81
+** domain, 81
+** identity, 81
+** in free category, 82
+** inequality as mere existence of, 86
+** invertible, 88
+* natural numbers, 15, 42, 53
+** as free category, 83
+** as free monoid, 155
+** as rig, 159
+* natural numbers as
+** as set, 7
+* natural transformation, 95–97
+** as presheaf morphism, 233
+** between monotone maps, 97
+** component of, 95, 96
+** graph homomorphism as, 98
+** identity, 96
+** naturality condition, 95
+* navigator, 72, 126
+* network
+** diagram, 181
+** language, 201
+* NOT operation, 231, 245
+* notation, → icon도 참고
+** for classified subobjects, 229
+** for common sets, 7
+** for monoidal structures, 42
+** infix, → infix 참고
+** set builder, 7
+* obvious
+** conventional mathematical meaning of, 150
+* ooze
+** primordial, → primordial ooze 참고
+* open set, 234
+* open system, 182
+* operad, 184, 211–218
+** algebra of , 217
+** as custom compositionality, 184
+** from monoidal category, 214
+** of cospans, 215
+** of sets, 214
+** of wiring diagrams, 211
+** operation in, 213
+* operation, → operad 참고
+** logical, 224
+* opposite
+** V-category, 66
+** category, → category, opposite 참고
+** preorder, 18
+* opposite category
+** and presheaves, 232
+** as dual, 145
+* OR operation, 230, 245
+* order, → preorder도 참고
+** preservation of, 5
+** total, 16
+* ordinals
+** as categories, 83
+* partial order, 13, → preorder, skeletal도 참고, 127
+* partition, 9, 20, 28–30
+** as surjection, 11
+** associated equivalence relation of, 10
+** from preorder, 16
+** label irrelevance of, 9
+** part of, 9
+** pullback of, 29
+** pushforward of, 29
+* pie
+** lemon meringue, 40, 47
+* poker, 43
+* port graph, 151–153, 155
+** acyclicity condition, 151
+** as morphism, 152, 156
+* poset, → partial order 참고
+* power set, 16, 17, 19, 54, → preorder, of subobjects도 참고, 204
+* predicate, 224, 228, 247, 256
+* prediction vs. possibility, 221
+* preimage, 10, 11, 32, 120, 234, 238
+* preorder, 12–18
+** as -category, 57, 58
+** as category, 85
+** codiscrete, 13, 104, 303
+** , → Cost 참고
+** dagger, → dagger 참고
+** discrete, 13, 20, 104, 303
+** free, 104
+** free on a relation, 153
+** monoidal, → monoidal preorder 참고
+** of open sets, 236
+** of partitions, 17
+** of subobjects, 247
+** partial order as, 13
+** presentation of, 14
+** skeletal, 13, 21
+** symmetric monoidal, → monoidal preorder 참고, 137
+* preorder relation
+** as binary relation, 12
+* presentation
+** of linear algebra, 168
+** of metric space, 62
+** of monoid, 85
+** of preorder, 14
+** of prop, 158
+* presheaf, 232–234
+** as database instance, 233
+** restriction maps, 232
+** sections, 232
+* presheaves
+** morphism of, 233
+** topos of, 232
+* primordial ooze, → ooze, primordial도 참고, 93, 97, 134, 173
+* product
+** as limit, 111
+** in a category, 108
+** meet as, 109
+** monoidal, 136
+** of V-categories, 67
+** of categories, 110, 144
+** of preorders, 17
+** of sets, 8, 109
+* profunctor, 119–132
+** , 122, → Cost도 참고
+** as bridges, 122, 131
+** , 119
+** collage of, → collage 참고
+** enriched, 121, → profunctor 참고
+** unit, 128, 130
+* profunctors
+** category of, 125–130
+** compact closed category of, 139
+** composition of, 125, 127
+* program semantics, 34, 37
+* prop, 149–179
+** , 150
+** expression in, 157
+** free, 155
+** hypergraph, 202
+** of R-relations, 175
+** of matrices, 164, 170
+** posetal, 151
+** presentation of, 158
+** signature of, 155
+* properties
+** dual, 33
+* proposition, 54, → logic도 참고
+* pullback, 225
+** along a map, 22, 32, 101
+** as limit, 112
+** monomorphism in terms of, 226
+** of isomorphism, 226
+* pullbacks
+** pasting of, 225
+* pushout, 28, 188–191
+** along isomorphism, 189
+** as colimit, 188
+** epimorphism in terms of, 226
+** in cospan composition, 195
+* quantale, 68, 71–76, 121, 123, 160
+** commutative, 71
+** as, → Cost 참고
+** matrix multiplication in, 73
+** of open sets, 236
+* quantales
+** as self-enriched, 71
+* quantification, 248
+* quotient, 10, 104, 157, 193
+** as data migration, 107
+* real numbers, 16, 42, 45, 172
+** as metric space, 61
+** as preorder, 23
+** as set, 7
+** topology on, 234
+* recipes, 40
+* reflexivity, 9, 12
+** as identity in a preorder, 85
+* relation, 8, 151
+** binary, 8, 35
+** divides, → divides relation 참고
+** equivalence, → equivalence relation 참고
+** free preorder on, 35, 153
+** function as, 10
+** linear, → linear relation 참고
+** preorder, → preorder 참고
+** subset, 54
+* relations
+** composition of, 175
+* resource, 117
+** theory, 39–52
+* restriction map, → presheaf, restriction map 참고
+* retraction, 89
+* reverse icon, → transpose 참고
+* rig, 159–160
+** matrices as, 160
+** matrices over, 164
+** vs. ring, 160
+* ring
+** free, 104
+* safety proof, 255
+* schema, database schema89
+* semantics, 223, 251
+** sound, 251
+* semiring, → rig 참고
+* set, 7–8
+** nþ ordinal as, 7
+** as sheaf on one-point space, 242
+** booleans as, 7
+** empty, 7, 11
+** integers as, 7
+** natural numbers as, 7
+** one element, 7
+** real numbers as, 7
+* sets
+** category of, 87
+* sheaf, 223, 232–242
+** condition, 237
+** constant, 253
+** of local functions, 254
+** of sections of a function, 237, 240
+** of vector fields, 241
+** on as semantics of behavior, 253
+* sheaves
+** morphism of, 237
+** topos of, 242
+* Sierpinski space, 235, 242
+* signal flow graph, 148–179
+** and linear algebra, 176
+** as morphism, 162
+** general, 175
+** semantics of, 163
+** simplified, 160
+* site, 232
+** database schema as, 232
+** topological space as, 234
+* skeleton, 13, 66
+* snake equations, 141
+* soundness
+** of proof system, 170
+* spider, 183, 199
+** as iconography, 184
+* spiderable wire
+** Frobenius structure as, 199
+* stacking, → monoidal product 참고
+* subobject classifier, 225, 228–230, 243–251
+** and logic, 230
+** as superdense nugget from outer space, 228
+** for behavior types, 254
+** in , 229
+* subset, 7, → power set도 참고
+* summaries
+** limits and colimits as, 106
+* supremum, 25
+* symmetry, 9, 13, 42, 149
+** and dagger, 21
+** as required for enriched products, 67
+** in wiring diagrams, 46
+** lack of for effort, 60
+** of monoid operation, wiring diagram for, 198
+** of monoidal product, 42
+* system
+** component, 222
+** property, 223
+* tangent bundle, 241
+** vector fields as sections of, 241
+* terminal object, 108
+** as limit, 107
+** limit as, 111
+** universal property of, 108
+* theory
+** of hypergraph props, 218
+** of monoids, 173
+* top element, → terminal object 참고
+* topological space, 234–240, 252
+* topology
+** codiscrete, 104
+** discrete, 104, 235
+** subspace, 236
+* topos, 223, 242–257
+** as category of sheaves, 237, 242
+** database instances as, 231
+** of sets, 224
+** properties of, 225–230
+* total order, 15, 28
+* transitive closure, 29
+* transitivity, 9, 12
+** as composition in a preorder, 85
+* transpose, 174
+* tree of life, 19
+* triangle inequality, 60
+* trivial path, 82, 91, 151
+* type theory, 251
+* union, 4, 8, 64
+** and data migration, 105
+** as join, 25
+** disjoint, 8, 107, 133, 186
+* unique up to unique isomorphism, 24, 108
+* unit, 141
+** monoidal, 41, → monoidal unit도 참고
+** profunctor, 128
+* unitality, 81, 83, 125, 135
+** as coherence condition, 115
+** in enriched categories, 139
+** of identity functions, 87
+** of monoid operation, wiring diagram for, 198
+** of monoidal product, 42
+** weak, 130
+* universal property, 23, 108, 115, 153–159, 184
+* upper set, 17, 22
+* V-category, → enrichment 참고
+* V-profunctor, → profunctor, enriched 참고
+* vector, 164, 165, 173
+** tangent, 241
+* vector field, 241
+* vector space, 212
+** free, 104
+* weighted graph, → graph, weighted 참고
+* wiring diagram, iv, 40, 43–48, 134–136, 140
+** as graphical proof, 47
+** for categories, 134
+** for hypergraph categories, 200
+** for monoidal categories, 136
+** for monoidal preorders, 44
+** icon of, 44, 46, 51
+** styles of, 44, 146, 183
+* Yoneda lemma
+** for preorders, 20

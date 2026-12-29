@@ -2,9 +2,16 @@
   {
     "file": "p193_b01.png",
     "pdf_page": 193,
-    "w_px": 804,
-    "h_px": 472,
-    "ctx": "m that models a ﬂip-ﬂop, an electric circuit—important in computer memory—that can store a bit of information:"
+    "w_px": 807,
+    "h_px": 476,
+    "ctx": "m that models a ﬂip-ﬂop, an electric circuit—important in computer memory—that can store a bit of information:",
+    "dpi": 200,
+    "rect": [
+      161.8260040283203,
+      413.6278991699219,
+      452.16,
+      584.64
+    ]
   },
   {
     "file": "p194_b01.png",
@@ -51,44 +58,86 @@
   {
     "file": "p197_b01.png",
     "pdf_page": 197,
-    "w_px": 257,
-    "h_px": 149,
-    "ctx": "a category C need not have an initial object. As a diﬀerent sort of example, consider the category shown here:"
+    "w_px": 260,
+    "h_px": 141,
+    "ctx": "a category C need not have an initial object. As a diﬀerent sort of example, consider the category shown here:",
+    "dpi": 200,
+    "rect": [
+      258.4759826660156,
+      450.4000549316406,
+      351.72,
+      501.12
+    ]
   },
   {
     "file": "p197_b02.png",
     "pdf_page": 197,
-    "w_px": 1029,
-    "h_px": 88,
-    "ctx": " each of the graphs below, consider the free category on that graph, and say whether it has an initial object."
+    "w_px": 1031,
+    "h_px": 73,
+    "ctx": " each of the graphs below, consider the free category on that graph, and say whether it has an initial object.",
+    "dpi": 200,
+    "rect": [
+      95.89899444580078,
+      632.9320678710938,
+      466.92,
+      658.8632202148438
+    ]
   },
   {
     "file": "p198_b01.png",
     "pdf_page": 198,
-    "w_px": 746,
-    "h_px": 191,
-    "ctx": "s of morphisms ( f : A → T, 1 : B →T), there exists a unique morphism [ f , 1]: A+B →T such that the following"
+    "w_px": 748,
+    "h_px": 178,
+    "ctx": "s of morphisms ( f : A → T, 1 : B →T), there exists a unique morphism [ f , 1]: A+B →T such that the following",
+    "dpi": 200,
+    "rect": [
+      96.12,
+      434.4080505371094,
+      365.26446533203125,
+      498.0985107421875
+    ]
   },
   {
     "file": "p199_b01.png",
     "pdf_page": 199,
     "w_px": 781,
-    "h_px": 414,
-    "ctx": "ιB : B →A ⊔B."
+    "h_px": 421,
+    "ctx": "ιB : B →A ⊔B.",
+    "dpi": 200,
+    "rect": [
+      164.52,
+      94.17998504638672,
+      445.68,
+      245.52
+    ]
   },
   {
     "file": "p200_b01.png",
     "pdf_page": 200,
     "w_px": 154,
-    "h_px": 151,
-    "ctx": " →X and 1 : A →Y be morphisms in C that have a common domain. The pushout X +A Y is the colimit of the diagram"
+    "h_px": 160,
+    "ctx": " →X and 1 : A →Y be morphisms in C that have a common domain. The pushout X +A Y is the colimit of the diagram",
+    "dpi": 200,
+    "rect": [
+      276.12,
+      291.24,
+      331.56,
+      348.78350830078125
+    ]
   },
   {
     "file": "p200_b02.png",
     "pdf_page": 200,
-    "w_px": 244,
-    "h_px": 168,
-    "ctx": "ect X +A Y and (ii) morphisms ιX : X → X +A Y and ιY : Y →X +A Y satisfying (a) and (b) below. (a) The diagram"
+    "w_px": 245,
+    "h_px": 169,
+    "ctx": "ect X +A Y and (ii) morphisms ιX : X → X +A Y and ιY : Y →X +A Y satisfying (a) and (b) below. (a) The diagram",
+    "dpi": 200,
+    "rect": [
+      273.38800048828125,
+      413.5640563964844,
+      361.44,
+      474.0876159667969
+    ]
   },
   {
     "file": "p200_b03.png",
@@ -100,37 +149,72 @@
   {
     "file": "p200_b04.png",
     "pdf_page": 200,
-    "w_px": 324,
-    "h_px": 241,
-    "ctx": "Y T y commutes, then there exists a unique morphism t : X +A Y →T such that"
+    "w_px": 325,
+    "h_px": 244,
+    "ctx": "Y T y commutes, then there exists a unique morphism t : X +A Y →T such that",
+    "dpi": 200,
+    "rect": [
+      259.18896484375,
+      613.8000000000001,
+      375.84000000000003,
+      701.5115356445312
+    ]
   },
   {
     "file": "p201_b01.png",
     "pdf_page": 201,
-    "w_px": 180,
-    "h_px": 177,
-    "ctx": "sms i : A →A′ and j : X →X′, we can take X′ to be the pushout X +A A′, i.e. the following is a pushout square:"
+    "w_px": 181,
+    "h_px": 167,
+    "ctx": "sms i : A →A′ and j : X →X′, we can take X′ to be the pushout X +A A′, i.e. the following is a pushout square:",
+    "dpi": 200,
+    "rect": [
+      272.52,
+      252.47201538085938,
+      337.50469970703125,
+      312.2796936035156
+    ]
   },
   {
     "file": "p201_b02.png",
     "pdf_page": 201,
-    "w_px": 180,
-    "h_px": 166,
-    "ctx": "f ′ B i−1 # f # j. To see this, observe that if there is any object T such that the following square commutes:"
+    "w_px": 181,
+    "h_px": 159,
+    "ctx": "f ′ B i−1 # f # j. To see this, observe that if there is any object T such that the following square commutes:",
+    "dpi": 200,
+    "rect": [
+      273.6,
+      351.40704345703125,
+      338.4090576171875,
+      408.3415222167969
+    ]
   },
   {
     "file": "p201_b03.png",
     "pdf_page": 201,
     "w_px": 261,
-    "h_px": 235,
-    "ctx": "x \u0003 i # a, and so we are forced to take x′: X →T to be x′ B j−1 # x. This makes the following diagram commute:"
+    "h_px": 240,
+    "ctx": "x \u0003 i # a, and so we are forced to take x′: X →T to be x′ B j−1 # x. This makes the following diagram commute:",
+    "dpi": 200,
+    "rect": [
+      258.12,
+      456.48,
+      352.08000000000004,
+      542.6695556640625
+    ]
   },
   {
     "file": "p202_b01.png",
     "pdf_page": 202,
     "w_px": 975,
-    "h_px": 232,
-    "ctx": "nnected components of X ⊔Y. Exercise 6.26. What is the pushout of the functions f : 4 →5 and 1 : 4 →3 pictured"
+    "h_px": 227,
+    "ctx": "nnected components of X ⊔Y. Exercise 6.26. What is the pushout of the functions f : 4 →5 and 1 : 4 →3 pictured",
+    "dpi": 200,
+    "rect": [
+      95.76,
+      161.24388122558594,
+      446.76,
+      242.64000000000001
+    ]
   },
   {
     "file": "p202_b02.png",
@@ -142,30 +226,58 @@
   {
     "file": "p203_b01.png",
     "pdf_page": 203,
-    "w_px": 908,
-    "h_px": 228,
-    "ctx": "6.2. COLIMITS AND CONNECTION 191 given by the ‘ﬂoor’ functions, f (a) B ⌊a/2⌋and 1(a) B ⌊(a + 1)/2⌋."
+    "w_px": 910,
+    "h_px": 245,
+    "ctx": "6.2. COLIMITS AND CONNECTION 191 given by the ‘ﬂoor’ functions, f (a) B ⌊a/2⌋and 1(a) B ⌊(a + 1)/2⌋.",
+    "dpi": 200,
+    "rect": [
+      140.4,
+      93.44695281982422,
+      467.9629211425781,
+      181.24850463867188
+    ]
   },
   {
     "file": "p203_b02.png",
     "pdf_page": 203,
-    "w_px": 1091,
-    "h_px": 292,
-    "ctx": "rposes, if D : J →C looks like the diagram to the left, then a cocone on it shown in the diagram to the right:"
+    "w_px": 1143,
+    "h_px": 286,
+    "ctx": "rposes, if D : J →C looks like the diagram to the left, then a cocone on it shown in the diagram to the right:",
+    "dpi": 200,
+    "rect": [
+      99.36,
+      564.3550415039062,
+      510.59002685546875,
+      667.08
+    ]
   },
   {
     "file": "p204_b01.png",
     "pdf_page": 204,
-    "w_px": 284,
-    "h_px": 233,
-    "ctx": " Let C be a category with all pushouts, and suppose we want to take the colimit of the following diagram in C:"
+    "w_px": 285,
+    "h_px": 242,
+    "ctx": " Let C be a category with all pushouts, and suppose we want to take the colimit of the following diagram in C:",
+    "dpi": 200,
+    "rect": [
+      253.8,
+      478.8,
+      356.224365234375,
+      565.75341796875
+    ]
   },
   {
     "file": "p204_b02.png",
     "pdf_page": 204,
-    "w_px": 972,
-    "h_px": 268,
-    "ctx": "e know how to take pushouts. So suppose we do that; then we see another pushout diagram so we take the pushout"
+    "w_px": 973,
+    "h_px": 246,
+    "ctx": "e know how to take pushouts. So suppose we do that; then we see another pushout diagram so we take the pushout",
+    "dpi": 200,
+    "rect": [
+      96.12,
+      620.2599487304688,
+      446.3323974609375,
+      708.48
+    ]
   },
   {
     "file": "p205_b01.png",
@@ -185,218 +297,435 @@
     "file": "p206_b02.png",
     "pdf_page": 206,
     "w_px": 661,
-    "h_px": 166,
-    "ctx": "it in the introduction to hint at why colimits are useful for interconnection. Consider the following picture:"
+    "h_px": 158,
+    "ctx": "it in the introduction to hint at why colimits are useful for interconnection. Consider the following picture:",
+    "dpi": 200,
+    "rect": [
+      186.12,
+      370.89404296875,
+      424.08000000000004,
+      427.68
+    ]
   },
   {
     "file": "p207_b01.png",
     "pdf_page": 207,
-    "w_px": 747,
-    "h_px": 110,
-    "ctx": "ans form a category, we should begin by saying how composition would work. So suppose we have two cospans in C"
+    "w_px": 748,
+    "h_px": 115,
+    "ctx": "ans form a category, we should begin by saying how composition would work. So suppose we have two cospans in C",
+    "dpi": 200,
+    "rect": [
+      170.28,
+      112.68,
+      439.4653625488281,
+      154.02554321289062
+    ]
   },
   {
     "file": "p207_b02.png",
     "pdf_page": 207,
-    "w_px": 527,
-    "h_px": 110,
-    "ctx": "ot of the ﬁrst is equal to the left foot of the second, we might stick them together into a diagram like this:"
+    "w_px": 528,
+    "h_px": 115,
+    "ctx": "ot of the ﬁrst is equal to the left foot of the second, we might stick them together into a diagram like this:",
+    "dpi": 200,
+    "rect": [
+      209.88,
+      200.88,
+      399.8544006347656,
+      242.21450805664062
+    ]
   },
   {
     "file": "p207_b03.png",
     "pdf_page": 207,
-    "w_px": 1016,
-    "h_px": 193,
-    "ctx": "ut of N 1 ←−B h−→P exists in C, as shown on the left, we can extract a new cospan in C, as shown on the right:"
+    "w_px": 1078,
+    "h_px": 222,
+    "ctx": "ut of N 1 ←−B h−→P exists in C, as shown on the left, we can extract a new cospan in C, as shown on the right:",
+    "dpi": 200,
+    "rect": [
+      126.36,
+      295.5386962890625,
+      514.3533935546875,
+      374.97705078125
+    ]
   },
   {
     "file": "p207_b04.png",
     "pdf_page": 207,
-    "w_px": 639,
-    "h_px": 128,
-    "ctx": "gram shown left below are equivalent iﬀthere is an isomorphism P \u001b P′ making the diagram to the right commute:"
+    "w_px": 642,
+    "h_px": 133,
+    "ctx": "gram shown left below are equivalent iﬀthere is an isomorphism P \u001b P′ making the diagram to the right commute:",
+    "dpi": 200,
+    "rect": [
+      189.7110137939453,
+      573.84,
+      420.21551513671875,
+      621.6644897460938
+    ]
   },
   {
     "file": "p208_b01.png",
     "pdf_page": 208,
-    "w_px": 883,
-    "h_px": 271,
-    "ctx": "t A and N be ﬁve element sets, and B be a six element set. Below are two depictions of a cospan A f −→N 1 ←−B."
+    "w_px": 885,
+    "h_px": 276,
+    "ctx": "t A and N be ﬁve element sets, and B be a six element set. Below are two depictions of a cospan A f −→N 1 ←−B.",
+    "dpi": 200,
+    "rect": [
+      146.52,
+      379.8,
+      464.8134765625,
+      479.0895080566406
+    ]
   },
   {
     "file": "p209_b01.png",
     "pdf_page": 209,
-    "w_px": 881,
-    "h_px": 257,
-    "ctx": "arrow notation:"
+    "w_px": 886,
+    "h_px": 276,
+    "ctx": "arrow notation:",
+    "dpi": 200,
+    "rect": [
+      133.3489990234375,
+      106.92,
+      452.0364074707031,
+      206.18447875976562
+    ]
   },
   {
     "file": "p209_b02.png",
     "pdf_page": 209,
     "w_px": 1010,
-    "h_px": 257,
-    "ctx": " + C in CospanFinSet. ♦ Exercise 6.49. Depicting the composite of cospans in Eq. (6.47) with the wire notation"
+    "h_px": 255,
+    "ctx": " + C in CospanFinSet. ♦ Exercise 6.49. Depicting the composite of cospans in Eq. (6.47) with the wire notation",
+    "dpi": 200,
+    "rect": [
+      96.12,
+      315.59490966796875,
+      459.72,
+      407.16
+    ]
   },
   {
     "file": "p210_b01.png",
     "pdf_page": 210,
-    "w_px": 972,
-    "h_px": 104,
-    "ctx": "µ: X ⊗X →X η: I →X obeying"
+    "w_px": 1101,
+    "h_px": 128,
+    "ctx": "µ: X ⊗X →X η: I →X obeying",
+    "dpi": 200,
+    "rect": [
+      118.41778564453125,
+      234.0,
+      514.3524169921875,
+      279.9671325683594
+    ]
   },
   {
     "file": "p210_b02.png",
     "pdf_page": 210,
     "w_px": 796,
-    "h_px": 116,
-    "ctx": "ions above ((co-)associativity, (co-)unitality, (co-)commutativity), as well as the following three equations:"
+    "h_px": 140,
+    "ctx": "ions above ((co-)associativity, (co-)unitality, (co-)commutativity), as well as the following three equations:",
+    "dpi": 200,
+    "rect": [
+      162.36,
+      621.72,
+      448.92,
+      671.8241577148438
+    ]
   },
   {
     "file": "p211_b01.png",
     "pdf_page": 211,
-    "w_px": 791,
+    "w_px": 794,
     "h_px": 140,
-    "ctx": "enius monoid in a monoidal category (C, I, ⊗). Let m, n ∈N. Deﬁne sm,n : X⊗m →X⊗n to be the following morphism"
+    "ctx": "enius monoid in a monoidal category (C, I, ⊗). Let m, n ∈N. Deﬁne sm,n : X⊗m →X⊗n to be the following morphism",
+    "dpi": 200,
+    "rect": [
+      162.61602783203125,
+      181.44,
+      447.9627685546875,
+      231.84
+    ]
   },
   {
     "file": "p211_b02.png",
     "pdf_page": 211,
-    "w_px": 369,
+    "w_px": 372,
     "h_px": 83,
-    "ctx": "ial cases when m \u0003 0 or n \u0003 0. We call sm,n the spider of type (m, n), and can draw it more simply as the icon"
+    "ctx": "ial cases when m \u0003 0 or n \u0003 0. We call sm,n the spider of type (m, n), and can draw it more simply as the icon",
+    "dpi": 200,
+    "rect": [
+      238.56301879882812,
+      298.8,
+      372.01495361328125,
+      328.68
+    ]
   },
   {
     "file": "p211_b03.png",
     "pdf_page": 211,
-    "w_px": 362,
-    "h_px": 134,
-    "ctx": ") are constructed only from spiders, and (iii) are connected, Theorem 6.55 immediately implies they are equal:"
+    "w_px": 363,
+    "h_px": 126,
+    "ctx": ") are constructed only from spiders, and (iii) are connected, Theorem 6.55 immediately implies they are equal:",
+    "dpi": 200,
+    "rect": [
+      239.76000000000002,
+      594.362060546875,
+      370.212158203125,
+      639.72
+    ]
   },
   {
     "file": "p211_b04.png",
     "pdf_page": 211,
-    "w_px": 629,
-    "h_px": 91,
-    "ctx": " with a Frobenius structure. Which of the morphisms X ⊗X →X ⊗X ⊗X in the following list are necessarily equal?"
+    "w_px": 630,
+    "h_px": 86,
+    "ctx": " with a Frobenius structure. Which of the morphisms X ⊗X →X ⊗X ⊗X in the following list are necessarily equal?",
+    "dpi": 200,
+    "rect": [
+      110.16000000000001,
+      691.9825439453125,
+      336.7061462402344,
+      722.88
+    ]
   },
   {
     "file": "p212_b01.png",
     "pdf_page": 212,
-    "w_px": 658,
-    "h_px": 91,
-    "ctx": "200 CHAPTER 6. CIRCUITS: HYPERGRAPH CATEGORIES AND OPERADS"
+    "w_px": 660,
+    "h_px": 98,
+    "ctx": "200 CHAPTER 6. CIRCUITS: HYPERGRAPH CATEGORIES AND OPERADS",
+    "dpi": 200,
+    "rect": [
+      109.53599548339844,
+      70.14800262451172,
+      346.68194580078125,
+      105.12
+    ]
   },
   {
     "file": "p212_b02.png",
     "pdf_page": 212,
-    "w_px": 678,
-    "h_px": 125,
-    "ctx": "2."
+    "w_px": 679,
+    "h_px": 132,
+    "ctx": "2.",
+    "dpi": 200,
+    "rect": [
+      109.53600311279297,
+      111.31993865966797,
+      353.88,
+      158.76000000000002
+    ]
   },
   {
     "file": "p212_b03.png",
     "pdf_page": 212,
     "w_px": 679,
-    "h_px": 90,
-    "ctx": "3."
+    "h_px": 97,
+    "ctx": "3.",
+    "dpi": 200,
+    "rect": [
+      109.44,
+      164.9019775390625,
+      353.88,
+      199.8
+    ]
   },
   {
     "file": "p212_b04.png",
     "pdf_page": 212,
-    "w_px": 678,
-    "h_px": 138,
-    "ctx": "4."
+    "w_px": 679,
+    "h_px": 145,
+    "ctx": "4.",
+    "dpi": 200,
+    "rect": [
+      109.53600311279297,
+      206.073974609375,
+      353.88,
+      258.12
+    ]
   },
   {
     "file": "p212_b05.png",
     "pdf_page": 212,
-    "w_px": 713,
-    "h_px": 161,
-    "ctx": ""
+    "w_px": 714,
+    "h_px": 169,
+    "ctx": "",
+    "dpi": 200,
+    "rect": [
+      109.53600311279297,
+      264.2109375,
+      366.48,
+      324.72
+    ]
   },
   {
     "file": "p213_b01.png",
     "pdf_page": 213,
-    "w_px": 1033,
-    "h_px": 389,
-    "ctx": "ires. Here is an example of a wiring diagram that represents a composite of morphisms in a hypergraph category"
+    "w_px": 1034,
+    "h_px": 382,
+    "ctx": "ires. Here is an example of a wiring diagram that represents a composite of morphisms in a hypergraph category",
+    "dpi": 200,
+    "rect": [
+      118.8,
+      180.54598999023438,
+      491.0279235839844,
+      317.88
+    ]
   },
   {
     "file": "p214_b01.png",
     "pdf_page": 214,
-    "w_px": 1086,
-    "h_px": 179,
-    "ctx": "202 CHAPTER 6. CIRCUITS: HYPERGRAPH CATEGORIES AND OPERADS that"
+    "w_px": 1120,
+    "h_px": 185,
+    "ctx": "202 CHAPTER 6. CIRCUITS: HYPERGRAPH CATEGORIES AND OPERADS that",
+    "dpi": 200,
+    "rect": [
+      100.92399597167969,
+      93.96000000000001,
+      503.86138916015625,
+      160.20053100585938
+    ]
   },
   {
     "file": "p214_b02.png",
     "pdf_page": 214,
-    "w_px": 1060,
-    "h_px": 179,
-    "ctx": "X ⊗Y X ⊗Y X ⊗Y \u0003 X X Y Y Y X ⊗Y \u0003 X Y"
+    "w_px": 1061,
+    "h_px": 184,
+    "ctx": "X ⊗Y X ⊗Y X ⊗Y \u0003 X X Y Y Y X ⊗Y \u0003 X Y",
+    "dpi": 200,
+    "rect": [
+      100.92402648925781,
+      168.12,
+      482.76,
+      234.10562133789062
+    ]
   },
   {
     "file": "p215_b01.png",
     "pdf_page": 215,
-    "w_px": 738,
-    "h_px": 107,
-    "ctx": "osition 6.66. Hypergraph categories are self-dual compact closed categories, if we deﬁne the cup and cap to be"
+    "w_px": 774,
+    "h_px": 101,
+    "ctx": "osition 6.66. Hypergraph categories are self-dual compact closed categories, if we deﬁne the cup and cap to be",
+    "dpi": 200,
+    "rect": [
+      166.7664031982422,
+      256.8950500488281,
+      445.3027648925781,
+      292.7156677246094
+    ]
   },
   {
     "file": "p215_b02.png",
     "pdf_page": 215,
-    "w_px": 980,
-    "h_px": 391,
-    "ctx": "Proof. The proof is a straightforward application of the Frobenius and unitality axioms:"
+    "w_px": 1042,
+    "h_px": 415,
+    "ctx": "Proof. The proof is a straightforward application of the Frobenius and unitality axioms:",
+    "dpi": 200,
+    "rect": [
+      139.32,
+      339.29571533203125,
+      514.3526916503906,
+      488.2210388183594
+    ]
   },
   {
     "file": "p216_b01.png",
     "pdf_page": 216,
     "w_px": 814,
-    "h_px": 188,
-    "ctx": "xample 6.69 are natural in S and T. In other words, given f : S →S′ and 1 : T →T′, show that the diagram below"
+    "h_px": 169,
+    "ctx": "xample 6.69 are natural in S and T. In other words, given f : S →S′ and 1 : T →T′, show that the diagram below",
+    "dpi": 200,
+    "rect": [
+      96.12,
+      534.2149047851562,
+      389.16,
+      594.72
+    ]
   },
   {
     "file": "p217_b01.png",
     "pdf_page": 217,
-    "w_px": 384,
-    "h_px": 278,
-    "ctx": "To see how this works, let us start with the following example circuit:"
+    "w_px": 388,
+    "h_px": 292,
+    "ctx": "To see how this works, let us start with the following example circuit:",
+    "dpi": 200,
+    "rect": [
+      236.39801025390625,
+      106.19396209716797,
+      375.6719970703125,
+      210.96
+    ]
   },
   {
     "file": "p217_b02.png",
     "pdf_page": 217,
-    "w_px": 738,
-    "h_px": 309,
-    "ctx": "interface. We do this by marking the ports in the interface using functions from ﬁnite sets:"
+    "w_px": 747,
+    "h_px": 357,
+    "ctx": "interface. We do this by marking the ports in the interface using functions from ﬁnite sets:",
+    "dpi": 200,
+    "rect": [
+      171.70399475097656,
+      330.9609680175781,
+      440.0384521484375,
+      459.0195007324219
+    ]
   },
   {
     "file": "p217_b03.png",
     "pdf_page": 217,
-    "w_px": 633,
-    "h_px": 199,
-    "ctx": "Suppose given another such decorated cospan with input B"
+    "w_px": 635,
+    "h_px": 209,
+    "ctx": "Suppose given another such decorated cospan with input B",
+    "dpi": 200,
+    "rect": [
+      190.8150177001953,
+      603.7052001953125,
+      419.2183532714844,
+      678.2805786132812
+    ]
   },
   {
     "file": "p218_b01.png",
     "pdf_page": 218,
-    "w_px": 884,
-    "h_px": 223,
-    "ctx": "them together into a single diagram:"
+    "w_px": 886,
+    "h_px": 239,
+    "ctx": "them together into a single diagram:",
+    "dpi": 200,
+    "rect": [
+      133.5590057373047,
+      96.127197265625,
+      451.8855895996094,
+      182.03469848632812
+    ]
   },
   {
     "file": "p218_b02.png",
     "pdf_page": 218,
-    "w_px": 915,
-    "h_px": 262,
-    "ctx": "tion is given by gluing the circuits along the identiﬁcations speciﬁed by B, resulting in the decorated cospan"
+    "w_px": 916,
+    "h_px": 282,
+    "ctx": "tion is given by gluing the circuits along the identiﬁcations speciﬁed by B, resulting in the decorated cospan",
+    "dpi": 200,
+    "rect": [
+      127.88999938964844,
+      233.82421875,
+      457.56,
+      334.8030090332031
+    ]
   },
   {
     "file": "p220_b01.png",
     "pdf_page": 220,
     "w_px": 423,
-    "h_px": 162,
-    "ctx": "1 2 3 4 and let f : 4 →3 be the function"
+    "h_px": 166,
+    "ctx": "1 2 3 4 and let f : 4 →3 be the function",
+    "dpi": 200,
+    "rect": [
+      228.96,
+      447.6815185546875,
+      381.24,
+      507.24
+    ]
   },
   {
     "file": "p220_b02.png",
@@ -422,23 +751,44 @@
   {
     "file": "p221_b03.png",
     "pdf_page": 221,
-    "w_px": 1039,
+    "w_px": 1044,
     "h_px": 86,
-    "ctx": " is rather compact! Let’s unpack it together. We’ll start with the cospans. The cospans we wish to compose are"
+    "ctx": " is rather compact! Let’s unpack it together. We’ll start with the cospans. The cospans we wish to compose are",
+    "dpi": 200,
+    "rect": [
+      118.08,
+      692.64,
+      493.6846618652344,
+      723.6
+    ]
   },
   {
     "file": "p222_b01.png",
     "pdf_page": 222,
     "w_px": 659,
-    "h_px": 238,
-    "ctx": "imply ignore the decorations for now.) If we pushout over the common set 1 \u0003 {◦}, we obtain the pushout square"
+    "h_px": 229,
+    "ctx": "imply ignore the decorations for now.) If we pushout over the common set 1 \u0003 {◦}, we obtain the pushout square",
+    "dpi": 200,
+    "rect": [
+      186.48000000000002,
+      102.6380386352539,
+      423.72,
+      185.04000000000002
+    ]
   },
   {
     "file": "p222_b02.png",
     "pdf_page": 222,
     "w_px": 356,
-    "h_px": 109,
-    "ctx": "(6.85) This means the composite cospan is"
+    "h_px": 101,
+    "ctx": "(6.85) This means the composite cospan is",
+    "dpi": 200,
+    "rect": [
+      239.04000000000002,
+      209.80606079101562,
+      367.2,
+      245.88
+    ]
   },
   {
     "file": "p222_b03.png",
@@ -458,50 +808,99 @@
     "file": "p222_b05.png",
     "pdf_page": 222,
     "w_px": 516,
-    "h_px": 108,
-    "ctx": "Putting this all together, the composite circuit is"
+    "h_px": 100,
+    "ctx": "Putting this all together, the composite circuit is",
+    "dpi": 200,
+    "rect": [
+      209.88,
+      455.5770568847656,
+      395.64,
+      491.40000000000003
+    ]
   },
   {
     "file": "p222_b06.png",
     "pdf_page": 222,
     "w_px": 502,
-    "h_px": 109,
-    "ctx": "(M) × Circ(N) →Circ(M + N). So, for example, suppose we want to take the monoidal product of the open circuits"
+    "h_px": 101,
+    "ctx": "(M) × Circ(N) →Circ(M + N). So, for example, suppose we want to take the monoidal product of the open circuits",
+    "dpi": 200,
+    "rect": [
+      214.92000000000002,
+      686.8310546875,
+      395.64,
+      722.88
+    ]
   },
   {
     "file": "p223_b01.png",
     "pdf_page": 223,
-    "w_px": 832,
-    "h_px": 111,
-    "ctx": "6.5. OPERADS AND THEIR ALGEBRAS 211"
+    "w_px": 833,
+    "h_px": 117,
+    "ctx": "6.5. OPERADS AND THEIR ALGEBRAS 211",
+    "dpi": 200,
+    "rect": [
+      95.89901733398438,
+      70.14800262451172,
+      395.64,
+      111.96000000000001
+    ]
   },
   {
     "file": "p223_b02.png",
     "pdf_page": 223,
     "w_px": 662,
-    "h_px": 187,
-    "ctx": "The result is given by stacking them. In other words, their monoidal product is:"
+    "h_px": 179,
+    "ctx": "The result is given by stacking them. In other words, their monoidal product is:",
+    "dpi": 200,
+    "rect": [
+      158.04,
+      133.70602416992188,
+      396.36,
+      198.0
+    ]
   },
   {
     "file": "p223_b03.png",
     "pdf_page": 223,
-    "w_px": 970,
-    "h_px": 139,
-    "ctx": "ompositions of your own. Exercise 6.88. Write x for the open circuit in (6.87). Also deﬁne cospans η: 0 →2 and"
+    "w_px": 972,
+    "h_px": 117,
+    "ctx": "ompositions of your own. Exercise 6.88. Write x for the open circuit in (6.87). Also deﬁne cospans η: 0 →2 and",
+    "dpi": 200,
+    "rect": [
+      96.84,
+      273.39080810546875,
+      446.400634765625,
+      315.36
+    ]
   },
   {
     "file": "p224_b01.png",
     "pdf_page": 224,
-    "w_px": 1044,
-    "h_px": 389,
-    "ctx": " wiring diagrams for a second. We saw that wiring diagrams for hypergraph categories basically look like this:"
+    "w_px": 1106,
+    "h_px": 401,
+    "ctx": " wiring diagrams for a second. We saw that wiring diagrams for hypergraph categories basically look like this:",
+    "dpi": 200,
+    "rect": [
+      116.28,
+      354.24,
+      514.3523864746094,
+      498.35406494140625
+    ]
   },
   {
     "file": "p224_b02.png",
     "pdf_page": 224,
     "w_px": 821,
-    "h_px": 343,
-    "ctx": "e are just ports. We want a more succinct model of composition for circuit diagrams; something that looks more"
+    "h_px": 309,
+    "ctx": "e are just ports. We want a more succinct model of composition for circuit diagrams; something that looks more",
+    "dpi": 200,
+    "rect": [
+      96.12,
+      611.4500732421875,
+      391.68,
+      722.52
+    ]
   },
   {
     "file": "p226_b01.png",
@@ -514,8 +913,15 @@
     "file": "p227_b01.png",
     "pdf_page": 227,
     "w_px": 481,
-    "h_px": 339,
-    "ctx": "ct operations in this operad using diagrams like we drew above. For example, here’s a picture of an operation:"
+    "h_px": 331,
+    "ctx": "ct operations in this operad using diagrams like we drew above. For example, here’s a picture of an operation:",
+    "dpi": 200,
+    "rect": [
+      218.52,
+      414.509033203125,
+      391.68,
+      533.52
+    ]
   },
   {
     "file": "p228_b01.png",
@@ -528,8 +934,15 @@
     "file": "p228_b02.png",
     "pdf_page": 228,
     "w_px": 261,
-    "h_px": 189,
-    "ctx": "ter circle with two ports. 2. Draw the wiring diagram correspondingtothefollowingcospan 1 ∈Cospan(2, 2, 2; 0):"
+    "h_px": 213,
+    "ctx": "ter circle with two ports. 2. Draw the wiring diagram correspondingtothefollowingcospan 1 ∈Cospan(2, 2, 2; 0):",
+    "dpi": 200,
+    "rect": [
+      271.8,
+      280.44,
+      365.76,
+      356.82403564453125
+    ]
   },
   {
     "file": "p229_b01.png",
@@ -548,8 +961,15 @@
   {
     "file": "p230_b01.png",
     "pdf_page": 230,
-    "w_px": 498,
-    "h_px": 165,
-    "ctx": "YPERGRAPH CATEGORIES AND OPERADS and the result would be the closed circuit from the beginning of the chapter:"
+    "w_px": 1163,
+    "h_px": 181,
+    "ctx": "YPERGRAPH CATEGORIES AND OPERADS and the result would be the closed circuit from the beginning of the chapter:",
+    "dpi": 200,
+    "rect": [
+      95.89900207519531,
+      83.16,
+      514.3576049804688,
+      148.10601806640625
+    ]
   }
 ]

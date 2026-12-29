@@ -2,16 +2,30 @@
   {
     "file": "p130_b01.png",
     "pdf_page": 130,
-    "w_px": 1061,
-    "h_px": 435,
-    "ctx": "shown as ports on the left of the box, and the resources required by the part are shown as ports on its right."
+    "w_px": 1101,
+    "h_px": 373,
+    "ctx": "shown as ports on the left of the box, and the resources required by the part are shown as ports on its right.",
+    "dpi": 200,
+    "rect": [
+      110.0,
+      376.0,
+      506.0,
+      510.0
+    ]
   },
   {
     "file": "p132_b01.png",
     "pdf_page": 132,
-    "w_px": 913,
+    "w_px": 915,
     "h_px": 195,
-    "ctx": "re y is available given y′, then x′ can also be obtained given y′. Exercise 4.4. Suppose we have the preorders"
+    "ctx": "re y is available given y′, then x′ can also be obtained given y′. Exercise 4.4. Suppose we have the preorders",
+    "dpi": 200,
+    "rect": [
+      142.33999633789062,
+      473.76,
+      471.6,
+      543.96
+    ]
   },
   {
     "file": "p133_b01.png",
@@ -23,9 +37,16 @@
   {
     "file": "p134_b01.png",
     "pdf_page": 134,
-    "w_px": 836,
-    "h_px": 396,
-    "ctx": " in one city to points in another. Let’s see a speciﬁc example. Here is a picture of a Bool-profunctor Φ: X Y:"
+    "w_px": 838,
+    "h_px": 432,
+    "ctx": " in one city to points in another. Let’s see a speciﬁc example. Here is a picture of a Bool-profunctor Φ: X Y:",
+    "dpi": 200,
+    "rect": [
+      154.43299865722656,
+      211.38253784179688,
+      455.76,
+      366.82891845703125
+    ]
   },
   {
     "file": "p134_b02.png",
@@ -37,9 +58,16 @@
   {
     "file": "p135_b01.png",
     "pdf_page": 135,
-    "w_px": 817,
-    "h_px": 302,
-    "ctx": "Cost-profunctor by building a few bridges between the cities. Here is a depiction of a Cost-profunctor Φ: X Y:"
+    "w_px": 818,
+    "h_px": 306,
+    "ctx": "Cost-profunctor by building a few bridges between the cities. Here is a depiction of a Cost-profunctor Φ: X Y:",
+    "dpi": 200,
+    "rect": [
+      157.86300659179688,
+      158.6405487060547,
+      452.16,
+      268.56
+    ]
   },
   {
     "file": "p135_b02.png",
@@ -65,30 +93,58 @@
   {
     "file": "p136_b02.png",
     "pdf_page": 136,
-    "w_px": 697,
-    "h_px": 172,
-    "ctx": "n be obtained at each cost; as such, it is described by a feasibility relation $. We represent this by the box"
+    "w_px": 702,
+    "h_px": 202,
+    "ctx": "n be obtained at each cost; as such, it is described by a feasibility relation $. We represent this by the box",
+    "dpi": 200,
+    "rect": [
+      95.89898681640625,
+      512.2859497070312,
+      348.1615295410156,
+      585.0
+    ]
   },
   {
     "file": "p136_b03.png",
     "pdf_page": 136,
-    "w_px": 793,
+    "w_px": 795,
     "h_px": 302,
-    "ctx": "Φ E where T, E, and $ are the preorders drawn below:"
+    "ctx": "Φ E where T, E, and $ are the preorders drawn below:",
+    "dpi": 200,
+    "rect": [
+      164.03799438476562,
+      614.16,
+      450.0,
+      722.88
+    ]
   },
   {
     "file": "p137_b01.png",
     "pdf_page": 137,
-    "w_px": 800,
+    "w_px": 803,
     "h_px": 350,
-    "ctx": "4.3. CATEGORIES OF PROFUNCTORS A possible feasibility relation is then described by the profunctor"
+    "ctx": "4.3. CATEGORIES OF PROFUNCTORS A possible feasibility relation is then described by the profunctor",
+    "dpi": 200,
+    "rect": [
+      160.61199951171875,
+      104.4,
+      449.6395568847656,
+      230.4
+    ]
   },
   {
     "file": "p138_b01.png",
     "pdf_page": 138,
-    "w_px": 975,
-    "h_px": 370,
-    "ctx": "hence feasibility matrices—connecting these cities, say Φ: P Q and Ψ: Q R."
+    "w_px": 1106,
+    "h_px": 371,
+    "ctx": "hence feasibility matrices—connecting these cities, say Φ: P Q and Ψ: Q R.",
+    "dpi": 200,
+    "rect": [
+      116.28,
+      98.55970764160156,
+      514.3523864746094,
+      231.84
+    ]
   },
   {
     "file": "p138_b02.png",
@@ -115,8 +171,15 @@
     "file": "p139_b02.png",
     "pdf_page": 139,
     "w_px": 901,
-    "h_px": 287,
-    "ctx": "Exercise 4.22. Consider the Cost-profunctors Φ: X Y and Ψ: Y Z shown below:"
+    "h_px": 297,
+    "ctx": "Exercise 4.22. Consider the Cost-profunctors Φ: X Y and Ψ: Y Z shown below:",
+    "dpi": 200,
+    "rect": [
+      142.92000000000002,
+      195.56170654296875,
+      467.28000000000003,
+      302.40000000000003
+    ]
   },
   {
     "file": "p139_b03.png",
@@ -128,23 +191,44 @@
   {
     "file": "p140_b01.png",
     "pdf_page": 140,
-    "w_px": 1056,
+    "w_px": 1077,
     "h_px": 309,
-    "ctx": " pair (x, y) that same object. In the Bool case the unit profunctor on some preorder X can be drawn like this:"
+    "ctx": " pair (x, y) that same object. In the Bool case the unit profunctor on some preorder X can be drawn like this:",
+    "dpi": 200,
+    "rect": [
+      111.45999145507812,
+      189.72,
+      498.7938537597656,
+      300.96000000000004
+    ]
   },
   {
     "file": "p141_b01.png",
     "pdf_page": 141,
-    "w_px": 951,
-    "h_px": 151,
-    "ctx": "so Section 4.4.2), which are very simple. Indeed, each box can only have one input and one output, and they’re"
+    "w_px": 953,
+    "h_px": 129,
+    "ctx": "so Section 4.4.2), which are very simple. Indeed, each box can only have one input and one output, and they’re",
+    "dpi": 200,
+    "rect": [
+      96.12,
+      286.09503173828125,
+      438.8925476074219,
+      332.28000000000003
+    ]
   },
   {
     "file": "p141_b02.png",
     "pdf_page": 141,
-    "w_px": 1061,
-    "h_px": 402,
-    "ctx": " problems, and we know that co-design problems can be depicted with a much richer wiring diagram, for example:"
+    "w_px": 1087,
+    "h_px": 393,
+    "ctx": " problems, and we know that co-design problems can be depicted with a much richer wiring diagram, for example:",
+    "dpi": 200,
+    "rect": [
+      109.61799621582031,
+      388.5020446777344,
+      500.63323974609375,
+      529.6363525390625
+    ]
   },
   {
     "file": "p142_b01.png",
@@ -156,16 +240,30 @@
   {
     "file": "p142_b02.png",
     "pdf_page": 142,
-    "w_px": 930,
+    "w_px": 933,
     "h_px": 329,
-    "ctx": "tone map F : P →Q as a bunch of arrows, one coming out of each vertex p ∈P and landing at some vertex F(p) ∈Q."
+    "ctx": "tone map F : P →Q as a bunch of arrows, one coming out of each vertex p ∈P and landing at some vertex F(p) ∈Q.",
+    "dpi": 200,
+    "rect": [
+      137.26300048828125,
+      459.72,
+      472.99371337890625,
+      578.16
+    ]
   },
   {
     "file": "p144_b01.png",
     "pdf_page": 144,
-    "w_px": 614,
-    "h_px": 259,
-    "ctx": "ome pictures will help clarify this. Example 4.43. Consider the following picture of a Cost-profunctor Φ: X Y:"
+    "w_px": 619,
+    "h_px": 263,
+    "ctx": "ome pictures will help clarify this. Example 4.43. Consider the following picture of a Cost-profunctor Φ: X Y:",
+    "dpi": 200,
+    "rect": [
+      193.96600341796875,
+      147.82652282714844,
+      416.2878112792969,
+      242.28
+    ]
   },
   {
     "file": "p144_b02.png",
@@ -177,23 +275,44 @@
   {
     "file": "p144_b03.png",
     "pdf_page": 144,
-    "w_px": 911,
+    "w_px": 913,
     "h_px": 255,
-    "ctx": "diagram for Col(Φ) below left, and the Cost-matrix representation of the resulting Cost-category on the right:"
+    "ctx": "diagram for Col(Φ) below left, and the Cost-matrix representation of the resulting Cost-category on the right:",
+    "dpi": 200,
+    "rect": [
+      142.74600219726562,
+      406.44,
+      471.24,
+      498.24
+    ]
   },
   {
     "file": "p144_b04.png",
     "pdf_page": 144,
-    "w_px": 817,
-    "h_px": 302,
-    "ctx": "y 0 0 4 0 Exercise 4.44. Draw a Hasse diagram for the collage of the profunctor shown here:"
+    "w_px": 818,
+    "h_px": 306,
+    "ctx": "y 0 0 4 0 Exercise 4.44. Draw a Hasse diagram for the collage of the profunctor shown here:",
+    "dpi": 200,
+    "rect": [
+      157.86300659179688,
+      533.5005493164062,
+      452.16,
+      643.32
+    ]
   },
   {
     "file": "p145_b01.png",
     "pdf_page": 145,
     "w_px": 782,
-    "h_px": 593,
-    "ctx": " good categoriﬁcation is that, having made these replacements, the analogue of 5+3 \u0003 8 is still true: 5⊔3 \u001b 8."
+    "h_px": 585,
+    "ctx": " good categoriﬁcation is that, having made these replacements, the analogue of 5+3 \u0003 8 is still true: 5⊔3 \u001b 8.",
+    "dpi": 200,
+    "rect": [
+      162.36,
+      361.7378234863281,
+      443.88,
+      572.04
+    ]
   },
   {
     "file": "p146_b01.png",
@@ -206,8 +325,15 @@
     "file": "p146_b02.png",
     "pdf_page": 146,
     "w_px": 737,
-    "h_px": 113,
-    "ctx": "≤ whenever x0 ≤x1. Chaining these together, we could prove facts in our preorder. For"
+    "h_px": 111,
+    "ctx": "≤ whenever x0 ≤x1. Chaining these together, we could prove facts in our preorder. For",
+    "dpi": 200,
+    "rect": [
+      96.12,
+      345.8085021972656,
+      361.44,
+      385.56
+    ]
   },
   {
     "file": "p146_b03.png",
@@ -220,8 +346,15 @@
     "file": "p146_b04.png",
     "pdf_page": 146,
     "w_px": 736,
-    "h_px": 119,
-    "ctx": " →D. Representing these each as boxes like we did for f , we might be tempted to stick them together to form a"
+    "h_px": 94,
+    "ctx": " →D. Representing these each as boxes like we did for f , we might be tempted to stick them together to form a",
+    "dpi": 200,
+    "rect": [
+      95.76,
+      589.67236328125,
+      360.72,
+      623.16
+    ]
   },
   {
     "file": "p147_b01.png",
@@ -234,22 +367,43 @@
     "file": "p147_b02.png",
     "pdf_page": 147,
     "w_px": 334,
-    "h_px": 212,
-    "ctx": "llowed to draw boxes which can have multiple typed inputs and outputs, but with no choice of label (always ≤):"
+    "h_px": 207,
+    "ctx": "llowed to draw boxes which can have multiple typed inputs and outputs, but with no choice of label (always ≤):",
+    "dpi": 200,
+    "rect": [
+      245.16,
+      356.343994140625,
+      365.40000000000003,
+      430.56
+    ]
   },
   {
     "file": "p147_b03.png",
     "pdf_page": 147,
     "w_px": 748,
-    "h_px": 212,
-    "ctx": "ric monoidal category is an algebraic structure in which we have labelled boxes with multiple typed inputs and"
+    "h_px": 182,
+    "ctx": "ric monoidal category is an algebraic structure in which we have labelled boxes with multiple typed inputs and",
+    "dpi": 200,
+    "rect": [
+      96.12,
+      503.5285339355469,
+      365.40000000000003,
+      568.8000000000001
+    ]
   },
   {
     "file": "p147_b04.png",
     "pdf_page": 147,
     "w_px": 657,
-    "h_px": 325,
-    "ctx": "mposition rule and a monoidal product, which permit us to combine these boxes to interpret diagrams like this:"
+    "h_px": 319,
+    "ctx": "mposition rule and a monoidal product, which permit us to combine these boxes to interpret diagrams like this:",
+    "dpi": 200,
+    "rect": [
+      186.84,
+      608.2020874023438,
+      423.36,
+      722.88
+    ]
   },
   {
     "file": "p150_b01.png",
@@ -262,64 +416,127 @@
     "file": "p152_b01.png",
     "pdf_page": 152,
     "w_px": 807,
-    "h_px": 335,
-    "ctx": "S AND MONOIDAL CATEGORIES categories whose wiring diagrams allow feedback. The wiring diagrams look like this:"
+    "h_px": 329,
+    "ctx": "S AND MONOIDAL CATEGORIES categories whose wiring diagrams allow feedback. The wiring diagrams look like this:",
+    "dpi": 200,
+    "rect": [
+      159.84,
+      87.0571060180664,
+      450.36,
+      205.20000000000002
+    ]
   },
   {
     "file": "p152_b02.png",
     "pdf_page": 152,
     "w_px": 680,
-    "h_px": 181,
-    "ctx": "wever, we draw arrows on our wire, which can either point forwards or backwards. For example, we can draw this"
+    "h_px": 174,
+    "ctx": "wever, we draw arrows on our wire, which can either point forwards or backwards. For example, we can draw this",
+    "dpi": 200,
+    "rect": [
+      182.52,
+      382.3630065917969,
+      427.32,
+      444.96000000000004
+    ]
   },
   {
     "file": "p152_b03.png",
     "pdf_page": 152,
     "w_px": 332,
-    "h_px": 153,
-    "ctx": "ap and a cup—allowing any wire to reverse direction from forwards to backwards and from backwards to forwards."
+    "h_px": 158,
+    "ctx": "ap and a cup—allowing any wire to reverse direction from forwards to backwards and from backwards to forwards.",
+    "dpi": 200,
+    "rect": [
+      246.24,
+      489.76318359375,
+      365.76,
+      546.48
+    ]
   },
   {
     "file": "p152_b04.png",
     "pdf_page": 152,
     "w_px": 680,
-    "h_px": 222,
-    "ctx": "sound sound Thus we can draw the following"
+    "h_px": 216,
+    "ctx": "sound sound Thus we can draw the following",
+    "dpi": 200,
+    "rect": [
+      182.52,
+      571.6051025390625,
+      427.32,
+      649.08
+    ]
   },
   {
     "file": "p153_b01.png",
     "pdf_page": 153,
-    "w_px": 923,
-    "h_px": 134,
-    "ctx": " for c. These are required to satisfy two equations for every c ∈Ob(C), which we draw as commutative diagrams:"
+    "w_px": 924,
+    "h_px": 151,
+    "ctx": " for c. These are required to satisfy two equations for every c ∈Ob(C), which we draw as commutative diagrams:",
+    "dpi": 200,
+    "rect": [
+      125.65299987792969,
+      250.96487426757812,
+      458.28000000000003,
+      305.24151611328125
+    ]
   },
   {
     "file": "p153_b02.png",
     "pdf_page": 153,
-    "w_px": 1006,
-    "h_px": 149,
-    "ctx": "c c \u001b \u001b c∗ c∗ \u001b \u001b"
+    "w_px": 1122,
+    "h_px": 159,
+    "ctx": "c c \u001b \u001b c∗ c∗ \u001b \u001b",
+    "dpi": 200,
+    "rect": [
+      110.62400817871094,
+      286.5099182128906,
+      514.3523864746094,
+      343.44
+    ]
   },
   {
     "file": "p153_b03.png",
     "pdf_page": 153,
-    "w_px": 563,
-    "h_px": 147,
-    "ctx": "s c∗ ←−. The cup and cap discussed above are in fact the unit and counit morphisms; they are drawn as follows."
+    "w_px": 566,
+    "h_px": 157,
+    "ctx": "s c∗ ←−. The cup and cap discussed above are in fact the unit and counit morphisms; they are drawn as follows.",
+    "dpi": 200,
+    "rect": [
+      203.2100067138672,
+      505.9564208984375,
+      406.47283935546875,
+      562.216552734375
+    ]
   },
   {
     "file": "p153_b04.png",
     "pdf_page": 153,
     "w_px": 1005,
-    "h_px": 307,
-    "ctx": "c c In wiring diagrams, the snake equations (4.59) are then drawn as follows:"
+    "h_px": 299,
+    "ctx": "c c In wiring diagrams, the snake equations (4.59) are then drawn as follows:",
+    "dpi": 200,
+    "rect": [
+      124.2,
+      588.6380615234375,
+      486.0,
+      696.0341186523438
+    ]
   },
   {
     "file": "p154_b01.png",
     "pdf_page": 154,
     "w_px": 779,
-    "h_px": 272,
-    "ctx": "ing ﬁve elements to a set B having six elements; two elements are equivalent if they are encircled by the same"
+    "h_px": 241,
+    "ctx": "ing ﬁve elements to a set B having six elements; two elements are equivalent if they are encircled by the same",
+    "dpi": 200,
+    "rect": [
+      96.12,
+      431.08355712890625,
+      376.56,
+      517.6800000000001
+    ]
   },
   {
     "file": "p154_b02.png",
@@ -332,15 +549,29 @@
     "file": "p155_b01.png",
     "pdf_page": 155,
     "w_px": 947,
-    "h_px": 271,
-    "ctx": "4.5. PROFUNCTORS FORM A COMPACT CLOSED CATEGORY 143"
+    "h_px": 283,
+    "ctx": "4.5. PROFUNCTORS FORM A COMPACT CLOSED CATEGORY 143",
+    "dpi": 200,
+    "rect": [
+      135.72,
+      69.364501953125,
+      476.64000000000004,
+      170.96951293945312
+    ]
   },
   {
     "file": "p156_b01.png",
     "pdf_page": 156,
     "w_px": 703,
-    "h_px": 299,
-    "ctx": "erms of wiring diagrams, the monoidal structure looks like stacking wires or boxes on top of one another, with"
+    "h_px": 272,
+    "ctx": "erms of wiring diagrams, the monoidal structure looks like stacking wires or boxes on top of one another, with",
+    "dpi": 200,
+    "rect": [
+      95.76,
+      232.13943481445312,
+      348.84000000000003,
+      329.76
+    ]
   },
   {
     "file": "p156_b02.png",

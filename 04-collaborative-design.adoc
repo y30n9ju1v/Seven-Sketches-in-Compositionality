@@ -37,7 +37,7 @@ latexmath:[\Sigma]로 표시된 상자는 입력들을 더하는 연산에 해�
 
 이 절에서는 협업 설계 문제들이 어떻게 하나의 범주(category)를 이루는지 알아봅니다. 그 과정에서 선순서 설계 공간을 다른 풍부화된 범주로 대체할 수 있게 해 주는 추상적인 도구를 함께 발전시킬 것입니다.
 
-==== \mathbb{B}-프로함자로서의 실현 가능성 관계
+==== 불리언-프로함자로서의 실현 가능성 관계
 
 협업 설계 이론은 선순서에 기반을 둡니다. 속도, 토크, 비용($) 같은 각 자원은 선순서의 구조를 가집니다. 순서 latexmath:[x \leq y]는 **latexmath:[y]가 주어졌을 때 latexmath:[x]를 이용할 수 있음**을 뜻합니다. 즉, latexmath:[y]를 가지고 있을 때마다 latexmath:[x]도 함께 가지고 있다는 의미입니다. 예를 들어 전력의 선순서에서 latexmath:[5\,\mathrm{W} \leq 10\,\mathrm{W}]는 우리가 latexmath:[10\,\mathrm{W}]를 공급받을 때마다 암묵적으로 latexmath:[5\,\mathrm{W}]도 가지고 있다는 뜻입니다. 앞에서 우리는 이것을 덜 유용한 것에서 더 유용한 것으로의 순서라고 불렀습니다. latexmath:[y]가 주어졌을 때 항상 latexmath:[x]를 이용할 수 있다면, latexmath:[x]는 latexmath:[y]보다 덜 유용한 것입니다.
 
@@ -69,6 +69,7 @@ latexmath:[x \in X]와 latexmath:[y \in Y]에 대하여 latexmath:[\Phi(x,y) = \
 
 서론에서 언급했듯이, latexmath:[\Phi]가 단조 사상이라는 요구 조건은 latexmath:[x' \leq_X x]이고 latexmath:[y \leq_Y y']이면 latexmath:[\Phi(x,y) \leq_{\mathbb{B}} \Phi(x',y')]임을 뜻합니다. 다시 말해, latexmath:[y]가 주어졌을 때 latexmath:[x]를 얻을 수 있고, latexmath:[x]가 주어졌을 때 latexmath:[x']을 이용할 수 있다면, latexmath:[y]가 주어졌을 때 latexmath:[x']을 얻을 수 있습니다. 그리고 더 나아가 latexmath:[y']가 주어졌을 때 latexmath:[y]를 이용할 수 있다면, latexmath:[y']가 주어졌을 때도 latexmath:[x']을 얻을 수 있습니다.
 
+[[exercise-4-4]]
 **연습문제 4.4.**
 다음과 같은 선순서들이 주어졌다고 하자.
 
@@ -95,6 +96,7 @@ b \wedge c \leq d \quad \Longleftrightarrow \quad b \leq (c \Rightarrow d).
 | latexmath:[\mathrm{false}] | latexmath:[\mathrm{false}] | latexmath:[\mathrm{true}]
 |===
 
+[[exercise-4-7]]
 **연습문제 4.7.**
 위 표로 정의된 latexmath:[\Rightarrow]가 실제로 latexmath:[b \wedge c \leq d \Leftrightarrow b \leq (c \Rightarrow d)]를 만족함을 보이시오.
 
@@ -114,6 +116,7 @@ latexmath:[\mathcal{V} = (V, \leq, I, \otimes)]를 (항등원을 갖는 가환) 
 
 latexmath:[\mathcal{V}]-함자의 정의역과 공역은 모두 latexmath:[\mathcal{V}]-범주여야 하므로, 여기서는 latexmath:[\mathcal{V}]를 자기 자신 위에 풍부화된 범주로 간주하고 있다는 점에 주의하세요.
 
+[[exercise-4-9]]
 **연습문제 4.9.**
 latexmath:[\mathcal{V}]-프로함자(정의 4.8)는 모든 latexmath:[x, x' \in \mathcal{X}]와 latexmath:[y, y' \in \mathcal{Y}]에 대하여 latexmath:[\mathcal{V}]에서 부등식
 
@@ -124,6 +127,7 @@ latexmath:[\mathcal{V}]-프로함자(정의 4.8)는 모든 latexmath:[x, x' \in 
 
 을 만족하는 함수 latexmath:[\Phi \colon \mathrm{Ob}(\mathcal{X}) \times \mathrm{Ob}(\mathcal{Y}) \to V]와 같음을 보이시오.
 
+[[exercise-4-10]]
 **연습문제 4.10.**
 모든 전문 용어를 걷어내고 보면, 정의 4.8의 latexmath:[\mathbb{B}]-프로함자가 정의 4.2의 실현 가능성 관계와 정확히 같은 것입니까? 아니면 어떤 미묘한 차이가 있습니까?
 
@@ -140,6 +144,7 @@ latexmath:[X]와 latexmath:[Y]는 모두 선순서이며, 예를 들어 latexmat
 
 사실 이 그림 전체를 하나의 큰 상자로 둘러싸면 latexmath:[W \leq N \leq c \leq a] 등을 만족하는 새로운 선순서를 볼 수 있습니다. 이것을 latexmath:[\Phi]의 **콜라주(collage)**라고 부르며, 뒤에서 더 자세히 살펴보겠습니다.
 
+[[exercise-4-12]]
 **연습문제 4.12.**
 latexmath:[(m,n)] 성분이 latexmath:[\Phi(m,n) \in \mathbb{B}]의 값인 행렬로 latexmath:[\Phi]를 나타낼 수 있습니다. 다음 latexmath:[\mathbb{B}]-행렬의 빈칸을 채우시오.
 
@@ -168,6 +173,7 @@ image::p135_b01.png[가중치 그래프로 그린 두 도시 X와 Y 사이의 Co
 \Phi(B, x) = 11, \quad \Phi(A, z) = 20, \quad \Phi(C, y) = 17.
 ++++
 
+[[exercise-4-15]]
 **연습문제 4.15.**
 다음 latexmath:[\mathbf{Cost}]-행렬의 빈칸을 채우시오.
 
@@ -211,6 +217,7 @@ image::p135_b01.png[가중치 그래프로 그린 두 도시 X와 Y 사이의 Co
 
 앞 장에서 보았듯이 latexmath:[\mathbf{Cost}]-범주 latexmath:[X]의 거리 행렬 latexmath:[d_X]는 성분이 가장 작아질 때까지 latexmath:[M_X]의 거듭제곱을 취해 얻을 수 있으며, latexmath:[Y]에 대해서도 마찬가지입니다. 프로함자 latexmath:[\Phi]의 거리 행렬은 latexmath:[d_X * M_\Phi * d_Y]와 같습니다. 실제로 latexmath:[X]의 원소가 4개이고 latexmath:[Y]의 원소가 3개이므로, latexmath:[\Phi = M_X^3 * M_\Phi * M_Y^2]임도 알 수 있습니다.
 
+[[exercise-4-17]]
 **연습문제 4.17.**
 콴탈 latexmath:[\mathbf{Cost}]에서의 latexmath:[(\min, +)] 행렬 곱셈 공식을 기억하면서 latexmath:[M_X^3 * M_\Phi * M_Y^2]를 계산하시오. 계산 결과가 연습문제 4.15에서 얻은 답과 일치해야 합니다. 실제로 일치합니까?
 
@@ -220,7 +227,7 @@ image::p135_b01.png[가중치 그래프로 그린 두 도시 X와 Y 사이의 Co
 
 image::p136_b01.png[포트가 표시된 섀시 상자 다이어그램,width=50%,align=center]
 
-왼쪽 면에는 하중(load) 포트와 속도(velocity) 포트 두 개가 있으며, 이것들은 섀시가 생산하는 기능성입니다. 오른쪽 면에는 토크(torque), 회전 속도(speed), 비용($) 포트 세 개가 있으며, 이것들은 섀시가 요구하는 자원입니다. 각 자원은 하나의 선순서로 취급됩니다. 예를 들어 하중은 선순서 latexmath:[([0, \infty\], \leq)]일 수 있는데, 여기서 원소 latexmath:[x \in [0, \infty\]]는 'latexmath:[x]까지의 모든 하중을 감당할 수 있다'는 생각을 나타냅니다. 비용($)은 두 원소를 가진 선순서 latexmath:[\{\mathtt{up\_to\_\$100},\; \mathtt{more\_than\_\$100}\}]일 수 있으며, 첫 번째 원소가 두 번째 원소보다 작습니다.
+왼쪽 면에는 하중(load) 포트와 속도(velocity) 포트 두 개가 있으며, 이것들은 섀시가 생산하는 기능성입니다. 오른쪽 면에는 토크(torque), 회전 속도(speed), 비용($) 포트 세 개가 있으며, 이것들은 섀시가 요구하는 자원입니다. 각 자원은 하나의 선순서로 취급됩니다. 예를 들어 하중은 선순서 latexmath:[(\lbrack 0, \infty\rbrack , \leq)]일 수 있는데, 여기서 원소 latexmath:[x \in \lbrack 0, \infty\rbrack ]는 'latexmath:[x]까지의 모든 하중을 감당할 수 있다'는 생각을 나타냅니다. 비용($)은 두 원소를 가진 선순서 latexmath:[\{\mathtt{up\_to\_\$100},\; \mathtt{more\_than\_\$100}\}]일 수 있으며, 첫 번째 원소가 두 번째 원소보다 작습니다.
 
 그런 다음 왼쪽에 있는 모든 선순서를 곱하고—즉 곱 선순서(product preorder)를 취하고—오른쪽 선순서들에 대해서도 똑같이 합니다. 그러면 상자는 두 결과 사이의 실현 가능성 관계를 나타냅니다. 예를 들어 위의 섀시 상자는 다음 실현 가능성 관계를 나타냅니다.
 
@@ -247,6 +254,7 @@ image::p137_b01.png[영화 제작 실현 가능성 관계 프로함자,width=70%
 
 예제 4.11에서 프로함자를 다리로 해석한 것과 어떤 점이 비슷하고 어떤 점이 다른지 주목해 봅시다. 화살표가 출처와 목표 사이를 이동할 가능성을 나타낸다는 점은 같지만, 협업 설계에 기반한 이 해석에서는 화살표를 **목표에서 출처로** 이동하는 것이 가능하다는 뜻으로 이해합니다.
 
+[[exercise-4-18]]
 **연습문제 4.18.**
 위 다이어그램에서 꼭짓점 latexmath:[(\mathrm{g/n}, \mathrm{funny})]에서는 파란색 점선 화살표가 하나도 나오지 않습니다. 이것이 타당한가요? 타당하다면 무슨 뜻입니까?
 
@@ -254,7 +262,7 @@ image::p137_b01.png[영화 제작 실현 가능성 관계 프로함자,width=70%
 
 선순서(preorder)를 대상(object)으로, 실현 가능성 관계(feasibility relation)를 사상(morphism)으로 하는 범주(category) latexmath:[\mathbf{Feas}]가 있습니다. 이 범주를 기술하려면 합성(composition) 공식과 항등 사상(identity morphism)을 제시하고, 이들이 범주의 공리인 단위성(unitality)과 결합성(associativity)을 만족함을 증명해야 합니다.
 
-=== 프로함자의 합성
+==== 프로함자의 합성
 
 실현 가능성 관계가 사상이 되려면, 두 개의 실현 가능성 관계를 직렬로 합성하는 공식을 정해야 합니다. 세 도시 latexmath:[\mathcal{P}], latexmath:[\mathcal{Q}], latexmath:[\mathcal{R}]이 있고, 이 도시들을 연결하는 다리—즉, 실현 가능성 행렬(feasibility matrix)—latexmath:[\Phi \colon \mathcal{P} \nrightarrow \mathcal{Q}]와 latexmath:[\Psi \colon \mathcal{Q} \nrightarrow \mathcal{R}]가 있다고 상상해 봅시다.
 
@@ -306,14 +314,15 @@ latexmath:[\Phi](파란색)와 latexmath:[\Psi](빨간색)의 실현 가능성 �
 
 위 합성 공식은 콴탈 latexmath:[\mathbb{B}]로 작성되었지만, 임의의 (단위 가환) 콴탈에서도 그대로 성립합니다. 이를 다음과 같이 정의합니다.
 
-**정의 (합성 프로함자).** latexmath:[\mathcal{V}]를 콴탈이라 하고, latexmath:[\mathcal{X}], latexmath:[\mathcal{Y}], latexmath:[\mathcal{Z}]를 latexmath:[\mathcal{V}]-범주라 하며, latexmath:[\Phi \colon \mathcal{X} \nrightarrow \mathcal{Y}]와 latexmath:[\Psi \colon \mathcal{Y} \nrightarrow \mathcal{Z}]를 latexmath:[\mathcal{V}]-프로함자(profunctor)라고 합시다. 두 프로함자의 **합성(composite)** latexmath:[\Phi \,;\, \Psi \colon \mathcal{X} \nrightarrow \mathcal{Z}]를 다음 공식으로 정의합니다.
+**정의 4.21 (합성 프로함자).** latexmath:[\mathcal{V}]를 콴탈이라 하고, latexmath:[\mathcal{X}], latexmath:[\mathcal{Y}], latexmath:[\mathcal{Z}]를 latexmath:[\mathcal{V}]-범주라 하며, latexmath:[\Phi \colon \mathcal{X} \nrightarrow \mathcal{Y}]와 latexmath:[\Psi \colon \mathcal{Y} \nrightarrow \mathcal{Z}]를 latexmath:[\mathcal{V}]-프로함자(profunctor)라고 합시다. 두 프로함자의 **합성(composite)** latexmath:[\Phi \,;\, \Psi \colon \mathcal{X} \nrightarrow \mathcal{Z}]를 다음 공식으로 정의합니다.
 
 [stem]
 ++++
 (\Phi \,;\, \Psi)(p,r) = \bigvee_{q \in Q} \bigl(\Phi(p,q) \otimes \Psi(q,r)\bigr).
 ++++
 
-**연습문제.** 아래에 제시된 latexmath:[\mathbf{Cost}]-프로함자 latexmath:[\Phi \colon \mathcal{X} \nrightarrow \mathcal{Y}]와 latexmath:[\Psi \colon \mathcal{Y} \nrightarrow \mathcal{Z}]를 생각해 봅시다.
+[[exercise-4-22]]
+**연습문제 4.22.** 아래에 제시된 latexmath:[\mathbf{Cost}]-프로함자 latexmath:[\Phi \colon \mathcal{X} \nrightarrow \mathcal{Y}]와 latexmath:[\Psi \colon \mathcal{Y} \nrightarrow \mathcal{Z}]를 생각해 봅시다.
 
 image::p139_b02.png[Cost-프로함자 Φ: X → Y와 Ψ: Y → Z의 다리 도식,width=70%,align=center]
 
@@ -330,15 +339,15 @@ image::p139_b02.png[Cost-프로함자 Φ: X → Y와 Ψ: Y → Z의 다리 도�
 \end{array}
 ++++
 
-=== V-Prof와 Feas 범주
+==== V-Prof와 Feas 범주
 
 합성 규칙이 주어졌으니 자연스럽게 범주를 떠올릴 수 있습니다. 실제로 대상을 latexmath:[\mathbb{B}]-범주로, 사상을 latexmath:[\mathbb{B}]-프로함자로 하는 범주가 존재합니다. 다만 이를 더 일반적으로 확장하려면 기술적인 조건 하나를 추가해야 합니다.
 
 1장의 참고에서 latexmath:[x \le y]이고 latexmath:[y \le x]일 때마다 latexmath:[x = y]인 선순서를 골격 선순서(skeletal preorder)라고 부른다는 것을 기억하세요. 골격 선순서는 부분 순서 집합(poset)으로도 알려져 있습니다. 기저 선순서가 골격인 콴탈을 **골격 콴탈(skeletal quantale)**이라고 합니다. latexmath:[\mathbb{B}]와 latexmath:[\mathbf{Cost}]는 골격 콴탈입니다.
 
-**정리.** 임의의 골격 콴탈 latexmath:[\mathcal{V}]에 대해, 대상을 latexmath:[\mathcal{V}]-범주 latexmath:[\mathcal{X}]로, 사상을 latexmath:[\mathcal{V}]-프로함자 latexmath:[\mathcal{X} \nrightarrow \mathcal{Y}]로, 합성을 앞의 정의(합성 프로함자)와 같이 갖는 범주 latexmath:[\mathbf{Prof}_{\mathcal{V}}]가 존재합니다.
+**정리 4.23.** 임의의 골격 콴탈 latexmath:[\mathcal{V}]에 대해, 대상을 latexmath:[\mathcal{V}]-범주 latexmath:[\mathcal{X}]로, 사상을 latexmath:[\mathcal{V}]-프로함자 latexmath:[\mathcal{X} \nrightarrow \mathcal{Y}]로, 합성을 앞의 정의(합성 프로함자)와 같이 갖는 범주 latexmath:[\mathbf{Prof}_{\mathcal{V}}]가 존재합니다.
 
-**정의.** latexmath:[\mathbf{Feas} := \mathbf{Prof}_{\mathbb{B}}]로 정의합니다.
+**정의 4.24.** latexmath:[\mathbf{Feas} := \mathbf{Prof}_{\mathbb{B}}]로 정의합니다.
 
 이쯤에서 두 가지 질문이 떠오를 수 있습니다. 항등 사상은 무엇일까요? 그리고 왜 골격 콴탈로 제한해야 했을까요? 사실 이 두 질문은 밀접하게 관련되어 있습니다.
 
@@ -357,9 +366,10 @@ image::p140_b01.png[선순서 X 위의 단위 프로함자 도식,width=70%,alig
 
 분명히 어떤 실현 가능성 관계를 단위 프로함자와 합성해도 변하지 않고 그대로 유지됩니다. 이것이 다음 보조정리의 내용입니다.
 
-**연습문제.** 너무 단순하지 않은 latexmath:[\mathbf{Cost}]-범주 latexmath:[\mathcal{X}]를 하나 고르세요. 단위 프로함자 latexmath:[U_{\mathcal{X}} \colon \mathcal{X} \nrightarrow \mathcal{X}]를 다리 형식의 다이어그램으로 그려 보세요.
+[[exercise-4-26]]
+**연습문제 4.26.** 너무 단순하지 않은 latexmath:[\mathbf{Cost}]-범주 latexmath:[\mathcal{X}]를 하나 고르세요. 단위 프로함자 latexmath:[U_{\mathcal{X}} \colon \mathcal{X} \nrightarrow \mathcal{X}]를 다리 형식의 다이어그램으로 그려 보세요.
 
-**보조정리 (단위성).** 임의의 프로함자 latexmath:[\Phi \colon \mathcal{P} \nrightarrow \mathcal{Q}]를 양쪽의 단위 프로함자 latexmath:[U_{\mathcal{P}}] 또는 latexmath:[U_{\mathcal{Q}}]와 합성하면 latexmath:[\Phi]가 그대로 돌아옵니다.
+**보조정리 4.27 (단위성).** 임의의 프로함자 latexmath:[\Phi \colon \mathcal{P} \nrightarrow \mathcal{Q}]를 양쪽의 단위 프로함자 latexmath:[U_{\mathcal{P}}] 또는 latexmath:[U_{\mathcal{Q}}]와 합성하면 latexmath:[\Phi]가 그대로 돌아옵니다.
 
 [stem]
 ++++
@@ -380,22 +390,26 @@ U_{\mathcal{P}} \,;\, \Phi = \Phi = \Phi \,;\, U_{\mathcal{Q}}.
 \mathcal{P}(p,p_1) \otimes \Phi(p_1,q) = \mathcal{P}(p,p_1) \otimes \Phi(p_1,q) \otimes I \le \mathcal{P}(p,p_1) \otimes \Phi(p_1,q) \otimes \mathcal{Q}(q,q) \le \Phi(p,q).
 ++++
 
-**연습문제.**
+[[exercise-4-30]]
+**연습문제 4.30.**
 
-1. 위 증명의 첫 번째 식에서 네 단계 latexmath:[(=, \le, \le, =)] 각각의 근거를 설명하세요.
-2. latexmath:[\mathcal{V} = \mathbb{B}]인 경우, 첫 번째 식의 네 단계가 사실 모두 등호임을 직접 보일 수 있습니다. 어떻게 하면 될까요?
-3. 위 증명의 두 번째 식에서 세 단계 latexmath:[(=, \le, \le)] 각각의 근거를 설명하세요.
+1.:: 위 증명의 첫 번째 식에서 네 단계 latexmath:[(=, \le, \le, =)] 각각의 근거를 설명하세요.
+
+2.:: latexmath:[\mathcal{V} = \mathbb{B}]인 경우, 첫 번째 식의 네 단계가 사실 모두 등호임을 직접 보일 수 있습니다. 어떻게 하면 될까요?
+
+3.:: 위 증명의 두 번째 식에서 세 단계 latexmath:[(=, \le, \le)] 각각의 근거를 설명하세요.
 
 프로함자의 합성은 또한 결합적입니다. 증명은 독자 여러분께 맡깁니다.
 
-**보조정리 (결합성).** 프로함자의 직렬 합성은 결합적입니다. 즉, 프로함자 latexmath:[\Phi \colon \mathcal{P} \nrightarrow \mathcal{Q}], latexmath:[\Psi \colon \mathcal{Q} \nrightarrow \mathcal{R}], latexmath:[\Upsilon \colon \mathcal{R} \nrightarrow \mathcal{S}]가 주어졌을 때, 다음이 성립합니다.
+**보조정리 4.31 (결합성).** 프로함자의 직렬 합성은 결합적입니다. 즉, 프로함자 latexmath:[\Phi \colon \mathcal{P} \nrightarrow \mathcal{Q}], latexmath:[\Psi \colon \mathcal{Q} \nrightarrow \mathcal{R}], latexmath:[\Upsilon \colon \mathcal{R} \nrightarrow \mathcal{S}]가 주어졌을 때, 다음이 성립합니다.
 
 [stem]
 ++++
 (\Phi \,;\, \Psi) \,;\, \Upsilon = \Phi \,;\, (\Psi \,;\, \Upsilon).
 ++++
 
-**연습문제.** 위 결합성 보조정리를 증명하세요. (힌트: latexmath:[\mathcal{V}]가 골격이라는 사실을 사용하는 것을 잊지 마세요.)
+[[exercise-4-32]]
+**연습문제 4.32.** 위 결합성 보조정리를 증명하세요. (힌트: latexmath:[\mathcal{V}]가 골격이라는 사실을 사용하는 것을 잊지 마세요.)
 
 따라서 실현 가능성 관계들은 범주를 이룹니다. 그렇다면 범주용 배선도(wiring diagram)를 이용해 실현 가능성 관계를 나타낼 수 있는데, 이 배선도는 매우 단순합니다. 실제로 각 상자는 입력 하나와 출력 하나만 가질 수 있으며, 일렬로 연결됩니다.
 
@@ -414,15 +428,16 @@ image::p141_b02.png[섀시, 모터, 배터리로 구성된 로봇 협업 설계 
 
 다음 절에서는 범주화를 논의하고 모노이달 범주를 소개하겠습니다. 그전에 먼저 왜 프로함자를 프로함자라고 부르는지 살펴보고, 프로함자의 **콜라주(collage)**라는 개념을 공식적으로 도입하며 이 절을 마무리하겠습니다.
 
-=== 프로함자의 흥미로운 성질: 동반자, 공수반자, 콜라주
+==== 프로함자의 흥미로운 성질: 동반자, 공수반자, 콜라주
 
-==== 동반자와 공수반자
+[discrete]
+===== 동반자와 공수반자
 
 선순서는 latexmath:[\mathbb{B}]-범주이고 단조 사상(monotone map)은 latexmath:[\mathbb{B}]-함자라는 것을 기억하세요. 앞서 프로함자가 함자(functor)의 일반화라고 했는데, 어떤 의미에서 그럴까요?
 
 실제로 모든 latexmath:[\mathcal{V}]-함자는 **동반자(companion)**와 **공수반자(conjoint)**라고 불리는 두 개의 latexmath:[\mathcal{V}]-프로함자를 만들어 냅니다.
 
-**정의 (동반자와 공수반자).** latexmath:[F \colon \mathcal{P} \to \mathcal{Q}]를 latexmath:[\mathcal{V}]-함자라고 합시다. latexmath:[F]의 **동반자(companion)** latexmath:[\widehat{F} \colon \mathcal{P} \nrightarrow \mathcal{Q}]와 **공수반자(conjoint)** latexmath:[\check{F} \colon \mathcal{Q} \nrightarrow \mathcal{P}]는 다음의 latexmath:[\mathcal{V}]-프로함자로 정의합니다.
+**정의 4.34 (동반자와 공수반자).** latexmath:[F \colon \mathcal{P} \to \mathcal{Q}]를 latexmath:[\mathcal{V}]-함자라고 합시다. latexmath:[F]의 **동반자(companion)** latexmath:[\widehat{F} \colon \mathcal{P} \nrightarrow \mathcal{Q}]와 **공수반자(conjoint)** latexmath:[\check{F} \colon \mathcal{Q} \nrightarrow \mathcal{P}]는 다음의 latexmath:[\mathcal{V}]-프로함자로 정의합니다.
 
 [stem]
 ++++
@@ -437,15 +452,17 @@ image::p142_b02.png[단조 사상 F: P → Q를 다리 도식으로 표현한 �
 
 이 그림은 도시들을 연결하는 다리 그림처럼 보입니다. 이 그림을 그렇게 바라보면 동반자 latexmath:[\widehat{F}]를 보고 있는 것입니다. 이제 머릿속으로 모든 점선 화살표의 방향을 반대로 뒤집어 보세요. 그러면 latexmath:[\mathcal{Q}]에서 latexmath:[\mathcal{P}]로 가는 다리가 됩니다. 이것이 바로 프로함자 latexmath:[\mathcal{Q} \nrightarrow \mathcal{P}]이며, 우리는 이를 latexmath:[\check{F}]라고 부릅니다.
 
-**예제.** 임의의 선순서 latexmath:[\mathcal{P}]에는 항등 함자(identity functor) latexmath:[\mathrm{id} \colon \mathcal{P} \to \mathcal{P}]가 있습니다. 그 동반자와 공수반자는 latexmath:[\widehat{\mathrm{id}} = \check{\mathrm{id}} \colon \mathcal{P} \nrightarrow \mathcal{P}]로 서로 일치합니다. 이때 얻어지는 프로함자는 사실 앞서 정의한 단위 프로함자 latexmath:[U_{\mathcal{P}}]입니다.
+**예제 4.35.** 임의의 선순서 latexmath:[\mathcal{P}]에는 항등 함자(identity functor) latexmath:[\mathrm{id} \colon \mathcal{P} \to \mathcal{P}]가 있습니다. 그 동반자와 공수반자는 latexmath:[\widehat{\mathrm{id}} = \check{\mathrm{id}} \colon \mathcal{P} \nrightarrow \mathcal{P}]로 서로 일치합니다. 이때 얻어지는 프로함자는 사실 앞서 정의한 단위 프로함자 latexmath:[U_{\mathcal{P}}]입니다.
 
-**연습문제.** latexmath:[\mathrm{id} \colon \mathcal{P} \to \mathcal{P}]의 동반자 latexmath:[\widehat{\mathrm{id}}]가 실제로 단위 프로함자 공식 latexmath:[U_{\mathcal{P}}(x,y) := \mathcal{P}(x,y)]와 일치하는지 확인하세요.
+[[exercise-4-36]]
+**연습문제 4.36.** latexmath:[\mathrm{id} \colon \mathcal{P} \to \mathcal{P}]의 동반자 latexmath:[\widehat{\mathrm{id}}]가 실제로 단위 프로함자 공식 latexmath:[U_{\mathcal{P}}(x,y) := \mathcal{P}(x,y)]와 일치하는지 확인하세요.
 
-**예제.** 세 실수의 순서쌍 latexmath:[(a,b,c)]를 latexmath:[a+b+c \in \mathbb{R}]로 보내는 함수 latexmath:[+ \colon \mathbb{R} \times \mathbb{R} \times \mathbb{R} \to \mathbb{R}]를 생각해 봅시다. 이 함수는 단조입니다. 왜냐하면 latexmath:[(a,b,c) \le (a',b',c')]—즉, latexmath:[a \le a'], latexmath:[b \le b'], latexmath:[c \le c']—이면 분명히 latexmath:[a+b+c \le a'+b'+c']이기 때문입니다. 따라서 이 함수는 동반자와 공수반자를 가집니다.
+**예제 4.37.** 세 실수의 순서쌍 latexmath:[(a,b,c)]를 latexmath:[a+b+c \in \mathbb{R}]로 보내는 함수 latexmath:[+ \colon \mathbb{R} \times \mathbb{R} \times \mathbb{R} \to \mathbb{R}]를 생각해 봅시다. 이 함수는 단조입니다. 왜냐하면 latexmath:[(a,b,c) \le (a',b',c')]—즉, latexmath:[a \le a'], latexmath:[b \le b'], latexmath:[c \le c']—이면 분명히 latexmath:[a+b+c \le a'+b'+c']이기 때문입니다. 따라서 이 함수는 동반자와 공수반자를 가집니다.
 
 그 동반자 latexmath:[\widehat{+} \colon (\mathbb{R} \times \mathbb{R} \times \mathbb{R}) \nrightarrow \mathbb{R}]는 latexmath:[a+b+c \le d]이면 latexmath:[\mathtt{true}]를, 그렇지 않으면 latexmath:[\mathtt{false}]를 latexmath:[(a,b,c,d)]에 대응시키는 함수입니다.
 
-**연습문제.** 앞의 예제와 같은 latexmath:[+ \colon \mathbb{R} \times \mathbb{R} \times \mathbb{R} \to \mathbb{R}]의 공수반자 latexmath:[\check{+}]는 무엇인가요?
+[[exercise-4-38]]
+**연습문제 4.38.** 앞의 예제와 같은 latexmath:[+ \colon \mathbb{R} \times \mathbb{R} \times \mathbb{R} \to \mathbb{R}]의 공수반자 latexmath:[\check{+}]는 무엇인가요?
 
 [NOTE]
 ====
@@ -457,16 +474,19 @@ image::p142_b02.png[단조 사상 F: P → Q를 다리 도식으로 표현한 �
 ++++
 ====
 
-**연습문제.** latexmath:[\mathcal{V}]를 골격 콴탈이라 하고, latexmath:[\mathcal{P}]와 latexmath:[\mathcal{Q}]를 latexmath:[\mathcal{V}]-범주라 하며, latexmath:[F \colon \mathcal{P} \to \mathcal{Q}]와 latexmath:[G \colon \mathcal{Q} \to \mathcal{P}]를 latexmath:[\mathcal{V}]-함자라고 합시다.
+[[exercise-4-41]]
+**연습문제 4.41.** latexmath:[\mathcal{V}]를 골격 콴탈이라 하고, latexmath:[\mathcal{P}]와 latexmath:[\mathcal{Q}]를 latexmath:[\mathcal{V}]-범주라 하며, latexmath:[F \colon \mathcal{P} \to \mathcal{Q}]와 latexmath:[G \colon \mathcal{Q} \to \mathcal{P}]를 latexmath:[\mathcal{V}]-함자라고 합시다.
 
-1. latexmath:[F]와 latexmath:[G]가 latexmath:[\mathcal{V}]-수반일 필요충분조건이 앞선 함자의 동반자와 뒤의 함자의 공수반자가 같다는 것, 즉 latexmath:[\widehat{F} = \check{G}]임을 보이세요.
-2. 이를 이용하여 앞의 예제에서 진술한 대로 latexmath:[\widehat{\mathrm{id}} = \check{\mathrm{id}}]임을 증명하세요.
+1.:: latexmath:[F]와 latexmath:[G]가 latexmath:[\mathcal{V}]-수반일 필요충분조건이 앞선 함자의 동반자와 뒤의 함자의 공수반자가 같다는 것, 즉 latexmath:[\widehat{F} = \check{G}]임을 보이세요.
 
-==== 프로함자의 콜라주
+2.:: 이를 이용하여 앞의 예제에서 진술한 대로 latexmath:[\widehat{\mathrm{id}} = \check{\mathrm{id}}]임을 증명하세요.
+
+[discrete]
+===== 프로함자의 콜라주
 
 지금까지 우리는 프로함자를 도시들을 연결하는 다리로 그려 왔습니다. 어떤 latexmath:[\mathcal{V}]-범주 latexmath:[\mathcal{X}]와 latexmath:[\mathcal{Y}] 사이의 latexmath:[\mathcal{V}]-프로함자 latexmath:[\Phi \colon \mathcal{X} \nrightarrow \mathcal{Y}]가 주어졌을 때, 우리가 latexmath:[\Phi]를 왼쪽에는 latexmath:[\mathcal{X}]가, 오른쪽에는 latexmath:[\mathcal{Y}]가 놓인 일종의 새로운 latexmath:[\mathcal{V}]-범주로 바꾸어 놓았다는 직관이 들 수도 있습니다. 이는 임의의 latexmath:[\mathcal{V}]와 프로함자 latexmath:[\Phi]에 대해 성립하며, **콜라주(collage)** 구성이라고 부릅니다.
 
-**정의 (프로함자의 콜라주).** latexmath:[\mathcal{V}]를 콴탈이라 하고, latexmath:[\mathcal{X}]와 latexmath:[\mathcal{Y}]를 latexmath:[\mathcal{V}]-범주라 하며, latexmath:[\Phi \colon \mathcal{X} \nrightarrow \mathcal{Y}]를 latexmath:[\mathcal{V}]-프로함자라고 합시다. **latexmath:[\Phi]의 콜라주(collage)** latexmath:[\mathbf{Col}(\Phi)]는 다음과 같이 정의되는 latexmath:[\mathcal{V}]-범주입니다.
+**정의 4.42 (프로함자의 콜라주).** latexmath:[\mathcal{V}]를 콴탈이라 하고, latexmath:[\mathcal{X}]와 latexmath:[\mathcal{Y}]를 latexmath:[\mathcal{V}]-범주라 하며, latexmath:[\Phi \colon \mathcal{X} \nrightarrow \mathcal{Y}]를 latexmath:[\mathcal{V}]-프로함자라고 합시다. **latexmath:[\Phi]의 콜라주(collage)** latexmath:[\mathbf{Col}(\Phi)]는 다음과 같이 정의되는 latexmath:[\mathcal{V}]-범주입니다.
 
 (i) latexmath:[\mathrm{Ob}(\mathbf{Col}(\Phi)) := \mathrm{Ob}(\mathcal{X}) \sqcup \mathrm{Ob}(\mathcal{Y})]
 
@@ -487,7 +507,7 @@ image::p142_b02.png[단조 사상 F: P → Q를 다리 도식으로 표현한 �
 
 그림을 몇 개 보면 이 개념이 훨씬 명확해질 것입니다.
 
-**예제.** 다음과 같이 주어진 latexmath:[\mathbf{Cost}]-프로함자 latexmath:[\Phi \colon \mathcal{X} \nrightarrow \mathcal{Y}]의 그림을 생각해 봅시다.
+**예제 4.43.** 다음과 같이 주어진 latexmath:[\mathbf{Cost}]-프로함자 latexmath:[\Phi \colon \mathcal{X} \nrightarrow \mathcal{Y}]의 그림을 생각해 봅시다.
 
 image::p144_b01.png[Cost-프로함자 Φ: X → Y의 도식,width=65%,align=center]
 
@@ -518,7 +538,8 @@ image::p144_b01.png[Cost-프로함자 Φ: X → Y의 도식,width=65%,align=cent
 
 image::p144_b03.png[Col(Φ)의 하세 다이어그램과 Cost-행렬 표현,width=70%,align=center]
 
-**연습문제.** 아래에 제시된 프로함자의 콜라주에 대한 하세 다이어그램을 그려 보세요.
+[[exercise-4-44]]
+**연습문제 4.44.** 아래에 제시된 프로함자의 콜라주에 대한 하세 다이어그램을 그려 보세요.
 
 image::p144_b04.png[콜라주 하세 다이어그램을 그리기 위한 Cost-프로함자 도식,width=70%,align=center]
 
@@ -652,9 +673,10 @@ S \times (T \times U) := \big\{\big(s,(t,u)\big) \,\big|\, s \in S, t \in T, u \
 아직 친절한 범주론 전문가를 찾지 못한 독자들을 위해 한 가지 덧붙이겠습니다. 대칭 모노이달 범주의 완전한(대략적이지 않은) 정의는, 대칭 엄격 모노이달 범주(의 기저 범주)와의 동치(equivalence)가 주어진 범주입니다. 이는 앞선 참고와 범주 동치에 대한 설명을 이용해 풀어낼 수 있지만, 독자 여러분께 직접 그렇게 하기를 기대하지는 않습니다. 오히려 이 설명이 친절한 범주론 전문가에게 물어볼 좋은 계기가 되기를 바랍니다!
 ====
 
-**연습문제.** 모노이달 범주가 실제로 모노이달 선순서를 일반화함을 확인해 보세요. 즉, 모노이달 선순서는 모든 latexmath:[p, q \in \mathcal{P}]에 대해 집합 latexmath:[\mathcal{P}(p,q)]가 최대 하나의 원소만 갖는 모노이달 범주 latexmath:[(\mathcal{P}, I, \otimes)]임을 보이세요.
+[[exercise-4-48]]
+**연습문제 4.48.** 모노이달 범주가 실제로 모노이달 선순서를 일반화함을 확인해 보세요. 즉, 모노이달 선순서는 모든 latexmath:[p, q \in \mathcal{P}]에 대해 집합 latexmath:[\mathcal{P}(p,q)]가 최대 하나의 원소만 갖는 모노이달 범주 latexmath:[(\mathcal{P}, I, \otimes)]임을 보이세요.
 
-**예제.** 앞서 말했듯이, latexmath:[\mathbf{Set}] 위에는 모노이달 단위가 어떤 한원소 집합, 예컨대 latexmath:[I := \{1\}]이고 모노이달 곱이 latexmath:[\otimes := \times]인 모노이달 구조가 존재합니다. latexmath:[\times]가 함자라는 것은 다음을 의미합니다.
+**예제 4.49.** 앞서 말했듯이, latexmath:[\mathbf{Set}] 위에는 모노이달 단위가 어떤 한원소 집합, 예컨대 latexmath:[I := \{1\}]이고 모노이달 곱이 latexmath:[\otimes := \times]인 모노이달 구조가 존재합니다. latexmath:[\times]가 함자라는 것은 다음을 의미합니다.
 
 * 임의의 대상 쌍(즉 집합 쌍) latexmath:[(S, T) \in \mathrm{Ob}(\mathbf{Set} \times \mathbf{Set})]에 대해 하나의 집합 latexmath:[(S \times T) \in \mathrm{Ob}(\mathbf{Set})]을 얻습니다. 이는 우리가 잘 아는 순서쌍들의 집합 latexmath:[\{(s,t) \mid s \in S, t \in T\}]입니다.
 * 임의의 사상 쌍(즉 함수 쌍) latexmath:[f \colon S \to S']와 latexmath:[g \colon T \to T']에 대해 하나의 함수 latexmath:[(f \times g) \colon (S \times T) \to (S' \times T')]를 얻습니다. 이 함수는 성분별로 작용합니다: latexmath:[(f \times g)(s,t) := (f(s), g(t))].
@@ -668,7 +690,8 @@ S \times (T \times U) := \big\{\big(s,(t,u)\big) \,\big|\, s \in S, t \in T, u \
 
 네 조건 (a), (b), (c), (d)는 latexmath:[\{1\} \times S \cong S] 등의 동형사상을 제공합니다. 이 사상들은 latexmath:[\mathbf{Set}]의 경우 명백합니다. 예를 들어 latexmath:[\{(1,s) \mid s \in S\} \to S]는 latexmath:[(1,s)]를 latexmath:[s]로 보냅니다. 우리는 이러한 것들을 장부 정리라고 불러 왔습니다.
 
-**연습문제.** 모노이달 범주 latexmath:[(\mathbf{Set}, 1, \times)]와 다음 배선도를 생각해 봅시다.
+[[exercise-4-50]]
+**연습문제 4.50.** 모노이달 범주 latexmath:[(\mathbf{Set}, 1, \times)]와 다음 배선도를 생각해 봅시다.
 
 image::p150_b01.png[모노이달 범주 Set 위의 함수 합성 배선도,width=70%,align=center]
 
@@ -705,7 +728,8 @@ latexmath:[A = B = C = D = F = G = \mathbb{Z}]이고 latexmath:[E = \mathbb{B} =
 
 엄밀하고 대략적이지 않은 완전한 정의는 nLab의 대칭 모노이달 범주 항목이나 Kelly의 문헌(1982) 등 다른 자료에서 찾아볼 수 있습니다.
 
-**연습문제.** 앞선 예제에서 latexmath:[\mathcal{V} = (\mathbf{Set}, \{1\}, \times)]가 대칭 모노이달 범주였음을 떠올려 봅시다. 즉, 위의 대략적 정의를 여기에 적용할 수 있습니다. 이 (대략적) 정의는 3장에서 주어진 범주의 정의와 대략적으로 일치하나요? 아니면 미묘한 차이가 있나요?
+[[exercise-4-52]]
+**연습문제 4.52.** 앞선 예제에서 latexmath:[\mathcal{V} = (\mathbf{Set}, \{1\}, \times)]가 대칭 모노이달 범주였음을 떠올려 봅시다. 즉, 위의 대략적 정의를 여기에 적용할 수 있습니다. 이 (대략적) 정의는 3장에서 주어진 범주의 정의와 대략적으로 일치하나요? 아니면 미묘한 차이가 있나요?
 
 [NOTE]
 ====
@@ -718,7 +742,8 @@ latexmath:[A = B = C = D = F = G = \mathbb{Z}]이고 latexmath:[E = \mathbb{B} =
 예를 들어 latexmath:[\mathcal{V}]-범주 latexmath:[\mathcal{X}]가 대상 latexmath:[x]에 대해 선택된 항등 원소 latexmath:[\mathrm{id}_x \colon I \to \mathcal{X}(x,x)]를 가져야 한다는 요구사항 (3)은, 단순히 latexmath:[\mathcal{V}] 안에서 latexmath:[I \leq \mathcal{X}(x,x)]가 참이라는 요구사항 (a)가 됩니다. 이것이 바로 범주화 이야기의 전형적인 모습입니다. 이전 정의에서 단순한 성질이었던 것이 새로운 정의에서는 구조가 된 것입니다.
 ====
 
-**연습문제.** 로베르 거리 공간(Lawvere metric space, 즉 latexmath:[\mathbf{Cost}]-범주)에서 항등 원소는 무엇인가요? 이를 거리의 관점에서 어떻게 해석할 수 있나요?
+[[exercise-4-54]]
+**연습문제 4.54.** 로베르 거리 공간(Lawvere metric space, 즉 latexmath:[\mathbf{Cost}]-범주)에서 항등 원소는 무엇인가요? 이를 거리의 관점에서 어떻게 해석할 수 있나요?
 
 === 프로함자는 콤팩트 닫힌 범주를 이룬다
 
@@ -748,7 +773,7 @@ image::p152_b04.png[소리 전선을 캡과 컵으로 구부려 앞쪽 배선도
 
 앞서 말했듯 콤팩트 닫힌 범주는 추가 구조를 갖춘 대칭 모노이달 범주입니다.
 
-**정의.** latexmath:[(\mathcal{C}, I, \otimes)]를 대칭 모노이달 범주라 하고, latexmath:[c \in \mathrm{Ob}(\mathcal{C})]를 대상이라 하자. **latexmath:[c]의 쌍대(dual for latexmath:[c])**는 다음 세 가지 구성 요소로 이루어진다.
+**정의 4.58.** latexmath:[(\mathcal{C}, I, \otimes)]를 대칭 모노이달 범주라 하고, latexmath:[c \in \mathrm{Ob}(\mathcal{C})]를 대상이라 하자. **latexmath:[c]의 쌍대(dual for latexmath:[c])**는 다음 세 가지 구성 요소로 이루어진다.
 
 (i) **latexmath:[c]의 쌍대 대상(dual of latexmath:[c])**이라 불리는 대상 latexmath:[c^* \in \mathrm{Ob}(\mathcal{C})],
 
@@ -778,20 +803,21 @@ image::p153_b04.png[배선도로 표현한 두 개의 뱀 방정식,width=70%,al
 
 모노이달 닫힌 선순서(monoidal closed preorder)의 개념을 떠올려 봅시다. 모노이달 범주 역시 모노이달 닫힌(monoidal closed) 범주일 수 있습니다. 이는 모든 대상 쌍 latexmath:[c, d \in \mathrm{Ob}(\mathcal{C})]에 대해 대상 latexmath:[c \multimap d]와 latexmath:[b]에 대해 자연스러운 동형사상 latexmath:[\mathcal{C}(b \otimes c, d) \cong \mathcal{C}(b, c \multimap d)]가 존재함을 뜻합니다. 여기서는 완전한 증명을 제공하지 않겠지만, 콤팩트 닫힌 범주라는 이름은 이들이 특별한 종류의 모노이달 닫힌 범주라는 데서 유래했습니다.
 
-**명제.** latexmath:[\mathcal{C}]가 콤팩트 닫힌 범주이면 다음이 성립한다.
+**명제 4.60.** latexmath:[\mathcal{C}]가 콤팩트 닫힌 범주이면 다음이 성립한다.
 
-1. latexmath:[\mathcal{C}]는 모노이달 닫힌 범주이다.
+1.:: latexmath:[\mathcal{C}]는 모노이달 닫힌 범주이다.
 
 그리고 임의의 대상 latexmath:[c \in \mathrm{Ob}(\mathcal{C})]에 대해:
 
-2. latexmath:[c^*]와 latexmath:[c']가 모두 latexmath:[c]의 쌍대라면 동형사상 latexmath:[c^* \cong c']가 존재한다.
-3. latexmath:[c]와 그 이중 쌍대(double-dual) 사이에 동형사상 latexmath:[c \cong c^{**}]가 존재한다.
+2.:: latexmath:[c^*]와 latexmath:[c']가 모두 latexmath:[c]의 쌍대라면 동형사상 latexmath:[c^* \cong c']가 존재한다.
+
+3.:: latexmath:[c]와 그 이중 쌍대(double-dual) 사이에 동형사상 latexmath:[c \cong c^{**}]가 존재한다.
 
 1번을 증명하는 핵심 아이디어는 임의의 latexmath:[c]와 latexmath:[d]에 대해 대상 latexmath:[c \multimap d]를 latexmath:[c^* \otimes d]로 두고, 자연 동형사상 latexmath:[\mathcal{C}(b \otimes c, d) \cong \mathcal{C}(b, c \multimap d)]를 latexmath:[\mathrm{id}_b \otimes \eta_c]와의 전합성(precomposition)으로 주는 것입니다.
 
 협업 설계로 돌아가기 전에, 앞으로의 장들에서도 다시 만날 **latexmath:[\mathbf{Corel}]**이라는 또 다른 콤팩트 닫힌 범주의 예를 살펴보겠습니다.
 
-**예제.** 집합 latexmath:[A] 위의 동치 관계(equivalence relation)란 latexmath:[A] 위의 반사적, 대칭적, 추이적 이항 관계임을 기억하자. 두 유한 집합 latexmath:[A]와 latexmath:[B]가 주어졌을 때, **여관계(corelation)** latexmath:[A \to B]는 latexmath:[A \sqcup B] 위의 동치 관계를 말한다.
+**예제 4.61.** 집합 latexmath:[A] 위의 동치 관계(equivalence relation)란 latexmath:[A] 위의 반사적, 대칭적, 추이적 이항 관계임을 기억하자. 두 유한 집합 latexmath:[A]와 latexmath:[B]가 주어졌을 때, **여관계(corelation)** latexmath:[A \to B]는 latexmath:[A \sqcup B] 위의 동치 관계를 말한다.
 
 예를 들어 다음은 원소가 5개인 집합 latexmath:[A]에서 원소가 6개인 집합 latexmath:[B]로 가는 여관계이다. 같은 점선으로 둘러싸인 두 원소는 서로 동치이다.
 
@@ -809,11 +835,14 @@ image::p155_b01.png[두 여관계 알파와 베타의 합성,width=70%,align=cen
 
 범주 latexmath:[\mathbf{Corel}]에는 대칭 모노이달 구조 latexmath:[(\varnothing, \sqcup)]를 부여할 수 있다. 이 모노이달 범주는 콤팩트 닫힌 범주이며, 모든 유한 집합이 자기 자신의 쌍대(self-dual)이다. 실제로 임의의 유한 집합 latexmath:[A]에 대해 latexmath:[A \sqcup A := \{(a, 1), (a, 2) \mid a \in A\}] 위에는 각 부분이 각 latexmath:[a \in A]에 대해 두 원소 latexmath:[(a, 1)]과 latexmath:[(a, 2)]만으로 이루어진 동치 관계가 존재한다. 유한 집합 latexmath:[A] 위의 단위는 이 동치 관계로 지정되는 여관계 latexmath:[\eta_A \colon \varnothing \to A \sqcup A]이며, 마찬가지로 latexmath:[A] 위의 여단위는 똑같은 동치 관계로 지정되는 여관계 latexmath:[\epsilon_A \colon A \sqcup A \to \varnothing]이다.
 
-**연습문제.** 집합 latexmath:[\underline{3} = \{1, 2, 3\}]을 생각하자.
+[[exercise-4-62]]
+**연습문제 4.62.** 집합 latexmath:[\underline{3} = \{1, 2, 3\}]을 생각하자.
 
-1. 단위 여관계 latexmath:[\varnothing \to \underline{3} \sqcup \underline{3}]의 그림을 그려라.
-2. 여단위 여관계 latexmath:[\underline{3} \sqcup \underline{3} \to \varnothing]의 그림을 그려라.
-3. 뱀 방정식이 성립함을 확인하라. (모든 대상이 자기 자신의 쌍대이므로 하나만 확인하면 된다.)
+1.:: 단위 여관계 latexmath:[\varnothing \to \underline{3} \sqcup \underline{3}]의 그림을 그려라.
+
+2.:: 여단위 여관계 latexmath:[\underline{3} \sqcup \underline{3} \to \varnothing]의 그림을 그려라.
+
+3.:: 뱀 방정식이 성립함을 확인하라. (모든 대상이 자기 자신의 쌍대이므로 하나만 확인하면 된다.)
 
 ==== 콤팩트 닫힌 범주로서의 Feas
 
@@ -821,7 +850,7 @@ image::p155_b01.png[두 여관계 알파와 베타의 합성,width=70%,align=cen
 
 단순히 latexmath:[\mathbf{Feas} = \mathbf{Prof}_{\mathbb{B}}]에 대한 콤팩트 닫힌 구조만 자세히 살피는 대신, 임의의 골격적(skeletal, 단위원을 갖고 가환인) 콴탈(quantale) latexmath:[(\mathcal{V}, I, \otimes)]에 대해 프로함자 범주 latexmath:[\mathbf{Prof}_{\mathcal{V}}]가 콤팩트 닫힌 범주임을 증명하는 데 추가 수고가 전혀 들지 않으므로 이 일반적인 사실을 논의하겠습니다.
 
-**정리.** latexmath:[\mathcal{V}]를 골격적 콴탈이라 하자. 범주 latexmath:[\mathbf{Prof}_{\mathcal{V}}]에는 latexmath:[\mathcal{V}]-범주들의 곱(product)을 모노이달 곱으로 하는 콤팩트 닫힌 범주의 구조를 부여할 수 있다.
+**정리 4.63.** latexmath:[\mathcal{V}]를 골격적 콴탈이라 하자. 범주 latexmath:[\mathbf{Prof}_{\mathcal{V}}]에는 latexmath:[\mathcal{V}]-범주들의 곱(product)을 모노이달 곱으로 하는 콤팩트 닫힌 범주의 구조를 부여할 수 있다.
 
 실제로 우리가 해야 할 일은 모노이달 구조와 각 대상의 쌍대를 구성하는 것뿐입니다. 그 과정을 개략적으로 살펴봅시다.
 
@@ -845,13 +874,15 @@ image::p156_b01.png[두 프로함자 파이와 프사이의 모노이달 곱 배
 (\Phi \times \Psi)((x_1, y_1), (x_2, y_2)) := \Phi(x_1, x_2) \otimes \Psi(y_1, y_2).
 ++++
 
-**연습문제.** latexmath:[\mathbf{Prof}_{\mathbb{B}}]의 모노이달 곱을 실행 가능성(feasibility)의 관점에서 해석하라. 즉 선순서는 가용성에 따라 순서가 매겨진 자원을 나타내고(latexmath:[x \leq x']는 latexmath:[x']가 주어졌을 때 latexmath:[x]가 가용함을 의미한다), 프로함자는 실행 가능성 관계이다. 왜 latexmath:[\mathcal{X} \times \mathcal{Y}]가 자원 선순서 latexmath:[\mathcal{X}]와 latexmath:[\mathcal{Y}]의 모노이달 곱으로서 타당한지, 그리고 왜 latexmath:[\Phi \times \Psi]가 실행 가능성 관계 latexmath:[\Phi]와 latexmath:[\Psi]의 모노이달 곱으로서 타당한지 설명하라.
+[[exercise-4-64]]
+**연습문제 4.64.** latexmath:[\mathbf{Prof}_{\mathbb{B}}]의 모노이달 곱을 실행 가능성(feasibility)의 관점에서 해석하라. 즉 선순서는 가용성에 따라 순서가 매겨진 자원을 나타내고(latexmath:[x \leq x']는 latexmath:[x']가 주어졌을 때 latexmath:[x]가 가용함을 의미한다), 프로함자는 실행 가능성 관계이다. 왜 latexmath:[\mathcal{X} \times \mathcal{Y}]가 자원 선순서 latexmath:[\mathcal{X}]와 latexmath:[\mathcal{Y}]의 모노이달 곱으로서 타당한지, 그리고 왜 latexmath:[\Phi \times \Psi]가 실행 가능성 관계 latexmath:[\Phi]와 latexmath:[\Psi]의 모노이달 곱으로서 타당한지 설명하라.
 
 **latexmath:[\mathbf{Prof}_{\mathcal{V}}]의 모노이달 단위는 latexmath:[\mathbf{1}]이다.**
 
 latexmath:[\mathbf{Prof}_{\mathcal{V}}] 위에 모노이달 구조를 정의하려면 위에서 정의한 모노이달 곱뿐만 아니라 모노이달 단위도 필요합니다. latexmath:[\mathcal{V}]-범주 latexmath:[\mathbf{1}]을 떠올려 봅시다. 이 범주는 단 하나의 대상, 이를테면 latexmath:[1]을 가지며, latexmath:[\mathbf{1}(1, 1) = I]는 latexmath:[\mathcal{V}]의 모노이달 단위입니다. 우리는 latexmath:[\mathbf{1}]을 latexmath:[\mathbf{Prof}_{\mathcal{V}}]의 모노이달 단위로 택합니다.
 
-**연습문제.** latexmath:[\mathbf{1}]이 모노이달 단위가 되려면 임의의 latexmath:[\mathcal{V}]-범주 latexmath:[\mathcal{X}]에 대해 latexmath:[\mathbf{Prof}_{\mathcal{V}}] 안에서 동형사상 latexmath:[\mathcal{X} \times \mathbf{1} \nrightarrow \mathcal{X}]와 latexmath:[\mathbf{1} \times \mathcal{X} \nrightarrow \mathcal{X}]가 있어야 한다. 이것들은 무엇인가?
+[[exercise-4-65]]
+**연습문제 4.65.** latexmath:[\mathbf{1}]이 모노이달 단위가 되려면 임의의 latexmath:[\mathcal{V}]-범주 latexmath:[\mathcal{X}]에 대해 latexmath:[\mathbf{Prof}_{\mathcal{V}}] 안에서 동형사상 latexmath:[\mathcal{X} \times \mathbf{1} \nrightarrow \mathcal{X}]와 latexmath:[\mathbf{1} \times \mathcal{X} \nrightarrow \mathcal{X}]가 있어야 한다. 이것들은 무엇인가?
 
 **latexmath:[\mathbf{Prof}_{\mathcal{V}}]의 쌍대는 바로 반대 범주이다.**
 
@@ -866,7 +897,8 @@ latexmath:[\mathbf{Prof}_{\mathcal{V}}]를 콤팩트 닫힌 범주로 보려면 
 
 이며, 우리는 이를 latexmath:[\eta_{\mathcal{X}}(1, x, x') := \mathcal{X}(x, x')]로 정의합니다. 마찬가지로 여단위는 프로함자 latexmath:[\epsilon_{\mathcal{X}} \colon (\mathcal{X} \times \mathcal{X}^{\mathrm{op}}) \nrightarrow \mathbf{1}]이며, latexmath:[\epsilon_{\mathcal{X}}(x, x', 1) := \mathcal{X}(x, x')]로 정의합니다.
 
-**연습문제.** 이렇게 제안된 단위와 여단위가 실제로 뱀 방정식을 만족함을 확인하라.
+[[exercise-4-66]]
+**연습문제 4.66.** 이렇게 제안된 단위와 여단위가 실제로 뱀 방정식을 만족함을 확인하라.
 
 === 요약 및 더 읽을거리
 

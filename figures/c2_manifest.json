@@ -2,9 +2,16 @@
   {
     "file": "p052_b01.png",
     "pdf_page": 52,
-    "w_px": 1069,
-    "h_px": 580,
-    "ctx": "e knows how to implement each of the interior boxes, how to implement the preparation of a lemon meringue pie:"
+    "w_px": 1098,
+    "h_px": 554,
+    "ctx": "e knows how to implement each of the interior boxes, how to implement the preparation of a lemon meringue pie:",
+    "dpi": 200,
+    "rect": [
+      107.0,
+      160.0,
+      502.0,
+      359.0
+    ]
   },
   {
     "file": "p052_b02.png",
@@ -23,72 +30,142 @@
   {
     "file": "p055_b02.png",
     "pdf_page": 55,
-    "w_px": 1053,
-    "h_px": 114,
-    "ctx": "We can chain some number of these ≤-relationships—say 0, 1, 2, or 3 of them—together in series as shown here"
+    "w_px": 1115,
+    "h_px": 125,
+    "ctx": "We can chain some number of these ≤-relationships—say 0, 1, 2, or 3 of them—together in series as shown here",
+    "dpi": 200,
+    "rect": [
+      113.04,
+      677.2008056640625,
+      514.3523864746094,
+      721.8690795898438
+    ]
   },
   {
     "file": "p056_b01.png",
     "pdf_page": 56,
     "w_px": 497,
-    "h_px": 185,
-    "ctx": " monoidal structure, we can combine relationships not only in series but also in parallel. Here is an example:"
+    "h_px": 179,
+    "ctx": " monoidal structure, we can combine relationships not only in series but also in parallel. Here is an example:",
+    "dpi": 200,
+    "rect": [
+      215.64000000000001,
+      102.63809967041016,
+      394.56,
+      167.04
+    ]
   },
   {
     "file": "p056_b02.png",
     "pdf_page": 56,
-    "w_px": 1057,
-    "h_px": 221,
-    "ctx": ". Later we will see that for other sorts of categorical structures, there are other styles of wiring diagrams:"
+    "w_px": 1119,
+    "h_px": 226,
+    "ctx": ". Later we will see that for other sorts of categorical structures, there are other styles of wiring diagrams:",
+    "dpi": 200,
+    "rect": [
+      111.60000000000001,
+      277.9249572753906,
+      514.3523864746094,
+      359.18206787109375
+    ]
   },
   {
     "file": "p057_b01.png",
     "pdf_page": 57,
     "w_px": 794,
-    "h_px": 139,
-    "ctx": "is a box with a wire labeled x on the left and a wire labeled y on the right is valid; see the ﬁrst box below:"
+    "h_px": 145,
+    "ctx": "is a box with a wire labeled x on the left and a wire labeled y on the right is valid; see the ﬁrst box below:",
+    "dpi": 200,
+    "rect": [
+      169.20000000000002,
+      231.37339782714844,
+      455.04,
+      283.32
+    ]
   },
   {
     "file": "p057_b02.png",
     "pdf_page": 57,
-    "w_px": 1060,
-    "h_px": 108,
-    "ctx": "wires in parallel corresponds to adding their labels, and the wire labeled 0 is equivalent to no wires at all."
+    "w_px": 1072,
+    "h_px": 115,
+    "ctx": "wires in parallel corresponds to adding their labels, and the wire labeled 0 is equivalent to no wires at all.",
+    "dpi": 200,
+    "rect": [
+      110.52000000000001,
+      419.8549499511719,
+      496.19573974609375,
+      461.16
+    ]
   },
   {
     "file": "p057_b03.png",
     "pdf_page": 57,
     "w_px": 820,
-    "h_px": 150,
-    "ctx": "3.14 −1 −1 2.14 0 And here we express a couple facts about (R, ≤, 0, +) in this language: 4 ≤7 and"
+    "h_px": 119,
+    "ctx": "3.14 −1 −1 2.14 0 And here we express a couple facts about (R, ≤, 0, +) in this language: 4 ≤7 and",
+    "dpi": 200,
+    "rect": [
+      96.12,
+      507.3094482421875,
+      391.32,
+      550.08
+    ]
   },
   {
     "file": "p058_b01.png",
     "pdf_page": 58,
-    "w_px": 829,
-    "h_px": 197,
-    "ctx": "and x2 ≤y2 then x1 ⊗x2 ≤ y1 ⊗y2. This corresponds to the idea that stacking any two valid boxes in parallel is"
+    "w_px": 830,
+    "h_px": 171,
+    "ctx": "and x2 ≤y2 then x1 ⊗x2 ≤ y1 ⊗y2. This corresponds to the idea that stacking any two valid boxes in parallel is",
+    "dpi": 200,
+    "rect": [
+      96.12,
+      189.8361053466797,
+      394.85760498046875,
+      251.28
+    ]
   },
   {
     "file": "p058_b02.png",
     "pdf_page": 58,
     "w_px": 805,
-    "h_px": 149,
-    "ctx": " x ⊗(y ⊗z) says that we don’t have to worry about whether we build up diagrams from the top or from the bottom"
+    "h_px": 162,
+    "ctx": " x ⊗(y ⊗z) says that we don’t have to worry about whether we build up diagrams from the top or from the bottom",
+    "dpi": 200,
+    "rect": [
+      160.20000000000002,
+      391.1699523925781,
+      450.0,
+      449.2655029296875
+    ]
   },
   {
     "file": "p058_b03.png",
     "pdf_page": 58,
     "w_px": 805,
-    "h_px": 150,
-    "ctx": "aying that there is no distinction between the stuﬀon the very left above and the stuﬀ on the very right, i.e."
+    "h_px": 160,
+    "ctx": "aying that there is no distinction between the stuﬀon the very left above and the stuﬀ on the very right, i.e.",
+    "dpi": 200,
+    "rect": [
+      160.20000000000002,
+      518.929443359375,
+      450.0,
+      576.2325439453125
+    ]
   },
   {
     "file": "p058_b04.png",
     "pdf_page": 58,
-    "w_px": 818,
-    "h_px": 120,
-    "ctx": ". Finally, the symmetry condition (d), that x ⊗y \u0003 y ⊗x, says that a diagram is valid even if its wires cross:"
+    "w_px": 819,
+    "h_px": 124,
+    "ctx": ". Finally, the symmetry condition (d), that x ⊗y \u0003 y ⊗x, says that a diagram is valid even if its wires cross:",
+    "dpi": 200,
+    "rect": [
+      96.12,
+      636.466064453125,
+      390.6972961425781,
+      680.6345825195312
+    ]
   },
   {
     "file": "p059_b01.png",
@@ -114,16 +191,30 @@
   {
     "file": "p062_b01.png",
     "pdf_page": 62,
-    "w_px": 1069,
-    "h_px": 575,
-    "ctx": "t would certainly clutter our diagram and our thinking if we had to carry these resources through the diagram:"
+    "w_px": 1093,
+    "h_px": 566,
+    "ctx": "t would certainly clutter our diagram and our thinking if we had to carry these resources through the diagram:",
+    "dpi": 200,
+    "rect": [
+      107.28,
+      227.93899536132812,
+      500.74700927734375,
+      431.64000000000004
+    ]
   },
   {
     "file": "p062_b02.png",
     "pdf_page": 62,
     "w_px": 531,
-    "h_px": 248,
-    "ctx": "need it; we can just discard it. In terms of wiring diagrams, this can be shown using a new icon , as follows:"
+    "h_px": 240,
+    "ctx": "need it; we can just discard it. In terms of wiring diagrams, this can be shown using a new icon , as follows:",
+    "dpi": 200,
+    "rect": [
+      209.52,
+      488.44805908203125,
+      400.68,
+      574.5600000000001
+    ]
   },
   {
     "file": "p063_b01.png",
@@ -150,8 +241,15 @@
     "file": "p064_b01.png",
     "pdf_page": 64,
     "w_px": 789,
-    "h_px": 255,
-    "ctx": ": MONOIDAL PREORDERS AND ENRICHMENT Now with two copies of the email, we can send one to Alice and one to Bob."
+    "h_px": 251,
+    "ctx": ": MONOIDAL PREORDERS AND ENRICHMENT Now with two copies of the email, we can send one to Alice and one to Bob.",
+    "dpi": 200,
+    "rect": [
+      163.08,
+      87.0571060180664,
+      447.12,
+      177.12
+    ]
   },
   {
     "file": "p064_b02.png",
@@ -178,8 +276,15 @@
     "file": "p070_b01.png",
     "pdf_page": 70,
     "w_px": 370,
-    "h_px": 336,
-    "ctx": " CHAPTER 2. RESOURCES: MONOIDAL PREORDERS AND ENRICHMENT consider the preorder generated by the Hasse diagram:"
+    "h_px": 328,
+    "ctx": " CHAPTER 2. RESOURCES: MONOIDAL PREORDERS AND ENRICHMENT consider the preorder generated by the Hasse diagram:",
+    "dpi": 200,
+    "rect": [
+      238.68,
+      86.06107330322266,
+      371.88,
+      204.12
+    ]
   },
   {
     "file": "p070_b02.png",
@@ -191,9 +296,16 @@
   {
     "file": "p072_b01.png",
     "pdf_page": 72,
-    "w_px": 338,
-    "h_px": 211,
-    "ctx": "rom x to z, the distance is always at most what you get by choosing an intermediate point y and going x →y →z."
+    "w_px": 339,
+    "h_px": 223,
+    "ctx": "rom x to z, the distance is always at most what you get by choosing an intermediate point y and going x →y →z.",
+    "dpi": 200,
+    "rect": [
+      244.08,
+      247.99014282226562,
+      365.9223937988281,
+      327.96000000000004
+    ]
   },
   {
     "file": "p074_b01.png",
@@ -233,16 +345,30 @@
   {
     "file": "p079_b01.png",
     "pdf_page": 79,
-    "w_px": 646,
-    "h_px": 274,
-    "ctx": "2.76. Let X and Y be the Lawvere metric spaces (i.e. Cost-categories) deﬁned by the following weighted graphs:"
+    "w_px": 651,
+    "h_px": 266,
+    "ctx": "2.76. Let X and Y be the Lawvere metric spaces (i.e. Cost-categories) deﬁned by the following weighted graphs:",
+    "dpi": 200,
+    "rect": [
+      188.0189971923828,
+      432.8240051269531,
+      422.2348327636719,
+      528.48
+    ]
   },
   {
     "file": "p080_b01.png",
     "pdf_page": 80,
-    "w_px": 531,
-    "h_px": 300,
-    "ctx": "TER 2. RESOURCES: MONOIDAL PREORDERS AND ENRICHMENT derive from the weighted graphs for X and Y in Eq. (2.77):"
+    "w_px": 533,
+    "h_px": 292,
+    "ctx": "TER 2. RESOURCES: MONOIDAL PREORDERS AND ENRICHMENT derive from the weighted graphs for X and Y in Eq. (2.77):",
+    "dpi": 200,
+    "rect": [
+      211.04298400878906,
+      88.14483642578125,
+      402.84000000000003,
+      192.96
+    ]
   },
   {
     "file": "p080_b02.png",
@@ -261,9 +387,16 @@
   {
     "file": "p086_b01.png",
     "pdf_page": 86,
-    "w_px": 917,
+    "w_px": 919,
     "h_px": 280,
-    "ctx": "ph Y from Eq. (2.56). One can read oﬀthe associated matrix MY, and one can calculate the associated metric dY:"
+    "ctx": "ph Y from Eq. (2.56). One can read oﬀthe associated matrix MY, and one can calculate the associated metric dY:",
+    "dpi": 200,
+    "rect": [
+      141.52401733398438,
+      569.88,
+      472.32,
+      670.6800000000001
+    ]
   },
   {
     "file": "p087_b01.png",

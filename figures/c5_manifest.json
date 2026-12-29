@@ -10,15 +10,29 @@
     "file": "p160_b02.png",
     "pdf_page": 160,
     "w_px": 625,
-    "h_px": 187,
-    "ctx": "d v \u0003 3x + 21y (lower right). Let’s show some steps from this computation (leaving others oﬀto avoid clutter):"
+    "h_px": 192,
+    "ctx": "d v \u0003 3x + 21y (lower right). Let’s show some steps from this computation (leaving others oﬀto avoid clutter):",
+    "dpi": 200,
+    "rect": [
+      190.8,
+      314.1551818847656,
+      415.8,
+      383.04
+    ]
   },
   {
     "file": "p162_b01.png",
     "pdf_page": 162,
     "w_px": 653,
-    "h_px": 192,
-    "ctx": "is relatively easy to formalize using universal properties,3 but one might get better intuition from pictures:"
+    "h_px": 184,
+    "ctx": "is relatively easy to formalize using universal properties,3 but one might get better intuition from pictures:",
+    "dpi": 200,
+    "rect": [
+      187.56,
+      651.3560791015625,
+      422.64000000000004,
+      717.48
+    ]
   },
   {
     "file": "p164_b01.png",
@@ -30,16 +44,30 @@
   {
     "file": "p164_b02.png",
     "pdf_page": 164,
-    "w_px": 955,
-    "h_px": 194,
-    "ctx": "are connected by wires: m O"
+    "w_px": 959,
+    "h_px": 214,
+    "ctx": "are connected by wires: m O",
+    "dpi": 200,
+    "rect": [
+      132.76100158691406,
+      334.64154052734375,
+      477.4906921386719,
+      411.2681884765625
+    ]
   },
   {
     "file": "p164_b03.png",
     "pdf_page": 164,
-    "w_px": 391,
-    "h_px": 222,
-    "ctx": "The internal ﬂow graph—which one can see is acyclic—is shown below:"
+    "w_px": 397,
+    "h_px": 240,
+    "ctx": "The internal ﬂow graph—which one can see is acyclic—is shown below:",
+    "dpi": 200,
+    "rect": [
+      233.95802307128906,
+      469.8585510253906,
+      376.29345703125,
+      555.8590698242188
+    ]
   },
   {
     "file": "p165_b01.png",
@@ -52,8 +80,15 @@
     "file": "p167_b01.png",
     "pdf_page": 167,
     "w_px": 683,
-    "h_px": 102,
-    "ctx": "ith one vertex and with one arrow from the vertex to itself for each a ∈A. So if A \u0003 {a, b} then Loop(A) looks"
+    "h_px": 57,
+    "ctx": "ith one vertex and with one arrow from the vertex to itself for each a ∈A. So if A \u0003 {a, b} then Loop(A) looks",
+    "dpi": 200,
+    "rect": [
+      96.12,
+      292.8369445800781,
+      342.0,
+      312.86297607421875
+    ]
   },
   {
     "file": "p168_b01.png",
@@ -73,36 +108,71 @@
     "file": "p173_b01.png",
     "pdf_page": 173,
     "w_px": 624,
-    "h_px": 186,
-    "ctx": "37, where the scalars are the natural numbers. Recall the signal ﬂow graph from Eq. (5.1) in the introduction:"
+    "h_px": 180,
+    "ctx": "37, where the scalars are the natural numbers. Recall the signal ﬂow graph from Eq. (5.1) in the introduction:",
+    "dpi": 200,
+    "rect": [
+      193.68,
+      554.4490966796875,
+      418.32,
+      619.2
+    ]
   },
   {
     "file": "p174_b01.png",
     "pdf_page": 174,
     "w_px": 513,
-    "h_px": 170,
-    "ctx": " ∗7 ampliﬁcation, contributes 21y. Exercise 5.43. The following ﬂow graph takes in two natural numbers x and y"
+    "h_px": 172,
+    "ctx": " ∗7 ampliﬁcation, contributes 21y. Exercise 5.43. The following ﬂow graph takes in two natural numbers x and y",
+    "dpi": 200,
+    "rect": [
+      212.76000000000002,
+      235.44,
+      397.44,
+      297.1016845703125
+    ]
   },
   {
     "file": "p174_b02.png",
     "pdf_page": 174,
     "w_px": 403,
-    "h_px": 269,
-    "ctx": "Dx + 3D2y −2z \u0003 0 D2y + 5Dz \u0003 0 which can be represented by the signal ﬂow graph"
+    "h_px": 261,
+    "ctx": "Dx + 3D2y −2z \u0003 0 D2y + 5Dz \u0003 0 which can be represented by the signal ﬂow graph",
+    "dpi": 200,
+    "rect": [
+      230.04000000000002,
+      574.817138671875,
+      375.12,
+      668.52
+    ]
   },
   {
     "file": "p175_b01.png",
     "pdf_page": 175,
     "w_px": 882,
-    "h_px": 325,
-    "ctx": "ghtly diﬀerently. For example, technically the signal ﬂow graph from Exercise 5.43 should be drawn as follows:"
+    "h_px": 317,
+    "ctx": "ghtly diﬀerently. For example, technically the signal ﬂow graph from Exercise 5.43 should be drawn as follows:",
+    "dpi": 200,
+    "rect": [
+      144.0,
+      299.2950134277344,
+      461.52000000000004,
+      413.28000000000003
+    ]
   },
   {
     "file": "p175_b02.png",
     "pdf_page": 175,
     "w_px": 478,
-    "h_px": 107,
-    "ctx": "nition 5.33. These equations will tell us when two signal ﬂow graphs act the same way on signals. For example,"
+    "h_px": 101,
+    "ctx": "nition 5.33. These equations will tell us when two signal ﬂow graphs act the same way on signals. For example,",
+    "dpi": 200,
+    "rect": [
+      219.96,
+      568.028076171875,
+      392.04,
+      604.08
+    ]
   },
   {
     "file": "p177_b01.png",
@@ -122,8 +192,15 @@
     "file": "p177_b03.png",
     "pdf_page": 177,
     "w_px": 633,
-    "h_px": 395,
-    "ctx": "sting of two inputs, x and y, and returns x + y. Here is a table showing the interpretation of each generator."
+    "h_px": 386,
+    "ctx": "sting of two inputs, x and y, and returns x + y. Here is a table showing the interpretation of each generator.",
+    "dpi": 200,
+    "rect": [
+      191.16,
+      469.44,
+      419.04,
+      608.3949584960938
+    ]
   },
   {
     "file": "p179_b01.png",
@@ -135,16 +212,30 @@
   {
     "file": "p179_b02.png",
     "pdf_page": 179,
-    "w_px": 788,
-    "h_px": 314,
-    "ctx": "he proposition when α and β do. Proving (ii) is more straightforward. The monoidal product α + β of signal ﬂow"
+    "w_px": 790,
+    "h_px": 283,
+    "ctx": "he proposition when α and β do. Proving (ii) is more straightforward. The monoidal product α + β of signal ﬂow",
+    "dpi": 200,
+    "rect": [
+      96.12,
+      412.27490234375,
+      380.18353271484375,
+      514.08
+    ]
   },
   {
     "file": "p179_b03.png",
     "pdf_page": 179,
     "w_px": 172,
-    "h_px": 108,
-    "ctx": "Exercise 5.55. 1. What matrix does the signal ﬂow graph"
+    "h_px": 104,
+    "ctx": "Exercise 5.55. 1. What matrix does the signal ﬂow graph",
+    "dpi": 200,
+    "rect": [
+      286.2,
+      660.2380981445312,
+      348.12,
+      697.32
+    ]
   },
   {
     "file": "p180_b01.png",
@@ -163,9 +254,16 @@
   {
     "file": "p182_b01.png",
     "pdf_page": 182,
-    "w_px": 1074,
+    "w_px": 1106,
     "h_px": 280,
-    "ctx": "e same as the set of generators for SFGR; see Deﬁnition 5.45. We have the following equations for any a, b ∈R:"
+    "ctx": "e same as the set of generators for SFGR; see Deﬁnition 5.45. We have the following equations for any a, b ∈R:",
+    "dpi": 200,
+    "rect": [
+      105.48,
+      185.4,
+      503.3890686035156,
+      286.2
+    ]
   },
   {
     "file": "p182_b02.png",
@@ -177,37 +275,72 @@
   {
     "file": "p182_b03.png",
     "pdf_page": 182,
-    "w_px": 910,
-    "h_px": 115,
-    "ctx": "a b \u0003 ab a b \u0003 a+b 1 0"
+    "w_px": 911,
+    "h_px": 151,
+    "ctx": "a b \u0003 ab a b \u0003 a+b 1 0",
+    "dpi": 200,
+    "rect": [
+      142.14645385742188,
+      373.17364501953125,
+      469.8,
+      427.32
+    ]
   },
   {
     "file": "p183_b01.png",
     "pdf_page": 183,
     "w_px": 688,
-    "h_px": 143,
-    "ctx": "Example 5.61. Both of the signal ﬂow graphs below represent the same matrix, \u00000 6 \u0001 :"
+    "h_px": 145,
+    "ctx": "Example 5.61. Both of the signal ﬂow graphs below represent the same matrix, \u00000 6 \u0001 :",
+    "dpi": 200,
+    "rect": [
+      182.16,
+      148.61073303222656,
+      429.84000000000003,
+      200.52
+    ]
   },
   {
     "file": "p183_b02.png",
     "pdf_page": 183,
     "w_px": 724,
-    "h_px": 175,
-    "ctx": "s means that one can be transformed into the other by using only the equations from Theorem 5.60. Indeed, here"
+    "h_px": 166,
+    "ctx": "s means that one can be transformed into the other by using only the equations from Theorem 5.60. Indeed, here",
+    "dpi": 200,
+    "rect": [
+      175.68,
+      241.57302856445312,
+      436.32,
+      301.32
+    ]
   },
   {
     "file": "p183_b03.png",
     "pdf_page": 183,
-    "w_px": 1019,
-    "h_px": 171,
-    "ctx": "rove that the two signal ﬂow graphs represent the same matrix. ♦ Exercise 5.63. Consider the signal ﬂow graphs"
+    "w_px": 1125,
+    "h_px": 174,
+    "ctx": "rove that the two signal ﬂow graphs represent the same matrix. ♦ Exercise 5.63. Consider the signal ﬂow graphs",
+    "dpi": 200,
+    "rect": [
+      109.44,
+      538.9200000000001,
+      514.3523864746094,
+      601.2622680664062
+    ]
   },
   {
     "file": "p184_b01.png",
     "pdf_page": 184,
-    "w_px": 351,
-    "h_px": 212,
-    "ctx": "ample 5.68. Graphically, we can depict µ \u0003 and η \u0003 . Then axioms (a), (b), and (c) from Deﬁnition 5.65 become:"
+    "w_px": 352,
+    "h_px": 203,
+    "ctx": "ample 5.68. Graphically, we can depict µ \u0003 and η \u0003 . Then axioms (a), (b), and (c) from Deﬁnition 5.65 become:",
+    "dpi": 200,
+    "rect": [
+      104.41899871826172,
+      607.775634765625,
+      231.12,
+      680.4754028320312
+    ]
   },
   {
     "file": "p185_b01.png",
@@ -234,15 +367,29 @@
     "file": "p187_b01.png",
     "pdf_page": 187,
     "w_px": 837,
-    "h_px": 201,
-    "ctx": " GRAPHICAL LINEAR ALGEBRA 175 Combining directions. What should the behavior be for a diagram such as the fol-"
+    "h_px": 172,
+    "ctx": " GRAPHICAL LINEAR ALGEBRA 175 Combining directions. What should the behavior be for a diagram such as the fol-",
+    "dpi": 200,
+    "rect": [
+      96.12,
+      99.88540649414062,
+      397.44,
+      161.31268310546875
+    ]
   },
   {
     "file": "p188_b01.png",
     "pdf_page": 188,
     "w_px": 497,
-    "h_px": 123,
-    "ctx": " ℓ→n be signal ﬂow graphs. Note that hop : n →ℓis a signal ﬂow graph, and we can form the composite 1 # (hop):"
+    "h_px": 125,
+    "ctx": " ℓ→n be signal ﬂow graphs. Note that hop : n →ℓis a signal ﬂow graph, and we can form the composite 1 # (hop):",
+    "dpi": 200,
+    "rect": [
+      215.64000000000001,
+      111.55429077148438,
+      394.56,
+      156.24
+    ]
   },
   {
     "file": "p188_b02.png",
@@ -255,36 +402,71 @@
     "file": "p188_b03.png",
     "pdf_page": 188,
     "w_px": 313,
-    "h_px": 152,
-    "ctx": " the associated (m × n)-matrix (see Theorem 5.53). 1. Show that the composite of 1 with 0-reverses, shown here"
+    "h_px": 144,
+    "ctx": " the associated (m × n)-matrix (see Theorem 5.53). 1. Show that the composite of 1 with 0-reverses, shown here",
+    "dpi": 200,
+    "rect": [
+      259.92,
+      512.0780639648438,
+      372.6,
+      563.76
+    ]
   },
   {
     "file": "p188_b04.png",
     "pdf_page": 188,
     "w_px": 277,
-    "h_px": 152,
-    "ctx": "is equal to the kernel of the matrix S(1). 2. Show that the composite of discard-reverses with 1, shown here"
+    "h_px": 144,
+    "ctx": "is equal to the kernel of the matrix S(1). 2. Show that the composite of discard-reverses with 1, shown here",
+    "dpi": 200,
+    "rect": [
+      271.08,
+      609.6300659179688,
+      370.8,
+      661.32
+    ]
   },
   {
     "file": "p189_b01.png",
     "pdf_page": 189,
     "w_px": 498,
-    "h_px": 97,
-    "ctx": "le to us for signal ﬂow graphs, we can build morphisms that look like the ‘cup’ and ‘cap’ from Deﬁnition 4.58:"
+    "h_px": 90,
+    "ctx": "le to us for signal ﬂow graphs, we can build morphisms that look like the ‘cup’ and ‘cap’ from Deﬁnition 4.58:",
+    "dpi": 200,
+    "rect": [
+      216.36,
+      483.17291259765625,
+      395.64,
+      515.4896850585938
+    ]
   },
   {
     "file": "p189_b02.png",
     "pdf_page": 189,
     "w_px": 965,
-    "h_px": 152,
-    "ctx": "e can show that any object in RelR is dual to itself. Graphically, this means that the three signal ﬂow graphs"
+    "h_px": 146,
+    "ctx": "e can show that any object in RelR is dual to itself. Graphically, this means that the three signal ﬂow graphs",
+    "dpi": 200,
+    "rect": [
+      129.6,
+      630.6800537109375,
+      477.0,
+      682.8401489257812
+    ]
   },
   {
     "file": "p190_b01.png",
     "pdf_page": 190,
-    "w_px": 952,
-    "h_px": 106,
-    "ctx": "is dual to itself, n \u0003 n∗. To make our signal ﬂow graphs simpler, we deﬁne new icons cup and cap by the"
+    "w_px": 971,
+    "h_px": 117,
+    "ctx": "is dual to itself, n \u0003 n∗. To make our signal ﬂow graphs simpler, we deﬁne new icons cup and cap by the",
+    "dpi": 200,
+    "rect": [
+      95.89900207519531,
+      134.8089599609375,
+      445.3027648925781,
+      176.5786590576172
+    ]
   },
   {
     "file": "p190_b02.png",

@@ -2,51 +2,100 @@
   {
     "file": "p271_b01.png",
     "pdf_page": 271,
-    "w_px": 1011,
-    "h_px": 247,
-    "ctx": "Solution to Exercise 1.4. Here is the join of the two systems:"
+    "w_px": 1012,
+    "h_px": 221,
+    "ctx": "Solution to Exercise 1.4. Here is the join of the two systems:",
+    "dpi": 200,
+    "rect": [
+      128.0,
+      509.0,
+      492.0,
+      588.0
+    ]
   },
   {
     "file": "p271_b02.png",
     "pdf_page": 271,
-    "w_px": 243,
+    "w_px": 245,
     "h_px": 184,
-    "ctx": "Solution to Exercise 1.6. 1. Here is the Hasse diagram for partitions of the two element set {•, ∗}:"
+    "ctx": "Solution to Exercise 1.6. 1. Here is the Hasse diagram for partitions of the two element set {•, ∗}:",
+    "dpi": 200,
+    "rect": [
+      278.04498291015625,
+      653.4,
+      366.12,
+      719.64
+    ]
   },
   {
     "file": "p272_b01.png",
     "pdf_page": 272,
-    "w_px": 957,
+    "w_px": 969,
     "h_px": 468,
-    "ctx": "XERCISE SOLUTIONS 2. Here is a picture (using text, rather than circles) for partitions of the set 1, 2, 3, 4:"
+    "ctx": "XERCISE SOLUTIONS 2. Here is a picture (using text, rather than circles) for partitions of the set 1, 2, 3, 4:",
+    "dpi": 200,
+    "rect": [
+      147.6,
+      91.44,
+      496.3895263671875,
+      259.92
+    ]
   },
   {
     "file": "p273_b01.png",
     "pdf_page": 273,
     "w_px": 849,
-    "h_px": 173,
-    "ctx": "is surjective but not injective. 3. The second and third are not functions; the ﬁrst and fourth are functions."
+    "h_px": 165,
+    "ctx": "is surjective but not injective. 3. The second and third are not functions; the ﬁrst and fourth are functions.",
+    "dpi": 200,
+    "rect": [
+      169.20000000000002,
+      553.0908813476562,
+      474.84000000000003,
+      612.36
+    ]
   },
   {
     "file": "p274_b01.png",
     "pdf_page": 274,
-    "w_px": 1058,
-    "h_px": 146,
-    "ctx": "Solution to Exercise 1.27. Below each partition, we draw a corresponding surjection out of {•, ∗, ◦}:"
+    "w_px": 1098,
+    "h_px": 150,
+    "ctx": "Solution to Exercise 1.27. Below each partition, we draw a corresponding surjection out of {•, ∗, ◦}:",
+    "dpi": 200,
+    "rect": [
+      111.24000000000001,
+      109.8,
+      506.4239807128906,
+      163.5376434326172
+    ]
   },
   {
     "file": "p274_b02.png",
     "pdf_page": 274,
-    "w_px": 1028,
-    "h_px": 93,
-    "ctx": "• ∗ ◦ • ∗ ◦ • ∗ ◦ • ∗ ◦ • ∗ ◦"
+    "w_px": 1053,
+    "h_px": 101,
+    "ctx": "• ∗ ◦ • ∗ ◦ • ∗ ◦ • ∗ ◦ • ∗ ◦",
+    "dpi": 200,
+    "rect": [
+      121.42698669433594,
+      172.79747009277344,
+      500.33233642578125,
+      208.8
+    ]
   },
   {
     "file": "p274_b03.png",
     "pdf_page": 274,
-    "w_px": 951,
+    "w_px": 953,
     "h_px": 228,
-    "ctx": "◦ p3 ◦ ◦ ◦ ◦ Solution to Exercise 1.38."
+    "ctx": "◦ p3 ◦ ◦ ◦ ◦ Solution to Exercise 1.38.",
+    "dpi": 200,
+    "rect": [
+      138.81800842285156,
+      253.8,
+      481.68,
+      335.88
+    ]
   },
   {
     "file": "p275_b01.png",
@@ -65,23 +114,44 @@
   {
     "file": "p275_b03.png",
     "pdf_page": 275,
-    "w_px": 1069,
-    "h_px": 491,
-    "ctx": "ly the power set, U(X) \u0003 P(X). Solution to Exercise 1.57. The product preorder and its upper set preorder are:"
+    "w_px": 1203,
+    "h_px": 482,
+    "ctx": "ly the power set, U(X) \u0003 P(X). Solution to Exercise 1.57. The product preorder and its upper set preorder are:",
+    "dpi": 200,
+    "rect": [
+      107.28,
+      550.8045043945312,
+      540.333984375,
+      724.32
+    ]
   },
   {
     "file": "p276_b01.png",
     "pdf_page": 276,
     "w_px": 904,
-    "h_px": 336,
-    "ctx": "ercise 1.63. With X \u0003 {0, 1, 2}, the Hasse diagram for P(X), the preorder 0 ≤· · · ≤3, and the cardinality map"
+    "h_px": 305,
+    "ctx": "ercise 1.63. With X \u0003 {0, 1, 2}, the Hasse diagram for P(X), the preorder 0 ≤· · · ≤3, and the cardinality map",
+    "dpi": 200,
+    "rect": [
+      105.84,
+      110.93226623535156,
+      431.28000000000003,
+      220.68
+    ]
   },
   {
     "file": "p276_b02.png",
     "pdf_page": 276,
     "w_px": 952,
-    "h_px": 260,
-    "ctx": " 0"
+    "h_px": 241,
+    "ctx": " 0",
+    "dpi": 200,
+    "rect": [
+      96.12,
+      249.60174560546875,
+      438.84000000000003,
+      336.24
+    ]
   },
   {
     "file": "p276_b03.png",
@@ -205,9 +275,16 @@
   {
     "file": "p285_b01.png",
     "pdf_page": 285,
-    "w_px": 792,
-    "h_px": 295,
-    "ctx": "A.2. SOLUTIONS FOR CHAPTER 2 273"
+    "w_px": 794,
+    "h_px": 299,
+    "ctx": "A.2. SOLUTIONS FOR CHAPTER 2 273",
+    "dpi": 200,
+    "rect": [
+      117.78500366210938,
+      72.0732421875,
+      403.56,
+      179.64000000000001
+    ]
   },
   {
     "file": "p285_b02.png",
@@ -220,8 +297,15 @@
     "file": "p285_b03.png",
     "pdf_page": 285,
     "w_px": 759,
-    "h_px": 226,
-    "ctx": "we ensure that X(x, y) ∩X(y, z) ⊆X(x, z) for all x, y, z. 3. The person’s interpretation looks right to us."
+    "h_px": 207,
+    "ctx": "we ensure that X(x, y) ∩X(y, z) ⊆X(x, z) for all x, y, z. 3. The person’s interpretation looks right to us.",
+    "dpi": 200,
+    "rect": [
+      96.12,
+      387.45672607421875,
+      369.36,
+      461.5478210449219
+    ]
   },
   {
     "file": "p285_b04.png",
@@ -234,8 +318,15 @@
     "file": "p285_b05.png",
     "pdf_page": 285,
     "w_px": 773,
-    "h_px": 127,
-    "ctx": "to z. (It is ‘at least’ this much because there may be some other, better route that does not pass through y.)"
+    "h_px": 109,
+    "ctx": "to z. (It is ‘at least’ this much because there may be some other, better route that does not pass through y.)",
+    "dpi": 200,
+    "rect": [
+      96.12,
+      683.8947143554688,
+      374.40000000000003,
+      722.88
+    ]
   },
   {
     "file": "p286_b01.png",
@@ -269,43 +360,85 @@
     "file": "p290_b01.png",
     "pdf_page": 290,
     "w_px": 709,
-    "h_px": 261,
-    "ctx": "ating a path of length m with a path of length n results in a path of length m + n. Solution to Exercise 3.16."
+    "h_px": 230,
+    "ctx": "ating a path of length m with a path of length n results in a path of length m + n. Solution to Exercise 3.16.",
+    "dpi": 200,
+    "rect": [
+      118.44,
+      148.68,
+      373.68,
+      231.34698486328125
+    ]
   },
   {
     "file": "p290_b02.png",
     "pdf_page": 290,
-    "w_px": 274,
-    "h_px": 177,
-    "ctx": "# i. Solution to Exercise 3.19. There are four morphisms in D, shown below, namely z, s, s # s, and s # s # s:"
+    "w_px": 275,
+    "h_px": 192,
+    "ctx": "# i. Solution to Exercise 3.19. There are four morphisms in D, shown below, namely z, s, s # s, and s # s # s:",
+    "dpi": 200,
+    "rect": [
+      260.7870788574219,
+      446.9309997558594,
+      359.64,
+      515.8211059570312
+    ]
   },
   {
     "file": "p290_b03.png",
     "pdf_page": 290,
-    "w_px": 1022,
-    "h_px": 240,
-    "ctx": "s # s # s \u0003 s # s Solution to Exercise 3.21. The equations that make the graphs into preorders are shown below"
+    "w_px": 1036,
+    "h_px": 239,
+    "ctx": "s # s # s \u0003 s # s Solution to Exercise 3.21. The equations that make the graphs into preorders are shown below",
+    "dpi": 200,
+    "rect": [
+      123.67900085449219,
+      557.2805786132812,
+      496.41802978515625,
+      643.0601196289062
+    ]
   },
   {
     "file": "p291_b01.png",
     "pdf_page": 291,
-    "w_px": 1046,
-    "h_px": 283,
-    "ctx": "ase the length of p (or q) must be 0. Solution to Exercise 3.37. The other three functors 2 →3 are shown here:"
+    "w_px": 1078,
+    "h_px": 282,
+    "ctx": "ase the length of p (or q) must be 0. Solution to Exercise 3.37. The other three functors 2 →3 are shown here:",
+    "dpi": 200,
+    "rect": [
+      115.56,
+      508.7040710449219,
+      503.3279724121094,
+      610.2
+    ]
   },
   {
     "file": "p292_b01.png",
     "pdf_page": 292,
-    "w_px": 615,
-    "h_px": 181,
-    "ctx": "\u0003 S as desired. Solution to Exercise 3.48. We are asked what sort of data “makes sense” for the schemas below?"
+    "w_px": 617,
+    "h_px": 180,
+    "ctx": "\u0003 S as desired. Solution to Exercise 3.48. We are asked what sort of data “makes sense” for the schemas below?",
+    "dpi": 200,
+    "rect": [
+      105.96455383300781,
+      569.88,
+      327.96000000000004,
+      634.5579833984375
+    ]
   },
   {
     "file": "p292_b02.png",
     "pdf_page": 292,
-    "w_px": 704,
-    "h_px": 132,
-    "ctx": ") →D(z), such that applying that function twice is the identity. This sort of function is called an involution"
+    "w_px": 706,
+    "h_px": 102,
+    "ctx": ") →D(z), such that applying that function twice is the identity. This sort of function is called an involution",
+    "dpi": 200,
+    "rect": [
+      130.32,
+      685.3208618164062,
+      384.1954040527344,
+      721.8000000000001
+    ]
   },
   {
     "file": "p293_b01.png",
@@ -317,9 +450,16 @@
   {
     "file": "p293_b02.png",
     "pdf_page": 293,
-    "w_px": 241,
-    "h_px": 160,
-    "ctx": " a functor F : C →D has as its c-component the morphism (idF)c B idF(c) in D, for any c. The naturality square"
+    "w_px": 244,
+    "h_px": 163,
+    "ctx": " a functor F : C →D has as its c-component the morphism (idF)c B idF(c) in D, for any c. The naturality square",
+    "dpi": 200,
+    "rect": [
+      278.6099853515625,
+      469.44366455078125,
+      365.8523864746094,
+      528.12
+    ]
   },
   {
     "file": "p293_b03.png",
@@ -332,8 +472,15 @@
     "file": "p294_b01.png",
     "pdf_page": 294,
     "w_px": 601,
-    "h_px": 239,
-    "ctx": "Solution to Exercise 3.62. We need to write down the following"
+    "h_px": 230,
+    "ctx": "Solution to Exercise 3.62. We need to write down the following",
+    "dpi": 200,
+    "rect": [
+      201.96,
+      100.08065795898438,
+      418.32,
+      182.88
+    ]
   },
   {
     "file": "p294_b02.png",
@@ -346,29 +493,57 @@
     "file": "p294_b03.png",
     "pdf_page": 294,
     "w_px": 924,
-    "h_px": 131,
-    "ctx": "Solution to Exercise 3.64."
+    "h_px": 109,
+    "ctx": "Solution to Exercise 3.64.",
+    "dpi": 200,
+    "rect": [
+      106.56,
+      333.9256896972656,
+      439.2,
+      372.96000000000004
+    ]
   },
   {
     "file": "p294_b04.png",
     "pdf_page": 294,
-    "w_px": 759,
-    "h_px": 287,
-    "ctx": "tex(3) \u0003 5. 2. We roughly copy the tables and then draw the lines (shown in black; ignore the dashed lines for"
+    "w_px": 760,
+    "h_px": 314,
+    "ctx": "tex(3) \u0003 5. 2. We roughly copy the tables and then draw the lines (shown in black; ignore the dashed lines for",
+    "dpi": 200,
+    "rect": [
+      129.96,
+      425.8611755371094,
+      403.21533203125,
+      538.231689453125
+    ]
   },
   {
     "file": "p294_b05.png",
     "pdf_page": 294,
-    "w_px": 670,
-    "h_px": 324,
-    "ctx": "ng at a end at 5? Solution to Exercise 3.67. We just need to write out the composite of the following functors"
+    "w_px": 671,
+    "h_px": 319,
+    "ctx": "ng at a end at 5? Solution to Exercise 3.67. We just need to write out the composite of the following functors",
+    "dpi": 200,
+    "rect": [
+      187.92000000000002,
+      606.33154296875,
+      429.3014831542969,
+      721.0563354492188
+    ]
   },
   {
     "file": "p295_b01.png",
     "pdf_page": 295,
-    "w_px": 1060,
-    "h_px": 313,
-    "ctx": ". SOLUTIONS FOR CHAPTER 3 283 in the form of a database, and then draw the graph. The results are given below."
+    "w_px": 1108,
+    "h_px": 305,
+    "ctx": ". SOLUTIONS FOR CHAPTER 3 283 in the form of a database, and then draw the graph. The results are given below.",
+    "dpi": 200,
+    "rect": [
+      110.52000000000001,
+      87.03964233398438,
+      509.3489990234375,
+      196.56
+    ]
   },
   {
     "file": "p295_b02.png",
@@ -381,8 +556,15 @@
     "file": "p295_b03.png",
     "pdf_page": 295,
     "w_px": 573,
-    "h_px": 172,
-    "ctx": "oug Em_5 Doug Sue Em_6 Bob Bob Grace Pat Sue Here it is, with names and emails shortened (e.g. B=Bob, 3=Em_3):"
+    "h_px": 164,
+    "ctx": "oug Em_5 Doug Sue Em_6 Bob Bob Grace Pat Sue Here it is, with names and emails shortened (e.g. B=Bob, 3=Em_3):",
+    "dpi": 200,
+    "rect": [
+      207.0,
+      615.4345703125,
+      413.28000000000003,
+      674.28
+    ]
   },
   {
     "file": "p296_b01.png",
@@ -422,37 +604,72 @@
   {
     "file": "p300_b01.png",
     "pdf_page": 300,
-    "w_px": 912,
-    "h_px": 289,
-    "ctx": "se 4.26. We choose the Cost-category X from Eq. (2.56). The unit profunctor UX on X is described by the bridge"
+    "w_px": 913,
+    "h_px": 309,
+    "ctx": "se 4.26. We choose the Cost-category X from Eq. (2.56). The unit profunctor UX on X is described by the bridge",
+    "dpi": 200,
+    "rect": [
+      105.96371459960938,
+      375.4935607910156,
+      434.52000000000004,
+      486.72
+    ]
   },
   {
     "file": "p301_b01.png",
     "pdf_page": 301,
     "w_px": 543,
-    "h_px": 255,
-    "ctx": "id. Solution to Exercise 4.44. The Hasse diagram for the collage of the given profunctor is quite simply this:"
+    "h_px": 247,
+    "ctx": "id. Solution to Exercise 4.44. The Hasse diagram for the collage of the given profunctor is quite simply this:",
+    "dpi": 200,
+    "rect": [
+      212.4,
+      502.0915832519531,
+      407.88,
+      590.76
+    ]
   },
   {
     "file": "p302_b01.png",
     "pdf_page": 302,
-    "w_px": 432,
+    "w_px": 435,
     "h_px": 254,
-    "ctx": " of the unit corelation  →3 ⊔3, where we have drawn the empty set with an empty dotted rectangle on the left:"
+    "ctx": " of the unit corelation  →3 ⊔3, where we have drawn the empty set with an empty dotted rectangle on the left:",
+    "dpi": 200,
+    "rect": [
+      244.0760040283203,
+      631.44,
+      400.32,
+      722.88
+    ]
   },
   {
     "file": "p303_b01.png",
     "pdf_page": 303,
-    "w_px": 432,
-    "h_px": 276,
-    "ctx": "A.4. SOLUTIONS FOR CHAPTER 4 291 2. Here is a picture of the counit corelation 3 ⊔3 →:"
+    "w_px": 435,
+    "h_px": 268,
+    "ctx": "A.4. SOLUTIONS FOR CHAPTER 4 291 2. Here is a picture of the counit corelation 3 ⊔3 →:",
+    "dpi": 200,
+    "rect": [
+      244.07601928710938,
+      87.06593322753906,
+      400.2403869628906,
+      183.24
+    ]
   },
   {
     "file": "p303_b02.png",
     "pdf_page": 303,
     "w_px": 870,
-    "h_px": 383,
-    "ctx": "3. Here is a picture of the snake equation on the left of Eq. (4.59)."
+    "h_px": 374,
+    "ctx": "3. Here is a picture of the snake equation on the left of Eq. (4.59).",
+    "dpi": 200,
+    "rect": [
+      166.32,
+      204.55160522460938,
+      479.52000000000004,
+      339.12
+    ]
   },
   {
     "file": "p303_b03.png",
@@ -507,57 +724,113 @@
     "file": "p306_b02.png",
     "pdf_page": 306,
     "w_px": 910,
-    "h_px": 172,
-    "ctx": "r boxes, and adding a new outer box. For example, suppose we want to compose the following in the order shown:"
+    "h_px": 193,
+    "ctx": "r boxes, and adding a new outer box. For example, suppose we want to compose the following in the order shown:",
+    "dpi": 200,
+    "rect": [
+      144.0,
+      669.5675659179688,
+      471.6,
+      738.3640747070312
+    ]
   },
   {
     "file": "p307_b01.png",
     "pdf_page": 307,
     "w_px": 941,
-    "h_px": 178,
-    "ctx": "A.5. SOLUTIONS FOR CHAPTER 5 295"
+    "h_px": 155,
+    "ctx": "A.5. SOLUTIONS FOR CHAPTER 5 295",
+    "dpi": 200,
+    "rect": [
+      107.28,
+      87.03964233398438,
+      446.04,
+      142.56
+    ]
   },
   {
     "file": "p307_b02.png",
     "pdf_page": 307,
     "w_px": 635,
-    "h_px": 221,
-    "ctx": "raphs. For this problem, we just stack the left-hand picture on top of itself to obtain the righthand picture:"
+    "h_px": 213,
+    "ctx": "raphs. For this problem, we just stack the left-hand picture on top of itself to obtain the righthand picture:",
+    "dpi": 200,
+    "rect": [
+      195.84,
+      197.11959838867188,
+      424.44,
+      273.6
+    ]
   },
   {
     "file": "p309_b01.png",
     "pdf_page": 309,
     "w_px": 831,
-    "h_px": 168,
-    "ctx": "is a picture of ( f + id1 + id1) # (σ + id1) # (id1 + h) # σ # 1, in the free prop on generators G \u0003 { f : 1 →"
+    "h_px": 161,
+    "ctx": "is a picture of ( f + id1 + id1) # (σ + id1) # (id1 + h) # σ # 1, in the free prop on generators G \u0003 { f : 1 →",
+    "dpi": 200,
+    "rect": [
+      106.56,
+      110.51646423339844,
+      405.72,
+      168.12
+    ]
   },
   {
     "file": "p309_b02.png",
     "pdf_page": 309,
     "w_px": 513,
-    "h_px": 169,
-    "ctx": "not equal. Solution to Exercise 5.43. Semantically, if we apply the ﬂow graph below to the input signal (x, y)"
+    "h_px": 171,
+    "ctx": "not equal. Solution to Exercise 5.43. Semantically, if we apply the ﬂow graph below to the input signal (x, y)",
+    "dpi": 200,
+    "rect": [
+      217.8,
+      540.0,
+      402.48,
+      601.4856567382812
+    ]
   },
   {
     "file": "p310_b01.png",
     "pdf_page": 310,
     "w_px": 567,
-    "h_px": 100,
-    "ctx": "Solution to Exercise 5.55. 1. The signal ﬂow graph on the left represents the matrix on the right:"
+    "h_px": 91,
+    "ctx": "Solution to Exercise 5.55. 1. The signal ﬂow graph on the left represents the matrix on the right:",
+    "dpi": 200,
+    "rect": [
+      207.72,
+      99.80862426757812,
+      411.84000000000003,
+      132.48000000000002
+    ]
   },
   {
     "file": "p310_b02.png",
     "pdf_page": 310,
     "w_px": 814,
-    "h_px": 129,
-    "ctx": "\u0010 1 1 1 \u0011 2. The signal ﬂow graph on the left represents the matrix on the right:"
+    "h_px": 102,
+    "ctx": "\u0010 1 1 1 \u0011 2. The signal ﬂow graph on the left represents the matrix on the right:",
+    "dpi": 200,
+    "rect": [
+      118.8,
+      153.18063354492188,
+      411.84000000000003,
+      189.586181640625
+    ]
   },
   {
     "file": "p310_b03.png",
     "pdf_page": 310,
-    "w_px": 736,
-    "h_px": 163,
-    "ctx": "3. They are equal. Solution to Exercise 5.58."
+    "w_px": 737,
+    "h_px": 167,
+    "ctx": "3. They are equal. Solution to Exercise 5.58.",
+    "dpi": 200,
+    "rect": [
+      117.78500366210938,
+      234.33770751953125,
+      383.04,
+      293.90960693359375
+    ]
   },
   {
     "file": "p310_b04.png",
@@ -570,36 +843,71 @@
     "file": "p311_b01.png",
     "pdf_page": 311,
     "w_px": 748,
-    "h_px": 178,
-    "ctx": "ution to Exercise 5.62. 1. The matrices in Exercise 5.58 may also be drawn as the following signal ﬂow graphs:"
+    "h_px": 177,
+    "ctx": "ution to Exercise 5.62. 1. The matrices in Exercise 5.58 may also be drawn as the following signal ﬂow graphs:",
+    "dpi": 200,
+    "rect": [
+      136.8,
+      166.19076538085938,
+      406.08000000000004,
+      229.43960571289062
+    ]
   },
   {
     "file": "p311_b02.png",
     "pdf_page": 311,
-    "w_px": 912,
-    "h_px": 225,
-    "ctx": "©­­ « 2 ª®® ¬ b) \u00120 0 0 0 \u0013 ∼ 0"
+    "w_px": 914,
+    "h_px": 224,
+    "ctx": "©­­ « 2 ª®® ¬ b) \u00120 0 0 0 \u0013 ∼ 0",
+    "dpi": 200,
+    "rect": [
+      137.94200134277344,
+      254.16,
+      466.6229248046875,
+      334.625244140625
+    ]
   },
   {
     "file": "p311_b03.png",
     "pdf_page": 311,
     "w_px": 955,
-    "h_px": 188,
-    "ctx": "fs that the representations we chose in our solution to Exercise 5.58 agree with those chosen in Part 1 above."
+    "h_px": 191,
+    "ctx": "fs that the representations we chose in our solution to Exercise 5.58 agree with those chosen in Part 1 above.",
+    "dpi": 200,
+    "rect": [
+      136.8,
+      362.04058837890625,
+      480.6,
+      430.3865966796875
+    ]
   },
   {
     "file": "p311_b04.png",
     "pdf_page": 311,
-    "w_px": 952,
-    "h_px": 476,
-    "ctx": "1 2 b) 0 \u0003 \u0003"
+    "w_px": 953,
+    "h_px": 487,
+    "ctx": "1 2 b) 0 \u0003 \u0003",
+    "dpi": 200,
+    "rect": [
+      137.94200134277344,
+      449.2801818847656,
+      480.96000000000004,
+      624.6
+    ]
   },
   {
     "file": "p311_b05.png",
     "pdf_page": 311,
-    "w_px": 1038,
-    "h_px": 201,
-    "ctx": "6 6 Solution to Exercise 5.63."
+    "w_px": 1067,
+    "h_px": 174,
+    "ctx": "6 6 Solution to Exercise 5.63.",
+    "dpi": 200,
+    "rect": [
+      118.44,
+      661.8885498046875,
+      502.4481201171875,
+      724.270263671875
+    ]
   },
   {
     "file": "p312_b01.png",
@@ -611,16 +919,30 @@
   {
     "file": "p312_b02.png",
     "pdf_page": 312,
-    "w_px": 902,
-    "h_px": 152,
-    "ctx": "upper left of each diagram below, the result in the lower right is the same regardless of which path you take:"
+    "w_px": 906,
+    "h_px": 155,
+    "ctx": "upper left of each diagram below, the result in the lower right is the same regardless of which path you take:",
+    "dpi": 200,
+    "rect": [
+      158.2760009765625,
+      364.4346618652344,
+      484.0273742675781,
+      420.12
+    ]
   },
   {
     "file": "p312_b03.png",
     "pdf_page": 312,
-    "w_px": 896,
-    "h_px": 153,
-    "ctx": "b ∗c µ (a, 1) a µ a ∗b and this is true for (R, ∗, 1). 2. The same reasoning works for (R, +, 0), shown below:"
+    "w_px": 900,
+    "h_px": 156,
+    "ctx": "b ∗c µ (a, 1) a µ a ∗b and this is true for (R, ∗, 1). 2. The same reasoning works for (R, +, 0), shown below:",
+    "dpi": 200,
+    "rect": [
+      159.38198852539062,
+      456.388671875,
+      482.92236328125,
+      512.28
+    ]
   },
   {
     "file": "p315_b01.png",
@@ -632,100 +954,198 @@
   {
     "file": "p316_b01.png",
     "pdf_page": 316,
-    "w_px": 691,
-    "h_px": 261,
-    "ctx": "e equation [ f , 1]#h \u0003 [ f #h, 1#h] follows from the universal property of the coproduct. Indeed, the diagram"
+    "w_px": 693,
+    "h_px": 238,
+    "ctx": "e equation [ f , 1]#h \u0003 [ f #h, 1#h] follows from the universal property of the coproduct. Indeed, the diagram",
+    "dpi": 200,
+    "rect": [
+      131.04,
+      515.11767578125,
+      380.20947265625,
+      600.4442138671875
+    ]
   },
   {
     "file": "p316_b02.png",
     "pdf_page": 316,
-    "w_px": 263,
-    "h_px": 163,
-    "ctx": " we must have [ f , 1] # h \u0003 [ f # h, 1 # h]. 4. Similarly, to show [ιA, ιB] \u0003 idA+B, observe that the diagram"
+    "w_px": 265,
+    "h_px": 171,
+    "ctx": " we must have [ f , 1] # h \u0003 [ f # h, 1 # h]. 4. Similarly, to show [ιA, ιB] \u0003 idA+B, observe that the diagram",
+    "dpi": 200,
+    "rect": [
+      274.32,
+      647.5477905273438,
+      369.4494934082031,
+      708.5316772460938
+    ]
   },
   {
     "file": "p317_b01.png",
     "pdf_page": 317,
-    "w_px": 485,
-    "h_px": 235,
-    "ctx": "e complicated version of the argument in Exercise 6.17 3. It follows from the fact the diagram below commutes:"
+    "w_px": 487,
+    "h_px": 242,
+    "ctx": "e complicated version of the argument in Exercise 6.17 3. It follows from the fact the diagram below commutes:",
+    "dpi": 200,
+    "rect": [
+      234.36,
+      310.9058532714844,
+      409.4344482421875,
+      397.71270751953125
+    ]
   },
   {
     "file": "p318_b01.png",
     "pdf_page": 318,
     "w_px": 817,
-    "h_px": 460,
-    "ctx": "cise 6.26. The pushout is the set 4, as depicted in the top right in the diagram below, equipped also with the"
+    "h_px": 431,
+    "ctx": "cise 6.26. The pushout is the set 4, as depicted in the top right in the diagram below, equipped also with the",
+    "dpi": 200,
+    "rect": [
+      106.2,
+      110.14822387695312,
+      400.32,
+      264.82421875
+    ]
   },
   {
     "file": "p318_b02.png",
     "pdf_page": 318,
-    "w_px": 225,
-    "h_px": 185,
-    "ctx": "f we denote elements of 5 as {1, . . . , 5} and those of 3 as {1′, 2′, 3′}, we can redraw the functions f , 1:"
+    "w_px": 227,
+    "h_px": 193,
+    "ctx": "f we denote elements of 5 as {1, . . . , 5} and those of 3 as {1′, 2′, 3′}, we can redraw the functions f , 1:",
+    "dpi": 200,
+    "rect": [
+      269.28000000000003,
+      313.27099609375,
+      350.67156982421875,
+      382.68
+    ]
   },
   {
     "file": "p318_b03.png",
     "pdf_page": 318,
     "w_px": 608,
-    "h_px": 159,
-    "ctx": " and y : Y →T. 3. Suppose X + Y exists. By the universal property of , given any pair of arrows x : X →T and"
+    "h_px": 134,
+    "ctx": " and y : Y →T. 3. Suppose X + Y exists. By the universal property of , given any pair of arrows x : X →T and",
+    "dpi": 200,
+    "rect": [
+      130.68,
+      528.0396118164062,
+      349.56,
+      575.905029296875
+    ]
   },
   {
     "file": "p318_b04.png",
     "pdf_page": 318,
-    "w_px": 907,
-    "h_px": 230,
-    "ctx": " 6.35. We have to check that the colimit of the diagram shown left really is given by taking three pushouts as"
+    "w_px": 908,
+    "h_px": 204,
+    "ctx": " 6.35. We have to check that the colimit of the diagram shown left really is given by taking three pushouts as",
+    "dpi": 200,
+    "rect": [
+      106.2,
+      652.1845703125,
+      432.9085998535156,
+      725.2366943359375
+    ]
   },
   {
     "file": "p319_b01.png",
     "pdf_page": 319,
     "w_px": 236,
-    "h_px": 198,
-    "ctx": "and Z, has the required universal property. So suppose given an object T with two commuting diagrams as shown:"
+    "h_px": 201,
+    "ctx": "and Z, has the required universal property. So suppose given an object T with two commuting diagrams as shown:",
+    "dpi": 200,
+    "rect": [
+      267.48,
+      107.28,
+      352.44,
+      179.60568237304688
+    ]
   },
   {
     "file": "p319_b02.png",
     "pdf_page": 319,
     "w_px": 729,
-    "h_px": 451,
-    "ctx": " such that x \u0003 f (n) and y \u0003 1(n). This is exactly the description of Example 6.25. Solution to Exercise 6.48."
+    "h_px": 424,
+    "ctx": " such that x \u0003 f (n) and y \u0003 1(n). This is exactly the description of Example 6.25. Solution to Exercise 6.48.",
+    "dpi": 200,
+    "rect": [
+      106.2,
+      370.0037536621094,
+      368.64,
+      522.36
+    ]
   },
   {
     "file": "p320_b01.png",
     "pdf_page": 320,
-    "w_px": 1070,
-    "h_px": 208,
-    "ctx": "unction depictions above, and the wiring depictions below. Note that we depict the empty set with blank space."
+    "w_px": 1079,
+    "h_px": 211,
+    "ctx": "unction depictions above, and the wiring depictions below. Note that we depict the empty set with blank space.",
+    "dpi": 200,
+    "rect": [
+      106.92,
+      168.11862182617188,
+      495.2103576660156,
+      243.53228759765625
+    ]
   },
   {
     "file": "p320_b02.png",
     "pdf_page": 320,
-    "w_px": 228,
-    "h_px": 145,
-    "ctx": "id −→X [id,id] ←−−−−−X + X [id,id] −−−−−→X id ←−X is the identity. This comes down to checking that the square"
+    "w_px": 231,
+    "h_px": 148,
+    "ctx": "id −→X [id,id] ←−−−−−X + X [id,id] −−−−−→X id ←−X is the identity. This comes down to checking that the square",
+    "dpi": 200,
+    "rect": [
+      268.78399658203125,
+      374.70166015625,
+      351.53302001953125,
+      427.68
+    ]
   },
   {
     "file": "p320_b03.png",
     "pdf_page": 320,
     "w_px": 677,
-    "h_px": 158,
-    "ctx": "X X id is a pushout square. It is trivial to see that the square commutes. Suppose now that we have maps"
+    "h_px": 137,
+    "ctx": "X X id is a pushout square. It is trivial to see that the square commutes. Suppose now that we have maps",
+    "dpi": 200,
+    "rect": [
+      106.56,
+      463.1307067871094,
+      350.28000000000003,
+      512.1571655273438
+    ]
   },
   {
     "file": "p320_b04.png",
     "pdf_page": 320,
-    "w_px": 255,
-    "h_px": 202,
-    "ctx": "e, we have f \u0003 ι1 # [id, id] # f \u0003 ι1 # [id, id] # 1 \u0003 1. This means that f : X →T is the unique map such that"
+    "w_px": 257,
+    "h_px": 194,
+    "ctx": "e, we have f \u0003 ι1 # [id, id] # f \u0003 ι1 # [id, id] # 1 \u0003 1. This means that f : X →T is the unique map such that",
+    "dpi": 200,
+    "rect": [
+      263.7200012207031,
+      566.9315795898438,
+      356.04,
+      636.3012084960938
+    ]
   },
   {
     "file": "p320_b05.png",
     "pdf_page": 320,
     "w_px": 715,
-    "h_px": 115,
-    "ctx": "commutes, and so (A.2) is a pushout square. Solution to Exercise 6.67."
+    "h_px": 84,
+    "ctx": "commutes, and so (A.2) is a pushout square. Solution to Exercise 6.67.",
+    "dpi": 200,
+    "rect": [
+      106.2,
+      694.2008666992188,
+      363.6,
+      724.32
+    ]
   },
   {
     "file": "p321_b01.png",
@@ -759,22 +1179,43 @@
     "file": "p322_b03.png",
     "pdf_page": 322,
     "w_px": 943,
-    "h_px": 365,
-    "ctx": "ℓ′′(−) 1Ω 2Ω 1Ω 3F 1H 5Ω 8Ω This is exactly what is depicted in Eq. (6.74). Solution to Exercise 6.88."
+    "h_px": 334,
+    "ctx": "ℓ′′(−) 1Ω 2Ω 1Ω 3F 1H 5Ω 8Ω This is exactly what is depicted in Eq. (6.74). Solution to Exercise 6.88.",
+    "dpi": 200,
+    "rect": [
+      106.2,
+      360.7257385253906,
+      445.68,
+      480.96000000000004
+    ]
   },
   {
     "file": "p322_b04.png",
     "pdf_page": 322,
-    "w_px": 786,
+    "w_px": 789,
     "h_px": 334,
-    "ctx": "\u0003  and composing the result of ϵ gives"
+    "ctx": "\u0003  and composing the result of ϵ gives",
+    "dpi": 200,
+    "rect": [
+      166.90499877929688,
+      499.416748046875,
+      450.69134521484375,
+      619.5600000000001
+    ]
   },
   {
     "file": "p322_b05.png",
     "pdf_page": 322,
-    "w_px": 831,
-    "h_px": 189,
-    "ctx": "Solution to Exercise 6.96. 1. The cospan shown left corresponds to the wiring diagram shown right:"
+    "w_px": 832,
+    "h_px": 181,
+    "ctx": "Solution to Exercise 6.96. 1. The cospan shown left corresponds to the wiring diagram shown right:",
+    "dpi": 200,
+    "rect": [
+      174.66500854492188,
+      658.0185546875,
+      474.12,
+      722.88
+    ]
   },
   {
     "file": "p323_b01.png",
@@ -892,42 +1333,84 @@
     "file": "p329_b01.png",
     "pdf_page": 329,
     "w_px": 818,
-    "h_px": 364,
-    "ctx": " take their meet. But we can go along any path, so we take the join over all paths. Solution to Exercise 7.38."
+    "h_px": 333,
+    "ctx": " take their meet. But we can go along any path, so we take the join over all paths. Solution to Exercise 7.38.",
+    "dpi": 200,
+    "rect": [
+      118.44,
+      215.28,
+      412.92,
+      334.978515625
+    ]
   },
   {
     "file": "p329_b02.png",
     "pdf_page": 329,
-    "w_px": 561,
-    "h_px": 329,
-    "ctx": " of f over d is . 4. A function f ′: X →Y for which every ﬁber has either one or two elements is shown below."
+    "w_px": 562,
+    "h_px": 333,
+    "ctx": " of f over d is . 4. A function f ′: X →Y for which every ﬁber has either one or two elements is shown below.",
+    "dpi": 200,
+    "rect": [
+      210.60899353027344,
+      385.73614501953125,
+      412.92,
+      505.44
+    ]
   },
   {
     "file": "p329_b03.png",
     "pdf_page": 329,
     "w_px": 966,
-    "h_px": 299,
-    "ctx": "Solution to Exercise 7.40. Refer to Eq. (A.4). 1. Here is a drawing of all six sections over V1 \u0003 {a, b, c}:"
+    "h_px": 309,
+    "ctx": "Solution to Exercise 7.40. Refer to Eq. (A.4). 1. Here is a drawing of all six sections over V1 \u0003 {a, b, c}:",
+    "dpi": 200,
+    "rect": [
+      144.0,
+      570.5450439453125,
+      491.76,
+      681.43017578125
+    ]
   },
   {
     "file": "p330_b01.png",
     "pdf_page": 330,
-    "w_px": 909,
-    "h_px": 128,
-    "ctx": "s the top row (six-element set) and bottom row (two-element set) below, and the restriction map is also shown:"
+    "w_px": 913,
+    "h_px": 132,
+    "ctx": "s the top row (six-element set) and bottom row (two-element set) below, and the restriction map is also shown:",
+    "dpi": 200,
+    "rect": [
+      145.98599243164062,
+      116.42350769042969,
+      474.3303527832031,
+      163.8
+    ]
   },
   {
     "file": "p330_b02.png",
     "pdf_page": 330,
-    "w_px": 1047,
-    "h_px": 434,
-    "ctx": "se do not agree on the overlap. 2. No, there’s no section 1 ∈Sec f (U1 ∪U2) for which 1 U1 \u0003 11 and 1 U2 \u0003 12."
+    "w_px": 1052,
+    "h_px": 423,
+    "ctx": "se do not agree on the overlap. 2. No, there’s no section 1 ∈Sec f (U1 ∪U2) for which 1 U1 \u0003 11 and 1 U2 \u0003 12.",
+    "dpi": 200,
+    "rect": [
+      97.92,
+      224.03118896484375,
+      476.45538330078125,
+      376.0301818847656
+    ]
   },
   {
     "file": "p331_b01.png",
     "pdf_page": 331,
     "w_px": 903,
-    "h_px": 212,
-    "ctx": "tor; the above check is enough. Solution to Exercise 7.55. We need a graph homomorphism of the following form:"
+    "h_px": 202,
+    "ctx": "tor; the above check is enough. Solution to Exercise 7.55. We need a graph homomorphism of the following form:",
+    "dpi": 200,
+    "rect": [
+      147.6,
+      161.29568481445312,
+      472.68,
+      233.88397216796875
+    ]
   }
 ]
