@@ -109,7 +109,7 @@ image::p197_b02.png[연습문제 6.6의 네 가지 그래프 (a), (b), (c), (d),
 
 [[exercise-6-7]]
 **연습문제 6.7.**
-5장의 리그(rig) 개념을 떠올려 보자. latexmath:[(R,0_R,+_R,1_R,*_R)]에서 latexmath:[(S,0_S,+_S,1_S,*_S)]로 가는 **리그 준동형사상(rig homomorphism)**은 latexmath:[f(0_R)=0_S], latexmath:[f(r_1+_Rr_2)=f(r_1)+_Sf(r_2)] 등을 만족하는 함수 latexmath:[f\colon R\to S]이다.
+5장의 리그(rig) 개념을 떠올려 보자. latexmath:[(R,0_R, + _R,1_R,*_R)]에서 latexmath:[(S,0_S, + _S,1_S,*_S)]로 가는 **리그 준동형사상(rig homomorphism)**은 latexmath:[f(0_R)=0_S], latexmath:[f(r_1 + _R r_2)=f(r_1) + _S f(r_2)] 등을 만족하는 함수 latexmath:[f\colon R\to S]이다.
 
 1.:: 방금 "등"이라고 적었습니다. latexmath:[f]가 리그 준동형사상이 되기 위한 나머지 조건들을 추측해 보시오.
 
@@ -186,7 +186,7 @@ latexmath:[f \colon A \to C], latexmath:[g \colon B \to C], latexmath:[h\colon C
 2.:: 시작 대상과 여곱의 보편 성질을 사용하여 동형사상 latexmath:[A+\varnothing \to A]와 latexmath:[\varnothing +A \to A]가 존재함을 보이시오.
 
 3.:: 여곱의 보편 성질을 사용하여 다음 사상들을 적으시오.
-   a. latexmath:[(A+B)+C \to A+(B+C)].
+   a. latexmath:[(A+B) + C \to A + (B+C)].
    b. latexmath:[A+B \to B+A].
    원한다면 이 사상들이 동형사상인지 확인해 보시오.
 
