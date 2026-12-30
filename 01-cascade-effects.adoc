@@ -23,7 +23,7 @@
 . 모든 latexmath:[x, y \in \mathbb{R}]에 대해 latexmath:[|x - y| = |f(x) - f(y)|]일 때, **거리 보존(metric-preserving)**이라 합니다.
 . 모든 latexmath:[x, y \in \mathbb{R}]에 대해 latexmath:[f(x + y) = f(x) + f(y)]일 때, **덧셈 보존(addition-preserving)**이라 합니다.
 
-위에서 정의된 세 가지 성질 각각을 임시로 *foo*라 부르기로 하고, *foo* 보존인 함수 latexmath:[f]의 예와 *foo* 보존이 아닌 함수 latexmath:[f]의 예를 각각 하나씩 찾으십시오.
+위에서 정의된 세 가지 성질 각각을 임시로 **foo**라 부르기로 하고, *foo* 보존인 함수 latexmath:[f]의 예와 *foo* 보존이 아닌 함수 latexmath:[f]의 예를 각각 하나씩 찾으십시오.
 ====
 
 범주론에서 우리는 다양한 관찰 아래에서 시스템의 어떤 측면이 보존되고 있는지 계속 통제하고자 합니다. 앞서 말했듯, 시스템에 대한 우리의 관찰이 보존하는 구조가 적을수록, 시스템의 연산을 관찰할 때 더 많은 "놀라운 일"이 벌어집니다. 우리는 이러한 놀라운 현상을 **생성적 효과(generative effect)**라 부를 수 있습니다.
@@ -38,23 +38,27 @@
 **간단한 시스템.**
 세 개의 점을 생각해 봅시다. 각각을 latexmath:[\bullet], latexmath:[\circ], latexmath:[\ast]라고 부르겠습니다. 이 예제에서 **시스템(system)**은 단순히 이 점들을 서로 연결하는 한 가지 방법입니다. 이 점들을 전력망의 지점들이라 생각하면 시스템은 송전선에 의한 연결을 묘사하는 것이 되고, 어떤 질병에 걸릴 수 있는 사람들이라 생각하면 시스템은 전염으로 이어질 수 있는 접촉 관계를 묘사하는 것이 됩니다. 추상적인 예로서, latexmath:[\bullet]과 latexmath:[\circ]는 연결되어 있지만 둘 다 latexmath:[\ast]와는 연결되지 않은 시스템이 있습니다. 우리는 이를 다음과 같이 그리겠습니다.
 
+.점 •과 ○가 연결되고 *는 분리된 시스템
 image::p15_d01.png[점 •과 ◦가 연결되고 ∗는 분리된 시스템,width=25%,align=center]
 
 연결은 대칭적(symmetric)입니다. 따라서 latexmath:[a]가 latexmath:[b]와 연결되어 있으면 latexmath:[b]도 latexmath:[a]와 연결되어 있습니다. 또한 연결은 추이적(transitive)입니다. 즉, latexmath:[a]가 latexmath:[b]와 연결되어 있고 latexmath:[b]가 latexmath:[c]와 연결되어 있으면, latexmath:[a]는 latexmath:[c]와도 연결되어 있습니다. 다시 말해 latexmath:[a], latexmath:[b], latexmath:[c]가 모두 연결되어 있는 것입니다. 친구 관계는 추이적이지 않지만(내 친구의 친구가 반드시 내 친구는 아닙니다), 개념이나 질병의 전파 가능성은 추이적입니다.
 
 아래에는 두 개의 시스템을 더 그렸습니다. 왼쪽은 어느 점도 연결되지 않은 시스템이고, 오른쪽은 세 점이 모두 연결된 시스템입니다.
 
+.어느 점도 연결되지 않은 시스템과 세 점이 모두 연결된 시스템
 image::p15_row_pair1.png[어느 점도 연결되지 않은 시스템과 세 점이 모두 연결된 시스템,width=48%,align=center]
 
 가능한 시스템은 모두 다섯 가지이며, 바로 아래에 그 다섯 가지를 모두 그려 놓았습니다.
 
 이제 논의하고자 하는 시스템의 종류를 정의했으니, 앨리스(Alice)가 이 시스템을 관찰하고 있다고 가정해 봅시다. 앨리스가 관심 있는 관찰을 latexmath:[\Phi]라 부르겠습니다. 이 관찰은 시스템에서 단 하나의 특징, 즉 점 latexmath:[\bullet]이 점 latexmath:[\ast]와 연결되어 있는지의 여부만 추출합니다. 이것이 그녀가 알고 싶어 하는 것입니다. 그녀의 관찰 결과는 latexmath:[\mathtt{true}] 또는 latexmath:[\mathtt{false}] 중 하나의 값입니다. latexmath:[\bullet]이 latexmath:[\ast]와 연결되어 있으면 latexmath:[\mathtt{true}]를, 그렇지 않으면 latexmath:[\mathtt{false}]를 부여합니다. 따라서 latexmath:[\Phi]는 다음 두 시스템에 latexmath:[\mathtt{true}]라는 값을 부여합니다.
 
+.점 •과 *가 연결되고 ○가 분리된 시스템과 세 점이 모두 연결된 시스템
 image::p15_row_true.png[점 •과 ∗가 연결되고 ◦가 분리된 시스템과 세 점이 모두 연결된 시스템,width=48%,align=center]
 
 그리고 latexmath:[\Phi]는 나머지 세 시스템에 latexmath:[\mathtt{false}]라는 값을 부여합니다.
 
 [[eqn-false-systems]]
+.Φ 값이 false인 세 가지 시스템 (식 1.2)
 image::p15_row_false.png[Φ 값이 false인 세 가지 시스템 (식 1.2),width=66%,align=center]
 
 마지막 설정 단계는 앨리스가 시스템 자체에 대해 수행하고자 하는 일종의 연산을 지정하는 것입니다. 이는 매우 흔한 연산으로, 이 책 전반에 걸쳐 여러 번 등장하게 될 **이음(join, latexmath:[\vee])**이라 부르는 연산입니다. 지금까지의 이야기 흐름을 따라오신 독자라면, 앨리스의 연결성 관찰이 시스템의 이음 연산에 대해 합성적이지 않을 것이라는 예상이 드실 겁니다. 즉, 생성적 효과가 나타날 것입니다. 이것이 무슨 뜻인지 살펴봅시다.
@@ -62,11 +66,13 @@ image::p15_row_false.png[Φ 값이 false인 세 가지 시스템 (식 1.2),width
 **간단한 시스템 합치기.**
 두 시스템 latexmath:[A]와 latexmath:[B]의 이음은 단순히 두 시스템의 연결을 결합함으로써 수행됩니다. 더 정확히 말하자면, 두 시스템 latexmath:[A]와 latexmath:[B]의 **이음(join)**을 latexmath:[A \vee B]로 표기하고, 다음의 각 연결이 latexmath:[A] 또는 latexmath:[B] 중 적어도 하나에 존재하도록 하는 점들 latexmath:[z_1, \dots, z_n]이 있을 때 latexmath:[x]와 latexmath:[y]가 연결되어 있다고 정의합니다: latexmath:[x]와 latexmath:[z_1] 사이의 연결, 각 latexmath:[z_i]와 latexmath:[z_{i+1}] 사이의 연결, 그리고 latexmath:[z_n]과 latexmath:[y] 사이의 연결입니다. 각 연결은 서로 다른 시스템에 속해도 됩니다. 세 점짜리 시스템에서는 위의 정의가 다소 과해 보이지만, 우리는 임의의 개수의 원소를 가진 시스템에서도 작동하는 정의를 말하고 싶은 것입니다. 이를 높은 수준에서 표현하면 "latexmath:[A]와 latexmath:[B]의 연결들의 합집합에 대한 추이적 폐포(transitive closure)를 취한다"가 됩니다. 세 원소 시스템에서 이 연산은 예를 들어 다음과 같이 작동합니다.
 
+.세 원소 시스템의 이음 예시
 image::p16_row_eq13a.png[세 원소 시스템의 이음 예시,width=58%,align=center]
 
 그리고 다음과 같이도 작동합니다.
 
 [[eqn-generative]]
+.생성적 효과를 보여 주는 이음 식 (1.3)
 image::p16_row_eq13b.png[생성적 효과를 보여 주는 이음 식 (1.3),width=60%,align=center]
 
 [NOTE]
@@ -74,6 +80,7 @@ image::p16_row_eq13b.png[생성적 효과를 보여 주는 이음 식 (1.3),widt
 [[exercise-1-4]]
 **연습문제 1.4.** 다음 두 시스템을 이음(join) 연산으로 합친 결과는 무엇입니까?
 
+.이음 연산 연습문제 1.4의 두 6점 시스템
 image::p16_row_ex14.png[이음 연산 연습문제 1.4의 두 6점 시스템,width=68%,align=center]
 ====
 
@@ -104,11 +111,13 @@ image::p16_row_ex14.png[이음 연산 연습문제 1.4의 두 6점 시스템,wid
 먼저 시스템들 자체가 하나의 계층 구조 안에 정렬되어 있다는 점에 주목합시다. 두 시스템 latexmath:[A]와 latexmath:[B]가 주어졌을 때, latexmath:[A]에서 latexmath:[x]가 latexmath:[y]와 연결되어 있을 때마다 latexmath:[B]에서도 latexmath:[x]가 latexmath:[y]와 연결되어 있으면 latexmath:[A \leq B]라고 씁니다. 예를 들어 다음과 같습니다.
 
 [.text-center]
+.어느 점도 연결되지 않은 시스템이 점 •과 ○가 연결되고 *가 분리된 시스템보다 작거나 같음
 image::p17_d01.png[어느 점도 연결되지 않은 시스템이 점 •과 ◦가 연결되고 ∗가 분리된 시스템보다 작거나 같음,width=42%,align=center]
 
 이러한 latexmath:[\leq] 개념은 다음과 같은 다이어그램으로 이어집니다.
 
 [[eqn-parts-of-3]]
+.세 원소 집합의 다섯 가지 분할에 대한 하세 다이어그램 (1.5)
 image::p17_d03.png[세 원소 집합의 다섯 가지 분할에 대한 하세 다이어그램,width=55%,align=center]
 
 여기서 시스템 latexmath:[A]에서 시스템 latexmath:[B]로 가는 화살표는 latexmath:[A \leq B]를 의미합니다. 이러한 다이어그램을 **하세 다이어그램(Hasse diagram)**이라 부릅니다.
@@ -279,6 +288,7 @@ latexmath:[A]가 집합이고 latexmath:[\{A_p\}_{p \in P}]와 latexmath:[\{A'_{
 **연습문제 1.17.**
 아래에 제시된 분할을 생각해 봅시다.
 
+.집합 {11, 12, 13, 21, 22, 23}의 분할
 image::p21_d01.png[집합 {11, 12, 13, 21, 22, 23}의 분할,width=45%,align=center]
 
 임의의 두 원소 latexmath:[a, b \in \{11, 12, 13, 21, 22, 23\}]에 대해, latexmath:[a]와 latexmath:[b]가 모두 같은 조각에 속할 때 물결 기호를 사용해 latexmath:[a \sim b]라고 쓰기로 합시다. 같은 조각에 속하는 모든 원소 쌍 latexmath:[(a,b)]를 적어 보세요. 총 10개가 나와야 합니다.footnote:[힌트: 누군가 "집합 latexmath:[A]의 두 원소 latexmath:[a, b]"라고 말할 때, 그 두 원소는 서로 같을 수도 있습니다!]
@@ -358,11 +368,13 @@ latexmath:[S]와 latexmath:[T]를 집합이라 합시다. **latexmath:[S]에서 
 ^|latexmath:[\underline{3} \xrightarrow{\cong} \underline{3}]
 |===
 
+.임의의 함수, 전사 함수, 단사 함수, 전단사 함수 예시
 image::p23_row_funcs.png[임의의 함수, 전사 함수, 단사 함수, 전단사 함수 예시,width=94%,align=center]
 
 **예제 1.23.**
 중요하면서도 매우 단순한 종류의 함수는 집합 latexmath:[X] 위의 **항등 함수(identity function)**로, latexmath:[\mathrm{id}_X]로 표기합니다. 이는 latexmath:[\mathrm{id}_X(x) = x]로 정의되는 전단사 함수입니다.
 
+.항등 함수 도식
 image::p23_d05.png[항등 함수 도식,width=28%,align=center]
 
 정의 1.22와의 표기 일관성을 위해서는 예제 1.23의 화살표를 파란색 점선 화살표(latexmath:[\rightsquigarrow])가 아니라 latexmath:[\mapsto]로 그려야 할 것입니다. 파란색 점선 화살표로 그린 이유는 그것이 더 예쁘고, 즉 보기에 더 편안하다고 생각했기 때문입니다. 아름다움도 중요합니다. 아름다움보다 엄격한 정확성만을 지나치게 편애하면 **현학적 태도(pedantry)**가 되어 버립니다. 하지만 그림 밖에서는 조심해서 표기하겠습니다.
@@ -378,6 +390,7 @@ image::p23_d05.png[항등 함수 도식,width=28%,align=center]
 
 이제 아래에 표시된 네 개의 관계를 살펴보세요.
 
+.네 개의 관계 도식 (1~4번)
 image::p23_row_rels.png[네 개의 관계 도식 (1~4번),width=84%,align=center]
 
 각 관계에 대해 다음 두 질문에 답하세요.
@@ -399,6 +412,7 @@ latexmath:[A]가 집합이고 latexmath:[f \colon A \to \varnothing]이 공집�
 
 아래에 표시된 latexmath:[S := \{11, 12, 13, 21, 22, 23\}]의 분할을 생각해 봅시다.
 
+.집합 S의 분할
 image::p24_d01.png[집합 S의 분할,width=45%,align=center]
 
 이 집합은 네 개의 조각으로 분할되어 있으므로 latexmath:[P = \{a, b, c, d\}]로 두고, 전사 함수 latexmath:[f \colon S \twoheadrightarrow P]를 다음과 같이 정의합시다.
@@ -424,6 +438,7 @@ latexmath:[F \colon X \to Y]가 함수이고 latexmath:[G \colon Y \to Z]가 함
 **예제 1.29.**
 latexmath:[X]가 임의의 집합이고 latexmath:[x \in X]가 임의의 원소일 때, 우리는 latexmath:[x]를 함수 latexmath:[\{1\} \to X], 즉 latexmath:[1]을 latexmath:[x]로 보내는 함수로 생각할 수 있습니다. 예를 들어 아래에 보인 세 개의 함수 latexmath:[\{1\} \to \{1,2,3\}]은 집합 latexmath:[\{1,2,3\}]의 세 원소에 대응합니다.
 
+.집합 {1,2,3}의 세 원소에 대응하는 함수 {1} -> {1,2,3}
 image::p24_row_elems.png[집합 {1,2,3}의 세 원소에 대응하는 함수 {1} -> {1,2,3},width=62%,align=center]
 
 함수 latexmath:[F \colon X \to Y]와 latexmath:[X]의 원소(함수 latexmath:[x \colon \{1\} \to X]로 간주함)가 주어졌을 때, latexmath:[x]에서 latexmath:[F]를 평가하는 것은 합성 latexmath:[F(x) = x \,;\, F]로 주어집니다.
@@ -488,6 +503,7 @@ latexmath:[G]에서의 **경로**(path)란 한 화살표의 종점이 다음 화
 
 **예제 1.37 (그래프의 그림).** 다음은 한 그래프의 그림입니다.
 
+.그래프 G의 그림
 image::p26_d01.png[그래프 G의 그림,width=35%,align=center]
 
 이 그래프는 latexmath:[V = \{1, 2, 3, 4\}]이고 latexmath:[A = \{a, b, c, d, e\}]입니다. 시점과 종점 함수 latexmath:[s, t \colon A \to V]는 아래의 일부만 채워진 표로 주어집니다(다음 연습문제를 참고하세요).
@@ -554,14 +570,17 @@ latexmath:[\mathbb{N}] 위의 또 다른 순서는 나누어떨어짐 관계로 
 
 예를 들어, 아래 왼쪽에 하세 다이어그램이 그려진 선순서는 오른쪽에 그려진 분할에 대응합니다.
 
+.선순서의 하세 다이어그램
 image::p28_d01.png[선순서의 하세 다이어그램,width=42%,align=center]
 
+.선순서가 유도하는 분할
 image::p28_d02.png[선순서가 유도하는 분할,width=42%,align=center]
 
 **예제 1.50 (멱집합).** 집합 latexmath:[X]가 주어졌을 때, latexmath:[X]의 모든 부분집합의 집합을 latexmath:[X]의 **멱집합**(power set)이라고 하며 latexmath:[\mathsf{P}(X)]로 표기합니다. 멱집합에는 부분집합의 포함 관계에 의한 자연스러운 순서를 부여할 수 있습니다(앞으로 순서가 주어진 집합으로서 멱집합을 말할 때는 언제나 이 순서를 뜻합니다).
 
 예를 들어 latexmath:[X = \{0, 1, 2\}]로 잡으면 latexmath:[\mathsf{P}(X)]를 다음과 같이 그릴 수 있습니다.
 
+.집합 {0,1,2}의 멱집합 하세 다이어그램
 image::p28_d03.png[집합 {0,1,2}의 멱집합 하세 다이어그램,width=50%,align=center]
 
 정육면체가 보이시나요? 유한 집합의 멱집합, 예를 들어 latexmath:[\mathsf{P}\{1, 2, \ldots, n\}]의 하세 다이어그램은footnote:[여기서 latexmath:[\mathsf{P}(X)] 대신 괄호를 생략해 latexmath:[\mathsf{P} X]라고 썼다는 점에 주목하세요. 이 책 전반에서 괄호를 생략하는 편이 표현이 더 깔끔하고 혼동의 여지가 적다고 판단되면 괄호를 생략할 것입니다.] 언제나 latexmath:[n]차원 정육면체 모양을 띱니다.
@@ -586,6 +605,7 @@ image::p28_d03.png[집합 {0,1,2}의 멱집합 하세 다이어그램,width=50%,
 
 예를 들어 latexmath:[(\mathbb{B}, \leq)]가 불리언 선순서라면, 그 상향 집합들의 선순서 latexmath:[\mathsf{U}(\mathbb{B})]는 다음과 같습니다.
 
+.불리언의 상향 집합 선순서 하세 다이어그램
 image::p29_d01.png[불리언의 상향 집합 선순서 하세 다이어그램,width=30%,align=center]
 
 부분집합 latexmath:[\{\mathtt{false}\} \subseteq \mathbb{B}]는 상향 집합이 아닌데, latexmath:[\mathtt{false} \leq \mathtt{true}]이지만 latexmath:[\mathtt{true} \notin \{\mathtt{false}\}]이기 때문입니다.
@@ -598,6 +618,7 @@ image::p29_d01.png[불리언의 상향 집합 선순서 하세 다이어그램,w
 [[exercise-1-57]]
 **연습문제 1.57.** 아래에 그려진 두 선순서의 곱에 대한 하세 다이어그램을 그려 보세요.
 
+.곱 선순서 연습문제의 두 선순서 하세 다이어그램
 image::p30_d01.png[곱 선순서 연습문제의 두 선순서 하세 다이어그램,width=30%,align=center]
 
 보너스 문제로, 그 결과로 얻은 선순서의 상향 집합 선순서도 구해 보세요.
@@ -621,14 +642,17 @@ image::p30_d01.png[곱 선순서 연습문제의 두 선순서 하세 다이어�
 
 두 선순서 사이의 단조 사상 latexmath:[A \to B]는 선순서 latexmath:[A]의 각 원소에 선순서 latexmath:[B]의 한 원소를 대응시킵니다. 우리는 각 원소 latexmath:[x \in A]에서 그 상 latexmath:[f(x) \in B]로 가는 점선 화살표를 그려 이를 나타냅니다. 유효한 단조 사상이 되려면 순서가 보존되어야 한다는 점에 유의하세요. 따라서 왼쪽 선순서 latexmath:[A]에서 원소 latexmath:[x]가 원소 latexmath:[y] 위에 있다면, 오른쪽 선순서 latexmath:[B]에서도 그 상 latexmath:[f(x)]는 상 latexmath:[f(y)] 위에 있게 됩니다.
 
+.두 선순서 사이의 단조 사상 그림
 image::p30_d02.png[두 선순서 사이의 단조 사상 그림,width=70%,align=center]
 
 **예제 1.60.** latexmath:[\mathbb{B}]를 불리언 선순서라 하고 latexmath:[\mathbb{N}]을 자연수 선순서라고 합시다. latexmath:[\mathtt{false}]를 latexmath:[17]로, latexmath:[\mathtt{true}]를 latexmath:[24]로 보내는 사상 latexmath:[\mathbb{B} \to \mathbb{N}]은 순서를 보존하므로 단조 사상입니다.
 
+.불리언에서 자연수로 가는 단조 사상
 image::p31_d01.png[불리언에서 자연수로 가는 단조 사상,width=40%,align=center]
 
 **예제 1.61 (생명의 나무).** 모든 동물 분류의 집합, 예를 들어 ‘호랑이(tiger)’, ‘포유류(mammal)’, ‘사피엔스(sapiens)’, ‘육식동물(carnivore)’ 등을 생각해 봅시다. 이것들은 구체성의 정도에 따라 순서가 매겨집니다. ‘호랑이’는 ‘포유류’의 한 종류이므로 호랑이 latexmath:[\leq] 포유류라고 씁니다. 그 결과로 얻는 선순서는 사실 나무(tree) 모양을 이루며 흔히 **생명의 나무**(tree of life)라고 불립니다. 다음 다이어그램의 위쪽에 그 일부가 그려져 있습니다.
 
+.생명의 나무와 분류 계층 사이의 단조 사상
 image::p31_d02.png[생명의 나무와 분류 계층 사이의 단조 사상,width=85%,align=center]
 
 아래쪽에는 계층 구조가 하나의 선순서로 나타나 있습니다. 점선 화살표는 동물 분류에서 이 계층으로 가는 단조 사상(latexmath:[F]라 부릅시다)을 보여 줍니다. 위쪽에 경로 latexmath:[x \to y]가 있을 때마다 아래쪽에도 경로 latexmath:[F(x) \to F(y)]가 있으므로, latexmath:[F]는 순서를 보존하는 단조 사상입니다.
@@ -714,10 +738,13 @@ q = f(g(q)).
 
 **예제 1.76 (동형인 세 선순서).** 다음은 모두 서로 동형인 세 선순서 latexmath:[P], latexmath:[Q], latexmath:[R]의 하세 다이어그램입니다.
 
+.선순서 P의 하세 다이어그램
 image::p34_d01.png[선순서 P의 하세 다이어그램,width=28%,align=center]
 
+.선순서 Q의 하세 다이어그램
 image::p34_d02.png[선순서 Q의 하세 다이어그램,width=26%,align=center]
 
+.선순서 R의 하세 다이어그램
 image::p34_d03.png[선순서 R의 하세 다이어그램,width=26%,align=center]
 
 latexmath:[f(a) = v], latexmath:[f(b) = w], latexmath:[f(c) = x], latexmath:[f(d) = y], latexmath:[f(e) = z]로 정의된 사상 latexmath:[f \colon P \to Q]는 역사상을 갖습니다.
@@ -811,6 +838,7 @@ latexmath:[(P,\leq)]를 선순서라 하고, latexmath:[A\subseteq P]를 부분 
 **예제 1.84 (여러 개의 만남이나 이음이 존재할 수 있음).**
 부분 집합 latexmath:[A]가 둘 이상의 만남이나 이음을 가질 수도 있습니다. 다음이 그 예입니다.
 
+.두 개의 만남 c와 d를 가지는 하세 다이어그램
 image::p36_d01.png[두 개의 만남 c와 d를 가지는 하세 다이어그램,width=40%,align=center]
 
 이 하세 다이어그램(Hasse diagram)으로 지정된 선순서에서 부분 집합 latexmath:[A=\{a,b\}]를 생각해 봅시다. 그러면 latexmath:[c]와 latexmath:[d]가 모두 latexmath:[A]의 만남입니다. latexmath:[a]와 latexmath:[b] 모두보다 작거나 같은 어떤 원소도 latexmath:[c]보다 작거나 같고, 동시에 latexmath:[d]보다도 작거나 같기 때문입니다. 주의 1.82에서와 같이 latexmath:[c\leq d]이고 latexmath:[d\leq c]이므로 latexmath:[c\cong d]임에 유의하세요. 둘 이상의 만남이 있을 때는 언제나 이와 같습니다. 같은 부분 집합의 어떤 두 만남이라도 서로 동형입니다.
@@ -832,6 +860,7 @@ latexmath:[(P,\leq)]를 선순서라 하고 latexmath:[p\in P]를 한 원소라 
 **예제 1.87.**
 멱집합(power set) latexmath:[\mathsf{P}(X)]에서 두 부분 집합 latexmath:[A,B\subseteq X]의 만남은 교집합 latexmath:[A\wedge B = A\cap B]이고, 이음은 합집합 latexmath:[A\vee B = A\cup B]입니다.
 
+.두 집합 A와 B의 합집합(이음)과 교집합(만남)
 image::p37_d01.png[두 집합 A와 B의 합집합(이음)과 교집합(만남),width=45%,align=center]
 
 아마도 이것이 용어의 유래를 잘 설명해 줄 것입니다. 두 집합을 잇는 것(join)은 합집합이고, 두 집합이 만나는 것(meet)은 교집합입니다.
@@ -946,11 +975,13 @@ f(p) \le q \quad \Longleftrightarrow \quad p \le g(q).
 
 1. 아래 그림에 나타난 단조 사상 latexmath:[f, g]를 살펴보세요. (왼쪽에서 오른쪽으로 가는 화살표가 latexmath:[1 \to 2 \to 3] 순서이며, 점선으로 표시된 사상은 latexmath:[f(1) = 1], latexmath:[f(2) = 1], latexmath:[f(3) = 3] 및 latexmath:[g(1) = 2], latexmath:[g(2) = 2], latexmath:[g(3) = 3]입니다.)
 +
+.선순서 P와 Q 사이의 단조 사상 f와 g (1)
 image::p39_d01.png[선순서 P와 Q 사이의 단조 사상 f와 g (1),width=42%,align=center]
 +
 latexmath:[f]가 latexmath:[g]의 좌 수반인가요? 모든 latexmath:[1 \le p, q \le 3]에 대해 latexmath:[f(p) \le q]와 latexmath:[p \le g(q)]가 동치인지 직접 확인해 보세요.
 2. 아래 그림에 나타난 단조 사상 latexmath:[f, g]를 살펴보세요. (점선으로 표시된 사상은 latexmath:[f(1) = 1], latexmath:[f(2) = 2], latexmath:[f(3) = 3] 및 latexmath:[g(1) = 2], latexmath:[g(2) = 2], latexmath:[g(3) = 3]입니다.)
 +
+.선순서 P와 Q 사이의 단조 사상 f와 g (2)
 image::p40_d01.png[선순서 P와 Q 사이의 단조 사상 f와 g (2),width=42%,align=center]
 +
 latexmath:[f]가 latexmath:[g]의 좌 수반인가요?
@@ -986,6 +1017,7 @@ ____
 
 (왼쪽 푸시아웃 도식은 latexmath:[c \colon S \twoheadrightarrow P]와 latexmath:[g \colon S \to T]로부터 latexmath:[P \sqcup_S T]로의 전사 latexmath:[T \twoheadrightarrow P \sqcup_S T]를 얻는 사각형이며, 오른쪽 에피-모노 분해 도식은 다음과 같습니다.)
 
+.g와 전사 c의 합성을 에피-모노 분해하여 우 수반을 얻는 도식
 image::p40_d02.png[g와 전사 c의 합성을 에피-모노 분해하여 우 수반을 얻는 도식,width=45%,align=center]
 
 이 책을 끝까지 읽고 나면 독자 여러분도 푸시아웃과 에피-모노 분해를 이해하게 되어 위 문장의 의미를 완전히 파악하실 수 있을 것입니다. 하지만 지금은 이 과정을 좀 더 현실적이고 친근한 말로 풀어보겠습니다.
@@ -999,6 +1031,7 @@ image::p40_d02.png[g와 전사 c의 합성을 에피-모노 분해하여 우 수
 **예제 1.102 (분할의 전진 밀기).**
 latexmath:[S = \{1, 2, 3, 4\}], latexmath:[T = \{12, 3, 4\}]라 하고, 함수 latexmath:[g \colon S \to T]를 latexmath:[g(1) := g(2) := 12], latexmath:[g(3) := 3], latexmath:[g(4) := 4]로 정의합시다. 아래 왼쪽 그림의 분할(latexmath:[\{1, 3\}], latexmath:[\{2, 4\}])은 latexmath:[g_!]에 의해 오른쪽 그림의 분할(latexmath:[\{12, 3, 4\}])로 옮겨집니다.
 
+.분할된 S에서 T로 가는 함수 g와 g_!에 의해 얻어진 T 위의 분할
 image::p41_d01.png[분할된 S에서 T로 가는 함수 g와 g_!에 의해 얻어진 T 위의 분할,width=78%,align=center]
 ====
 
@@ -1011,6 +1044,7 @@ image::p41_d01.png[분할된 S에서 T로 가는 함수 g와 g_!에 의해 얻�
 **예제 1.104 (분할의 당김).**
 아래와 같이 집합 latexmath:[S], latexmath:[T]와 파란색 점선으로 표시된 함수 latexmath:[g \colon S \to T]가 주어져 있습니다. latexmath:[g^*]가 latexmath:[T] 위의 분할을 어떻게 latexmath:[S] 위의 분할로 '당겨오는지(pull back)' 보여 주는 그림은 다음과 같습니다.
 
+.S에서 분할된 T로 가는 함수 g와 g^*에 의해 얻어진 S 위의 분할
 image::p41_d03.png[S에서 분할된 T로 가는 함수 g와 g^*에 의해 얻어진 S 위의 분할,width=88%,align=center]
 ====
 
@@ -1104,6 +1138,7 @@ latexmath:[g]가 latexmath:[f]의 우 수반인 한 쌍의 수반 단조 사상 
 **예제 1.113 (우 수반은 이음을 보존하지 않을 수도 있습니다).**
 우 수반이 이음을 보존하지 않는 예를 하나 들어보겠습니다.
 
+.선순서 P와 Q 사이의 갈루아 연결 f와 g
 image::p43_row_ex113.png[선순서 P와 Q 사이의 갈루아 연결 f와 g,width=68%,align=center]
 
 (latexmath:[P]는 원소 latexmath:[1, 2, 3.9, 4]를 가지며 latexmath:[1, 2 \le 3.9 \le 4]이고, latexmath:[Q]는 원소 latexmath:[1, 2, 4]를 가지며 latexmath:[1, 2 \le 4]입니다.) latexmath:[g \colon Q \to P]를 이름표를 그대로 보존하는 사상으로, latexmath:[f \colon P \to Q]를 가능한 한 이름표를 보존하되 latexmath:[f(3.9) := 4]로 보내는 사상으로 정의합시다. latexmath:[f]와 latexmath:[g]는 둘 다 단조 사상이며, latexmath:[g]가 latexmath:[f]의 우 수반임을 확인할 수 있습니다(아래 연습문제를 보세요). 그러나 latexmath:[Q]에서는 latexmath:[1 \vee 2 = 4]가 성립하는 반면, latexmath:[P]에서는 latexmath:[g(1) \vee g(2) = 1 \vee 2 = 3.9 \neq 4 = g(4)]이므로 latexmath:[g]는 이음을 보존하지 않습니다.

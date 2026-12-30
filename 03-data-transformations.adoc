@@ -33,6 +33,7 @@
 
 주어진 데이터베이스의 참조 구조—즉 표들이 외래 키를 통해 어떻게 맞물리는지—는 그 데이터베이스에 어떤 정보를 저장하려 했는지를 알려줍니다. 식 (3.1)의 참조 구조는 다음과 같이 그림으로 시각화할 수 있습니다.
 
+.easySchema 그래프 다이어그램
 image::p090_b01.png[easySchema 그래프 다이어그램,width=65%,align=center]
 
 (3.2)
@@ -51,6 +52,7 @@ image::p090_b01.png[easySchema 그래프 다이어그램,width=65%,align=center]
 
 이러한 규칙을 추가하면 스키마가 예를 들어 (3.2)의 ``easySchema``에서 아래의 ``mySchema``로 바뀝니다.
 
+.제약 조건이 추가된 mySchema 다이어그램
 image::p091_b01.png[제약 조건이 추가된 mySchema 다이어그램,width=65%,align=center]
 
 (3.4)
@@ -87,6 +89,7 @@ image::p091_b01.png[제약 조건이 추가된 mySchema 다이어그램,width=65
 
 간단한 사례를 하나 보겠습니다. 어느 항공사가 대략 같은 데이터를 담고 있는 두 개의 서로 다른 데이터베이스(아마도 서로 다른 시기에 만들어진 것)를 가지고 있다고 상상해 봅시다.
 
+.항공사 스키마 A와 B 다이어그램
 image::p092_b01.png[항공사 스키마 A와 B 다이어그램,width=70%,align=center]
 
 (3.5)
@@ -136,6 +139,7 @@ image::p092_b01.png[항공사 스키마 A와 B 다이어그램,width=70%,align=c
 
 예를 들어 latexmath:[\mathbf{2}]를 아래에 보인 그래프로부터 생성된 자유 범주로 정의합니다.
 
+.자유 범주 2의 그래프 다이어그램
 image::p094_b01.png[자유 범주 2의 그래프 다이어그램,width=55%,align=center]
 
 (3.8)
@@ -150,6 +154,7 @@ image::p094_b01.png[자유 범주 2의 그래프 다이어그램,width=55%,align
 [[exercise-3-10]]
 **연습문제 3.10.** 여기에 보인 그래프 위의 자유 범주footnote:[앞서 말했듯이, 여기서는 그래프와 그에 대응하는 자유 범주의 차이를 생략하고 있습니다.]는 세 개의 대상과 여섯 개의 사상(그래프의 세 꼭짓점과 여섯 경로)을 가집니다.
 
+.자유 범주 3의 그래프 다이어그램
 image::p095_b01.png[자유 범주 3의 그래프 다이어그램,width=50%,align=center]
 
 (3.11)
@@ -168,6 +173,7 @@ latexmath:[\mathbf{3}]에 있는 여섯 개의 사상에 각각 하나씩, 총 �
 
 **예제 3.13 (자유 범주로서의 자연수).** 다음 그래프를 생각해 봅시다.
 
+.고리 그래프 z와 화살표 s
 image::p095_b02.png[고리 그래프 z와 화살표 s,width=18%,align=center]
 
 (3.14)
@@ -194,6 +200,7 @@ image::p095_b02.png[고리 그래프 z와 화살표 s,width=18%,align=center]
 
 경로 방정식이 함께 주어진 유한 그래프를 범주의 **유한 표시**(finite presentation)라 부르며, 그 결과로 얻어지는 범주를 **유한 표시 범주**(finitely-presented category)라고 합니다. 두 가지 예제를 보겠습니다.
 
+.자유 사각형과 가환 사각형 표시 다이어그램
 image::p096_b01.png[자유 사각형과 가환 사각형 표시 다이어그램,width=70%,align=center]
 
 이 둘은 모두 범주의 표시입니다. 왼쪽에는 방정식이 없으므로 앞선 소절에서 논의한 대로 자유 범주를 표시합니다. 자유 사각형(free square) 범주는 모든 경로가 서로 다른 사상이므로 열 개의 사상을 가집니다.
@@ -217,10 +224,12 @@ image::p096_b01.png[자유 사각형과 가환 사각형 표시 다이어그램,
 [[exercise-3-17]]
 **연습문제 3.17.** 다음 다이어그램으로 표시되는 범주의 모든 사상을 적어 보십시오.
 
+.대각선 화살표 j가 있는 가환 사각형 다이어그램
 image::p096_b02.png[대각선 화살표 j가 있는 가환 사각형 다이어그램,width=48%,align=center]
 
 **예제 3.18.** 또한 두 사상 사이에 방정식을 강제하면 종종 추가적인 방정식들이 따라 나온다는 점도 알아 두어야 합니다. 이런 현상이 나타나는 표시의 예를 두 가지 더 들어 보겠습니다.
 
+.고리 그래프와 경로 방정식으로 표시된 범주 C와 D
 image::p097_b01.png[고리 그래프와 경로 방정식으로 표시된 범주 C와 D,width=50%,align=center]
 
 latexmath:[\mathcal{C}]에는 방정식 latexmath:[s\,;\,s = z]가 있습니다. 그런데 이로부터 latexmath:[s\,;\,s\,;\,s = z\,;\,s = s]가 따라 나옵니다! 마찬가지로 latexmath:[s\,;\,s\,;\,s\,;\,s = z\,;\,z = z]도 얻습니다. 실제로 latexmath:[\mathcal{C}]의 사상 집합은 단지 latexmath:[\{z,s\}]뿐이며, 합성은 latexmath:[s\,;\,s = z\,;\,z = z]와 latexmath:[z\,;\,s = s\,;\,z = s]로 기술됩니다. 군론에서는 이를 군 latexmath:[\mathbb{Z}/2\mathbb{Z}]라고 부릅니다.
@@ -244,6 +253,7 @@ latexmath:[(P,\leq)]가 선순서라고 합시다. 이 선순서는 다음과 �
 
 실제로 선순서의 하세 다이어그램은 모든 꼭짓점 latexmath:[p]와 latexmath:[q]에 대하여 latexmath:[p\to q]로 가는 임의의 두 경로가 같다고 선언한 범주의 표시로 생각할 수 있습니다. 예를 들어 1장에서는 왼쪽 그래프와 같은 하세 다이어그램을 보았습니다.
 
+.하세 다이어그램, 자유 범주, 선순서 표시 비교
 image::p097_b02.png[하세 다이어그램, 자유 범주, 선순서 표시 비교,width=70%,align=center]
 
 하세 다이어그램(왼쪽)은 겉보기에 방정식이 없는 자유 범주 표시(가운데)와 가장 닮아 보일 수 있지만, 그것은 옳지 않습니다. 자유 범주에는 맨 아래 대상에서 맨 위 대상으로 가는 사상(경로)이 세 개 있는 반면, 선순서는 주어진 두 대상 사이에 **최대 하나**의 사상만 있는 범주입니다. 대신 아래에서 위로 가는 이 경로들이 같다고 놓은 오른쪽 다이어그램이 왼쪽 선순서에 대한 올바른 표시입니다.
@@ -251,6 +261,7 @@ image::p097_b02.png[하세 다이어그램, 자유 범주, 선순서 표시 비�
 [[exercise-3-21]]
 **연습문제 3.21.** 아래 그래프들에 대응하는 선순서를 표시하려면 어떤 방정식들을 추가해야 합니까?
 
+.선순서로 변환할 네 개의 그래프 G1, G2, G3, G4
 image::p098_b01.png[선순서로 변환할 네 개의 그래프 G1, G2, G3, G4,width=70%,align=center]
 
 **범주의 선순서 반영.**
@@ -397,6 +408,7 @@ f(1) = 1, \quad f(2) = 3 \qquad \text{and} \qquad g(1) = 1, \quad g(2) = 1, \qua
 
 위 데이터베이스들의 스키마는 꼭짓점 하나로만 이루어져 있습니다.
 
+.단일 꼭짓점 하나로 이루어진 세 가지 데이터베이스 스키마
 image::p102_b01.png[단일 꼭짓점 하나로 이루어진 세 가지 데이터베이스 스키마,width=70%,align=center]
 
 분명히 유일한 꼭짓점에 붙은 라벨을 제외하면 이 스키마들 사이에는 별다른 차이가 없습니다. 따라서 우리는 "집합이란 꼭짓점 하나로 이루어진 스키마의 데이터베이스다"라고 말할 수 있습니다. 이제 함수로 넘어가 봅시다.
@@ -436,6 +448,7 @@ image::p102_b01.png[단일 꼭짓점 하나로 이루어진 세 가지 데이터
 
 그러므로 임의의 함수에 대한 데이터베이스 스키마는 단순히 라벨이 붙은 latexmath:[\mathbf{2}]일 뿐입니다.
 
+.함수의 데이터베이스 스키마
 image::p102_b04.png[함수의 데이터베이스 스키마,width=60%,align=center]
 
 여기서 얻는 교훈은 데이터베이스의 인스턴스(instance)가 범주의 표시(presentation)를 받아 모든 꼭짓점을 집합으로, 모든 화살표를 함수로 바꾼다는 것입니다. 그런 의미에서 인스턴스는 표시된 범주에서 범주 latexmath:[\mathbf{Set}]으로 가는 사상을 기술합니다. 앞서 우리는 latexmath:[\mathcal{V}]-범주 사이의 사상을 latexmath:[\mathcal{V}]-함자라고 부른다는 것을 보았습니다. 마찬가지로 보통의 범주 사이의 사상을 **함자(functor)**라고 부릅니다.
@@ -461,6 +474,7 @@ F(f \,;\, g) = F(f) \,;\, F(g).
 
 **예제 3.36.** 예를 들어, 여기 세 가지 함자 latexmath:[F \colon \mathbf{2} \to \mathbf{3}]을 그려 보았습니다.
 
+.범주 2에서 3으로 가는 세 가지 함자
 image::p103_b01.png[범주 2에서 3으로 가는 세 가지 함자,width=80%,align=center]
 
 각 경우에서 점선 화살표는 함자 latexmath:[F]가 latexmath:[\mathbf{2}]의 꼭짓점을 어디로 보내는지 보여 줍니다. 이 특수한 경우에는 그 정보만 지정되면 latexmath:[F]가 latexmath:[\mathbf{2}]의 세 경로를 어디로 보내는지 완전히 결정됩니다. 왼쪽 그림에서 latexmath:[F]는 모든 경로를 자명한 경로(trivial path), 즉 latexmath:[n_0] 위의 항등사상으로 보냅니다. 가운데 그림에서는 latexmath:[F(m_0) = n_0], latexmath:[F(f_1) = g_1], latexmath:[F(m_1) = n_1]입니다. 오른쪽 그림에서는 latexmath:[F(m_0) = n_0], latexmath:[F(m_1) = n_2], latexmath:[F(f_1) = g_1 \,;\, g_2]입니다.
@@ -470,6 +484,7 @@ image::p103_b01.png[범주 2에서 3으로 가는 세 가지 함자,width=80%,al
 
 **예제 3.38.** 앞서 범주 표시에서 살펴본 ``Free_square``와 ``Comm_square``가 표시하는 범주를 떠올려 봅시다. 두 범주를 구분하기 쉽도록 ``Free_square``의 라벨에 프라임(latexmath:['])을 붙여 다시 나타내면 다음과 같습니다.
 
+.자유 사각형과 가환 사각형 스키마
 image::p104_b01.png[자유 사각형과 가환 사각형 스키마,width=75%,align=center]
 
 자유 사각형 범주(latexmath:[\mathcal{F}]라 부릅시다)에서 가환 사각형 범주(latexmath:[\mathcal{C}]라 부릅시다)로 가는 함자는 아주 많습니다.
@@ -524,6 +539,7 @@ latexmath:[\mathcal{C}]를 범주라 하고, 집합의 범주 latexmath:[\mathbf
 
 **예제 3.46.** 다음과 같은 범주를 생각해 봅시다.
 
+.단일 꼭짓점과 자기 고리 및 멱등 방정식을 갖는 스키마
 image::p106_b01.png[단일 꼭짓점과 자기 고리 및 멱등 방정식을 갖는 스키마,width=30%,align=center]
 
 집합 값 함자 latexmath:[F \colon \mathcal{C} \to \mathbf{Set}]이란 무엇일까요? 그것은 집합 latexmath:[Z := F(z)]와 함수 latexmath:[S := F(s) \colon Z \to Z]로 이루어지되, latexmath:[S \,;\, S = S]라는 요구 조건을 만족해야 합니다. 몇 가지 예는 다음과 같습니다.
@@ -549,6 +565,7 @@ image::p106_b01.png[단일 꼭짓점과 자기 고리 및 멱등 방정식을 �
 [[exercise-3-48]]
 **연습문제 3.48.** 위에서는 예제 3.46의 스키마에 어울릴 법한 데이터를 생각해 보았습니다. 다음 각 스키마에 어울릴 법한 데이터의 예를 하나씩 제시하세요.
 
+.두 가지 스키마 연습문제
 image::p106_b03.png[두 가지 스키마 연습문제,width=75%,align=center]
 
 핵심 아이디어는 이것입니다. 데이터베이스 스키마는 범주이고, 그 스키마 위의 인스턴스(데이터 자체)는 집합 값 함자입니다. 모든 제약 조건이나 비즈니스 규칙은 함자의 규칙, 즉 함자가 합성을 보존한다는 사실에 의해 보장됩니다.footnote:[데이터베이스에 **내장 종속성(embedded dependency)**이라 불리는 더 복잡한 제약 조건을 걸 수도 있습니다. 이는 범주론에서 "리프팅 문제(lifting problem)"라 불리는 것에 대응합니다. 자세한 내용은 Spivak(2014c)을 참고하세요.]
@@ -557,6 +574,7 @@ image::p106_b03.png[두 가지 스키마 연습문제,width=75%,align=center]
 
 latexmath:[\mathcal{C}]가 스키마, 즉 유한 표시된 범주라면 그 위에는 수많은 데이터베이스 인스턴스가 존재하며, 우리는 이들을 모아 하나의 범주로 조직할 수 있습니다. 하지만 이것은 더 큰 이야기의 일부인데, 바로 **자연 변환(natural transformation)**의 이야기입니다. 머릿속에 떠올려야 할 추상적인 그림은 다음과 같습니다.
 
+.두 함자 사이의 자연 변환 추상 도식
 image::p107_b01.png[두 함자 사이의 자연 변환 추상 도식,width=35%,align=center]
 
 **정의 3.49.** latexmath:[\mathcal{C}]와 latexmath:[\mathcal{D}]를 범주라 하고, latexmath:[F, G \colon \mathcal{C} \to \mathcal{D}]를 함자라 하자. **자연 변환(natural transformation)** latexmath:[\alpha \colon F \Rightarrow G]를 지정하려면,
@@ -576,6 +594,7 @@ F(f) \,;\, \alpha_d = \alpha_c \,;\, G(f).
 
 자연성 조건은 이른바 **가환 도식(commutative diagram)**으로도 쓸 수 있습니다. 범주 안의 도식(diagram)은 꼭짓점과 화살표에 각각 그 범주의 대상과 사상이 라벨로 붙은 그래프로 그려집니다. 예를 들어, 정의 3.49의 자연성 조건과 관련된 도식은 다음과 같습니다.
 
+.자연성 조건의 가환 사각형 도식
 image::p107_b02.png[자연성 조건의 가환 사각형 도식,width=40%,align=center]
 
 **정의 3.51.** latexmath:[\mathcal{C}] 안의 **도식(diagram)** latexmath:[D]는 **첨수 범주(indexing category)**라 불리는 어떤 범주 latexmath:[\mathcal{J}]에서 latexmath:[\mathcal{C}]로 가는 함자 latexmath:[D \colon \mathcal{J} \to \mathcal{C}]입니다. latexmath:[\mathcal{J}]의 모든 평행한 사상 쌍 latexmath:[f, f' \colon a \to b]에 대해 latexmath:[D(f) = D(f')]가 성립할 때, latexmath:[D]가 **가환한다(commutes)**고 말합니다.footnote:[이를 엄밀하게 묶어 말하면, latexmath:[D]가 가환한다는 것은 latexmath:[D]가 latexmath:[\mathcal{J}]의 선순서 반사(preorder reflection)를 통해 분해된다는 것과 동치입니다.]
@@ -584,12 +603,14 @@ image::p107_b02.png[자연성 조건의 가환 사각형 도식,width=40%,align=
 
 **예제 3.52.** 대표적인 그림은 다음과 같습니다.
 
+.두 함자와 자연 변환을 나타낸 그림
 image::p108_b01.png[두 함자와 자연 변환을 나타낸 그림,width=75%,align=center]
 
 파란색과 빨간색으로 각각 두 함자 latexmath:[F, G \colon \mathcal{C} \to \mathcal{D}]를 묘사했습니다. 자연 변환 latexmath:[\alpha \colon F \Rightarrow G]는 성분 latexmath:[\alpha_1 \colon v \to x]와 latexmath:[\alpha_2 \colon w \to y]를 선택함으로써 주어집니다. 각각에 대해 유일한 선택지를 초록색으로 강조해 두었는데, 즉 latexmath:[\alpha_1 = c], latexmath:[\alpha_2 = g]입니다.
 
 핵심은 함자 latexmath:[F]와 latexmath:[G]가 범주 latexmath:[\mathcal{C}]를 범주 latexmath:[\mathcal{D}] 안에 놓여 있는 것으로 바라보는 방식들이라는 점입니다. 그러면 자연 변환 latexmath:[\alpha]는 latexmath:[\mathcal{D}] 안의 사상들을 이용해 이 두 관점을 연관 짓는 방식입니다. 이 설명을 보니 왜 다음과 같은 표기법을 쓰는지 더 잘 보이고 와닿지 않나요?
 
+.자연 변환 표기법
 image::p108_b02.png[자연 변환 표기법,width=45%,align=center]
 
 **예제 3.53.** 앞에서 우리는 함자 latexmath:[\mathbf{1} \to \mathbf{Set}]을 집합과 동일시할 수 있다고 했습니다. 그렇다면 집합 latexmath:[A]와 latexmath:[B]를 함자 latexmath:[A, B \colon \mathbf{1} \to \mathbf{Set}]으로 간주해 봅시다. 이 두 함자 사이의 자연 변환은 그저 두 집합 사이의 함수일 뿐입니다.
@@ -632,6 +653,7 @@ image::p108_b02.png[자연 변환 표기법,width=45%,align=center]
 
 여러분은 다시 원시 수프 속으로 돌아온 듯한 기분이 들지도 모릅니다. 이전에는 범주를 표시하기 위해 그래프를 사용했는데, 이제는 그래프 자체를 특정 스키마(그 자신도 그래프입니다) 위의 데이터베이스 인스턴스로 얻기 때문입니다.
 
+.그래프 스키마 Gr
 image::p109_b01.png[그래프 스키마 Gr,width=50%,align=center]
 
 여기에 latexmath:[\mathbf{Gr}]-인스턴스, 즉 집합 값 함자 latexmath:[I \colon \mathbf{Gr} \to \mathbf{Set}]의 예시를 표 형태로 나타내었습니다.
@@ -657,6 +679,7 @@ image::p109_b01.png[그래프 스키마 Gr,width=50%,align=center]
 
 여기서 latexmath:[I(\mathrm{Arrow}) = \{a, b, c, d, e\}]이고 latexmath:[I(\mathrm{Vertex}) = \{1, 2, 3, 4\}]입니다. 인스턴스 latexmath:[I]를 다음과 같이 그래프로 그릴 수 있습니다.
 
+.데이터베이스 인스턴스 I를 그래프로 그린 그림
 image::p110_b02.png[데이터베이스 인스턴스 I를 그래프로 그린 그림,width=65%,align=center]
 
 Vertex 표의 각 행은 꼭짓점으로 그려지고, Arrow 표의 각 행은 지정된 출발점(source)과 도착점(target)을 잇는 화살표로 그려집니다. 가능한 모든 그래프는 스키마 latexmath:[\mathbf{Gr}] 위의 데이터베이스 인스턴스로 쓸 수 있으며, 가능한 모든 latexmath:[\mathbf{Gr}]-인스턴스는 그래프로 표현할 수 있습니다.
@@ -677,12 +700,14 @@ Vertex 표의 각 행은 꼭짓점으로 그려지고, Arrow 표의 각 행은 �
 
 이 둘은 모두 latexmath:[\mathbf{Set}]의 사상입니다. 달리 말해 latexmath:[\alpha]는 latexmath:[G]의 꼭짓점에서 latexmath:[H]의 꼭짓점으로 가는 함수 하나와 latexmath:[G]의 화살표에서 latexmath:[H]의 화살표로 가는 함수 하나로 이루어집니다. 이 함수들이 그래프 준동형사상을 이루려면 자연성 조건이 성립한다는 정확한 의미에서 "출발점과 도착점을 보존"해야 합니다. 즉, latexmath:[\mathbf{Gr}]의 모든 사상인 ``source``와 ``target``에 대해 다음 두 도식이 가환해야 합니다.
 
+.source와 target에 대한 자연성 가환 도식
 image::p110_b03.png[source와 target에 대한 자연성 가환 도식,width=80%,align=center]
 
 이 도식들은 복잡해 보일 수 있지만, 우리가 원하는 바를 정확히 말해 줍니다. 우리는 함수 latexmath:[\alpha_{\mathsf{Vertex}}]와 latexmath:[\alpha_{\mathsf{Arrow}}]가 latexmath:[G]와 latexmath:[H]의 출발점과 도착점을 보존하기를 원합니다. 왼쪽 도식은 "latexmath:[G]의 화살표에서 출발하세요. 먼저 화살표에 latexmath:[\alpha]를 적용한 뒤 latexmath:[H]에서 출발점을 취할 수도 있고, 먼저 latexmath:[G]에서 출발점을 취한 뒤 그 꼭짓점에 latexmath:[\alpha]를 적용할 수도 있습니다. 어느 쪽으로 가든 똑같은 답을 얻습니다"라고 말합니다. 오른쪽 도식은 도착점에 대해 똑같은 말을 합니다.
 
 **예제 3.63.** 아래 그림에 나타난 그래프 latexmath:[G]와 latexmath:[H]를 생각해 봅시다.
 
+.그래프 G와 H
 image::p111_b01.png[그래프 G와 H,width=70%,align=center]
 
 두 그래프를 latexmath:[\mathbf{Gr}] 위의 데이터베이스 인스턴스, 즉 집합 값 함자로 쓰면 다음과 같습니다.
@@ -740,6 +765,7 @@ image::p111_b01.png[그래프 G와 H,width=70%,align=center]
 
 먼저 아래에 보인 그래프 색인 스키마 latexmath:[\mathbf{Gr}]과 우리가 latexmath:[\mathbf{DDS}]라고 부르는 루프 스키마 사이에서 데이터를 이관해 보겠습니다.
 
+.그래프 색인 스키마 Gr과 이산 동역학계 스키마 DDS
 image::p112_b01.png[그래프 색인 스키마 Gr과 이산 동역학계 스키마 DDS,width=80%,align=center]
 
 먼저 이 스키마 위의 예시 인스턴스(instance) latexmath:[I \colon \mathbf{DDS} \to \mathbf{Set}]를 하나 적어 봅시다. (식 3.65)
@@ -762,6 +788,7 @@ image::p112_b01.png[그래프 색인 스키마 Gr과 이산 동역학계 스키�
 
 이 두 스키마 사이에서 데이터를 옮기기 위해 스키마를 연결하는 함자를 사용하겠습니다. 독자 여러분은 원하는 아무 함자나 만들어 볼 수 있지만, 여기서는 저자들 입장에서 자연스럽고 납득이 가는 방식으로 데이터를 이관하는 특정 함자 latexmath:[F \colon \mathbf{Gr} \to \mathbf{DDS}]를 사용하겠습니다. 이해를 돕기 위해 색상을 사용하여 latexmath:[F]를 그려 보았습니다.
 
+.Gr에서 DDS로 가는 함자 F의 대응 도식
 image::p112_b03.png[Gr에서 DDS로 가는 함자 F의 대응 도식,width=55%,align=center]
 
 함자 latexmath:[F]는 latexmath:[\mathbf{Gr}]의 두 대상을 모두 latexmath:[\mathbf{DDS}]의 ``State`` 대상으로 보냅니다(그럴 수밖에 없습니다). 사상 위에서는 ``source`` 사상을 ``State`` 위의 항등 사상으로 보내고, ``target`` 사상을 ``next`` 사상으로 보냅니다.
@@ -803,6 +830,7 @@ latexmath:[\mathbf{Gr}] 위의 인스턴스를 만들려면 ``Arrow`` 표와 ``V
 
 이제 그래프를 얻었으니 직접 그려 볼 수 있습니다.
 
+.DDS 인스턴스를 함자 F로 당겨와서 얻은 그래프
 image::p113_b02.png[DDS 인스턴스를 함자 F로 당겨와서 얻은 그래프,width=65%,align=center]
 
 각 화살표에는 마치 "내가 다음에 하는 일은 지금의 내가 무엇인지에 따라 결정된다"고 말하는 것처럼 그 화살표의 출발 꼭짓점(source vertex) 라벨이 붙어 있습니다.
@@ -823,6 +851,7 @@ latexmath:[\mathcal{C}]와 latexmath:[\mathcal{D}]가 범주(category)이고 lat
 이것은 latexmath:[F]의 데이터를 사용하여 함자 latexmath:[\Delta_F \colon \mathcal{D}\text{-}\mathbf{Inst} \to \mathcal{C}\text{-}\mathbf{Inst}]를 정의합니다.
 ====
 
+.자연 변환 α를 함자 F로 당겨와 자연 변환 α_F를 얻는 도식
 image::p114_b01.png[자연 변환 α를 함자 F로 당겨와 자연 변환 α_F를 얻는 도식,width=80%,align=center]
 
 '당겨오기(pullback)'라는 용어는 특정 종류의 극한(limit)을 가리킬 때도 사용된다는 점에 유의하세요.
@@ -860,6 +889,7 @@ latexmath:[\mathcal{C}]의 사상 latexmath:[f \colon c \to R(d)]가 주어지�
 
 정의 3.70의 각주에서 언급한 자연성 조건을 나타내는 가환 도식은 다음과 같습니다.
 
+.수반의 자연성을 나타내는 가환 사각형 도식
 image::p115_b02.png[수반의 자연성을 나타내는 가환 사각형 도식,width=50%,align=center]
 
 [TIP]
@@ -873,6 +903,7 @@ image::p115_b02.png[수반의 자연성을 나타내는 가환 사각형 도식,
 **예제 3.72.**
 임의의 집합 latexmath:[B \in \mathrm{Ob}(\mathbf{Set})]를 잡읍시다. 논리학자 하스켈 커리(Haskell Curry)의 이름을 딴 'latexmath:[B]의 커링(currying)'이라 불리는 수반이 존재합니다.
 
+.집합 범주 위의 커링 수반 도식
 image::p115_b01.png[집합 범주 위의 커링 수반 도식,width=75%,align=center]
 
 추상적으로는 왼쪽처럼 표기하지만, 이것이 뜻하는 바는 임의의 집합 latexmath:[A, C]에 대해 오른쪽과 같은 자연적 동형 사상이 존재한다는 것입니다.
@@ -907,6 +938,7 @@ image::p115_b01.png[집합 범주 위의 커링 수반 도식,width=75%,align=ce
 
 latexmath:[F \colon \mathcal{C} \to \mathcal{D}]가 주어지면, 데이터 이관 함자 latexmath:[\Delta_F]는 latexmath:[\mathcal{D}]-인스턴스를 latexmath:[\mathcal{C}]-인스턴스로 바꿉니다. 이 함자는 좌 수반과 우 수반을 모두 가집니다.
 
+.데이터 이관 함자 Δ_F의 좌 수반 Σ_F와 우 수반 Π_F를 나타내는 도식
 image::p116_b01.png[데이터 이관 함자 Δ_F의 좌 수반 Σ_F와 우 수반 Π_F를 나타내는 도식,width=50%,align=center]
 
 이런 맥락에서 latexmath:[\Sigma]와 latexmath:[\Pi]라는 이름을 사용하는 것은 범주론에서 꽤 표준적인 관례입니다. 데이터베이스의 경우, 다음과 같은 유용한 기억법을 제공합니다.
@@ -923,6 +955,7 @@ latexmath:[\Delta_F]를 사용해 임의의 이산 동역학계를 latexmath:[F 
 
 기술적인 세부 사항에 파묻히지 않고 기본 아이디어를 전달하기 위해, 여기서는 대신 아주 단순한 예제를 다루겠습니다. 이전에 보았던 항공사 스키마들을 떠올려 봅시다. 검은 점은 검은 점으로, 흰 점은 흰 점으로 보내는 함자를 두 스키마 사이에 다음과 같이 설정할 수 있습니다.
 
+.항공사 스키마 A에서 스키마 B로 가는 함자 F의 도식
 image::p117_b01.png[항공사 스키마 A에서 스키마 B로 가는 함자 F의 도식,width=85%,align=center]
 
 이 함자 latexmath:[F]가 있으면 latexmath:[\Delta_F]를 사용하여 임의의 latexmath:[B]-인스턴스를 latexmath:[A]-인스턴스로 변환할 수 있습니다. 앞서 이산 동역학계를 그래프로 바꾸는 데서 latexmath:[\Delta]가 흥미로웠던 것과 달리, 이번 경우에는 그리 흥미롭지 않습니다. 실제로 이는 단지 ``Airline Seat``의 행들을 ``Economy``와 ``First Class`` 양쪽에 모두 복사—복제(duplicate)의 latexmath:[\Delta]—할 뿐입니다.
@@ -965,6 +998,7 @@ latexmath:[\Sigma]와 latexmath:[\Pi]의 느낌을 더 강하게 잡기 위해 �
 
 다음 스키마를 생각해 봅시다. (식 3.77)
 
+.이메일과 주소 사이의 스키마 G
 image::p118_b01.png[이메일과 주소 사이의 스키마 G,width=55%,align=center]
 
 여기에 예시 인스턴스 latexmath:[I \colon \mathcal{G} \to \mathbf{Set}]가 있습니다.
@@ -1060,6 +1094,7 @@ latexmath:[\Pi_!]는 데이터베이스 인스턴스 latexmath:[I \colon \mathca
 
 **정의 3.86.** latexmath:[\mathcal{C}]를 범주라 하고 latexmath:[X, Y]를 latexmath:[\mathcal{C}]의 대상이라 하자. latexmath:[X]와 latexmath:[Y]의 **곱(product)**은 대상 latexmath:[X \times Y]와 두 사상 latexmath:[p_X \colon X \times Y \to X], latexmath:[p_Y \colon X \times Y \to Y]의 짝으로, 사상 latexmath:[f \colon C \to X]와 latexmath:[g \colon C \to Y]를 갖춘 모든 대상 latexmath:[C]에 대해 다음 도식이 가환이 되게 하는 유일한 사상 latexmath:[\langle f, g \rangle \colon C \to X \times Y]가 존재하는 것이다.
 
+.곱의 보편 성질 가환 도식
 image::p121_b01.png[곱의 보편 성질 가환 도식,width=45%,align=center]
 
 다음 예제에서 이 정의를 좀 더 구체적으로 이해해 보겠습니다. 그전에 latexmath:[X \times Y]가 latexmath:[X]와 latexmath:[Y]로 가는 사상을 갖춘 대상이라는 점에 주목하세요. 대략 말하면, 이것은 latexmath:[\mathcal{C}] 전체에서 "latexmath:[X]와 latexmath:[Y]로 가는 사상을 갖춘 가장 좋은 대상"과 같습니다. 즉, latexmath:[X]와 latexmath:[Y]로 가는 사상을 갖춘 다른 모든 대상이 그 대상으로 유일하게 사상화됩니다. 이것을 **보편 성질(universal property)**이라 부릅니다. 어떤 보편 성질 때문에 존재하는 유일한 사상은 관례적으로 점선 화살표로 표시합니다.
@@ -1077,6 +1112,7 @@ X \times Y := \{(x, y) \mid x \in X,\; y \in Y\}
 
 아래 그림은 집합 latexmath:[\underline{6}]과 latexmath:[\underline{4}]의 곱 latexmath:[\underline{6} \times \underline{4}]를 나타냅니다.
 
+.집합 6과 4의 데카르트 곱과 보편 성질 그림
 image::p121_b02.png[집합 6과 4의 데카르트 곱과 보편 성질 그림,width=70%,align=center]
 
 [[exercise-3-88]]
@@ -1101,6 +1137,7 @@ image::p121_b02.png[집합 6과 4의 데카르트 곱과 보편 성질 그림,wi
 
 latexmath:[\mathbf{Cone}(X, Y)]의 대상은 단순히 사상의 쌍 latexmath:[X \xleftarrow{f} C \xrightarrow{g} Y]입니다. latexmath:[\mathbf{Cone}(X, Y)]에서 latexmath:[X \xleftarrow{f} C \xrightarrow{g} Y]로부터 latexmath:[X \xleftarrow{f'} C' \xrightarrow{g'} Y]로 가는 사상은 다음 도식이 가환이 되게 하는 latexmath:[\mathcal{C}]의 사상 latexmath:[a \colon C \to C']입니다.
 
+.뿔의 범주 Cone(X, Y)에서의 사상 가환 도식
 image::p122_b01.png[뿔의 범주 Cone(X, Y)에서의 사상 가환 도식,width=45%,align=center]
 
 [[exercise-3-91]]
@@ -1125,10 +1162,12 @@ latexmath:[D]의 **극한(limit)** latexmath:[\lim(D)]는 범주 latexmath:[\mat
 
 시각적으로 이해하기 위해, latexmath:[\mathcal{J}]가 다섯 개의 대상과 항등 사상이 아닌 다섯 개의 사상을 가진 다음 그래프 위의 자유 범주(free category)라고 해 봅시다.
 
+.다섯 개의 꼭짓점과 다섯 개의 화살표를 가진 그래프 J
 image::p123_b01.png[다섯 개의 꼭짓점과 다섯 개의 화살표를 가진 그래프 J,width=50%,align=center]
 
 그러면 범주 latexmath:[\mathcal{C}] 안의 도식 latexmath:[D \colon \mathcal{J} \to \mathcal{C}]는 아래 왼쪽 그림처럼, 그리고 그 위의 뿔은 아래 오른쪽 그림처럼 그릴 수 있습니다.
 
+.범주 C 안의 도식 D와 그 위의 뿔 비교 도식
 image::p123_b02.png[범주 C 안의 도식 D와 그 위의 뿔 비교 도식,width=85%,align=center]
 
 여기서 latexmath:[C]에서 출발하는 임의의 두 평행한 경로는 같은 것으로 간주합니다. 이 두 그림 모두 범주 latexmath:[\mathcal{C}] 내부의 대상과 사상들의 모음을 묘사한다는 점에 주의하세요.
@@ -1164,12 +1203,14 @@ image::p123_b02.png[범주 C 안의 도식 D와 그 위의 뿔 비교 도식,wid
 
 **예제 3.99.** latexmath:[J]가 **코스팬(cospan)** 그래프 latexmath:[\boxed{\overset{x}{\bullet} \xrightarrow{f} \overset{a}{\bullet} \xleftarrow{g} \overset{y}{\bullet}}]으로 표현된다면, 그 극한은 **당김(pullback)**이라 알려져 있습니다. 도식 latexmath:[X \xrightarrow{f} A \xleftarrow{g} Y]가 주어졌을 때, 당김은 아래 왼쪽 그림의 뿔입니다.
 
+.당김(pullback)의 뿔 도식과 축약 표기
 image::p125_b01.png[당김(pullback)의 뿔 도식과 축약 표기,width=70%,align=center]
 
 도식이 가환이라는 사실은 대각선 화살표 latexmath:[c_a]가 어떤 의미에서 불필요하다는 뜻이므로, 일반적으로 당김은 대각선 화살표를 생략하고 뿔의 꼭짓점 이름을 latexmath:[X \times_A Y]로 적으며 위 오른쪽 그림처럼 직각 기호 latexmath:[\lrcorner]를 덧붙여 표기합니다.
 
 latexmath:[\mathbf{Set}]에서 이 정의를 풀어 이해하는 데 도움이 되는 그림을 봅시다. latexmath:[X = \underline{6}], latexmath:[Y = \underline{4}], 그리고 latexmath:[A]를 색깔 집합 latexmath:[\{\mathrm{red}, \mathrm{blue}, \mathrm{black}\}]으로 놓습니다.
 
+.집합 6과 4를 색깔 집합 A 위로 당긴 당김 그림
 image::p125_b02.png[집합 6과 4를 색깔 집합 A 위로 당긴 당김 그림,width=70%,align=center]
 
 함수 latexmath:[f \colon \underline{6} \to A]와 latexmath:[g \colon \underline{4} \to A]는 점들의 색칠로 표현됩니다. 예를 들어 latexmath:[g(2) = g(4) = \mathrm{red}]이고 latexmath:[f(5) = \mathrm{black}]입니다. 당김은 latexmath:[f(i)]와 latexmath:[g(j)]가 같은 색을 갖는 순서쌍 latexmath:[(i, j) \in \underline{6} \times \underline{4}]들을 골라냅니다.
