@@ -50,7 +50,7 @@ image::p236_b01.png[각 선이 행동 유형을, 각 상자가 행동 성질을 
 
 * latexmath:[S] (선): 시간 구간 latexmath:[\lbrack a, b\rbrack ] 위에서 latexmath:[S]의 행동은 연속인 실수값 함수 latexmath:[\lbrack a, b\rbrack  \to \mathbb{R}] 전체입니다.
 * latexmath:[A] (선): 시간 구간 latexmath:[\lbrack a, b\rbrack ] 위에서 latexmath:[A]의 행동은 latexmath:[\{\mathtt{go}, \mathtt{stop}\}] 같은 유한 집합에 값을 갖는 조각별 상수 함수(piecewise constant function) 전체입니다.
-* 제어기 (상자): 관계 latexmath:[\{(S', A) \mid \text{Eq. (7.2)}\}], 즉 식 (7.2)에서 제어기가 해야 한다고 말한 바를 따르는 모든 행동 쌍 latexmath:[(S', A)]의 집합입니다.
+* 제어기 (상자): 관계 latexmath:[\{(S', A) \mid \text{Eq. }(7.2)\}], 즉 식 (7.2)에서 제어기가 해야 한다고 말한 바를 따르는 모든 행동 쌍 latexmath:[(S', A)]의 집합입니다.
 
 === 모범 토포스로서의 집합 범주 Set
 

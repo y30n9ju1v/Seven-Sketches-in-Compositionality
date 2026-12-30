@@ -861,11 +861,11 @@ g(q) \leq g'(f(g(q))) \leq g'(q).
 [stem]
 ++++
 \begin{aligned}
-t+u &\leq (v+w)+u && \text{(monotonicity: } t\leq v+w,\; u\leq u\text{)} \\
-    &= v+(w+u) && \text{(associativity)} \\
-    &\leq v+(x+z) && \text{(monotonicity: } v\leq v,\; w+u\leq x+z\text{)} \\
-    &= (v+x)+z && \text{(associativity)} \\
-    &\leq y+z && \text{(monotonicity: } v+x\leq y,\; z\leq z\text{)}
+t+u &\leq (v+w)+u && (\text{monotonicity: } t\leq v+w,\; u\leq u) \\
+    &= v+(w+u) && (\text{associativity}) \\
+    &\leq v+(x+z) && (\text{monotonicity: } v\leq v,\; w+u\leq x+z) \\
+    &= (v+x)+z && (\text{associativity}) \\
+    &\leq y+z && (\text{monotonicity: } v+x\leq y,\; z\leq z)
 \end{aligned}
 ++++
 . latexmath:[u\leq u], latexmath:[v\leq v], latexmath:[z\leq z]라고 주장할 때 반사성을 사용하고, 위의 일련의 부등식이 하나의 부등식 latexmath:[t+u\leq y+z]를 함의한다고 주장할 때 추이성을 사용합니다.
@@ -3036,7 +3036,7 @@ image::p311_b05.png[두 신호 흐름도 비교,width=70%,align=center]
 +
 [stem]
 ++++
-\mathsf{0} \text{ (1-in, 1-out)} \;=\; \text{discard} \otimes \text{zero}
+\mathsf{0}\; (\text{1-in},\;\text{1-out}) \;=\; \text{discard} \otimes \text{zero}
 ++++
 +
 (즉, 스칼라 `0` 증폭기가 검은색 폐기 점과 흰색 영(0) 점으로 분리되는 방정식입니다.) 따라서 경로를 끊도록 다이어그램을 다시 쓰려면 먼저 왼쪽에서 오른쪽으로 가는 경로 안에 `0` 스칼라가 있어야 합니다. 그러나 이 다이어그램에는 `0`이 전혀 포함되어 있지 않고, 0이 아닌 두 자연수의 합과 곱은 항상 0이 아니므로 그러한 `0` 스칼라는 나타날 수 없습니다.
@@ -3629,7 +3629,7 @@ image::p320_b02.png[특수 법칙을 확인하기 위한 밀어냄 후보 사각
 .대상 T로 가는 가환 사각형
 image::p320_b03.png[대상 T로 가는 가환 사각형,width=40%,align=center]
 
-여곱(coproduct)의 정의에 따라 latexmath:[X + X] 안의 첫 번째 latexmath:[X]로 가는 사상을 latexmath:[\iota_1 \colon X \to X + X]라 표기합시다. 그러면 연습문제 6.13의 1번에서 얻은 latexmath:[\iota_1 \,;\, \lbrack \mathrm{id}, \mathrm{id}] = \mathrm{id}]와 위 사각형의 가환성에 의해 다음을 얻습니다.
+여곱(coproduct)의 정의에 따라 latexmath:[X + X] 안의 첫 번째 latexmath:[X]로 가는 사상을 latexmath:[\iota_1 \colon X \to X + X]라 표기합시다. 그러면 연습문제 6.13의 1번에서 얻은 latexmath:[\iota_1 \,;\, \lbrack \mathrm{id}, \mathrm{id}\rbrack = \mathrm{id}]와 위 사각형의 가환성에 의해 다음을 얻습니다.
 
 [stem]
 ++++

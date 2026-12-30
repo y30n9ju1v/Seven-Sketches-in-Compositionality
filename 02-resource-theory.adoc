@@ -847,9 +847,9 @@ latexmath:[f\colon\mathcal{V}\to\mathcal{W}]를 모노이달 단조 사상이라
 [stem]
 ++++
 \begin{aligned}
-  I_W &\leq f(I_V) && \text{(}f\text{ is monoidal monotone)} \\
-      &\leq f(\mathcal{C}(c,c)) && \text{(}\mathcal{C}\text{ is }\mathcal{V}\text{-category)} \\
-      &= \mathcal{C}_f(c,c) && \text{(definition of }\mathcal{C}_f\text{)}
+  I_W &\leq f(I_V) && \quad (f\text{ is monoidal monotone}) \\
+      &\leq f(\mathcal{C}(c,c)) && \quad (\mathcal{C}\text{ is }\mathcal{V}\text{-category}) \\
+      &= \mathcal{C}_f(c,c) && \quad (\text{definition of }\mathcal{C}_f)
 \end{aligned}
 ++++
 
@@ -859,10 +859,10 @@ latexmath:[f\colon\mathcal{V}\to\mathcal{W}]를 모노이달 단조 사상이라
 ++++
 \begin{aligned}
   \mathcal{C}_f(c,d)\otimes_W \mathcal{C}_f(d,e)
-  &= f(\mathcal{C}(c,d))\otimes_W f(\mathcal{C}(d,e)) && \text{(definition of }\mathcal{C}_f\text{)} \\
-  &\leq f\big(\mathcal{C}(c,d)\otimes_V \mathcal{C}(d,e)\big) && \text{(}f\text{ is monoidal monotone)} \\
-  &\leq f(\mathcal{C}(c,e)) && \text{(}\mathcal{C}\text{ is }\mathcal{V}\text{-category)} \\
-  &= \mathcal{C}_f(c,e) && \text{(definition of }\mathcal{C}_f\text{)}
+  &= f(\mathcal{C}(c,d))\otimes_W f(\mathcal{C}(d,e)) && \quad (\text{definition of }\mathcal{C}_f) \\
+  &\leq f\big(\mathcal{C}(c,d)\otimes_V \mathcal{C}(d,e)\big) && \quad (f\text{ is monoidal monotone}) \\
+  &\leq f(\mathcal{C}(c,e)) && \quad (\mathcal{C}\text{ is }\mathcal{V}\text{-category}) \\
+  &= \mathcal{C}_f(c,e) && \quad (\text{definition of }\mathcal{C}_f)
 \end{aligned}
 ++++
 
@@ -1078,7 +1078,7 @@ a\geq (x\multimap y)
 
 **예제 2.85.** 반례 하나는 latexmath:[(\mathbb{B},\leq,\mathtt{false},\vee)]입니다. 실제로 모노이달 닫힘 정의와 같은 연산자 latexmath:[\multimap]가 존재한다고 가정해 봅시다. latexmath:[\mathtt{false}]는 모든 것보다 작거나 같으므로, latexmath:[\multimap]가 무엇이든 상관없이 임의의 latexmath:[p,q]에 대해 latexmath:[\mathtt{false}\leq p\multimap q]가 성립합니다. 하지만 latexmath:[a=\mathtt{false}], latexmath:[p=\mathtt{true}], latexmath:[q=\mathtt{false}]로 두면 모순이 발생합니다. latexmath:[(a\vee p)\not\leq q]이면서도 latexmath:[a\leq(p\multimap q)]이기 때문입니다.
 
-**예제 2.86.** 우리는 이 장을 자원 이론 이야기로 시작했습니다. 자원 이론의 관점에서 닫힌 구조는 어떤 모습일까요? 예를 들어 화학에서는 임의의 두 물질 모음 latex:[c,d]에 대해 새로운 물질 모음 latex:[c\multimap d]를 만들 수 있으며, 임의의 latex:[a]에 대해 다음이 성립한다는 뜻이 됩니다.
+**예제 2.86.** 우리는 이 장을 자원 이론 이야기로 시작했습니다. 자원 이론의 관점에서 닫힌 구조는 어떤 모습일까요? 예를 들어 화학에서는 임의의 두 물질 모음 latexmath:[c,d]에 대해 새로운 물질 모음 latexmath:[c\multimap d]를 만들 수 있으며, 임의의 latexmath:[a]에 대해 다음이 성립한다는 뜻이 됩니다.
 
 [stem]
 ++++
