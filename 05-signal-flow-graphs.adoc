@@ -344,7 +344,7 @@ image::p170_b01.png[네 개의 동작 열로 분해한 포트 그래프,width=70
 가능한 모든 증폭의 모음은 다음과 같이 정의되는 **리그(rig)**footnote:[리그는 **반환(semi-ring)**이라고도 알려져 있습니다.]라는 구조를 이룬다고 생각할 수 있습니다.
 
 **정의 5.36.**
-**리그(rig)**는 튜플 latexmath:[(R, 0, +, 1, *)]로서, 여기서 latexmath:[R]은 집합, latexmath:[0, 1 \in R]은 원소, latexmath:[+, * \colon R \times R \to R]은 함수이며, 다음 조건을 만족합니다.
+**리그(rig)**는 튜플 latexmath:[(R, 0, + , 1, *)]로서, 여기서 latexmath:[R]은 집합, latexmath:[0, 1 \in R]은 원소, latexmath:[ + , * \colon R \times R \to R]은 함수이며, 다음 조건을 만족합니다.
 
 . latexmath:[(R, +, 0)]은 가환 모노이드(commutative monoid)입니다.
 . latexmath:[(R, *, 1)]은 모노이드(monoid)입니다.footnote:[여기서 latexmath:[(R, *, 1)]이 가환일 필요는 요구하지 않았다는 점에 유의하십시오. 가환이 아닌 자연스러운 예는 아래 행렬 리그 예제에서 보게 됩니다.]

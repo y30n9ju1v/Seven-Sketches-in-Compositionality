@@ -179,7 +179,7 @@ latexmath:[f \colon A \to C], latexmath:[g \colon B \to C], latexmath:[h\colon C
 
 [[exercise-6-18]]
 **연습문제 6.18.**
-범주 latexmath:[\mathcal{C}]에 latexmath:[+]로 표기하는 여곱과 latexmath:[\varnothing]으로 표기하는 시작 대상이 있다고 하자. 그러면 latexmath:[(\mathcal{C},+,\varnothing)]은 대칭 모노이드 범주가 된다. 이 연습문제에서는 이 사실과 관련된 데이터를 구성해 본다.
+범주 latexmath:[\mathcal{C}]에 latexmath:[ + ]로 표기하는 여곱과 latexmath:[\varnothing]으로 표기하는 시작 대상이 있다고 하자. 그러면 latexmath:[(\mathcal{C}, + ,\varnothing)]은 대칭 모노이드 범주가 된다. 이 연습문제에서는 이 사실과 관련된 데이터를 구성해 본다.
 
 1.:: latexmath:[+]가 함자 latexmath:[\mathcal{C} \times \mathcal{C} \to \mathcal{C}]로 확장됨을 보이시오. 특히 latexmath:[\mathcal{C}\times\mathcal{C}]의 사상들 위에서 어떻게 작용하는가?
 

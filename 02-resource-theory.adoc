@@ -727,7 +727,7 @@ latexmath:[d(x,x)\in\lbrack 0,\infty\rbrack ]이므로 latexmath:[0\geq d(x,x)]�
 
 [[exercise-2-55]]
 **연습문제 2.55.**
-대칭 모노이달 선순서 latexmath:[(\mathbb{R}_{\geq 0},\geq,0,+)]를 생각해 봅시다. 이것은 latexmath:[\infty]를 포함하지 않는다는 점만 빼면 latexmath:[\mathbf{Cost}]와 거의 같습니다. 로비어 거리 공간과 latexmath:[\mathcal{V}]-범주 정의의 의미에서의 latexmath:[(\mathbb{R}_{\geq 0},\geq,0,+)]-범주 사이의 차이를 어떻게 특징지을 수 있을까요?
+대칭 모노이달 선순서 latexmath:[(\mathbb{R}_{\geq 0},\geq,0, + )]를 생각해 봅시다. 이것은 latexmath:[\infty]를 포함하지 않는다는 점만 빼면 latexmath:[\mathbf{Cost}]와 거의 같습니다. 로비어 거리 공간과 latexmath:[\mathcal{V}]-범주 정의의 의미에서의 latexmath:[(\mathbb{R}_{\geq 0},\geq,0, + )]-범주 사이의 차이를 어떻게 특징지을 수 있을까요?
 
 .가중 그래프로 거리 공간 표현하기
 

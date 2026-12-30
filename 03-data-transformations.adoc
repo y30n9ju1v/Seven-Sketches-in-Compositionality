@@ -546,7 +546,7 @@ image::p106_b01.png[단일 꼭짓점과 자기 고리 및 멱등 방정식을 �
 
 * latexmath:[Z]는 미국 시민의 집합이고, latexmath:[S]는 각 시민을 그 사람의 대통령에게 보냅니다. 대통령의 대통령은 자기 자신입니다.
 * latexmath:[Z = \mathbb{N}]은 자연수의 집합이고, latexmath:[S]는 모든 수를 latexmath:[0]으로 보냅니다. 특히 latexmath:[0]은 자기 자신으로 갑니다.
-* latexmath:[Z]는 정수와 기호 latexmath:[+, -, *, (, )]를 써서 만들 수 있는 모든 적격한 산술식(예: latexmath:[13+(2*4)], latexmath:[-5])의 집합입니다. 함수 latexmath:[S]는 식을 계산해 정수를 돌려주며, 그 정수 자체도 적격한 식입니다. 정수를 계산하면 자기 자신이 나옵니다.
+* latexmath:[Z]는 정수와 기호 latexmath:[ + , -, *, (, )]를 써서 만들 수 있는 모든 적격한 산술식(예: latexmath:[13 + (2*4)], latexmath:[-5])의 집합입니다. 함수 latexmath:[S]는 식을 계산해 정수를 돌려주며, 그 정수 자체도 적격한 식입니다. 정수를 계산하면 자기 자신이 나옵니다.
 * latexmath:[Z = \mathbb{N}_{\geq 2}]이고, latexmath:[S]는 latexmath:[n]을 그 가장 작은 소인수로 보냅니다. 소수의 가장 작은 소인수는 자기 자신입니다.
 
 [cols="1,1",options="header"]
