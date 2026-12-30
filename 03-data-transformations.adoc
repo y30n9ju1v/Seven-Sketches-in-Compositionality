@@ -8,8 +8,7 @@
 
 데이터(data)는 어떤 **형식**(formation) 안에 저장될 때 비로소 정보(information)가 됩니다. 즉 숫자와 문자는 체계적으로 정리되기 전까지는 아무 의미가 없으며, 종종 서로 맞물린 표(interlocking tables)들의 체계로 정리됩니다. 이처럼 서로 맞물린 표들의 조직된 체계를 **데이터베이스**(database)라고 부릅니다. 우리가 아주 좋아하는 예제를 하나 보겠습니다.
 
-(3.1)
-
+.Employee 표 (3.1)
 [cols="^1,^1,^1,^1",options="header"]
 |===
 |Employee |FName |WorksIn |Mngr
@@ -18,6 +17,7 @@
 |3 |Kris |102 |3
 |===
 
+.Department 표 (3.1)
 [cols="^1,^1,^1",options="header"]
 |===
 |Department |DName |Secr
@@ -33,10 +33,8 @@
 
 주어진 데이터베이스의 참조 구조—즉 표들이 외래 키를 통해 어떻게 맞물리는지—는 그 데이터베이스에 어떤 정보를 저장하려 했는지를 알려줍니다. 식 (3.1)의 참조 구조는 다음과 같이 그림으로 시각화할 수 있습니다.
 
-.easySchema 그래프 다이어그램
-image::p090_b01.png[easySchema 그래프 다이어그램,width=65%,align=center]
-
-(3.2)
+.easySchema 그래프 다이어그램 (3.2)
+image::p090_b01.png[easySchema 그래프 다이어그램 (3.2),width=65%,align=center]
 
 이것은 1장에서 살펴본 선순서(preorder)의 하세 다이어그램(Hasse diagram)과 매우 비슷한 일종의 "데이터베이스용 하세 다이어그램"입니다. 이 그림을 어떻게 읽어야 할까요?
 
@@ -52,10 +50,8 @@ image::p090_b01.png[easySchema 그래프 다이어그램,width=65%,align=center]
 
 이러한 규칙을 추가하면 스키마가 예를 들어 (3.2)의 ``easySchema``에서 아래의 ``mySchema``로 바뀝니다.
 
-.제약 조건이 추가된 mySchema 다이어그램
-image::p091_b01.png[제약 조건이 추가된 mySchema 다이어그램,width=65%,align=center]
-
-(3.4)
+.제약 조건이 추가된 mySchema 다이어그램 (3.4)
+image::p091_b01.png[제약 조건이 추가된 mySchema 다이어그램 (3.4),width=65%,align=center]
 
 다시 말해 ``easySchema``에 제약 조건을 더한 것이 ``mySchema``입니다.
 
@@ -89,10 +85,8 @@ image::p091_b01.png[제약 조건이 추가된 mySchema 다이어그램,width=65
 
 간단한 사례를 하나 보겠습니다. 어느 항공사가 대략 같은 데이터를 담고 있는 두 개의 서로 다른 데이터베이스(아마도 서로 다른 시기에 만들어진 것)를 가지고 있다고 상상해 봅시다.
 
-.항공사 스키마 A와 B 다이어그램
-image::p092_b01.png[항공사 스키마 A와 B 다이어그램,width=70%,align=center]
-
-(3.5)
+.항공사 스키마 A와 B 다이어그램 (3.5)
+image::p092_b01.png[항공사 스키마 A와 B 다이어그램 (3.5),width=70%,align=center]
 
 스키마 latexmath:[A]는 스키마 latexmath:[B]보다 더 세밀합니다(항공 좌석이 일등석일 수도 있고 일반석일 수도 있습니다). 하지만 두 스키마는 대체로 비슷합니다. 우리는 두 스키마가 하나의 함자로 연결될 수 있으며, latexmath:[A]에 맞는 데이터를 이 함자를 통해 스키마 latexmath:[B]로, 그리고 그 반대 방향으로도 이관할 수 있음을 곧 보게 될 것입니다.
 
@@ -139,10 +133,8 @@ image::p092_b01.png[항공사 스키마 A와 B 다이어그램,width=70%,align=c
 
 예를 들어 latexmath:[\mathbf{2}]를 아래에 보인 그래프로부터 생성된 자유 범주로 정의합니다.
 
-.자유 범주 2의 그래프 다이어그램
-image::p094_b01.png[자유 범주 2의 그래프 다이어그램,width=55%,align=center]
-
-(3.8)
+.자유 범주 2의 그래프 다이어그램 (3.8)
+image::p094_b01.png[자유 범주 2의 그래프 다이어그램 (3.8),width=55%,align=center]
 
 이 범주는 두 개의 대상 latexmath:[v_1, v_2]와 세 개의 사상 latexmath:[\mathrm{id}_{v_1}\colon v_1\to v_1], latexmath:[f_1\colon v_1\to v_2], latexmath:[\mathrm{id}_{v_2}\colon v_2\to v_2]를 가집니다. 여기서 latexmath:[\mathrm{id}_{v_1}]은 latexmath:[v_1]에서 시작해 latexmath:[v_1]에서 끝나는 길이 0의 경로이고, latexmath:[f_1]은 화살표 latexmath:[f_1] 하나로 이루어진 길이 1의 경로이며, latexmath:[\mathrm{id}_{v_2}]는 latexmath:[v_2]에서의 길이 0의 경로입니다. 표기법이 시사하듯이 latexmath:[\mathrm{id}_{v_1}]은 대상 latexmath:[v_1]의 항등 사상이고 latexmath:[\mathrm{id}_{v_2}]는 latexmath:[v_2]의 항등 사상입니다. 합성이 연결로 주어지므로 예를 들어 latexmath:[\mathrm{id}_{v_1}\,;\,f_1 = f_1], latexmath:[\mathrm{id}_{v_2}\,;\,\mathrm{id}_{v_2} = \mathrm{id}_{v_2}] 등이 성립합니다.
 
@@ -154,10 +146,8 @@ image::p094_b01.png[자유 범주 2의 그래프 다이어그램,width=55%,align
 [[exercise-3-10]]
 **연습문제 3.10.** 여기에 보인 그래프 위의 자유 범주footnote:[앞서 말했듯이, 여기서는 그래프와 그에 대응하는 자유 범주의 차이를 생략하고 있습니다.]는 세 개의 대상과 여섯 개의 사상(그래프의 세 꼭짓점과 여섯 경로)을 가집니다.
 
-.자유 범주 3의 그래프 다이어그램
-image::p095_b01.png[자유 범주 3의 그래프 다이어그램,width=50%,align=center]
-
-(3.11)
+.자유 범주 3의 그래프 다이어그램 (3.11)
+image::p095_b01.png[자유 범주 3의 그래프 다이어그램 (3.11),width=50%,align=center]
 
 latexmath:[\mathbf{3}]에 있는 여섯 개의 사상에 각각 하나씩, 총 여섯 개의 이름을 붙여 보십시오. 그런 다음 6×6 표를 만들고 행과 열에 방금 고른 여섯 개의 이름을 적으십시오.
 
@@ -173,10 +163,8 @@ latexmath:[\mathbf{3}]에 있는 여섯 개의 사상에 각각 하나씩, 총 �
 
 **예제 3.13 (자유 범주로서의 자연수).** 다음 그래프를 생각해 봅시다.
 
-.고리 그래프 z와 화살표 s
-image::p095_b02.png[고리 그래프 z와 화살표 s,width=18%,align=center]
-
-(3.14)
+.고리 그래프 z와 화살표 s (3.14)
+image::p095_b02.png[고리 그래프 z와 화살표 s (3.14),width=18%,align=center]
 
 이 그래프는 꼭짓점 하나와 화살표 하나만 가지고 있지만 경로는 무한히 많이 가집니다. 실제로 모든 자연수 latexmath:[n\in\mathbb{N}]에 대하여 길이 latexmath:[n]인 경로가 유일하게 존재합니다. 즉
 
